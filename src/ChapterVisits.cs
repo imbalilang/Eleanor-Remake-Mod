@@ -63,6 +63,16 @@ namespace EleanorRomance
             "rev_night_departure" or "rev_night_barracks" or "rev_final_second_knock" => (ModConstants.EleanorVestPortrait, null),
             _ => (ModConstants.EleanorPlainCasualPortrait, null)
         };
+        private static string CompanionName(string companion)
+        {
+            if (string.IsNullOrEmpty(companion)) return null;
+            if (companion == ModConstants.MotherHomePortraitBeauty) return L.Get("er_name_sophia");
+            if (companion == ModConstants.LydiaPortraitBeauty
+                || companion == ModConstants.LydiaWhiteMeshPortrait
+                || companion == PortraitCompat.LydiaDateBeautyKey) return L.Get("er_name_lydia");
+            if (companion == PortraitCompat.MaidKey) return L.Eleanor;
+            return null;
+        }
         private static bool Window(int first, int last) => Date >= first && Date <= last;
         private static bool Eligible(string id)
         {
@@ -288,7 +298,9 @@ namespace EleanorRomance
             var ui = DialogUIManager.Instance;
             var store = PlayerStore.Instance;
             if (!ReferenceEquals(store, null) && (store.isClientBeingArrested || store.isHandlingShootout)) return false;
-            var first = DialogueFor(id, "intro", lines);
+            var (lead, companion) = PortraitsFor(id);
+            string companionName = CompanionName(companion);
+            var first = DialogueFor(id, "intro", lines, companionName);
             if (Talking || ReferenceEquals(ui, null) || first == null) return false;
             if (!ReferenceEquals(store, null) && store.storeState == PlayerStore.StoreState.CLOSED && store.currentClientInstance != null)
             {
@@ -303,7 +315,7 @@ namespace EleanorRomance
                 }
                 catch (Exception ex) { ModEntry.LogError("CG window closing-client dismiss: " + ex); }
             }
-            closedWindowCue = bedtimeCue == null ? null : DialogueFor(id, "bedtime", new[] { bedtimeCue });
+            closedWindowCue = bedtimeCue == null ? null : DialogueFor(id, "bedtime", new[] { bedtimeCue }, companionName);
             var start = closedWindowCue?.SetNextDialogue(first) ?? first;
             var nodes = new HashSet<Dialogue>();
             for (var n = start; n != null && nodes.Add(n); n = n.nextDialogue) n.SetPriority(7);
@@ -317,11 +329,12 @@ namespace EleanorRomance
                 ui.isSecMonologuePlaying = true;
                 windowMonologueOwned = true;
             }
-            var (lead, companion) = PortraitsFor(id);
             first.SetStartAction(() =>
             {
                 if (!ReferenceEquals(windowTicket, ticket)) return;
-                windowPortraitsShown = StoryPresentation.ShowBackups(lead, companion);
+                windowPortraitsShown = store?.currentClientInstance == null
+                    ? StoryPresentation.ShowWindow(lead, companion, companionName)
+                    : StoryPresentation.ShowBackups(lead, companion);
                 if (windowPortraitsShown) RevealWindowForTalk();
             });
             StoryEngine.OnDialogueFinished(first, () =>

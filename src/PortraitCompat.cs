@@ -5,17 +5,18 @@ namespace EleanorRomance
 {
     /// <summary>
     /// Bundled beautified portraits.  Eleanor's CutePortraits base portraits are
-    /// included in this mod with the original author's permission; the separate
-    /// CutePortraits mod is no longer detected or required.  This mod replaces
-    /// native Eleanor art and its own authored clients, but deliberately leaves
-    /// another mod's clients and textures untouched (same cooperative model as
-    /// the portrait replacement mods).  Lydia and Mother always use this mod's
-    /// beautified portraits.
+    /// included in this mod with the original author's permission.  The external
+    /// CutePortraits base and HD packs are compatible sources: they may stay
+    /// enabled and keep covering vanilla and generic NPCs, while this mod's own
+    /// story clients keep their bundled portraits and expression switching.
+    /// Other portrait mods still use the cooperative yield behaviour.  Lydia and
+    /// Mother always use this mod's beautified portraits.
     /// </summary>
     public static class PortraitCompat
     {
-        // Bundled portrait keys and attribution.  No external mod lookup remains.
+        // Bundled portrait keys, compatibility IDs and attribution.
         public const string BeautyModId = "cute_portraits";
+        public const string HdBeautyModId = "cute_portraits_hd";
         public const ulong BeautyWorkshopId = 3829696854UL;
         public const string BeautyKeyPrefix = "cp_portrait_";
         public const string LocalPortraitPrefix = "er_portrait_";
@@ -351,22 +352,25 @@ namespace EleanorRomance
 
                 bool ours = IsOurEleanorClient(client);
                 if (Mode == PortraitMode.Auto && !ours && IsExternalModClient(client)) return;
+                bool incompatiblePortraitSource = HasOtherPortraitSource(includeCompatible: false);
 
                 StoreClientMono mono = StoreClientMono.Instance;
                 if (mono == null || mono.image == null) return;
 
                 Sprite current = mono.image.sprite;
                 if (IsOurSprite(current)) return;
-                // Auto yields to another portrait mod's art; Force wins by
-                // explicit player choice.  Auto also pauses expression switching
-                // so it cannot flash our art over theirs and back.
-                if (Mode != PortraitMode.Force && IsForeignModSprite(current)) return;
+                // CutePortraits base/HD are compatible: our own story clients
+                // keep their expressions even when either pack owns the visible
+                // sprite.  An unknown third portrait mod still wins in Auto.
+                if (Mode != PortraitMode.Force && IsForeignModSprite(current)
+                    && (!ours || incompatiblePortraitSource)) return;
                 // A portrait manager can hand the renderer a runtime sprite that
-                // is not registered in LoadedMod.Sprites.  With another portrait
-                // source active, never speculate that such art is vanilla and
-                // overwrite it (this used to happen at OnArrived, after the
+                // is not registered in LoadedMod.Sprites.  With an incompatible
+                // portrait source active, never speculate that such art is vanilla
+                // and overwrite it (this used to happen at OnArrived, after the
                 // selected portrait had already been shown during the walk-in).
-                if (ShouldLeavePortraitToOtherMod()) return;
+                if (ShouldLeavePortraitToOtherMod()
+                    && (!ours || incompatiblePortraitSource)) return;
 
                 Sprite desired = dialogue != null && ours
                     ? PortraitExpression.Resolve(dialogue) : null;
@@ -418,10 +422,15 @@ namespace EleanorRomance
             }
             try
             {
+                StoreClient client = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+                bool ours = IsOurEleanorClient(client);
                 StoreClientMono mono = StoreClientMono.Instance;
                 if (mono == null || mono.image == null) return false;
                 Sprite current = mono.image.sprite;
                 if (current == null || IsOurSprite(current)) return false;
+                // The CutePortraits base/HD packs are compatible sources.  On our
+                // own story clients they must not pause expression switching.
+                if (ours && !HasOtherPortraitSource(includeCompatible: false)) return false;
                 return IsForeignModSprite(current) || HasOtherPortraitSource();
             }
             catch
@@ -439,14 +448,27 @@ namespace EleanorRomance
         public static bool ShouldLeavePortraitToOtherMod()
         {
             if (Mode != PortraitMode.Auto) return false;
+            StoreClient client = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+            bool ours = IsOurEleanorClient(client);
+            if (ours && !HasOtherPortraitSource(includeCompatible: false)) return false;
             StoreClientMono mono = StoreClientMono.Instance;
             if (mono == null || mono.image == null) return false;
             if (IsOurSprite(mono.image.sprite)) return false;
             return HasOtherPortraitSource();
         }
 
-        /// <summary>True when another enabled mod supplies portrait art.</summary>
-        private static bool HasOtherPortraitSource()
+        private static bool IsCompatiblePortraitMod(LoadedMod mod)
+        {
+            string id = mod?.Manifest?.ID ?? "";
+            return id == BeautyModId || id == HdBeautyModId;
+        }
+
+        /// <summary>
+        /// True when another enabled mod supplies portrait art.  The compatible
+        /// CutePortraits base/HD packs can be excluded so they do not make this
+        /// mod yield its own story portraits and expressions.
+        /// </summary>
+        private static bool HasOtherPortraitSource(bool includeCompatible = true)
         {
             try
             {
@@ -455,6 +477,7 @@ namespace EleanorRomance
                 {
                     if (mod == null || !mod.IsEnabled || mod.Manifest == null) continue;
                     if (mod.Manifest.ID == ModConstants.ModId) continue;
+                    if (!includeCompatible && IsCompatiblePortraitMod(mod)) continue;
                     string id = mod.Manifest.ID ?? "";
                     string name = mod.Manifest.Name ?? "";
                     if (id.IndexOf("portrait", StringComparison.OrdinalIgnoreCase) >= 0

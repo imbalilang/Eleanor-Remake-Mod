@@ -50,6 +50,10 @@ namespace EleanorRomance
         private static Sprite savedSprite2;
         private static bool usedFirst;
         private static bool usedSecond;
+        private static bool mainShown;
+        private static bool savedMainActive;
+        private static Sprite savedMainSprite;
+        private static string mainSpriteKey;
         private static string slot1Sprite;
         private static string slot2Sprite;
         private static int backupNameVersion;
@@ -128,6 +132,60 @@ namespace EleanorRomance
             }
         }
 
+        /// <summary>
+        /// Stages a window-only talk with no customer: the lead uses the main
+        /// customer slot so the native client bubble and portrait share the
+        /// same anchor; an optional companion keeps the first secondary slot
+        /// and its SEC bubble.
+        /// </summary>
+        public static bool ShowWindow(string leadSprite, string companionSprite = "", string companionName = "")
+        {
+            try
+            {
+                StoreUIManager ui = StoreUIManager.Instance;
+                if (ui == null) return false;
+                if (PlayerStore.Instance != null &&
+                    (PlayerStore.Instance.isClientBeingArrested ||
+                     PlayerStore.Instance.isHandlingShootout))
+                    return false;
+
+                StoreClientMono main = ui.clientGameObject;
+                GenericClientMono companion = ui.secGameObject;
+                if (main == null || main.image == null || string.IsNullOrEmpty(leadSprite))
+                    return ShowBackups(leadSprite, companionSprite);
+
+                if (shown) Clear();
+                host = PlayerStore.Instance?.currentClientInstance?.GetClientBlueprint();
+                usedFirst = companion != null && !string.IsNullOrEmpty(companionSprite);
+                usedSecond = false;
+                mainShown = true;
+                savedMainActive = main.gameObject.activeSelf;
+                savedMainSprite = PortraitQuality.Standard(main.image.sprite);
+                mainSpriteKey = leadSprite;
+                shown = true;
+
+                main.image.sprite = SpriteDict.Instance.ShowClientSprite(PortraitCompat.Resolve(leadSprite));
+                main.SetImmediatlyArrive();
+
+                if (usedFirst)
+                {
+                    savedId1 = companion.id;
+                    savedSprite1 = PortraitQuality.Standard(companion.image.sprite);
+                    slot1Sprite = companionSprite;
+                    ShowSlot(companion, companionSprite, false);
+                }
+                backupName = companionName;
+                if (!string.IsNullOrEmpty(companionName)) SetBackupNameDeferred(companionName);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ModEntry.LogError("StoryPresentation.ShowWindow failed: " + ex);
+                Clear();
+                return false;
+            }
+        }
+
         private static void ShowSlot(GenericClientMono slot, string sprite, bool walkIn)
         {
             // Keep arrival callbacks out of the native security sequence.
@@ -145,6 +203,12 @@ namespace EleanorRomance
             if (!PortraitExpression.TryGetTag(dialogue, out string expr, out string speaker)) return;
             StoreUIManager ui = StoreUIManager.Instance;
             if (ui == null) return;
+            if (mainShown && !string.IsNullOrEmpty(mainSpriteKey)
+                && ui.clientGameObject != null && ui.clientGameObject.image != null)
+            {
+                Sprite main = PortraitExpression.ResolveForSprite(mainSpriteKey, speaker, expr);
+                if (main != null) ui.clientGameObject.image.sprite = main;
+            }
             if (usedFirst && !string.IsNullOrEmpty(slot1Sprite)
                 && ui.secGameObject != null && ui.secGameObject.image != null)
             {
@@ -173,6 +237,16 @@ namespace EleanorRomance
                 StoreUIManager ui = StoreUIManager.Instance;
                 if (ui != null)
                 {
+                    if (mainShown)
+                    {
+                        StoreClientMono main = ui.clientGameObject;
+                        if (main != null)
+                        {
+                            if (main.image != null)
+                                main.image.sprite = PortraitQuality.Select(savedMainSprite);
+                            if (!savedMainActive) main.gameObject.SetActive(false);
+                        }
+                    }
                     if (usedFirst) RestoreSlot(ui.secGameObject, savedId1, savedSprite1);
                     if (usedSecond) RestoreSlot(ui.secGameObject2, savedId2, savedSprite2);
                 }
@@ -189,6 +263,10 @@ namespace EleanorRomance
                 backupName = null;
                 savedSprite1 = savedSprite2 = null;
                 usedFirst = usedSecond = false;
+                mainShown = false;
+                savedMainActive = false;
+                savedMainSprite = null;
+                mainSpriteKey = null;
                 slot1Sprite = slot2Sprite = null;
             }
         }

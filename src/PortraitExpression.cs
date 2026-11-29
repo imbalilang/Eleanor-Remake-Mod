@@ -182,6 +182,12 @@ namespace EleanorRomance
             switch (spriteName)
             {
                 // L1 (10 expressions): eleanor1, eleanor_scav, eleanor_rev, eleanor_maid, eleanor_gala, lydia_daily
+                // eleanor2/3 are alternate casual bases with the same outfit and
+                // pose as eleanor1; use the eleanor1 expression set so their
+                // tagged scenes do not stay static.
+                case "eleanor2":
+                case "eleanor3":
+                    return "eleanor1";
                 case "eleanor1":
                 case "eleanor_scav":
                 case "eleanor_rev":

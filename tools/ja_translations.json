@@ -92,7 +92,7 @@
   "er_choice_threat_throw": "出て行かせる",
   "er_choice_threat_throw_desc": "話に乗らず、追い出す。",
   "er_config_portrait_mode": "エレノア立ち絵モード / Eleanor portrait mode",
-  "er_config_portrait_mode_tip": "Auto：バニラと本MODの物語では本MODの立ち絵を使う。他のMODのエレノア立ち絵は保持し、上書きされるときは表情切り替えを停止する。Force：すべてのMODで本MODのエレノア立ち絵を使い、他のMODの立ち絵を上書きする。他のMODが遅れて書き込むと一瞬ちらつく場合がある。Other：完全にバニラ／他MODの立ち絵を使う。本MODは差し替えも表情切り替えもしない。物語客はバニラのキーに戻る。モード切替後、店内の客は次の来訪かロードまで完全には反映されないことがある。",
+  "er_config_portrait_mode_tip": "Auto：バニラと本MODの物語では本MODの立ち絵を使う。『少女当舗』の本体／HDパックは互換扱いで同時に有効にできる。本MODの物語客は本MODの立ち絵と表情を使う。他のMODのエレノア立ち絵は保持し、上書きされるときは表情切り替えを停止する。Force：すべてのMODで本MODのエレノア立ち絵を使い、他のMODの立ち絵を上書きする。他のMODが遅れて書き込むと一瞬ちらつく場合がある。Other：完全にバニラ／他MODの立ち絵を使う。本MODは差し替えも表情切り替えもしない。物語客はバニラのキーに戻る。モード切替後、店内の客は次の来訪かロードまで完全には反映されないことがある。",
   "er_config_portrait_quality": "立ち絵の画質",
   "er_config_portrait_quality_tip": "Auto（既定）は『少女当舗』のHDパック（ワークショップ 3842430578）が有効ならHD、無効なら標準画質を使用します。Standard または HD で画質を固定できます。",
   "er_d01_c1_prompt": "彼女の手は時計の上に浮いたまま、下りない。",

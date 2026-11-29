@@ -1,4 +1,4 @@
-Eleanor Story Expand 1.48 — Nexus package
+Eleanor Story Expand 1.50 — Nexus package
 ==========================================
 
 中文
@@ -37,9 +37,9 @@ Eleanor Story Expand 1.48 — Nexus package
 旧存档默认受保护，可选择重置。
 
 画面与兼容
-本 Nexus 包已内置经作者授权的《少女当铺 / CutePortraits》埃莉诺基础立绘，以及本 MOD 的莉迪亚、母亲、女仆和礼服立绘；无需另装《少女当铺》。
-请不要同时启用《少女当铺 / CutePortraits》或其他替换同一立绘的 MOD，避免重复贴图或互相覆盖。
-如果其他 MOD 覆盖了当前可见立绘，本 MOD 会让位，并暂停表情切换，避免闪烁。
+本 Nexus 包已内置经作者授权的《少女当铺 / CutePortraits》埃莉诺基础立绘，以及本 MOD 的莉迪亚、母亲、女仆和礼服立绘；无需另装《少女当铺》，基础包/高清包也可以继续启用并与本 MOD 兼容。
+可与《少女当铺 / CutePortraits》基础包（工坊 3829696854）及高清包（3842430578）同时启用；它们继续负责原版和通用 NPC 立绘，本 MOD 的剧情客户使用内置立绘与表情切换。
+如果基础包/高清包以外的其他 MOD 覆盖了当前可见立绘，本 MOD 会让位，并暂停表情切换，避免闪烁。
 1.11 起，MOD 设置新增「立绘 / Portraits → Eleanor portrait mode」，可选 Auto / Force / Other 三种立绘模式。
 1.14 起，游戏版本号不再作为停用剧情的前置条件；游戏补丁更新后继续加载已有存档。
 
@@ -58,7 +58,7 @@ Eleanor Story Expand 1.48 — Nexus package
 另有朋友结局：不发展恋爱关系，但保留彼此的信任与来往。
 
 实用信息
-版本 1.48，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
+版本 1.50，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
 解压 EleanorRomance 文件夹到 Probably Stolen/Mods/EleanorRomance，在模组菜单启用并重启游戏。
 不需要其他 MOD。手动版与 Steam 工坊版只保留一个，不要同时使用；也不要同时安装两个 Nexus 副本。
 
@@ -102,9 +102,9 @@ Native trade, inspection, reporting, arrest, news and shop systems; no separate 
 Old saves are protected by default; an optional reset is available.
 
 For the best look
-This Nexus package already bundles the authorized CutePortraits / Maiden's Pawnshop Eleanor base portraits, along with this mod's Lydia, Mother, maid and gala portraits. The separate CutePortraits / Maiden's Pawnshop mod is not required.
-Do not enable CutePortraits / Maiden's Pawnshop or another mod that replaces the same portraits alongside this package; use one portrait source to avoid duplicate or overriding textures.
-If another mod overrides the visible portrait, this mod yields and pauses expression switching instead of forcing its own art back.
+This Nexus package already bundles the authorized CutePortraits / Maiden's Pawnshop Eleanor base portraits, along with this mod's Lydia, Mother, maid and gala portraits. The separate CutePortraits / Maiden's Pawnshop mod is not required, and its base/HD packs can stay enabled alongside this mod.
+CutePortraits / Maiden's Pawnshop and its HD pack can stay enabled alongside this mod. They keep covering vanilla and generic NPCs, while this mod's story clients use the bundled portraits and expression switching.
+If a different portrait mod (outside the CutePortraits base/HD packs) overrides the visible portrait, this mod yields and pauses expression switching instead of forcing its own art back.
 Since 1.11, the mod settings include “Portraits → Eleanor portrait mode” with Auto, Force and Other options.
 Since 1.14, game version strings no longer gate the story; game patch updates keep loading existing saves.
 
@@ -123,7 +123,7 @@ Revolution route: join the revolution with Eleanor as comrades-in-arms and face 
 There is also a friends ending: no romance, but the trust and visits remain.
 
 Practical notes
-Version 1.48, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
+Version 1.50, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
 Extract the EleanorRomance folder into Mods\EleanorRomance, enable it in the Mods menu and restart.
 No other mods are required. Use either the manual copy or the Steam Workshop copy — not both. Do not install two Nexus copies at the same time.
 
