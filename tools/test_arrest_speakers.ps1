@@ -9,7 +9,7 @@ function Render-ArrestHistory($head){
     while($node){$null=$displayLine.Invoke($ui,@($node));$node=$node.nextDialogue}
     return @($store.dialogHistory.ToArray())
 }
-foreach($name in @('假叔叔','Fake Uncle')){
+foreach($name in @('埃莉诺的叔叔','Eleanor''s Uncle')){
     Reset-Run 4
     $c=[EleanorRomance.EleanorStory]::CreateClient(4);$c.displayName=$name;Use-Client $c
     # Reproduce the old input: a localized display name goes through the client
@@ -33,7 +33,20 @@ foreach($name in @('假叔叔','Fake Uncle')){
     for($i=0;$i -lt $keys.Count;$i++){
         Assert ($history[$i] -eq ($speakers[$i]+': '+$keys[$i])) "Wrong actual recorder speaker on uncle line $($i+1): $($history[$i])"
     }
-    $c.onReportAction.Invoke();$c.onCaptureAction.Invoke()
+    [EmporiumEntry]::TestfrontInvinvElement=New-Inventory
+    [EmporiumEntry]::TestbackInvinvElement=New-Inventory
+    Assert (!$c.CanReport()) 'The uncle can be reported before producing evidence.'
+    $actionNode=$c.mainDialogue
+    while($actionNode -and $null -eq $actionNode.startAction){$actionNode=$actionNode.nextDialogue}
+    Assert ($null -ne $actionNode) 'Uncle opening no longer stages the crate.'
+    $actionNode.startAction.Invoke()
+    $crate=[GraphUtils]::TestLastGift
+    $crate.parentInventory=[EmporiumEntry]::TestfrontInvinvElement
+    (Inventory-Items $crate.parentInventory).Add($crate)
+    $alarm=Blank ([StoreSecButton])
+    Assert ($alarm.IsClientArrestable() -and $c.CanReport() -and !$c.dismissable -and $c.IsSellingStolen()) 'Native counter alarm or evidence is unavailable during the opening dialogue.'
+    Assert (!$c.tryInterceptReport.Invoke() -and $c.IsSellingStolen()) 'Reporting lost the evidence.'
+    $c.onCaptureAction.Invoke()
     $due=[EleanorRomance.RomanceState]::NextVisitDay
     $c.onCaptureAction.Invoke();$c.OnDismiss.Invoke()
     Assert ([EleanorRomance.RomanceState]::UncleReported -and ![EleanorRomance.RomanceState]::UncleAccepted -and
@@ -43,6 +56,8 @@ foreach($name in @('假叔叔','Fake Uncle')){
     $tail.ExecuteEndAction();$tail.ExecuteEndAction()
     Assert ([PlayerStore]::TestDismissCount -eq 1 -and [StoreUIManager]::TestSecLeaves -eq 1) 'Arrest dialogue no longer dismisses the client and leaves security exactly once.'
 }
+[EmporiumEntry]::TestfrontInvinvElement=$null
+[EmporiumEntry]::TestbackInvinvElement=$null
 'PASS: reproduces old all-client attribution, then records every uncle-arrest line as officer/uncle/player through the native dispatcher; report, progression and arrest exit remain deduplicated.'
 
 foreach($name in @('埃莉诺','Eleanor')){

@@ -341,10 +341,16 @@ namespace EleanorRomance
         internal static void Morning()
         {
             if (!Active || EndingPageUI.PageOpen) return;
-            if (Get("wake") == Day)
+            int day = Day;
+            if (day <= 0 || Get("wake") != day) return;
+            const string stay = "love_night_stay";
+            if (!LoveState.A3T2Done || Get(stay) != day - 1)
             {
-                Find("love_night_stay").ShowStill(() => Set("wake", -1));
+                Set("wake", -1);
+                ModEntry.Log("Skipped wake CG on day " + day + ": missing proposal or previous night's stay.");
+                return;
             }
+            Find(stay).ShowStill(() => Set("wake", -1));
         }
         internal static bool AtClosing(Action close)
         {

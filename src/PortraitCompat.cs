@@ -199,13 +199,16 @@ namespace EleanorRomance
             return EnsureLocalPortrait(LydiaDateBeautyKey) ? LydiaDateBeautyKey : ResolveLydia();
         }
 
-        public static Sprite GetLocalSprite(string key)
+        public static Sprite GetLocalSprite(string key) => GetLocalSprite(key, true);
+
+        private static Sprite GetLocalSprite(string key, bool selectQuality)
         {
             try
             {
                 var mod = FindOurMod();
                 if (mod?.Sprites != null && !string.IsNullOrEmpty(key)
-                    && mod.Sprites.TryGetValue(key, out var sprite) && sprite != null) return sprite;
+                    && mod.Sprites.TryGetValue(key, out var sprite) && sprite != null)
+                    return selectQuality ? PortraitQuality.Select(sprite, mod) : sprite;
             }
             catch (Exception ex)
             {
@@ -322,7 +325,7 @@ namespace EleanorRomance
             string variant = EleanorVariantFromKey(spriteName);
             Sprite sprite;
             if (variant != null && TryFindBundledSprite(BeautyKeyPrefix + variant, out sprite))
-                return sprite;
+                return PortraitQuality.Select(sprite);
             return DefaultEleanorSprite();
         }
 
@@ -541,6 +544,7 @@ namespace EleanorRomance
         private static bool IsOurSprite(Sprite sprite)
         {
             if (sprite == null) return false;
+            if (PortraitQuality.Owns(sprite)) return true;
             try
             {
                 LoadedMod mod = FindOurMod();
@@ -678,7 +682,7 @@ namespace EleanorRomance
 
         private static void AliasLocalPortrait(string sourceKey, string targetKey)
         {
-            Sprite sprite = GetLocalSprite(sourceKey);
+            Sprite sprite = GetLocalSprite(sourceKey, false);
             if (sprite == null || SpriteDict.Instance == null || SpriteDict.Instance.spriteDictionary == null) return;
             SpriteDict.Instance.spriteDictionary[targetKey] = sprite;
         }
@@ -726,7 +730,7 @@ namespace EleanorRomance
             return own.Sprites.TryGetValue(key + "_female", out sprite) && sprite != null;
         }
 
-        private static LoadedMod FindOurMod()
+        internal static LoadedMod FindOurMod()
         {
             try
             {

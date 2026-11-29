@@ -31,7 +31,7 @@ SPEAKER = {
     "narrator": "旁白", "Narrator": "旁白", "player": "玩家", "Player": "玩家",
     "eleanor": "埃莉诺", "Eleanor": "埃莉诺", "lydia": "莉迪亚", "Lydia": "莉迪亚",
     "sophia": "索菲娅", "Sophia": "索菲娅", "mother": "母亲", "Mother": "母亲",
-    "uncle": "假叔叔", "Uncle": "假叔叔", "thug": "黑市打手", "Thug": "黑市打手",
+    "uncle": "埃莉诺的叔叔", "Uncle": "埃莉诺的叔叔", "thug": "黑市打手", "Thug": "黑市打手",
     "officer": "治安部警官", "Officer": "治安部警官", "broker": "黑市掮客",
     "Broker": "黑市掮客", "news": "新闻", "News": "新闻",
     "security_notice": "治安部通知", "SecurityNotice": "治安部通知",

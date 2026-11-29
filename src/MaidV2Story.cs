@@ -390,6 +390,7 @@ namespace EleanorRomance
                 {
                     RomanceState.MotherState = 1;
                     RomanceState.DriveState = 3;
+                    StoryEngine.SettleDriveOutcome();
                     RomanceState.ProtectionReady = true;
                     StoryDirector.AdvanceChapter(15, 17);
                     return;
@@ -398,6 +399,7 @@ namespace EleanorRomance
                 {
                     RomanceState.MotherState = 2;
                     RomanceState.DriveState = 5;
+                    StoryEngine.SettleDriveOutcome();
                     RomanceState.RevVersion = 2;
                     StoryEngine.FreeNutrifruitForLeak();
                     MaidState.End("public-leak", 0);

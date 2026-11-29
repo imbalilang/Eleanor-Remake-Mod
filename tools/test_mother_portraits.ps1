@@ -35,6 +35,17 @@ $dailySelector = Method ($mod.MainModule.GetType('EleanorRomance.EleanorStory'))
 Assert (@($dailySelector.Body.Instructions | Where-Object {
     $_.OpCode.Code -eq 'Call' -and $_.Operand.Name -eq 'ResolveMother'
 }).Count -eq 1) 'Daily portrait selector calls the wrong outfit resolver.'
+
+# All four vow scripts share the wedding's opening action. Check that staging
+# Sophia there leaves Eleanor visible in the native customer slot.
+$wedding = Method ($mod.MainModule.GetType('EleanorRomance.LoveStory')) 'CreateAct3Wedding'
+$actions = $wedding.Body.Instructions | Where-Object { $_.OpCode.Code -eq 'Ldftn' }
+$staging = @($actions.Operand | Where-Object { $_.Body.Instructions.Operand.Name -contains 'ShowBackups' })
+Assert ($staging.Count -eq 1) 'Wedding opening did not stage the companion.'
+$calls = $staging[0].Body.Instructions.Operand.Name
+Assert ($calls -contains 'ResolveMotherHome') 'Wedding opening lost the Sophia portrait.'
+Assert ($calls -notcontains 'HideHostPortrait') 'Wedding opening hides Eleanor after staging Sophia.'
+
 $has = [Mono.Cecil.FieldDefinition]::new('TestHasPortrait',[Mono.Cecil.FieldAttributes]'Public,Static',
     $mod.MainModule.ImportReference([Func[string,bool]]))
 $compat.Fields.Add($has)

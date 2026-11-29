@@ -250,26 +250,16 @@ namespace EleanorRomance
             return client;
         }
 
-        private static bool CrateInControl()
+        private const string UncleCrateId = "luxury_supply_crate";
+
+        internal static void RepairLoadedUncleCrate()
         {
-            try
-            {
-                if (EmporiumEntry.Instance == null) return false;
-                foreach (GameItem item in EmporiumEntry.Instance.GetAllItems())
-                {
-                    if (item != null
-                        && item.identifier == "luxury_supply_crate"
-                        && StolenHelper.IsStolenItem(item))
-                    {
-                        return true;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                StoryDirector.LogError("CrateInControl failed: " + ex);
-            }
-            return false;
+            if (!RomanceState.StoryActive || !RomanceState.UncleAccepted || !RomanceState.CrateKept
+                || RomanceState.UncleCratePriceFixed) return;
+            var crates = EmporiumEntry.Instance.GetAllItems().Where(item => item.identifier == UncleCrateId
+                && GeneralHelper.IsItemOwned(item) && item.FindItemFeatureByID("free") != null).ToList();
+            if (crates.Count == 1) crates[0].RemoveItemFeatureByID("free");
+            RomanceState.UncleCratePriceFixed = true;
         }
 
         private static void SpawnSecondHand(string itemId)
@@ -298,59 +288,76 @@ namespace EleanorRomance
 
             StoreClient client = NewNpcClient("ch4", L.Get("er_name_uncle"), "maleBM5", FactionKind.BlackMarket);
             client.clientIntent = StoreClient.ClientIntent.SELL;
+            client.isBargainAvailable = false;
 
             GameItem crate = null;
+            Dialogue choicePrompt = null;
             bool resolved = false;
+            bool offered = false;
+            bool withdrawn = false;
 
-            Action acceptCrate = () =>
+            bool PlaceOnCounter()
             {
-                if (crate != null) return;
-                try
+                var shop = EmporiumEntry.Instance;
+                var front = shop.frontInvinvElement;
+                var back = shop.backInvinvElement;
+                if (front?.childItems.Contains(crate) == true || back?.childItems.Contains(crate) == true) return true;
+                return (front != null && GraphUtils.TryAcceptAllMid(front, crate) == 0)
+                    || (back != null && GraphUtils.TryAcceptAll(back, crate) == 0);
+            }
+
+            void OfferCrate()
+            {
+                if (offered || withdrawn || resolved) return;
+                if (crate == null)
                 {
-                    crate = DirectoryMaster.Item("luxury_supply_crate");
+                    crate = DirectoryMaster.Item(UncleCrateId, false);
                     crate.AddItemFeature(ItemFeatureList.FreeFeature());
-                    StolenHelper.InitStolenItem(crate, 50);
-                    PlayerStore.Instance.AddDirectSellingItemToTableMiddle(crate);
-                    client.arrestable = true;
-                    RomanceState.UncleAccepted = true;
-                    RomanceState.CrateKept = true;
-                    RomanceState.UncleInspected = true;
                 }
-                catch (Exception ex)
-                {
-                    StoryDirector.LogError("Could not create fake-uncle crate: " + ex);
-                }
-            };
+                offered = PlaceOnCounter();
+                client.arrestable = client.nonDismissableArrestable = offered;
+                if (!offered) StoryDirector.Notify(L.Get("er_uncle_counter_space"));
+                else if (choicePrompt != null && DialogUIManager.Instance.currentDialog == choicePrompt)
+                    DialogUIManager.Instance.DisplayChoice();
+            }
+
+            void AcceptCrate()
+            {
+                if (!offered || withdrawn || resolved) return;
+                GeneralHelper.SetItemOwned(crate);
+                crate.RemoveItemFeatureByID("free");
+                RomanceState.UncleAccepted = true;
+                RomanceState.CrateKept = true;
+                RomanceState.UncleCratePriceFixed = true;
+                RomanceState.UncleInspected = true;
+                client.dismissable = true;
+            }
+
+            client.onItemSold += (item, price) => { if (item == crate) AcceptCrate(); };
+            client.onItemRemovedToCounters += item => { if (crate != null && item != crate && !offered) OfferCrate(); };
 
             Action complete = () =>
             {
                 if (resolved) return;
                 resolved = true;
+                if (crate != null && !offered && !withdrawn) crate.Destroy();
                 Advance(4, 5);
             };
 
-            client.onReportAction = () =>
+            bool PrepareEvidence()
             {
-                try
+                if (crate.parentInventory == null || !PlaceOnCounter())
                 {
-                    if (crate != null && crate.parentInventory != null && GeneralHelper.IsItemOwned(crate))
-                    {
-                        if (EmporiumEntry.Instance.frontInvinvElement.childItems.Contains(crate)
-                            || EmporiumEntry.Instance.backInvinvElement.childItems.Contains(crate))
-                        {
-                            GeneralHelper.SetItemOwned(crate, own: false);
-                        }
-                        else
-                        {
-                            PlayerStore.Instance.AddDirectSellingItemToTableMiddle(crate);
-                        }
-                    }
+                    // Native reporting consumes this callback before it asks for the evidence.
+                    client.tryInterceptReport = PrepareEvidence;
+                    StoryDirector.Notify(L.Get("er_uncle_counter_space"));
+                    return true;
                 }
-                catch (Exception ex)
-                {
-                    StoryDirector.LogError("Uncle report handling failed: " + ex);
-                }
-            };
+                GeneralHelper.SetItemOwned(crate, own: false);
+                StolenHelper.InitStolenItem(crate, 100);
+                return false;
+            }
+            client.tryInterceptReport = PrepareEvidence;
 
             client.onCaptureAction = () =>
             {
@@ -364,9 +371,11 @@ namespace EleanorRomance
             client.OnDismiss = complete;
 
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C04_N001);
+            StoryEngine.Tail(root).startAction += OfferCrate;
             Dialogue keepBox = StoryEngine.Build(StoryV06Content.B_C04_N003);
             Dialogue register = StoryEngine.Build(StoryV06Content.B_C04_N002);
             Dialogue refuseBox = StoryEngine.Build(StoryV06Content.B_C04_N004);
+            client.allDoneDialogue = keepBox;
             StoryEngine.Tail(keepBox).SetEndAction(() => client.dismissable = true);
             StoryEngine.Tail(register).SetEndAction(() => client.dismissable = true);
             StoryEngine.Tail(refuseBox).SetEndAction(() =>
@@ -377,11 +386,20 @@ namespace EleanorRomance
 
             StoryEngine.AddChoices(root, Prompt("er_prompt_uncle"),
                 new StoryEngine.Choice(L.Get("er_op55_c04_opt1"), L.Get("er_choice_accept_crate_desc"),
-                    keepBox, () => { acceptCrate(); client.dismissable = true; }),
+                    keepBox, AcceptCrate, () => offered && !withdrawn),
                 new StoryEngine.Choice(L.Get("er_op55_c04_opt2"), L.Get("er_choice_accept_inspect_desc"),
-                    register, () => { acceptCrate(); client.dismissable = true; }),
+                    register, AcceptCrate, () => offered && !withdrawn),
                 new StoryEngine.Choice(L.Get("er_op55_c04_opt3"), L.Get("er_choice_refuse_crate_desc"),
-                    refuseBox, null));
+                    refuseBox, () =>
+                    {
+                        if (withdrawn || resolved) return;
+                        withdrawn = true;
+                        client.arrestable = client.nonDismissableArrestable = false;
+                        if (crate != null) crate.Destroy();
+                        RomanceState.UncleAccepted = false;
+                        RomanceState.CrateKept = false;
+                    }));
+            choicePrompt = StoryEngine.Tail(root);
 
             client.mainDialogue = root;
             client.CompleteClientCreation();
@@ -438,12 +456,16 @@ namespace EleanorRomance
         private static StoreClient CreateWarningChapter()
         {
             StoreClient client = NewEleanorClient("ch5w", "eleanor2", StoreClient.ClientIntent.DIALOGUE);
-            if (RomanceState.UncleAccepted && !CrateInControl())
-            {
-                RomanceState.CrateSold = true;
-                RomanceState.UncleAccepted = false;
-            }
             Dialogue root = StoryEngine.Text(L.Player, L.Get("er_line_warning_prompt"));
+            root.startAction += () =>
+            {
+                if (RomanceState.UncleAccepted && !EmporiumEntry.Instance.HaveItem(UncleCrateId, ownedOnly: true))
+                {
+                    RomanceState.CrateSold = true;
+                    RomanceState.CrateKept = false;
+                    RomanceState.UncleAccepted = false;
+                }
+            };
 
             Dialogue quiet = StoryEngine.Text(L.Player, L.Get("er_line_keep_quiet"));
             StoryEngine.Tail(quiet).SetEndAction(() =>
@@ -1380,6 +1402,7 @@ namespace EleanorRomance
                 RomanceState.Route = 1;
                 RomanceState.MotherState = 1;
                 RomanceState.DriveState = 3;
+                StoryEngine.SettleDriveOutcome();
                 Advance(15, 18);
                 StoryEngine.Dismiss();
             });
@@ -1404,6 +1427,7 @@ namespace EleanorRomance
                 RomanceState.MotherState = 2;
                 RomanceState.DriveState = 5;
                 RomanceState.RevVersion = 2;
+                StoryEngine.SettleDriveOutcome();
                 StoryEngine.FreeNutrifruitForLeak();
                 Advance(15, RevolutionV2Story.ChR01);
                 StoryEngine.Dismiss();
@@ -1975,20 +1999,19 @@ namespace EleanorRomance
         private static void AddTrapWatcher(StoreClient client)
         {
             bool armed = false;
-            bool sprung = false;
+            bool nativeVisit = client.identifier == Prefix + "ch6" || client.identifier == Prefix + "ch7";
 
-            client.onItemAddedToCounters = item =>
+            bool TrapApplies(GameItem item)
             {
-                if (sprung || armed || item == null) return;
-                if (item.identifier != "luxury_supply_crate") return;
-                if (!StolenHelper.IsStolenItem(item)) return;
-                if (!GeneralHelper.IsItemOwned(item)) return;
-                if (RomanceState.Chapter >= 13 || RomanceState.Route != 0) return;
-                if (!RomanceState.UncleAccepted
-                    || RomanceState.UncleReported
-                    || RomanceState.UncleWarned
-                    || RomanceState.CrateSold) return;
+                return item != null && item.identifier == UncleCrateId && GeneralHelper.IsItemOwned(item)
+                    && RomanceState.Route == 0 && RomanceState.Chapter < 13
+                    && !RomanceState.TrapSprung && !RomanceState.UncleReported && !RomanceState.UncleWarned
+                    && (nativeVisit || (RomanceState.UncleAccepted && !RomanceState.CrateSold && StolenHelper.IsStolenItem(item)));
+            }
 
+            client.onItemAddedToCounters += item =>
+            {
+                if (armed || !TrapApplies(item)) return;
                 armed = true;
                 // StartCoroutine/Invoke on a game MonoBehaviour counts as the
                 // retiring `threads` capability from 2026-12-10. ModHelper.Delay
@@ -1999,15 +2022,12 @@ namespace EleanorRomance
                         && PlayerStore.Instance.currentClientInstance.GetClientBlueprint() == client;
                     bool onCounter = EmporiumEntry.Instance.backInvinvElement.childItems.Contains(item)
                         || EmporiumEntry.Instance.frontInvinvElement.childItems.Contains(item);
-                    if (!isCurrent || !onCounter
-                        || !StolenHelper.IsStolenItem(item)
-                        || RomanceState.UncleWarned)
+                    if (!isCurrent || !onCounter || !TrapApplies(item))
                     {
                         armed = false;
                         return;
                     }
 
-                    sprung = true;
                     GeneralHelper.SetItemOwned(item, own: false);
                     client.customOnArrestDialogue = BuildCrateArrestDialogue();
 
@@ -2018,6 +2038,7 @@ namespace EleanorRomance
                             RomanceState.KnewTrapUnwarned = true;
                         }
                         RomanceState.TrapSprung = true;
+                        RomanceState.CrateKept = false;
                         VanillaEleanorBridge.RecordArrest(
                             RomanceState.PendingChapter > 0 ? RomanceState.PendingChapter : RomanceState.Chapter);
                     }
@@ -2026,7 +2047,6 @@ namespace EleanorRomance
                         GeneralHelper.SetItemOwned(item, own: true);
                         client.customOnArrestDialogue = null;
                         armed = false;
-                        sprung = false;
                     }
                 });
             };

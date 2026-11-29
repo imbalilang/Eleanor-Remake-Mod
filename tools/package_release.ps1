@@ -1,4 +1,4 @@
-param([string]$Version='0.81',[string]$TextureFolder='Textures/Items')
+param([string]$Version='0.81',[string]$TextureFolder='Textures/Items',[string]$Python='python')
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $textureSource=if([IO.Path]::IsPathRooted($TextureFolder)){$TextureFolder}else{Join-Path $root $TextureFolder}
@@ -23,6 +23,8 @@ foreach($folder in @('Localization','Textures/Items')){
         Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $stage ($folder+'/'+$_.Name)) -Force
     }
 }
+& $Python (Join-Path $PSScriptRoot 'pack_hd_portraits.py') (Join-Path $root 'PortraitsHD') (Join-Path $stage 'PortraitsHD') | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'HD portrait export failed.' }
 $inventory=@(Get-ChildItem -LiteralPath $stage -File -Recurse | Sort-Object FullName | ForEach-Object {
     [pscustomobject]@{path=$_.FullName.Substring($stage.Length+1).Replace('\','/');length=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}
 })

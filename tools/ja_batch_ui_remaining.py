@@ -255,7 +255,7 @@ TRANS = {
     "er_name_security_notice": "警察からのお知らせ",
     "er_name_sophia": "ソフィア",
     "er_name_thug": "闇市場の男",
-    "er_name_uncle": "偽のおじ",
+    "er_name_uncle": "エレノアのおじ",
     "er_name_upper_buyer": "上層世界の客",
     "er_notice_bracelet_space": "上層世界の手作りブレスレットのサイズ更新が必要。空き場所へ移動してください。置くと自動的に2×1に縮みます。",
     "er_notice_early_start": "「昔日の回想」を選択した。エレノアの物語は第12日から始まる。",

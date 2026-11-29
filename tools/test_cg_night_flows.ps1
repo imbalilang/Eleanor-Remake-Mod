@@ -97,6 +97,39 @@ function FinishWindow([bool]$expectMonologueAfter = $false) {
     Assert (!(Hook ChapterVisits get_Talking)) 'WindowTalk stayed locked after reaching the final line.'
     Assert ($ui.isSecMonologuePlaying -eq $expectMonologueAfter) 'WindowTalk left unexpected isSecMonologuePlaying state after finishing.'
 }
+foreach ($early in @($false, $true)) {
+    Fresh 4
+    [EleanorRomance.RomanceState]::ResetForNewGame($early)
+    $bed.OnEndDayButtonClick()
+    CrossNight
+    Assert ($station.dayCounter -eq 5 -and (Mark wake) -eq -1) 'A fresh fourth night scheduled a wake illustration.'
+    Assert (!(Hook ChapterVisits get_Talking) -and (Hook ChapterOpenShutterPatch Prefix)) 'Fresh day 5 blocked the shutter.'
+    [ModHelper]::TestData=$morningSave
+    Reload
+    Assert ((Hook ChapterOpenShutterPatch Prefix) -and (Hook ChapterWindowDoorPatch Prefix) -and (Hook ChapterWindowBedrollPatch Prefix) -and (Hook ChapterWindowMapPatch Prefix)) 'Reloading fresh day 5 locked an interaction.'
+}
+'PASS fresh day 5 and its morning autosave for ordinary and early starts.'
+
+foreach ($case in 'wake only', 'stay without proposal', 'proposal with wrong stay date') {
+    Fresh 5 MORNING
+    [ModHelper]::SetModDataInt('eleanor_romance','er.cg.wake',5)
+    if ($case -eq 'stay without proposal') {
+        [ModHelper]::SetModDataInt('eleanor_romance','er.cg.love_night_stay',4)
+    }
+    if ($case -eq 'proposal with wrong stay date') {
+        Love
+        [EleanorRomance.LoveState]::A3T2Done=$true
+        [ModHelper]::SetModDataInt('eleanor_romance','er.cg.love_night_stay',3)
+    }
+    Reload
+    Assert (Hook ChapterOpenShutterPatch Prefix) "Invalid wake CG blocked opening on day 5 ($case)."
+    Assert ((Mark wake) -eq -1) "Invalid wake CG was still scheduled ($case)."
+    foreach ($guard in 'ChapterWindowDoorPatch','ChapterWindowBedrollPatch','ChapterWindowMapPatch') {
+        Assert (Hook $guard Prefix) "Interaction stayed locked after skipping the CG ($case, $guard)."
+    }
+}
+'PASS day 5 skips an unearned wake CG and releases the shutter, door, bedroll and map.'
+
 Fresh 62;Love;[EleanorRomance.LoveState]::Act1Done=$true;[EleanorRomance.LoveState]::Complete(8)
 $bed.OnEndDayButtonClick();$bed.OnEndDayButtonClick();Assert ($counts.sleep -eq 0) 'Sleep leaked through the window dialogue.'
 Assert ([DialogUIManager]::TestInstance.currentDialog.title -ceq 'er_name_narrator') 'The proposal night must begin behind the closed shutter.'

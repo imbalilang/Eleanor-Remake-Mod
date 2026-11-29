@@ -1,7 +1,8 @@
 param(
     [string]$Version,
     [string]$Dotnet = 'dotnet',
-    [string]$Preview = 'Art\nexus\eleanor_story_expand_nexus_wide_v1.png'
+    [string]$Preview = 'Art\nexus\eleanor_story_expand_nexus_wide_v1.png',
+    [string]$Python = 'python'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -52,6 +53,9 @@ foreach($folder in @('Localization','Textures/Items')) {
         Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $destination $_.Name) -Force
     }
 }
+
+& $Python (Join-Path $PSScriptRoot 'pack_hd_portraits.py') (Join-Path $root 'PortraitsHD') (Join-Path $stage 'PortraitsHD') | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'HD portrait export failed.' }
 
 $beauty = Get-ChildItem -LiteralPath (Join-Path $root 'Textures/Items') -File -Filter 'cp_portrait_eleanor*.png'
 if($beauty.Count -lt 5) { throw "Bundled Eleanor portrait set is incomplete: $($beauty.Count) files" }

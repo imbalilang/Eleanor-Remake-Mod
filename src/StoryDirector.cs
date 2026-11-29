@@ -77,6 +77,7 @@ namespace EleanorRomance
             }
 
             RomanceState.InitializeForSave();
+            if (RomanceState.StoryActive) StoryEngine.SettleDriveOutcome();
             MigrateRewrittenDialogueCursors();
             RecoverStuckBellLock();
             PortraitCompat.SanitizeLoadedClients();
@@ -145,6 +146,7 @@ namespace EleanorRomance
                 }
 
                 if (!RomanceState.StoryActive) return;
+                StoryEngine.SettleDriveOutcome();
                 EleanorStory.EnsurePreludeBraceletCountInitialized();
                 RomanceState.SyncNativeSavings();
 

@@ -116,6 +116,7 @@ namespace EleanorRomance
         {
             if (PortraitCompat.TryNativeEleanorOverride(key, __result, out Sprite sprite))
                 __result = sprite;
+            __result = PortraitQuality.Select(__result);
         }
     }
 

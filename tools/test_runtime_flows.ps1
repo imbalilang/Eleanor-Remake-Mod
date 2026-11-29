@@ -318,8 +318,15 @@ foreach($i in 1..3){$il.Emit([Mono.Cecil.Cil.OpCodes]::Ldc_I4_0)}
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Callvirt,(Method $game 'PlayerStore' 'DismissCurrentClient'))
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
 foreach($getter in @('get_frontInvinvElement','get_backInvinvElement','get_invElement','get_showcaseElement')){
-    $il=Body (Method $game 'EmporiumEntry' $getter)
-    $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldnull);$il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
+    $method=Method $game 'EmporiumEntry' $getter
+    $il=Body $method
+    if($getter -in @('get_frontInvinvElement','get_backInvinvElement')){
+        $field=[Mono.Cecil.FieldDefinition]::new(('Test'+$getter.Substring(4)),
+            [Mono.Cecil.FieldAttributes]'Public,Static',$method.ReturnType)
+        (GetCType $game 'EmporiumEntry').Fields.Add($field)
+        $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldsfld,$field)
+    }else{$il.Emit([Mono.Cecil.Cil.OpCodes]::Ldnull)}
+    $il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
 }
 $placementType=GetCType $game 'GraphUtils'
 foreach($pair in @(@('TestRemaining',$game.MainModule.TypeSystem.Int32),@('TestLastGift',(GetCType $game 'GameItem')))){
@@ -527,6 +534,10 @@ function New-Item($mask,$width=4,$x=0,$y=0,$flip=$false,$rotation=0) {
     $item=New-Item '1' 1
     $item.identifier=$identifier
     $item.unitValue=100
+    if($identifier -eq 'luxury_supply_crate'){
+        $item.unitValue=300
+        [StolenHelper]::InitStolenItem($item,100)
+    }
     if($identifier -eq 'portable_water_purifier') { [DurabilityHelper]::InitItemWithDurability($item,250) }
     if($identifier -eq 'pheromone_perfume') { [UseCountHelper]::InitUseCountItem($item,5,$false,$false,$false,0,0) }
     if($owned){ [GeneralHelper]::SetItemOwned($item,$true) }

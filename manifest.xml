@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.44</ModVersion>
-  <Description>1.44 stages the E1, E3, E4 and E9 CG chapters with bedtime/next-morning window narration, so their visits open at the actual sleep, closing or morning moment instead of reusing a “just closed / still unlocked” line. CG chapter and finale window dialogue now hand off cleanly, including external-dialogue interruption cleanup, while all narration uses the dedicated banner from 1.43. All 1.43/1.42/1.41/1.40/1.39/1.38 fixes and content remain. 1.44 为 E1《回家》、E3《侍从柜台》、E4《两位老板娘》、E9《第二下》的 CG 章节加入睡前/次晨窗口旁白串场，让夜访和晨图按实际睡前、关门后或开门前的时机进入，不再沿用“刚收摊/还没锁窗”的旧状态。CG 章节与终章窗口对白统一收尾并处理外部对话抢占，旁白继续使用 1.43 的独立横幅。保留 1.43/1.42/1.41/1.40/1.39/1.38 全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.48</ModVersion>
+  <Description>1.48 reworks the fake-uncle crate scene: the box is placed at the end of the conversation, the choices and alarm wait until there is counter space, accepting or buying fixes its price, refusing withdraws it, and reporting stages the evidence for the native arrest flow; old saves repair a leftover free crate once. The NPC now uses the original game's name, Eleanor's Uncle, and the drive outcome pays its bounty or queues the leak news once. All 1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 fixes and content remain. 1.48 重做假叔叔箱子场景：盒子在对话最后才放上柜台，柜台没空间时选项与警报暂不开放；收下或买下后归玩家所有并修正价格，拒绝则收回销毁，举报时先把证据摆上柜台再进入原生逮捕流程；旧存档中残留的免费箱子会自动修复一次。该 NPC 改用原游戏名称“埃莉诺的叔叔”，数据盘结局的赏金与泄密新闻只结算一次。保留 1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

@@ -270,6 +270,12 @@ namespace EleanorRomance
             set => SetBool("crate_sold", value);
         }
 
+        internal static bool UncleCratePriceFixed
+        {
+            get => GetBool("uncle_crate_price_fixed", false);
+            set => SetBool("uncle_crate_price_fixed", value);
+        }
+
         public static bool TrapSprung
         {
             get => GetBool("trap_sprung", false);
@@ -319,6 +325,18 @@ namespace EleanorRomance
         }
 
         public static bool HasDriveWithPlayer => DriveState == 1;
+
+        internal static bool DriveBountyPaid
+        {
+            get => GetBool("drive_bounty_paid", false);
+            set => SetBool("drive_bounty_paid", value);
+        }
+
+        internal static bool LeakNewsQueued
+        {
+            get => GetBool("leak_news_queued", false);
+            set => SetBool("leak_news_queued", value);
+        }
 
         public static bool ThreatRecorded
         {

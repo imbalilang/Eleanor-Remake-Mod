@@ -640,6 +640,26 @@ namespace EleanorRomance
             }
         }
 
+        internal static void SettleDriveOutcome()
+        {
+            if (RomanceState.DriveState == 3 && !RomanceState.DriveBountyPaid)
+            {
+                var store = PlayerStore.Instance;
+                if (store == null) return;
+                store.ModCash(300, playSound: false);
+                RomanceState.DriveBountyPaid = true;
+                StoryDirector.Notify(LocHelper.GetLocalizedMechanic("mech_notify_eleanor_drive_bounty", 300));
+            }
+            else if (RomanceState.DriveState == 5 && !RomanceState.LeakNewsQueued)
+            {
+                var manager = StoreStation.Instance?.storeEventManager;
+                if (manager == null) return;
+                if (!manager.IsEventActive("eleanorLeak") && !manager.IsEventActiveInDay("eleanorLeak", 1))
+                    manager.QueueFuturEvent(EventListUnique.CreateEleanorLeakNews(), 1, IsKnown: false);
+                RomanceState.LeakNewsQueued = true;
+            }
+        }
+
         public static void TryFreeNutrifruit()
         {
             if (RomanceState.DriveState != 4) return;

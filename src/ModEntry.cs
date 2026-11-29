@@ -32,6 +32,7 @@ namespace EleanorRomance
                 ModHook.OnModItemDirectoryInit += Items.Register;
                 ModHook.OnGameLoadedEarly += StoryDirector.OnGameLoadedEarly;
                 ModHook.OnGameLoadedLate += LoveA2Closing.OnLoaded;
+                ModHook.OnGameLoadedLate += EleanorStory.RepairLoadedUncleCrate;
                 ModHook.OnGameLoadedLate += ChapterLoadedReportPatch.OnLoaded;
                 // The native registration API touches the lazy PlayerStore singleton.
                 // LoadGame has an existing store here, before save deserialization.
@@ -43,6 +44,7 @@ namespace EleanorRomance
             }
 
             PortraitCompat.RegisterConfig();
+            PortraitQuality.Enable();
             DebugTools.Register();
             StartingPerkRegistration.Register();
             ScavAssistance.Register();
@@ -59,6 +61,7 @@ namespace EleanorRomance
             LoveA2Closing.Reset();
             LoveWaterShortage.Enabled=false;
             StoryPresentation.Clear();
+            PortraitQuality.Disable();
             DualShowcaseEffects.Enabled=false;
             DualShowcaseEffects.ClearMemory();
             if (subscribed)
@@ -66,6 +69,7 @@ namespace EleanorRomance
                 ModHook.OnModItemDirectoryInit -= Items.Register;
                 ModHook.OnGameLoadedEarly -= StoryDirector.OnGameLoadedEarly;
                 ModHook.OnGameLoadedLate -= LoveA2Closing.OnLoaded;
+                ModHook.OnGameLoadedLate -= EleanorStory.RepairLoadedUncleCrate;
                 ModHook.OnGameLoadedLate -= ChapterLoadedReportPatch.OnLoaded;
                 ModHook.OnGameLoadedInit -= MaidProjects.Register;
                 ModHook.OnNewGameStarted -= StoryDirector.OnNewGameStarted;

@@ -48,7 +48,6 @@ namespace EleanorRomance
         private static string savedId2;
         private static Sprite savedSprite1;
         private static Sprite savedSprite2;
-        private static SpriteRenderer hiddenHostPortrait;
         private static bool usedFirst;
         private static bool usedSecond;
         private static string slot1Sprite;
@@ -111,8 +110,8 @@ namespace EleanorRomance
                 SetBackupNameDeferred(backupName);
                 savedId1 = usedFirst ? first.id : null;
                 savedId2 = usedSecond ? second.id : null;
-                savedSprite1 = usedFirst ? first.image.sprite : null;
-                savedSprite2 = usedSecond ? second.image.sprite : null;
+                savedSprite1 = usedFirst ? PortraitQuality.Standard(first.image.sprite) : null;
+                savedSprite2 = usedSecond ? PortraitQuality.Standard(second.image.sprite) : null;
                 shown = true;
                 slot1Sprite = usedFirst ? backup1Sprite : null;
                 slot2Sprite = usedSecond ? backup2Sprite : null;
@@ -160,15 +159,6 @@ namespace EleanorRomance
             }
         }
 
-        internal static void HideHostPortrait()
-        {
-            if (host == null) return;
-            var image = StoreClientMono.Instance?.image;
-            if (image == null || !image.enabled) return;
-            hiddenHostPortrait = image;
-            image.enabled = false;
-        }
-
         internal static void OnCustomerLeaving(StoreClient client)
         {
             if (client != null && ReferenceEquals(host, client)) Clear();
@@ -180,7 +170,6 @@ namespace EleanorRomance
             try
             {
                 if (!shown) return;
-                if (hiddenHostPortrait != null) hiddenHostPortrait.enabled = true;
                 StoreUIManager ui = StoreUIManager.Instance;
                 if (ui != null)
                 {
@@ -199,7 +188,6 @@ namespace EleanorRomance
                 host = null;
                 backupName = null;
                 savedSprite1 = savedSprite2 = null;
-                hiddenHostPortrait = null;
                 usedFirst = usedSecond = false;
                 slot1Sprite = slot2Sprite = null;
             }
@@ -210,7 +198,7 @@ namespace EleanorRomance
             if (slot == null) return;
             slot.gameObject.SetActive(false);
             slot.id = id;
-            if (slot.image != null) slot.image.sprite = sprite;
+            if (slot.image != null) slot.image.sprite = PortraitQuality.Select(sprite);
         }
 
         /// <summary>Changes the label on the native SEC bubble for a backup speaker.</summary>
