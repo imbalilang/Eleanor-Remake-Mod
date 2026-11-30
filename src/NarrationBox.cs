@@ -9,10 +9,10 @@ using UnityEngine.UI;
 namespace EleanorRomance
 {
     /// <summary>
-    /// Dedicated tailless dark narration banner positioned above the sales window.
-    /// Keeps narration visually separate from NPC speech bubbles without mutating
-    /// DialogUIManager.clientBubble, while preserving native typewriter, advance,
-    /// skip, history and scaling behavior.
+    /// Dedicated tailless dark narration banner positioned midway between the client
+    /// and player speech bubbles. Keeps narration visually separate from NPC speech
+    /// bubbles without mutating DialogUIManager.clientBubble, while preserving native
+    /// typewriter, advance, skip, history and scaling behavior.
     /// </summary>
     public static class NarrationBox
     {
@@ -30,7 +30,6 @@ namespace EleanorRomance
         private static float panelSpritePpu = -1f;
         private static bool showing;
         [ThreadStatic] private static Dialogue handledInDisplay;
-        private static readonly Vector3[] windowCorners = new Vector3[4];
 
         public static bool Enabled { get; set; } = true;
 
@@ -147,7 +146,7 @@ namespace EleanorRomance
                 SyncSpeed(target);
                 ApplyStyle(target);
                 ApplyScale(target);
-                PositionBox(target);
+                PositionBox(ui, target);
 
                 target.typewriter.hideAppearancesOnSkip = false;
                 showing = true;
@@ -167,7 +166,7 @@ namespace EleanorRomance
                 if (rect != null)
                 {
                     LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-                    PositionBox(target);
+                    PositionBox(ui, target);
                 }
                 return true;
             }
@@ -186,7 +185,7 @@ namespace EleanorRomance
             try
             {
                 ApplyScale(box);
-                PositionBox(box);
+                PositionBox(ui, box);
             }
             catch (Exception ex)
             {
@@ -357,82 +356,73 @@ namespace EleanorRomance
             return code == "ko" || code == "ja" || code == "zh" || code == "zh-Hans" ? 0.35f : 1f;
         }
 
-        private static void PositionBox(TextBubble target)
+        private static void PositionBox(DialogUIManager ui, TextBubble target)
         {
             RectTransform rect = target.transform as RectTransform;
             if (rect == null) return;
             RectTransform parent = rect.parent as RectTransform;
             if (parent == null) return;
 
-            rect.pivot = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
             Rect pr = parent.rect;
 
-            // Default anchor: top-center above the sales window (horizontally centered in the store).
-            float targetX = pr.center.x;
-            float targetY = pr.yMax - pr.height * 0.035f;
-
-            StoreUIManager storeUi = StoreUIManager.Instance;
-            bool closeup = storeUi != null && (storeUi.isShootingMode || storeUi.isMagnifyingMode);
-            if (!closeup && TryGetSalesWindowTopCenter(parent, out Vector2 winTop))
+            Vector2 anchor = pr.center;
+            Vector2 clientCenter = Vector2.zero;
+            Vector2 playerCenter = Vector2.zero;
+            bool hasClient = !ReferenceEquals(ui, null) && TryGetBubbleCenter(ui.clientBubble, parent, out clientCenter);
+            bool hasPlayer = !ReferenceEquals(ui, null) && TryGetBubbleCenter(ui.playerBubble, parent, out playerCenter);
+            if (hasClient && hasPlayer)
             {
-                targetX = winTop.x;
-                targetY = Mathf.Min(pr.yMax - pr.height * 0.035f, winTop.y + pr.height * 0.035f);
+                anchor = (clientCenter + playerCenter) * 0.5f;
+            }
+            else if (hasClient)
+            {
+                anchor = new Vector2(clientCenter.x, clientCenter.y - pr.height * 0.08f);
+            }
+            else if (hasPlayer)
+            {
+                anchor = new Vector2(playerCenter.x, playerCenter.y + pr.height * 0.08f);
             }
 
             float halfW = Mathf.Abs(rect.rect.width * rect.localScale.x) * 0.5f;
+            float halfH = Mathf.Abs(rect.rect.height * rect.localScale.y) * 0.5f;
             float marginX = pr.width * 0.025f;
+            float marginY = pr.height * 0.03f;
             float minX = pr.xMin + halfW + marginX;
             float maxX = pr.xMax - halfW - marginX;
-            targetX = minX <= maxX ? Mathf.Clamp(targetX, minX, maxX) : pr.center.x;
-            targetY = Mathf.Clamp(targetY, pr.yMax - pr.height * 0.14f, pr.yMax - pr.height * 0.03f);
+            float minY = pr.yMin + halfH + marginY;
+            float maxY = pr.yMax - halfH - marginY;
+            float targetX = minX <= maxX ? Mathf.Clamp(anchor.x, minX, maxX) : pr.center.x;
+            float targetY = minY <= maxY ? Mathf.Clamp(anchor.y, minY, maxY) : pr.center.y;
 
             rect.localPosition = new Vector3(targetX, targetY, rect.localPosition.z);
         }
 
-        private static bool TryGetSalesWindowTopCenter(RectTransform targetParent, out Vector2 localTopCenter)
+        private static bool TryGetBubbleCenter(TextBubble bubble, RectTransform targetParent, out Vector2 localCenter)
         {
-            localTopCenter = Vector2.zero;
-            Canvas targetCanvas = targetParent.GetComponentInParent<Canvas>();
-            Camera targetCam = targetCanvas != null && targetCanvas.renderMode != RenderMode.ScreenSpaceOverlay
-                ? targetCanvas.worldCamera
-                : null;
+            localCenter = Vector2.zero;
+            if (ReferenceEquals(bubble, null) || bubble == null || targetParent == null) return false;
+            RectTransform rt = bubble.transform as RectTransform;
+            if (rt == null) return false;
 
-            StoreShutterButton shutter = StoreShutterButton.Instance;
-            RectTransform mask = shutter != null && shutter.blockerMaskObject != null
-                ? shutter.blockerMaskObject.rectTransform
-                : null;
-            if (mask != null)
+            Vector3 worldCenter = rt.TransformPoint(rt.rect.center);
+            Canvas srcCanvas = rt.GetComponentInParent<Canvas>();
+            Canvas dstCanvas = targetParent.GetComponentInParent<Canvas>();
+            if (srcCanvas != null && dstCanvas != null && srcCanvas.rootCanvas == dstCanvas.rootCanvas)
             {
-                mask.GetWorldCorners(windowCorners);
-                Vector3 worldTopCenter = (windowCorners[1] + windowCorners[2]) * 0.5f;
-                Canvas maskCanvas = mask.GetComponentInParent<Canvas>();
-                Camera maskCam = maskCanvas != null && maskCanvas.renderMode != RenderMode.ScreenSpaceOverlay
-                    ? maskCanvas.worldCamera
-                    : null;
-                Vector2 screenPt = RectTransformUtility.WorldToScreenPoint(maskCam, worldTopCenter);
-                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(targetParent, screenPt, targetCam, out localTopCenter))
-                {
-                    Rect pr = targetParent.rect;
-                    if (localTopCenter.x >= pr.xMin && localTopCenter.x <= pr.xMax
-                        && localTopCenter.y >= pr.yMin && localTopCenter.y <= pr.yMax + pr.height * 0.1f)
-                        return true;
-                }
+                Vector3 lp = targetParent.InverseTransformPoint(worldCenter);
+                localCenter = new Vector2(lp.x, lp.y);
+                return true;
             }
 
-            StoreUIManager storeUi = StoreUIManager.Instance;
-            Camera worldCam = Camera.main;
-            if (storeUi != null && storeUi.clientGameObjectParent != null && worldCam != null)
-            {
-                Vector3 screenPt3 = worldCam.WorldToScreenPoint(storeUi.clientGameObjectParent.transform.position);
-                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(targetParent, screenPt3, targetCam, out Vector2 clientLocal))
-                {
-                    Rect pr = targetParent.rect;
-                    localTopCenter = new Vector2(clientLocal.x, pr.yMax - pr.height * 0.035f);
-                    return true;
-                }
-            }
-
-            return false;
+            Camera srcCam = srcCanvas != null && srcCanvas.renderMode != RenderMode.ScreenSpaceOverlay
+                ? srcCanvas.worldCamera
+                : null;
+            Camera dstCam = dstCanvas != null && dstCanvas.renderMode != RenderMode.ScreenSpaceOverlay
+                ? dstCanvas.worldCamera
+                : null;
+            Vector2 screenPt = RectTransformUtility.WorldToScreenPoint(srcCam, worldCenter);
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(targetParent, screenPt, dstCam, out localCenter);
         }
 
         private static Sprite EnsurePanelSprite(float pixelsPerUnit)

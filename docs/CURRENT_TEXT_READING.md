@@ -1,4 +1,4 @@
-# 当前正文阅读版（按 v1.50 Content 生成）
+# 当前正文阅读版（按 v1.51 Content 生成）
 
 生成：`python tools/render_current_reading.py`。文本来自 `Content/*.json` 与 `Content/CG章节`（当前真源），不是旧阅读稿。
 用途：文风/节奏/事实复核的工作底稿；不是运行时回放。

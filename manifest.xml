@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.50</ModVersion>
-  <Description>1.50 treats the CutePortraits base and HD packs as compatible portrait sources. All three can stay enabled: the packs keep covering vanilla and generic NPCs, while this mod's story clients keep their bundled portraits and expressions; only other third-party portrait mods use the old yield behaviour. eleanor2/eleanor3 now use the eleanor1 expression set, restoring expressions in the chapter-3 belongings visit and other scenes using those bases. All 1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 fixes and content remain. 1.50 将《少女当铺》基础包（3829696854）和高清包（3842430578）识别为兼容立绘来源，三者可同时启用：基础包/高清包继续负责原版与通用 NPC，本 MOD 剧情客户保持本 MOD 立绘和表情，只有其他第三方立绘 MOD 才沿用让位逻辑。eleanor2/eleanor3 改用 eleanor1 表情基准，恢复第 3 章《你按东西开价》等场景的表情切换。保留 1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.51</ModVersion>
+  <Description>1.51 moves the dedicated narration banner to the midpoint between the client and player speech bubbles instead of pinning it to the top of the sales window. It follows the visible side when one bubble is absent and clamps itself inside the dialogue area on layout, scale and mode changes. All 1.50/1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 fixes and content remain. 1.51 将独立旁白横幅从营业窗口顶部改为客户端与玩家对话框之间的中点；只有一侧气泡可见时贴近该侧，并限制在对话区域，缩放、刷新与模式切换时重新布局。保留 1.50/1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->
