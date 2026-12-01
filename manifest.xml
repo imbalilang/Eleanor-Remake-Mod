@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.53</ModVersion>
-  <Description>1.53 refreshes 50 HD and standard expression portraits across the eleven current outfits. Brows, eyelids, irises, mouth lines, blush and earring pixels were aligned to the approved facial reference, with both quality tiers exported from the same face work. All 94 expression pairs were rechecked and pass. The 1.52 Korean localization proofreading is included. All 1.52/1.51/1.50/1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 fixes and content remain. 1.53 更新 11 套当前立绘中的 50 组高清与常规表情：按批准的参考脸图重新对位眉形、眼睑、虹膜、嘴线、腮红与受影响表情的耳饰像素，两档画质从同一面部修订导出；全部 94 对表情复核通过。包含 1.52 的韩语本地化校对。保留 1.52/1.51/1.50/1.49/1.48/1.47/1.46/1.45/1.44/1.43/1.42/1.41/1.40/1.39/1.38 全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.54</ModVersion>
+  <Description>1.54 changes the two closing-time CG scenes so their lead walks in as a normal customer from the street instead of appearing at the window as a portrait: the attendant-line audition and the love-line day-off date. Closing, side-door, bedroll, map and next-customer inputs stay locked until each scene finishes; the customer then leaves and the original close completes. The 1.53 facial calibration for 50 expression pairs and the 1.52 Korean localization proofreading remain included, along with all earlier content and fixes. 1.54 将侍从线《第一场演出》与恋爱线《公主抱约会》的闭店触发改为普通客人从一侧走入，不再让立绘突然出现在窗口；场景结束前锁定关门、侧门、睡袋、地图和叫客，随后正常离店并完成原有关门流程。保留 1.53 的 50 组表情面部校准与全部 94 对表情复核、1.52 韩语本地化校对，以及更早全部内容与修复。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

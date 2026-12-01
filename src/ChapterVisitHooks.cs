@@ -23,7 +23,7 @@ namespace EleanorRomance
         private static bool Prefix(PlayerStore __instance)
         {
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
-            return !EndingPageUI.PageOpen && !ChapterVisits.Talking;
+            return !EndingPageUI.PageOpen && !ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive;
         }
     }
 
@@ -33,7 +33,8 @@ namespace EleanorRomance
         private static bool Prefix(StoreShutterButton __instance)
         {
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
-            if (ChapterVisits.Talking || EndingPageUI.PageOpen || PlayerStore.Instance?.storeState != PlayerStore.StoreState.OPEN) return false;
+            if (ChapterVisits.Talking || ChapterVisits.ClosingSceneActive || EndingPageUI.PageOpen
+                || PlayerStore.Instance?.storeState != PlayerStore.StoreState.OPEN) return false;
             if (LoveA2Closing.OwnsTonight) return true;
             if (!ChapterVisits.AtClosing(__instance.EndAndClose)) return true;
             var storeUi = StoreUIManager.Instance;
@@ -50,21 +51,24 @@ namespace EleanorRomance
     internal static class ChapterWindowDoorPatch
     {
         private static bool Prefix()
-            => !LoveA2Closing.Enabled || !RomanceState.StoryActive || (!ChapterVisits.Talking && !EndingPageUI.PageOpen);
+            => !LoveA2Closing.Enabled || !RomanceState.StoryActive
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(StoreBedroll), nameof(StoreBedroll.OnClick))]
     internal static class ChapterWindowBedrollPatch
     {
         private static bool Prefix()
-            => !LoveA2Closing.Enabled || !RomanceState.StoryActive || (!ChapterVisits.Talking && !EndingPageUI.PageOpen);
+            => !LoveA2Closing.Enabled || !RomanceState.StoryActive
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(MapUIManager), nameof(MapUIManager.OpenUI))]
     internal static class ChapterWindowMapPatch
     {
         private static bool Prefix()
-            => !LoveA2Closing.Enabled || !RomanceState.StoryActive || (!ChapterVisits.Talking && !EndingPageUI.PageOpen);
+            => !LoveA2Closing.Enabled || !RomanceState.StoryActive
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(EmporiumEntry), nameof(EmporiumEntry.OnLeaveStore))]

@@ -37,7 +37,19 @@ $script:otherModSleepPrefix = $null
     if ($run) { $counts.sleep++ }
     Hook ChapterBedtimePatch Postfix @($run)
 }
-[PlayerStore]::NightBell=[Action]{ if(Hook ChapterDayOffBellPatch Prefix @($store)){$counts.bell++} }
+[PlayerStore]::NightBell=[Action]{
+    if(Hook ChapterDayOffBellPatch Prefix @($store)){
+        $q=$store.storeClientManager.clientStack
+        if($q.Count -gt 0 -and $q[0].identifier -match '^er_story_cg_(maid_stage_soundcheck|love_day_promenade)$'){
+            $client=$q[0];$q.RemoveAt(0)
+            $instance=Blank ([StoreClientInstance]);$instance.storeClient=$client
+            $store.currentClientInstance=$instance
+            [DialogUIManager]::TestInstance.currentDialog=$client.mainDialogue
+            if($client.mainDialogue.startAction){$client.mainDialogue.startAction.Invoke()}
+        }
+        $counts.bell++
+    }
+}
 $blackType=[EndOfDayUIManager].GetNestedTypes([Reflection.BindingFlags]'NonPublic,Public') | Where-Object { $_.GetMethods([Reflection.BindingFlags]'NonPublic,Public,Instance').Name -contains '<OnEndDayButtonClick>b__0' }
 $blackInstance=Blank $blackType
 $beforeBlack=$blackType.GetMethod('<OnEndDayButtonClick>b__0',[Reflection.BindingFlags]'NonPublic,Public,Instance')
@@ -97,6 +109,27 @@ function FinishWindow([bool]$expectMonologueAfter = $false) {
     Assert (!(Hook ChapterVisits get_Talking)) 'WindowTalk stayed locked after reaching the final line.'
     Assert ($ui.isSecMonologuePlaying -eq $expectMonologueAfter) 'WindowTalk left unexpected isSecMonologuePlaying state after finishing.'
 }
+function FinishClosingWalkIn {
+    $ui = [DialogUIManager]::TestInstance
+    $node = $ui.currentDialog
+    Assert ($null -ne $node) 'Closing customer dialogue did not start.'
+    Assert ($null -ne $store.currentClientInstance) 'Closing scene did not arrive as a customer.'
+    $steps = 0
+    while ($node) {
+        $steps++
+        Assert ($steps -lt 50) 'Closing customer dialogue loop exceeded expected length.'
+        Assert ($node.choices.Count -eq 0) 'Unexpected choice in the linear closing dialogue.'
+        if (!$node.nextDialogue) {
+            $ui.EndConversation()
+            $node.ExecuteEndAction()
+            break
+        }
+        $expectedNext = $node.nextDialogue
+        $ui.ContinueConversation()
+        Assert ([object]::ReferenceEquals($ui.currentDialog, $expectedNext)) "Native ContinueConversation aborted at line $steps ('$($node.plainText)')."
+        $node = $ui.currentDialog
+    }
+}
 foreach ($early in @($false, $true)) {
     Fresh 4
     [EleanorRomance.RomanceState]::ResetForNewGame($early)
@@ -140,10 +173,16 @@ $bed.OnEndDayButtonClick();CrossNight;Choose;Assert ((Mark wake) -eq -1) 'Wake n
 Assert (Hook ChapterOpenShutterPatch Prefix) 'Morning opening blocked.'
 'PASS automatic proposal night, window reload, next-morning illustration and single native autosave.'
 foreach($failArt in @($false,$true)) {
-    Fresh 46 OPEN;Maid;[EleanorRomance.MaidState]::Progress=17;$shutter.EndAndClose();$shutter.EndAndClose();$bed.OnEndDayButtonClick()
+    Fresh 46 OPEN;Maid;[EleanorRomance.MaidState]::Progress=17
+    $shutter.EndAndClose()
+    Assert ($counts.close -eq 0 -and $counts.bell -eq 1 -and $null -ne $store.currentClientInstance) 'Trial performance did not arrive as a customer.'
+    $shutter.EndAndClose();$bed.OnEndDayButtonClick()
     Assert ($counts.close -eq 0 -and $counts.sleep -eq 0) 'Trial performance closed too early.'
-    [EleanorRomance.EndingPageUI]::FailPage=$failArt;FinishWindow;if(!$failArt){Choose};$shutter.EndAndClose()
-    Assert ($counts.close -eq 1 -and $store.visitLeftTonight -eq 1 -and $counts.sleep -eq 0) 'Trial performance took the evening.'
+    Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Closing customer left interactions unlocked.'
+    [EleanorRomance.EndingPageUI]::FailPage=$failArt;FinishClosingWalkIn;if(!$failArt){Choose}
+    Assert ((Mark maid_stage_soundcheck) -ge 0 -and $counts.close -eq 1 -and $store.visitLeftTonight -eq 1 -and $counts.sleep -eq 0) 'Trial performance took the evening.'
+    Assert ((Hook ChapterWindowDoorPatch Prefix) -and (Hook ChapterWindowBedrollPatch Prefix) -and (Hook ChapterWindowMapPatch Prefix)) 'Closing customer kept interactions locked.'
+    $store.currentClientInstance=$null
     $bed.OnEndDayButtonClick();CrossNight
 }
 'PASS trial performance and unavailable picture resume the shutter once.'
@@ -192,7 +231,7 @@ foreach($late in @($false,$true)) {
     Fresh 62 OPEN;Love;[EleanorRomance.LoveState]::A3T1Done=$true;[EleanorRomance.LoveState]::NextVisitDay=63;[EleanorRomance.RomanceState]::Chapter=[EleanorRomance.RomanceState]::ChapterComplete
     $one=WalkIn 'base';$q=$store.storeClientManager.clientStack;$q.Add($one);CaptureQueue @($one);$store.TryCallNextClient()
     Assert ($counts.bell -eq 1 -and $counts.close -eq 0) 'CG intercepted an ordinary call.'
-    $shutter.EndAndClose();FinishWindow
+    $shutter.EndAndClose();FinishClosingWalkIn
     if($late){$external=WalkIn 'other_mod';$external.sourceModId='another_mod';$q.Add($external)}
     Choose
     if($late){Assert ($counts.close -eq 0 -and $q.Contains($external)) 'Lost late guest.'}

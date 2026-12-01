@@ -146,13 +146,16 @@ namespace EleanorRomance
         private static StoreShutterButton raisedShutter;
         private static GameObject hiddenShutterBlocker;
         private static HashSet<Dialogue> windowNodes;
+        private static bool closingSceneActive;
         internal static bool Talking => windowTicket != null;
+        internal static bool ClosingSceneActive => closingSceneActive;
         internal static bool IsOwningDialogue(Dialogue dialogue) => Talking && dialogue != null && windowNodes != null && windowNodes.Contains(dialogue);
         internal static void ResetWindow()
         {
             windowTicket = null;
             windowNodes = null;
             closedWindowCue = null;
+            closingSceneActive = false;
             if (windowMonologueOwned)
             {
                 windowMonologueOwned = false;
@@ -372,18 +375,60 @@ namespace EleanorRomance
             var scene = Eligible("maid_stage_soundcheck") ? Find("maid_stage_soundcheck")
                 : DayOffAvailable(store) ? Find("love_day_promenade") : null;
             if (scene == null) return false;
-            int day = Day;
-            return WindowTalk(scene.Id, scene.Intro, () =>
-            {
-                void Finish()
-                {
-                    Set(scene.Id, day);
-                    if (store.storeState != PlayerStore.StoreState.OPEN || store.currentClientInstance != null) return;
-                    if (scene.Id != "love_day_promenade" || ChapterTradeQueuePatch.OnlyOrdinaryGuestsRemain(store.storeClientManager)) close();
-                }
-                if (!scene.ShowStill(Finish)) Finish();
-            });
+            return ClosingWalkIn(scene, close);
         }
+
+        /// <summary>
+        /// Closing scenes use the native customer path so the lead walks in from
+        /// the street instead of popping into the window as a portrait.  After
+        /// the scene and its still, dismiss her and finish the close the player
+        /// originally requested.
+        /// </summary>
+        private static bool ClosingWalkIn(CgChapter scene, Action close)
+        {
+            var store = PlayerStore.Instance;
+            var manager = store?.storeClientManager;
+            if (store == null || manager?.clientStack == null
+                || store.storeState != PlayerStore.StoreState.OPEN) return false;
+            var (lead, companion) = PortraitsFor(scene.Id);
+            if (!string.IsNullOrEmpty(companion)) return false;
+
+            var client = EleanorStory.NewEleanorClient("cg_" + scene.Id, lead, StoreClient.ClientIntent.DIALOGUE);
+            var dialogue = DialogueFor(scene.Id, "intro", scene.Intro);
+            if (dialogue == null) return false;
+
+            int day = Day;
+            Action dismiss = () =>
+            {
+                closingSceneActive = false;
+                if (!ReferenceEquals(store, PlayerStore.Instance) || store.storeState != PlayerStore.StoreState.OPEN) return;
+                var current = store.currentClientInstance;
+                if (current == null || current.GetClientBlueprint() != client) return;
+                StoryEngine.Dismiss();
+                if (scene.Id == "love_day_promenade"
+                    && !ChapterTradeQueuePatch.OnlyOrdinaryGuestsRemain(store.storeClientManager)) return;
+                close?.Invoke();
+            };
+            Action finish = () =>
+            {
+                Set(scene.Id, day);
+                if (!scene.ShowStill(dismiss)) dismiss();
+            };
+            StoryEngine.Tail(dialogue).SetEndAction(finish);
+            client.mainDialogue = dialogue;
+            client.CompleteClientCreation();
+            ModHelper.SetClientSource(client, ModConstants.ModId);
+            manager.AddNextClient(client);
+            store.TryCallNextClient();
+            if (store.currentClientInstance?.GetClientBlueprint() == client)
+            {
+                closingSceneActive = true;
+                return true;
+            }
+            manager.clientStack.Remove(client);
+            return false;
+        }
+
         private static bool DayOffAvailable(PlayerStore store) => Eligible("love_day_promenade")
             && StoryDirector.PendingChapterForDay(Day) == 0 && !LoveDirector.SerpicoStoryVisitDue(Day)
             && ChapterTradeQueuePatch.OnlyOrdinaryGuestsRemain(store.storeClientManager);
