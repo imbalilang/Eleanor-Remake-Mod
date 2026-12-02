@@ -31,7 +31,8 @@ namespace EleanorRomance
                 || label==L.Get("er_name_lydia") || label==L.Get("er_name_uncle") || label==L.Get("er_name_thug")
                 || label==L.Get("er_name_upper_buyer") || label==L.Get("er_name_news")
                 || label==L.Get("er_name_security_notice") || label==L.Get("er_name_officer")
-                || label==L.Get("er_name_archivist") || label==L.Get("er_gala_guest") || label==L.Get("er_gala_manager");
+                || label==L.Get("er_name_archivist") || label==L.Get("er_gala_guest") || label==L.Get("er_gala_manager")
+                || label==L.Wilde || label==L.Get("er_name_wilde");
         }
         public static Dialogue Begin(Dialogue line)
         {

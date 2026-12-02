@@ -267,8 +267,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我在屋里干坐着嫌闷，就下楼透口气，没打算走远。",
-              "en": "Sitting inside got stuffy, so I came down for some air. Not going far."
+              "text": "我在屋里干坐着嫌闷，就出门透口气，没打算走远。",
+              "en": "Sitting inside alone was stifling, so I stepped out for some air. I wasn't planning to go far."
             },
             {
               "speaker": "Player",
@@ -283,8 +283,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "还有，莉迪亚白日里胡扯的那句什么时候，你别往心里去。",
-              "en": "Also, that \"when\" nonsense Lydia said today. Don't take it to heart."
+              "text": "还有，莉迪亚前两天胡扯的那句什么时候，你别往心里去。",
+              "en": "And that 'when' nonsense Lydia was spouting the other day—don't take it to heart."
             },
             {
               "speaker": "Player",
@@ -398,8 +398,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我本来想现在就上楼告诉母亲，还是等天亮让她睡饱再说吧。",
-              "en": "I wanted to run upstairs and tell Mother now, but I'll let her sleep till morning."
+              "text": "我本来想现在就回去告诉母亲，还是等天亮让她睡饱再说吧。",
+              "en": "I wanted to go back and tell Mother right now, but I'll let her sleep in until dawn."
             },
             {
               "speaker": "Eleanor",
@@ -417,13 +417,8 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "从你第一次端着架子来买带缺口的杯子起，我就记着了。",
-              "en": "I've remembered you since the first time you marched in here too proud to admit you needed a chipped cup."
-            },
-            {
-              "speaker": "Player",
-              "text": "这扇窗前每天过这么多人，只有你会替我理衣领、拉着母亲一起算家里的账。",
-              "en": "Plenty of people pass this window every day, but only you smooth my collar and bring your mother along to work out household budgets."
+              "text": "从你第一次来买缺口杯子就记着了。",
+              "en": "I've remembered it since the first time you came in to buy a chipped cup."
             },
             {
               "speaker": "Player",
@@ -481,8 +476,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "明天我带母亲一块过来，你记得把衣领理平了。",
-              "en": "I'm bringing Mother tomorrow. Make sure your collar's straight.",
+              "text": "过两天我带母亲一块过来，你记得把衣领理平了。",
+              "en": "I'll bring Mother by in a couple of days. Make sure your collar's straightened out.",
               "expr": "soft"
             }
           ]
@@ -538,8 +533,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "明天一早我再跟母亲过来挑。",
-              "en": "I'll come back with Mother first thing tomorrow to pick."
+              "text": "过两天一早我再跟母亲过来挑。",
+              "en": "I'll come with Mother first thing in a couple of days to pick one out."
             }
           ]
         },
@@ -561,8 +556,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我在屋里干坐着嫌闷，就下楼透口气，没打算走远。",
-              "en": "Sitting in there was stifling, so I came down for air. Not going far."
+              "text": "我在屋里干坐着嫌闷，就出门透口气，没打算走远。",
+              "en": "Sitting inside alone was stifling, so I stepped out for some air. I wasn't planning to go far."
             },
             {
               "speaker": "Player",
@@ -577,8 +572,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "还有，莉迪亚白日里胡扯的那句什么时候，你别往心里去。",
-              "en": "And that \"so when?\" nonsense Lydia blurted today—don't take it to heart."
+              "text": "还有，莉迪亚前两天胡扯的那句什么时候，你别往心里去。",
+              "en": "And that 'when' nonsense Lydia was spouting the other day—don't take it to heart."
             },
             {
               "speaker": "Player",
@@ -657,8 +652,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "天还没亮透，我那床头就有人直勾勾盯着我看了。",
-              "en": "Before dawn, someone was already at my bedside, staring straight at me.",
+              "text": "前两天刚定完那晚过后，大清早床头就有人直勾勾盯着我看了。",
+              "en": "Just days after we settled that night, first thing in the morning someone was staring right at me from beside the bed.",
               "expr": "smile"
             },
             {
@@ -1086,6 +1081,12 @@
               "en": "I do."
             },
             {
+              "speaker": "Eleanor",
+              "text": "手给我伸出来。",
+              "en": "Hold out your hand.",
+              "expr": "soft"
+            },
+            {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
               "en": "If we're agreed, hurry—the old woman and kids in the aisle are clutching wedding candy that's about to melt.",
@@ -1193,6 +1194,12 @@
               "en": "I do."
             },
             {
+              "speaker": "Eleanor",
+              "text": "手给我伸出来。",
+              "en": "Hold out your hand.",
+              "expr": "soft"
+            },
+            {
               "speaker": "SEC",
               "text": "说定了就准备开席吧，过道那几户的回礼甜食我明天装袋送去。",
               "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them.",
@@ -1291,7 +1298,7 @@
             {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
-              "en": "Once it's settled, hurry up. The old women and children in the corridor are clutching their wedding candy, and it's about to melt.",
+              "en": "Once it's settled, hurry up. The old lady and children in the corridor are clutching their wedding candy, and it's about to melt.",
               "expr": "smile"
             },
             {

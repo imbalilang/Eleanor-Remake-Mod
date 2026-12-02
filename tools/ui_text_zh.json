@@ -10,6 +10,8 @@
   "er_name_security_notice": "治安部通知",
   "er_name_archivist": "下层区档案员",
   "er_name_upper_buyer": "上层区客人",
+  "er_name_customer": "客人",
+  "er_name_wilde": "王尔德",
   "er_item_locket_name": "埃莉诺母亲的吊坠",
   "er_item_locket_desc": "一枚旧式吊坠，背面刻着一行几乎磨平的字。",
   "er_item_locket_flavor": "她把它推过来时，手指在边缘停了很久。",
@@ -191,8 +193,11 @@
   "er_cg_shop_out": "碗放这边。挤一挤，咱们三个坐得下。",
   "er_cg_shop_caption": "老板，打烊了。\n傻站着干什么？给你留了饭。",
   "er_cg_knock_title": "第二下",
+  "er_cg_knock_cue": "天刚蒙蒙亮，卷帘外轻轻响了一下，你隔着铁皮回敲了一下。",
   "er_cg_knock_farewell": "就送到栏杆吧。你还得回来开店。",
   "er_cg_knock_intro": "我敲一下，你还真敲一下。",
   "er_cg_knock_rail": "听见你了。去换班？我送你到观景廊。",
-  "er_cg_knock_caption": "埃莉诺！\n我在。"
+  "er_cg_knock_caption": "埃莉诺！\n我在。",
+  "er_maid_v2_v2_a0c2_post_c1_o1": "刚说完只叫店主，这礼数倒挺周到",
+  "er_maid_v2_v2_a0c2_post_c1_o2": "下层区铺子可受不起这种大礼"
 }

@@ -191,14 +191,17 @@ namespace EleanorRomance
                 panelRect.offsetMax = Vector2.zero;
 
                 TMP_FontAsset font = ResolvePageFont();
-                TextMeshProUGUI title = NewText(panel.transform, "title", page.LiteralTitle ?? L.Get(page.TitleKey), font,
-                    34, TextAlignmentOptions.Center, new Color(1f, 0.85f, 0.55f));
-                RectTransform titleRect = title.rectTransform;
-                titleRect.anchorMin = new Vector2(0f, 1f);
-                titleRect.anchorMax = new Vector2(1f, 1f);
-                titleRect.pivot = new Vector2(0.5f, 1f);
-                titleRect.anchoredPosition = new Vector2(0f, -18f);
-                titleRect.sizeDelta = new Vector2(-40f, 48f);
+                if (!captionCard)
+                {
+                    TextMeshProUGUI title = NewText(panel.transform, "title", page.LiteralTitle ?? L.Get(page.TitleKey), font,
+                        34, TextAlignmentOptions.Center, new Color(1f, 0.85f, 0.55f));
+                    RectTransform titleRect = title.rectTransform;
+                    titleRect.anchorMin = new Vector2(0f, 1f);
+                    titleRect.anchorMax = new Vector2(1f, 1f);
+                    titleRect.pivot = new Vector2(0.5f, 1f);
+                    titleRect.anchoredPosition = new Vector2(0f, -18f);
+                    titleRect.sizeDelta = new Vector2(-40f, 48f);
+                }
 
                 TextMeshProUGUI body = NewText(panel.transform, "body", page.Text, font,
                     20, captionCard ? TextAlignmentOptions.Center : TextAlignmentOptions.TopLeft, Color.white);
@@ -209,7 +212,7 @@ namespace EleanorRomance
                 bodyRect.anchorMin = Vector2.zero;
                 bodyRect.anchorMax = Vector2.one;
                 bodyRect.offsetMin = new Vector2(32f, captionCard ? 78f : 118f);
-                bodyRect.offsetMax = new Vector2(-32f, -76f);
+                bodyRect.offsetMax = new Vector2(-32f, captionCard ? -20f : -76f);
 
                 if (!captionCard)
                 {

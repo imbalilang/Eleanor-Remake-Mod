@@ -38,8 +38,8 @@ namespace EleanorRomance
 
         internal static int WaitingProject()
         {
-            int p = !MaidProjects.ResultShown(1) ? 1
-                : MaidState.Progress == 23 ? 2
+            int p = !MaidProjects.Paid(1) ? 1
+                : !MaidProjects.Paid(2) && MaidV2State.Act2Done ? 2
                 : MaidState.Progress == 24 ? 3
                 : MaidState.Progress == 26 ? 4 : 0;
             return p > 0 && !MaidProjects.Paid(p) && MaidProjects.Available(p) ? p : 0;

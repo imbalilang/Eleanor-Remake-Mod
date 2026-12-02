@@ -10,6 +10,8 @@
   "er_name_security_notice": "Security Notice",
   "er_name_archivist": "Lower-Level Archivist",
   "er_name_upper_buyer": "Upper-District Customer",
+  "er_name_customer": "Customer",
+  "er_name_wilde": "Joe Wild",
   "er_item_locket_name": "Eleanor's Mother's Locket",
   "er_item_locket_desc": "An old-fashioned locket with a nearly worn-away line on the back.",
   "er_item_locket_flavor": "She pushed it across the counter, her fingers lingering on its edge.",
@@ -191,8 +193,11 @@
   "er_cg_shop_out": "Set the bowls here. We can fit three.",
   "er_cg_shop_caption": "Boss, we're closed.\nWhat are you standing out there for? We saved you supper.",
   "er_cg_knock_title": "The Second Knock",
+  "er_cg_knock_cue": "Just before dawn, a single quiet knock sounds outside the shutter, and you tap back through the metal.",
   "er_cg_knock_farewell": "Just to the rail. You’ve got a shop to open.",
   "er_cg_knock_intro": "I knock once and you knock right back.",
   "er_cg_knock_rail": "I heard you. Going on duty? I’ll walk you to the gallery.",
-  "er_cg_knock_caption": "Eleanor!\nI'm here."
+  "er_cg_knock_caption": "Eleanor!\nI'm here.",
+  "er_maid_v2_v2_a0c2_post_c1_o1": "Just said you'd only call me shopkeeper—quite the ceremony",
+  "er_maid_v2_v2_a0c2_post_c1_o2": "A Lower Level shop can hardly afford such grand etiquette"
 }

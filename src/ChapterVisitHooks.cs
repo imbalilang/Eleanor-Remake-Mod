@@ -23,7 +23,7 @@ namespace EleanorRomance
         private static bool Prefix(PlayerStore __instance)
         {
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
-            return !EndingPageUI.PageOpen && !ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive;
+            return !EndingPageUI.PageOpen && !ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !MaidGalaClosing.Active;
         }
     }
 
@@ -33,10 +33,10 @@ namespace EleanorRomance
         private static bool Prefix(StoreShutterButton __instance)
         {
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
-            if (ChapterVisits.Talking || ChapterVisits.ClosingSceneActive || EndingPageUI.PageOpen
+            if (ChapterVisits.Talking || ChapterVisits.ClosingSceneActive || MaidGalaClosing.Active || EndingPageUI.PageOpen
                 || PlayerStore.Instance?.storeState != PlayerStore.StoreState.OPEN) return false;
-            if (LoveA2Closing.OwnsTonight) return true;
-            if (!ChapterVisits.AtClosing(__instance.EndAndClose)) return true;
+            if (LoveA2Closing.OwnsTonight || MaidGalaClosing.OwnsTonight) return true;
+            if (!MaidGalaClosing.TryAtClosing() && !ChapterVisits.AtClosing(__instance.EndAndClose)) return true;
             var storeUi = StoreUIManager.Instance;
             if (!ReferenceEquals(storeUi, null))
             {
@@ -52,7 +52,7 @@ namespace EleanorRomance
     {
         private static bool Prefix()
             => !LoveA2Closing.Enabled || !RomanceState.StoryActive
-                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !MaidGalaClosing.Active && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(StoreBedroll), nameof(StoreBedroll.OnClick))]
@@ -60,7 +60,7 @@ namespace EleanorRomance
     {
         private static bool Prefix()
             => !LoveA2Closing.Enabled || !RomanceState.StoryActive
-                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !MaidGalaClosing.Active && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(MapUIManager), nameof(MapUIManager.OpenUI))]
@@ -68,7 +68,7 @@ namespace EleanorRomance
     {
         private static bool Prefix()
             => !LoveA2Closing.Enabled || !RomanceState.StoryActive
-                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !EndingPageUI.PageOpen);
+                || (!ChapterVisits.Talking && !ChapterVisits.ClosingSceneActive && !MaidGalaClosing.Active && !EndingPageUI.PageOpen);
     }
 
     [HarmonyPatch(typeof(EmporiumEntry), nameof(EmporiumEntry.OnLeaveStore))]

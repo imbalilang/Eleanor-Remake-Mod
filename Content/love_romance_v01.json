@@ -29,8 +29,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "你好，我常听埃莉诺提起这家店。",
-              "en": "Hello. Eleanor talks about this shop often.",
+              "text": "又见面了，上次在你这儿挑的瓶子挺顺手。",
+              "en": "We meet again. That bottle I picked last time has been working out nicely.",
               "expr": "smile"
             },
             {
@@ -73,8 +73,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "老板，这只容器要是侧着放，盖子漏不漏水？",
-              "en": "Shopkeeper, if this container is laid on its side, will the lid leak?",
+              "text": "老板，这次替我挑只严实些的，新屋装干货用。",
+              "en": "Shopkeeper, pick me a tighter one this time. For dry goods at my new place.",
               "expr": "serious"
             }
           ],
@@ -582,8 +582,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "对了，我母亲下午是不是又来买营养果了？",
-              "en": "Oh, right. Did my mother come buy Nutrifruit again this afternoon?",
+              "text": "对了，我母亲昨天是不是又来买营养果了？",
+              "en": "Oh, right—did my mother come by for nutrifruit again yesterday?",
               "expr": "neutral"
             },
             {
@@ -599,7 +599,7 @@
             {
               "speaker": "Player",
               "text": "问了货，也问了日子。",
-              "en": "She asked about the stock. And the date."
+              "en": "She asked about the stock, and how life's going."
             },
             {
               "speaker": "Eleanor",

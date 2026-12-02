@@ -41,8 +41,8 @@ foreach ($early in @($false,$true)) {
             $cgStation.dayCounter=62-$shift
             Assert ($eligible.Invoke($null,@('love_day_promenade'))) 'The approved day off is unreachable.'
         }
-        if ($i -eq 7) {
-            Assert ($eligible.Invoke($null,@('love_night_stay'))) 'Proposal night invitation is unreachable.'
+        if ($i -eq 8) {
+            Assert ($eligible.Invoke($null,@('love_night_stay'))) 'Post-list stayover invitation is unreachable.'
             $cgStation.dayCounter++
             Assert (!$eligible.Invoke($null,@('love_night_stay'))) 'The invitation itself repeated on the following morning.'
         }

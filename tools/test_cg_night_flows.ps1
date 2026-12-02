@@ -40,7 +40,7 @@ $script:otherModSleepPrefix = $null
 [PlayerStore]::NightBell=[Action]{
     if(Hook ChapterDayOffBellPatch Prefix @($store)){
         $q=$store.storeClientManager.clientStack
-        if($q.Count -gt 0 -and $q[0].identifier -match '^er_story_cg_(maid_stage_soundcheck|love_day_promenade)$'){
+        if($q.Count -gt 0 -and $q[0].identifier -match '^(er_story_cg_(maid_stage_soundcheck|love_day_promenade)|er_story_v2_v2_a4c3)$'){
             $client=$q[0];$q.RemoveAt(0)
             $instance=Blank ([StoreClientInstance]);$instance.storeClient=$client
             $store.currentClientInstance=$instance
@@ -74,7 +74,7 @@ function Choose {
     $action=[EleanorRomance.EndingPageUI]::Next
     [EleanorRomance.EndingPageUI]::HideRoutePage(); if($action){$action.Invoke()}
 }
-function Reload { Hook LoveA2Closing Reset; [EleanorRomance.EndingPageUI]::HideRoutePage(); Hook LoveA2Closing OnLoaded; Hook ChapterLoadedReportPatch OnLoaded }
+function Reload { Hook LoveA2Closing Reset; [EleanorRomance.EndingPageUI]::HideRoutePage(); Hook LoveA2Closing OnLoaded; Hook MaidGalaClosing OnLoaded; Hook ChapterLoadedReportPatch OnLoaded }
 function CrossNight {
     Assert ($counts.sleep -eq 1) 'Expected a single native sleep entry.'
     $beforeBlack.Invoke($blackInstance,@());$afterBlack.Invoke($blackInstance,@())
@@ -163,17 +163,17 @@ foreach ($case in 'wake only', 'stay without proposal', 'proposal with wrong sta
 }
 'PASS day 5 skips an unearned wake CG and releases the shutter, door, bedroll and map.'
 
-Fresh 62;Love;[EleanorRomance.LoveState]::Act1Done=$true;[EleanorRomance.LoveState]::Complete(8)
+Fresh 65;Love;[EleanorRomance.LoveState]::Act1Done=$true;[EleanorRomance.LoveState]::A3T2Done=$true;[EleanorRomance.LoveState]::Complete(9)
 $bed.OnEndDayButtonClick();$bed.OnEndDayButtonClick();Assert ($counts.sleep -eq 0) 'Sleep leaked through the window dialogue.'
-Assert ([DialogUIManager]::TestInstance.currentDialog.title -ceq 'er_name_narrator') 'The proposal night must begin behind the closed shutter.'
+Assert ([DialogUIManager]::TestInstance.currentDialog.title -ceq 'er_name_narrator') 'The stayover night must begin behind the closed shutter.'
 Reload;$bed.OnEndDayButtonClick();FinishWindow
-Assert ((Mark love_night_stay) -eq 62 -and (Mark love_night_supper) -eq -1 -and (Mark wake) -eq 63) 'Wrong wake checkpoint.'
+Assert ((Mark love_night_stay) -eq 65 -and (Mark love_night_supper) -eq -1 -and (Mark wake) -eq 66) 'Wrong wake checkpoint.'
 $bed.OnEndDayButtonClick();CrossNight;Choose;Assert ((Mark wake) -eq -1) 'Wake not consumed'
 [ModHelper]::TestData=$morningSave;Reload;Assert (!(Hook ChapterOpenShutterPatch Prefix)) 'Reload missed morning picture';Choose
 Assert (Hook ChapterOpenShutterPatch Prefix) 'Morning opening blocked.'
 'PASS automatic proposal night, window reload, next-morning illustration and single native autosave.'
 foreach($failArt in @($false,$true)) {
-    Fresh 46 OPEN;Maid;[EleanorRomance.MaidState]::Progress=17
+    Fresh 51 OPEN;Maid;[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidV2State]::Act2Done=$true
     $shutter.EndAndClose()
     Assert ($counts.close -eq 0 -and $counts.bell -eq 1 -and $null -ne $store.currentClientInstance) 'Trial performance did not arrive as a customer.'
     $shutter.EndAndClose();$bed.OnEndDayButtonClick()
@@ -196,6 +196,26 @@ foreach($loaded in @('none','OPEN','CLOSED','stale')) {
     Assert ($counts.close -eq 1 -and $store.visitLeftTonight -eq 0) 'Meal closure count or outing incorrect'; CrossNight
 }
 'PASS Sophia forced close, OPEN/CLOSED recovery, manual sleep versus timer, stale timer after slot change.'
+foreach($loaded in @('none','OPEN','CLOSED','stale')) {
+    Fresh 61 OPEN;Maid;[EleanorRomance.RomanceState]::EpilogueDone=$true;[EleanorRomance.MaidState]::Progress=26;[EleanorRomance.MaidState]::ProgressDay=59
+    $shutter.EndAndClose()
+    Assert ($counts.close -eq 0 -and $counts.bell -eq 1 -and $null -ne $store.currentClientInstance -and $store.currentClientInstance.storeClient.identifier -eq 'er_story_v2_v2_a4c3') 'Gala visit did not intercept closing shutter.'
+    Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Gala closing visit left interactions unlocked.'
+    $ui = [DialogUIManager]::TestInstance; $node = $ui.currentDialog
+    while ($node) {
+        if ($node.choices.Count) { $node = $node.choices[0].Item2 }
+        elseif ($node.nextDialogue) { $node = $node.nextDialogue }
+        else { $node.ExecuteEndAction(); break }
+    }
+    Assert ([EleanorRomance.MaidV2State]::GalaInvited -and [EleanorRomance.MaidState]::Progress -eq 27 -and [EleanorRomance.EndingPageUI]::Text -eq 'er_story_cg_gala_text') 'Gala visit did not open gala CG.'
+    if($loaded -eq 'OPEN'){Reload}else{Choose}
+    $old=[MetaHelper]::NightTimer;Assert ($null -ne $old) 'Missing gala sleep timer.'
+    if($loaded -eq 'CLOSED'){Reload;Assert (!(Hook ChapterLoadedReportPatch Prefix)) 'Old morning report advanced gala evening';$old.Invoke();Assert ($counts.sleep -eq 0) 'Old gala timer survived reload';$old=[MetaHelper]::NightTimer}
+    if($loaded -eq 'stale'){Fresh 61 CLOSED;$old.Invoke();Assert ($counts.sleep -eq 0) 'Old gala slot timer advanced a different slot';continue}
+    if($loaded -eq 'none'){$old.Invoke()}else{$bed.OnEndDayButtonClick()};$old.Invoke();$bed.OnEndDayButtonClick()
+    Assert ($counts.close -eq 1 -and $store.visitLeftTonight -eq 0 -and (Mark maid_night_encore) -eq -1) 'Gala night closure count, outing or encore guard incorrect'; CrossNight
+}
+'PASS Maid gala closing-shutter interception, gala CG, skipped evening, OPEN/CLOSED recovery and encore separation.'
 Fresh 66 OPEN;Dual;Hook DualClosingDay Finish;Hook DualClosingDay Finish;Hook DualClosingDay OnLoaded
 Assert ($counts.close -eq 1 -and $counts.sleep -eq 0 -and $store.visitLeftTonight -eq 1 -and $store.playerCash -eq 2250) 'Paid closure lost the outing or duplicated payment.'
 Choose;$bed.OnEndDayButtonClick();CrossNight
@@ -240,7 +260,7 @@ foreach($late in @($false,$true)) {
 'PASS day off at voluntary closure, normal service bell, late special guest protected.'
 
 foreach($n in 0,1,2) {
-    Fresh 70 OPEN;Dual;[EleanorRomance.DualState]::Complete('dv13');$q=$store.storeClientManager.clientStack
+    Fresh 70 OPEN;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67);$q=$store.storeClientManager.clientStack
     $daily=[EleanorRomance.DualStory]::CreateScene('daily');$q.Add($daily);$walks=@()
     for($i=0;$i -lt $n;$i++){$w=WalkIn "native$i";$walks+=@($w);$q.Add($w)}
     CaptureQueue $walks;Assert ([object]::ReferenceEquals($q[0],$daily)) 'Daily actor displaced.'
@@ -256,7 +276,7 @@ foreach($n in 0,1,2) {
         Assert ($q.Contains($brooch) -and [EleanorRomance.DualState]::PendingId -eq 'daily') 'Wrong restored visit.'
     }
 }
-Fresh 70 OPEN;Dual;[EleanorRomance.DualState]::Complete('dv13');$q=$store.storeClientManager.clientStack;$ordinary=WalkIn 'regular';$protected=WalkIn 'required-buyer';$protected.dismissable=$false;$q.Add($ordinary);$q.Add($protected);CaptureQueue @($ordinary,$protected)
+Fresh 70 OPEN;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67);$q=$store.storeClientManager.clientStack;$ordinary=WalkIn 'regular';$protected=WalkIn 'required-buyer';$protected.dismissable=$false;$q.Add($ordinary);$q.Add($protected);CaptureQueue @($ordinary,$protected)
 Assert ($q.Contains($protected) -and !$store.CanEndDay()) 'An obligatory buyer was converted to an optional CG.'
 Fresh 49 OPEN;Maid;[EleanorRomance.MaidState]::Progress=18;$q=$store.storeClientManager.clientStack
 $delivery=[EleanorRomance.MaidBusiness]::CreateEvent(910);$dividend=[EleanorRomance.MaidDividends]::CreateVisit();$q.Add($delivery);$q.Add($dividend);$w1=WalkIn 'walk1';$w2=WalkIn 'walk2';$q.Add($w1);$q.Add($w2);CaptureQueue @($w1,$w2)
@@ -329,11 +349,50 @@ foreach ($id in $tradePortraits.Keys) {
         Assert ((Mark $id) -eq 60 -and (Mark trade) -eq 60 -and [EleanorRomance.EndingPageUI]::NightPage -eq $paid) "Incorrect trade outcome for $id ($field)."
         if ($paid) {
             Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',$fieldFlags).GetValue($chapter)) "Incorrect caption for $id."
+            $ui.currentDialog = $null
             Choose
+            $postLines = $chapter.GetType().GetField('PostCg',$fieldFlags).GetValue($chapter)
+            $postChoices = $chapter.GetType().GetField('PostChoices',$fieldFlags).GetValue($chapter)
+            $postMerge = $chapter.GetType().GetField('PostMerge',$fieldFlags).GetValue($chapter)
+            Assert ($null -ne $postLines -and $postLines.Length -gt 0) "Missing PostCg lines for $id."
+            Assert ($null -ne $ui.currentDialog) "PostCg dialogue did not start after closing CG in $id."
+            if ($postChoices -and $postChoices.Length -gt 0) {
+                $promptNode = $ui.currentDialog
+                foreach ($spoken in $postLines) {
+                    $speaker, $text = $spoken.Split('　',2)
+                    Assert ($promptNode -and $promptNode.plainText -ceq $text) "Incorrect PostCg lead in $id."
+                    if ($promptNode.nextDialogue) { $promptNode = $promptNode.nextDialogue }
+                }
+                Assert ($promptNode.choices.Count -eq $postChoices.Length) "Incorrect PostCg choice count in $id."
+                for ($ci = 0; $ci -lt $postChoices.Length; $ci++) {
+                    $opt = $postChoices[$ci]
+                    $optLabel = $opt.GetType().GetField('Label',$fieldFlags).GetValue($opt)
+                    $optReply = $opt.GetType().GetField('Reply',$fieldFlags).GetValue($opt)
+                    $replyNode = $promptNode.choices[$ci].Item2
+                    Assert ($replyNode.plainText -ceq $optLabel) "Incorrect PostCg choice label $ci in $id."
+                    $cur = $replyNode.nextDialogue
+                    foreach ($spoken in $optReply) {
+                        $speaker, $text = $spoken.Split('　',2)
+                        Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg branch $ci in $id."
+                        if ($speaker -ceq $companions[$id]) { Assert ($cur.title -ceq [DialogUIManager]::SEC) "Companion lost SEC slot in $id PostCg branch $ci." }
+                        $cur = $cur.nextDialogue
+                    }
+                    foreach ($spoken in $postMerge) {
+                        $speaker, $text = $spoken.Split('　',2)
+                        Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg merge in $id."
+                        $lastPost = $cur; $cur = $cur.nextDialogue
+                    }
+                    Assert (!$cur) "Extra PostCg lines in $id branch $ci."
+                }
+                $lastPost.ExecuteEndAction()
+            } else {
+                $lastPost = AssertTradeDialogue $ui.currentDialog $postLines $id 'PostCg'
+                $lastPost.ExecuteEndAction()
+            }
         }
     }
 }
-'PASS eight CG transaction portraits, companion dialogue, saved outfit restoration and 16 sale/no-sale outcomes.'
+'PASS eight CG transaction portraits, companion dialogue, PostCg counter follow-ups, saved outfit restoration and 16 sale/no-sale outcomes.'
 
 $earlyCasual = [EleanorRomance.PortraitCompat]::DefaultEleanorKey
 $plainCasual = [EleanorRomance.ModConstants]::EleanorPlainCasualPortrait
@@ -357,14 +416,14 @@ $visits=@{
     'love_night_book'=54;'love_night_supper'=61;'love_night_bathhouse'=67;
     'dual_night_bath'=68;'dual_night_fireworks'=70;'dual_night_hotel'=72;
     'maid_night_steps'=51;'maid_night_costume'=58;'maid_night_encore'=61;
-    'rev_ride'=49;'rev_night_departure'=62;'rev_night_jacket'=73;'rev_night_barracks'=74
+    'rev_ride'=58;'rev_night_departure'=62;'rev_night_jacket'=73;'rev_night_barracks'=74
 }
 foreach($id in $visits.Keys){
     $chapter=Hook ChapterVisits Find @($id)
         Fresh $visits[$id];$store.visitLeftTonight=0;$store.healthData.wentToAfterhoursLastNight=$true
         switch -Wildcard ($id) {
             'love*' { Love;[EleanorRomance.LoveState]::T1Done=$true;[EleanorRomance.LoveState]::Act1Done=$true;[EleanorRomance.LoveState]::A3T3Done=$true }
-            'dual*' { Dual;[EleanorRomance.DualState]::Complete('dv13') }
+            'dual*' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
             'maid*' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true }
             'rev*'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=($visits[$id] -ge 73) }
         }
@@ -385,18 +444,18 @@ foreach($id in $visits.Keys){
 
 # Regression for harem dual_night_bath deadlock: verify full multi-line advance through native
 # ContinueConversation, door/bedroll/map blocking during talk & CG, and recovery on external abort.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13')
+Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 $ui=[DialogUIManager]::TestInstance
 Assert ((Hook ChapterVisits get_Talking) -and $ui.isSecMonologuePlaying) 'dual_night_bath did not enter monologue window talk.'
-Assert ($ui.currentDialog.title -eq 'er_name_narrator' -and $ui.currentDialog.plainText.StartsWith('咚咚咚')) 'dual_night_bath should begin with the knock.'
+Assert ($ui.currentDialog.title -eq 'er_name_narrator' -and $ui.currentDialog.plainText -ceq 'er_cgchap_dual_night_bath_bedtime') 'dual_night_bath should begin with the knock.'
 Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Door/bedroll/map stayed clickable during WindowTalk.'
 # Simulate an unexpected clear of isSecMonologuePlaying before advancing: ContinueConversation prefix must restore it.
 $ui.isSecMonologuePlaying=$false
 $ui.ContinueConversation()
-Assert ($ui.currentDialog.plainText -eq '别往她那边看啦，今晚只有我一个人过来。') 'dual_night_bath visitor line did not follow the knock.'
+Assert ($ui.currentDialog.plainText -ceq 'er_cgchap_dual_night_bath_intro_01') 'dual_night_bath visitor line did not follow the knock.'
 $ui.ContinueConversation()
-Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText.Contains('三个人')) 'ContinueConversation dropped dual_night_bath after line 1.'
+Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -ceq 'er_cgchap_dual_night_bath_intro_02') 'ContinueConversation dropped dual_night_bath after line 1.'
 Assert ($ui.isSecMonologuePlaying) 'ContinueConversation prefix did not restore monologue mode.'
 # Simulate an external abort (RemoveCurrentDialog): must unlock Talking & monologue so player can sleep or retry.
 $ui.RemoveCurrentDialog()
@@ -410,7 +469,7 @@ Choose
 Assert ((Mark dual_night_bath) -eq 68 -and (Mark night) -eq 68) 'dual_night_bath did not record completion.'
 $bed.OnEndDayButtonClick();CrossNight
 # Preserve an already-active native security monologue if WindowTalk starts/resets alongside it.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13')
+Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $ui.isSecMonologuePlaying=$true
 $bed.OnEndDayButtonClick()
 FinishWindow $true
@@ -418,13 +477,13 @@ Choose
 Assert ($ui.isSecMonologuePlaying) 'WindowTalk cleared a pre-existing native security monologue.'
 $ui.isSecMonologuePlaying=$false
 # Leaving the store must clear any active WindowTalk state instead of leaking it outside.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13')
+Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 Assert (Hook ChapterVisits get_Talking) 'Expected active WindowTalk before leave-store cleanup check.'
 Hook ChapterWindowLeaveStorePatch Prefix
 Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying) 'Leave-store cleanup did not clear WindowTalk state.'
 # Premature EndConversation on a non-final line must clear WindowTalk so player can retry and sleep.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13')
+Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 Assert ((Hook ChapterVisits get_Talking) -and $null -ne $ui.currentDialog.nextDialogue) 'Expected non-final WindowTalk line before premature EndConversation.'
 $ui.EndConversation()
@@ -444,7 +503,7 @@ $bed.OnEndDayButtonClick()
 Assert ($counts.sleep -eq 1) 'Duplicate sleep click during active blackscreen was not guarded.'
 CrossNight
 # Also verify cross-mod sleep interception chained right after an Eleanor bedtime CG.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13')
+Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $script:otherBlocked = $true
 $script:otherModSleepPrefix = { if ($script:otherBlocked) { $script:otherBlocked = $false; return $false }; return $true }
 $bed.OnEndDayButtonClick();FinishWindow;Choose

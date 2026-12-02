@@ -41,7 +41,7 @@
             {
               "speaker": "Sophia",
               "text": "只是过道尽头那位腿脚不便的老人，排到一半实在站不住了。",
-              "en": "But the old man at the end of the hall, the one with bad legs, couldn't stand halfway through the line."
+              "en": "But the old lady at the end of the hall, the one with bad legs, couldn't stand halfway through the line."
             },
             {
               "speaker": "Sophia",
@@ -679,14 +679,14 @@
             },
             {
               "speaker": "Sophia",
-              "text": "今天过来买点甜食，犒劳一下昨晚提水的功臣。",
-              "en": "We came for something sweet, a reward for last night's water-hauling heroes.",
+              "text": "今天过来买点甜食，犒劳一下前两天提水的功臣。",
+              "en": "I'm here for something sweet today—a reward for the hero who hauled the water the other day.",
               "expr": "soft"
             },
             {
               "speaker": "SEC",
-              "text": "要论功臣，昨晚数我手心磨得最红最辛苦了。",
-              "en": "If we're talking heroes, my palms got the reddest last night. I worked the hardest."
+              "text": "要论功臣，前两天数我手心磨得最红最辛苦了。",
+              "en": "If we're counting heroes, my palms were the reddest and sorest by far."
             },
             {
               "speaker": "Player",
@@ -896,8 +896,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "既然老板让了价，那就当是犒劳咱们昨晚提水的。",
-              "en": "Since the shopkeeper gave us a discount, call it a reward for hauling water last night."
+              "text": "既然老板让了价，那就当是犒劳咱们前两天提水的。",
+              "en": "Since the shopkeeper gave us a discount, let's call it a reward for hauling water the other day."
             },
             {
               "speaker": "SEC",

@@ -685,7 +685,7 @@ namespace EleanorRomance
         }
         private static void SetupMaidFixture(bool lover)
         {
-            SetupCommon();MaidV2State.Enter();MaidV2State.Act2Done=true;RomanceState.Route=2;RomanceState.MotherState=1;
+            SetupCommon();MaidV2State.Enter();MaidV2State.Act2Done=true;MaidState.Flag("v2.wilde_intro_done",true);RomanceState.Route=2;RomanceState.MotherState=1;
             RomanceState.ProtectionReady=true;RomanceState.DriveState=4;
             if(lover){MaidState.Confession=1;RomanceState.Romance=1;}
         }

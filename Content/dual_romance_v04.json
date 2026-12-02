@@ -439,7 +439,15 @@
               "speaker": "Player",
               "text": "窗前就一把凳子。",
               "en": "There's only one stool by the window."
-            },
+            }
+          ],
+          "cursor_revision": 3
+        },
+        {
+          "id": "d01_b011",
+          "label_zh": "递出第二把凳子",
+          "label_en": "Pass out the second stool",
+          "lines": [
             {
               "speaker": "Player",
               "text": "里面还有一把。",
@@ -463,7 +471,31 @@
               "expr": "tsun"
             }
           ],
-          "cursor_revision": 2
+          "cursor_revision": 1
+        },
+        {
+          "id": "d01_b012",
+          "label_zh": "婉拒常来",
+          "label_en": "Decline regular visits",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "行吧，看你窗口小又忙，我打听完修灯的手续就不来添乱啦。",
+              "en": "Fine, fine—your window's small and you're busy. I'll just ask about the lamp repair paperwork and stop being a nuisance.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "SEC",
+              "text": "本来就没打算让她赖在你窗前。",
+              "en": "I wasn't planning on letting her camp out at your window anyway."
+            },
+            {
+              "speaker": "SEC",
+              "text": "我先把她送回巷口，改天再过来。",
+              "en": "I'll walk her back to the alley first. I'll come by another day."
+            }
+          ],
+          "cursor_revision": 1
         }
       ],
       "choices": [
@@ -508,6 +540,20 @@
           "label_en": "Take the notebook",
           "description_zh": "把本子拿过来看。",
           "description_en": "Take the notebook and read it."
+        },
+        {
+          "id": "d01_c3_1",
+          "label_zh": "把第二把凳子递出去",
+          "label_en": "Pass out the second stool",
+          "description_zh": "留她们改天一起坐。",
+          "description_en": "Let them both come back and sit together."
+        },
+        {
+          "id": "d01_c3_2",
+          "label_zh": "窗口窄，各忙各的吧",
+          "label_en": "The window's narrow—stick to your own errands",
+          "description_zh": "谢过修灯的事，不留她常来。",
+          "description_en": "Thank her for the light, but don't invite regular visits."
         }
       ]
     },
@@ -534,7 +580,7 @@
               "expr": "smile"
             },
             {
-              "speaker": "Eleanor",
+              "speaker": "SEC",
               "text": "从街口走到这儿你都问三遍了，耳朵都要起茧了。",
               "en": "You've asked three times between the street corner and here. My ears are about to grow calluses.",
               "expr": "tsun"
@@ -562,7 +608,7 @@
               "expr": "smile"
             },
             {
-              "speaker": "Eleanor",
+              "speaker": "SEC",
               "text": "莉迪亚你少多嘴……喂，我只是顺手戴上的，好看吗？",
               "en": "Lydia, keep your mouth shut— ...hey, I just threw them on. Do they look good?",
               "expr": "shy"
@@ -578,12 +624,19 @@
               "en": "Eleanor's ears go warm, but she follows your lead and leans close to the windowsill beside Lydia."
             },
             {
-              "speaker": "Eleanor",
+              "speaker": "SEC",
               "text": "靠这么近够了吧……不许敷衍，仔细说说到底哪儿好看。",
               "en": "This is close enough, isn't it... No half-hearted answers. Tell me exactly what looks good.",
               "expr": "tsun"
             }
-          ]
+          ],
+          "presentation": {
+            "mode": "immediate",
+            "backup1": {
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+              "name": "埃莉诺"
+            }
+          }
         }
       ],
       "choices": []
@@ -1220,6 +1273,18 @@
               "expr": "hurt"
             },
             {
+              "speaker": "Lydia",
+              "text": "上层拍卖行只认价签，头一回见有人替老主顾守着一只停摆的铜表。",
+              "en": "Upper Level auction houses only care about price tags. First time I've seen anyone hold onto a stopped brass watch for an old customer.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "SEC",
+              "text": "别光顾着发呆，他这人就这样，嘴上不说，心里有数。",
+              "en": "Don't just stand there dazed—that's how he is. Says nothing, but he knows.",
+              "expr": "soft"
+            },
+            {
               "speaker": "SEC",
               "text": "知道错了就把袖子挽起来，这一筐还没动呢。",
               "en": "If you know it, roll up your sleeves. This basket's untouched."
@@ -1743,6 +1808,18 @@
               "speaker": "SEC",
               "text": "吃个便宜果子还堵不住你的嘴，快点嚼完走人了。",
               "en": "Even a cheap fruit can't shut you up. Hurry, finish chewing and let's go."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "才不是嫌贵贱，是只有在这扇窗前不用端架子，待着才自在嘛。",
+              "en": "It's not about the price—this is the only window where I don't have to put on airs. It's the only place I can relax.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "SEC",
+              "text": "……少贫嘴，明天我还得来核货，你爱跟就跟着吧。",
+              "en": "…Knock off the smart mouth. I have to come back tomorrow to check stock. Tag along if you want.",
+              "expr": "soft"
             }
           ]
         },
@@ -2592,6 +2669,39 @@
               "text": "那可不行！你管你的重货，我扫我的地，明后天我也照样来！",
               "en": "That won't do! You handle your heavy goods, I'll sweep my floor. I'll be back tomorrow and the day after just the same!",
               "expr": "smile"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "玻璃扫清，柜台后的热壶刚冒出白气，桌上只剩最后两小包泡面。",
+              "en": "Glass swept clean, steam just rising from the kettle behind the counter, and only two last packets of instant noodles left on the table."
+            },
+            {
+              "speaker": "Player",
+              "text": "趁热垫垫肚子，就剩这点。",
+              "en": "Eat while it's hot—this is all that's left."
+            },
+            {
+              "speaker": "SEC",
+              "text": "哇，我正饿得发慌呢！分着吃刚好，老板把碗推到窗沿边嘛。",
+              "en": "Wow, I'm starving! Perfect to split—boss, shove the bowl over to the window ledge.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "少拿勺子跟我抢……喂，把你那只受伤的左手缩回去，别碰烫碗。",
+              "en": "Quit fighting me for the spoon… Hey, put that injured left hand back. Don't touch the hot bowl.",
+              "expr": "tsun"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "三个脑袋凑在窗前分完热面，埃莉诺悄悄把最后半块蛋拨回你碗里。",
+              "en": "Three heads crowded at the window and finished the hot noodles. Eleanor quietly slid the last half egg back into your bowl."
+            },
+            {
+              "speaker": "SEC",
+              "text": "哼，我都看见啦！下回轮到我带热汤，不准你一个人占便宜。",
+              "en": "Hmph, I saw that! Next time it's my turn to bring hot soup—no hogging it all.",
+              "expr": "tsun"
             }
           ],
           "presentation": {
@@ -2749,19 +2859,18 @@
             {
               "speaker": "Eleanor",
               "text": "别光顾着发呆，听见没有？",
-              "en": "Stop spacing out. Did you hear me?",
-              "expr": "tsun"
+              "en": "Stop staring blankly, did you hear me?",
+              "expr": "shy"
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺扶着窗框猛地往前倾身，隔着窗口飞快在你脸上亲了一下。",
-              "en": "Eleanor gripped the window frame and lunged forward, stealing a quick kiss on your cheek through the window."
+              "text": "她扶着窗框猛地倾身凑近，本来只想擦过你的侧脸，偏巧你这时转过了头。",
+              "en": "Gripping the window frame, she leans in fast aiming for your cheek—just as you turn your head."
             },
             {
-              "speaker": "Eleanor",
-              "text": "不许笑，先把今天这箱货收好！",
-              "en": "Don't laugh—put today's crate away first!",
-              "expr": "shy"
+              "speaker": "Narrator",
+              "text": "温软的唇瓣结结实实蹭过嘴角，窗台上的纸箱跟着轻轻晃了一下。",
+              "en": "Her warm lips brush squarely past the corner of your mouth, nudging the cardboard box on the ledge."
             }
           ],
           "cursor_revision": 2
@@ -2815,6 +2924,28 @@
               "text": "光顾着发愣连货都不收了？箱子我先拎回去，等你回过神明天再算。",
               "en": "Too dazed to even buy the stock? I'll take the crate back for now—we'll settle it tomorrow once you've recovered.",
               "expr": "tsun"
+            }
+          ]
+        },
+        {
+          "id": "dv08_b005",
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "这下不算我占便宜。",
+              "en": "That one doesn't count as me taking advantage."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "少贫嘴！耳朵都烫死了。",
+              "en": "Quit teasing! My ears are burning.",
+              "expr": "flustered"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "不许笑，先把今天这箱货收好！",
+              "en": "Don't laugh—take care of today's box first!",
+              "expr": "shy"
             }
           ]
         }
@@ -3159,6 +3290,30 @@
             },
             {
               "speaker": "Lydia",
+              "text": "其实从你肯替埃莉诺修灯、留着那只老铜表起，我就老想往这扇窗前跑。",
+              "en": "Honestly, ever since you agreed to fix Eleanor's lamp and kept that old brass watch, I've been itching to run to this window.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "上层那些宴会全在端架子，只有站在这儿听你讲旧货，我才觉得踏实。",
+              "en": "All those Upper Level parties are nothing but people putting on airs. The only time I feel at ease is standing here listening to you talk about old junk.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "就算埃莉诺老说我只是来凑热闹的……可今天这一趟，我是认真的。",
+              "en": "Even if Eleanor keeps saying I'm only here for the fun of it... I'm serious about today's trip.",
+              "expr": "shy"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "别把我当不懂事的大小姐糊弄，今天乖乖听我的，好不好？",
+              "en": "Don't fob me off like some clueless rich girl. Just do as I say today, okay?",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Lydia",
               "text": "好，老板。",
               "en": "Okay, boss."
             },
@@ -3218,8 +3373,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "我刚去敲门，她室友隔着门缝说她不在。",
-              "en": "I just knocked on her door, and her roommate said through the crack that she wasn't in."
+              "text": "我刚去敲门，她母亲隔着门缝说她不在。",
+              "en": "I just knocked on her door, and her mother said through the crack that she wasn't in."
             },
             {
               "speaker": "Lydia",
@@ -3334,8 +3489,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "……就是最好还是她室友来开门。",
-              "en": "...I just hope her roommate's the one who opens the door.",
+              "text": "……就是最好还是她母亲来开门。",
+              "en": "...I just hope her mother's the one who opens the door.",
               "expr": "shy"
             }
           ],
@@ -3348,8 +3503,8 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "哎呀，光顾着紧张了。顺手把架上精致点的高档老件拿给我瞧瞧吧，总不能空着手去敲门。",
-              "en": "Oh, I got so worked up I almost forgot. Show me something fine from your luxury shelf—I can't show up at her door empty-handed.",
+              "text": "哎呀，光顾着紧张了。挑件精致老件吧，总不能空手敲门。",
+              "en": "Oh dear, I got so caught up being nervous. Pick out a nice vintage piece—you can't show up empty-handed.",
               "expr": "shy"
             },
             {
@@ -3774,12 +3929,43 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "（她把店主身下的椅子抢走，轻踢到莉迪亚身侧）我俩今天就坐这儿。椅子？今天你站着！就当你花心的惩罚。",
-              "en": "(She pulls the chair out from under the shopkeeper and nudges it toward Lydia.) We are sitting here today. The chair? You can stand today! Call it punishment for being a flirt.",
-              "expr": "smile"
+              "text": "哼，既然在考察期，我可得替她也把眼睛擦亮些。",
+              "en": "Hmph. Since you're on probation, I'd better keep my eyes peeled for her too.",
+              "expr": "shy"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "两人一左一右双手撑上金属窗台，并肩俯身朝你凑近过来。",
+              "en": "They brace their hands on the metal windowsill, one on each side, and lean in toward you shoulder to shoulder."
             }
           ],
           "cursor_revision": 2
+        },
+        {
+          "id": "dv13_b005",
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "窗口堵严实了，我还怎么做生意。",
+              "en": "You've got my window completely blocked. How am I supposed to do business?"
+            },
+            {
+              "speaker": "SEC",
+              "text": "噗，后面排队的人都在看呢，那我们今天先放过你。",
+              "en": "Pfft, everyone in line behind us is watching. We'll let you off today."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "老实看你的店，等晚上打烊了，可别找借口装忙。",
+              "en": "Mind your shop properly. When you close up tonight, don't go making excuses about being busy.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚笑吟吟挽起埃莉诺的胳膊，两人并肩往街角走远了。",
+              "en": "Lydia smiles and takes Eleanor's arm, and the two stroll off side by side toward the street corner."
+            }
+          ]
         }
       ],
       "choices": [

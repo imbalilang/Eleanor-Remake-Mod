@@ -83,6 +83,11 @@
               "en": "I'm with the Revolution now. I handle the unit's orders and shipments."
             },
             {
+              "speaker": "Eleanor",
+              "text": "贴资料那天正好撞上同样查营养果案的队伍，他们把我带走了。",
+              "en": "The day I put up the files, I ran right into the team investigating the nutrifruit case too. They took me away."
+            },
+            {
               "speaker": "Player",
               "text": "衣服大了一号。",
               "en": "Your clothes are a size too big."
@@ -148,9 +153,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "前几天治安部叫我去了一趟，让我认尸。",
+              "text": "资料贴出去当晚，治安部通知我去认尸。",
               "expr": "sad",
-              "en": "A few days ago, Public Security called me in to identify a body."
+              "en": "The night the files went up, the Security Department called me in to identify a body."
             },
             {
               "speaker": "Eleanor",
@@ -164,8 +169,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "签完字的第二天，营养果的研究资料就贴得满站都是。",
-              "en": "The day after I signed, the Nutrifruit research was posted all over the station."
+              "text": "签完字走出来，满站贴的都是营养果的研究资料。",
+              "en": "Walked out after signing—the whole station was plastered with nutrifruit research papers."
             },
             {
               "speaker": "Eleanor",
@@ -1503,6 +1508,22 @@
               "speaker": "Eleanor",
               "text": "我现在只要一闭上眼，满脑子就全是那缕散不掉的烟。",
               "en": "Now every time I close my eyes, that smoke is all I see. It won't clear."
+            },
+            {
+              "speaker": "Player",
+              "text": "天还没亮，不急着走。",
+              "en": "It's not dawn yet. No rush to go."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……我眼睛有点酸，吹了太多冷风。",
+              "en": "...My eyes are stinging. Too much cold wind.",
+              "expr": "sad"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "清晨冷风掠过空巷，她绷了一夜的肩膀微颤着一点点沉向你的肩头。",
+              "en": "Cold morning wind sweeps the empty alley. The shoulders she held tense all night tremble and slowly sink against yours."
             }
           ]
         },
@@ -1541,6 +1562,32 @@
               "speaker": "Eleanor",
               "text": "谢了，我先把手指头贴杯壁上缓一下。",
               "en": "Thanks. I'll warm my fingers on the cup first.",
+              "expr": "soft"
+            }
+          ]
+        },
+        "v2_r3c1_post_cg": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "巷口泛起灰白晨光，她慢慢直起身，抬手背飞快抹净脸侧的泪痕。",
+              "en": "Gray dawn light seeps into the alley mouth. She slowly straightens up and quickly wipes the tear tracks from her cheek with the back of her hand."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "刚才的事，你最好给我烂在肚子里。",
+              "en": "What just happened — you'd better take it to your grave.",
+              "expr": "tired"
+            },
+            {
+              "speaker": "Player",
+              "text": "天亮了，慢走，下次回来先歇口气。",
+              "en": "It's light out. Take care—next time you're back, catch your breath first."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……知道了。我回驻地了，你去开门吧。",
+              "en": "...Got it. I'm heading back to quarters. Go open up.",
               "expr": "soft"
             }
           ]
@@ -1666,6 +1713,11 @@
               "en": "I'll save it for the road. I need to get back and count ammo."
             },
             {
+              "speaker": "Eleanor",
+              "text": "对了，队里明早有趟远路要跑，这几天大概不过来。",
+              "en": "Oh, right—the squad's got a long haul tomorrow morning. I probably won't come by for a few days."
+            },
+            {
               "speaker": "Player",
               "text": "下次不用等到开门。",
               "en": "Next time, don't wait for opening."
@@ -1721,8 +1773,8 @@
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "埃莉诺两天前，天还没亮就跟着队伍出发了，这一趟少说得十天。",
-              "en": "Eleanor set out with the squad two days ago, before dawn. This run'll take at least ten days."
+              "text": "埃莉诺昨早天还没亮就跟着队伍出发了，这一趟少说得十天。",
+              "en": "Eleanor set out with the squad before dawn yesterday. This run'll take ten days at least."
             },
             {
               "speaker": "RevQuartermaster",
@@ -1966,8 +2018,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "大部队还在前头，我走到第五天踩空崴了脚。",
-              "en": "The main unit's still up ahead. On day five I misstepped and twisted my ankle."
+              "text": "大部队还在前头，我走到第三天夜里踩空崴了脚。",
+              "en": "The main group's still ahead. On the third night I missed a step and twisted my ankle."
             },
             {
               "speaker": "RevFighter",
@@ -2350,8 +2402,8 @@
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "能量棒你可得给她留好，她最迟明天就到。",
-              "en": "Keep that energy bar for her. She'll be here tomorrow at the latest."
+              "text": "能量棒你可得给她留好，这两天就能进站。",
+              "en": "You'd better save those energy bars for her—she'll be at the station in a day or two."
             }
           ]
         },
@@ -2531,7 +2583,7 @@
               "speaker": "Eleanor",
               "text": "口袋里那张名单，还是只有第七行空着。",
               "expr": "hurt",
-              "en": "The list in her pocket still has only the seventh line blank."
+              "en": "The list in my pocket still has only the seventh line blank."
             },
             {
               "speaker": "Player",
@@ -2579,6 +2631,18 @@
               "text": "反正驻地那边上午也没什么急事，我就站在这儿歇口气。",
               "expr": "soft",
               "en": "Nothing urgent at the base this morning anyway. I'll just stand here and catch my breath."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "soft",
+              "text": "喂，你缩在里面干嘛，巷子里冷风直往这儿灌。",
+              "en": "Hey, what are you holed up in there for? The cold wind's blowing straight in from the alley."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "shy",
+              "text": "趁这会儿街上没人……你往窗边靠过来一点。",
+              "en": "While there's no one on the street... come a little closer to the window."
             }
           ]
         },
@@ -2586,13 +2650,23 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "你走这十来天，椅子没收，这扇窗也一直给你留着。",
-              "en": "All ten days you were gone, I left the chair out and kept this window open for you."
+              "text": "你走这十来天，椅子没收。",
+              "en": "In the ten days you were gone, I never put the chair away."
             },
             {
               "speaker": "Player",
-              "text": "帮队伍是讲规矩，留这扇窗，是因为我想看你平安回来。",
-              "en": "Helping the unit is business and principle. Keeping this window open is because I wanted to see you make it back alive."
+              "text": "这扇窗也一直给你留着。",
+              "en": "Kept this window for you the whole time, too."
+            },
+            {
+              "speaker": "Player",
+              "text": "帮队伍是讲规矩。",
+              "en": "Helping the crew is just following the rules."
+            },
+            {
+              "speaker": "Player",
+              "text": "留这扇窗，是因为我想看你平安回来。",
+              "en": "The window stayed open because I wanted to see you come back safe."
             },
             {
               "speaker": "Eleanor",
@@ -2626,6 +2700,32 @@
               "text": "就是被铁皮蹭破了一点皮，早上已经重新换过干净绷带了。",
               "expr": "soft",
               "en": "Just a scrape from some sheet metal. I put on clean bandages this morning."
+            }
+          ]
+        },
+        "v2_r4c4_post_cg": {
+          "lines": [
+            {
+              "speaker": "Eleanor",
+              "expr": "shy",
+              "text": "（轻咳一声退开半步）……行了，站太久腿都麻了。",
+              "en": "(clears throat and steps back half a pace) ...All right, my legs have gone numb from standing."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "要是叫营里那帮家伙撞见，我以后还怎么带队。",
+              "en": "If those lot back at camp caught us, how would I ever lead them again?"
+            },
+            {
+              "speaker": "Player",
+              "text": "椅子给你留着，下午见。",
+              "en": "The chair's yours. See you this afternoon."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "smile",
+              "text": "算你识相。下午换完班我再过来，走了。",
+              "en": "Smart of you. I'll come by after the shift change this afternoon. Heading out."
             }
           ]
         }

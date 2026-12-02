@@ -86,7 +86,7 @@ function Graph-Text($head){
 $qaPaths=0
 $qaChoicePaths=0
 $qaScenes=@{
-    maid=@(8,12,13,14,15,16,17,18,19,20,21,22,24,25,26,27,28)
+    maid=@(8,12,13,14,15,16,17,29,18,19,23,30,20,21,22,24,25,26,27,28)
     rev=@(280..290)
     love=@(1..10)
     dual=@('dv01','dv02','dv03','dv04','dv05','dv06','dv07','dv08','dv09','dv10','dv11','dv12','dv13')
@@ -122,6 +122,12 @@ foreach($kind in @('maid','rev','love','dual')){
                         if($code -eq 15){
                             $expected=switch($path){'0'{17}'1'{16}'2'{280}}
                             Assert ([EleanorRomance.RomanceState]::Chapter -eq $expected) "Maid world choice $path lost its result"
+                        }elseif($code -eq 23){
+                            Assert ([EleanorRomance.MaidState]::Flag('v2.wilde_intro_done')) "Maid Wilde intro did not commit"
+                        }elseif($code -eq 29){
+                            Assert ([EleanorRomance.MaidState]::Flag('v2.apron_prep_done')) "Maid apron prep did not commit"
+                        }elseif($code -eq 30){
+                            Assert ([EleanorRomance.MaidState]::Flag('v2.p1_settled_done')) "Maid P1 settled did not commit"
                         }else{
                             Assert ([EleanorRomance.MaidState]::Progress -ge $code) "Maid $code did not commit"
                         }
@@ -137,7 +143,7 @@ foreach($kind in @('maid','rev','love','dual')){
         }
     }
 }
-"PASS: $qaChoicePaths distinct authored choice paths, $qaPaths choice/trade replays across 51 scenes."
+"PASS: $qaChoicePaths distinct authored choice paths, $qaPaths choice/trade replays across 54 scenes."
 
 # The rewritten closing choices must lead to the chosen person's reaction;
 # hugging both goes straight to the shared ending, without a kiss reaction.
@@ -424,3 +430,87 @@ foreach($gift in @(1,3)){
         ($text -notcontains 'er_v06_c19_b102_15')) 'Confession closing was truncated or retained removed component callback'
 }
 'PASS: common protection/confession preserve arrest, release and gift history without component callback.'
+
+# Mid-dialogue CG counter follow-ups for the 5 upgraded main-story CG visits.
+Reset-Modern maid 12
+$client=Modern-Client maid 12;Use-Client $client;$ui.currentDialog=$null
+Play-Path $client.mainDialogue '0'
+Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -eq 'er_maid_v2_v2_a0c2_post_s0_01') 'v2_a0c2 signed path did not start hand-kiss PostCg dialogue'
+$postPaths=@(Graph-Paths $ui.currentDialog)
+Assert ($postPaths.Count -eq 2) 'v2_a0c2 PostCg should offer 2 teasing replies'
+Play-Path $ui.currentDialog '0'
+Reset-Modern maid 12
+$client=Modern-Client maid 12;Use-Client $client;$ui.currentDialog=$null
+Play-Path $client.mainDialogue '1'
+Assert ($null -eq $ui.currentDialog) 'v2_a0c2 declined path should not open hand-kiss PostCg'
+
+Reset-Modern dual dv08
+$client=Modern-Client dual dv08;Use-Client $client;$ui.currentDialog=$null
+Play-Path $client.mainDialogue '0'
+Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -eq 'er_dual_dv08_b005_01') 'dv08 did not start PostCg counter banter before trade'
+Play-Path $ui.currentDialog
+
+Reset-Modern dual dv13
+$client=Modern-Client dual dv13;Use-Client $client;$ui.currentDialog=$null
+Play-Path $client.mainDialogue '0'
+Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -eq 'er_dual_dv13_b005_01') 'dv13 did not start PostCg trio banter'
+$dv13PostHist=@(Render-ArrestHistory $ui.currentDialog)
+Assert ($dv13PostHist -contains 'er_name_lydia: er_dual_dv13_b005_02') 'dv13 PostCg lost Lydia companion attribution'
+Play-Path $ui.currentDialog
+
+foreach($pair in @(@(285,'er_rev_v2_v2_r3c1_post_cg_01'),@(290,'er_rev_v2_v2_r4c4_post_cg_01'))){
+    Reset-Modern rev $pair[0]
+    $client=Modern-Client rev $pair[0];Use-Client $client;$ui.currentDialog=$null
+    Play-Path $client.mainDialogue '0'
+    Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -eq $pair[1]) "Revolution $($pair[0]) did not start PostCg wrap-up"
+    Play-Path $ui.currentDialog
+}
+'PASS: all 5 main-story mid-dialogue CG counter follow-ups (v2_a0c2, dv08, dv13, v2_r3c1, v2_r4c4) start and complete cleanly.'
+
+# Regression for 4-route polish: Harem d01 opt-out -> Day 52 c19, dr_daily_1 trio rotation,
+# Attendant same-day P1+P2 purchase (D52 v2_p1_settled -> D53 v2_a3c1), and rev-2 cursor migration.
+Reset-Run 20
+[EleanorRomance.RomanceState]::Chapter=20;[EleanorRomance.RomanceState]::NextVisitDay=52
+[EleanorRomance.RomanceState]::MotherVisited=$true;[EleanorRomance.RomanceState]::MotherState=1
+[EleanorRomance.RomanceState]::Route=2;[EleanorRomance.RomanceState]::DPreludeState=5
+[EleanorRomance.StoryCoreFacts]::Record(19)
+$station.dayCounter=51;$store.storeClientManager.clientStack.Clear()
+[EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
+Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_dual_d01') 'd01 did not queue on Day 51'
+$d01=$store.storeClientManager.clientStack[0];$store.storeClientManager.clientStack.Clear();Use-Client $d01
+Play-Path $d01.mainDialogue '001'
+Assert ([EleanorRomance.DualState]::Entry -eq 3 -and ![EleanorRomance.DualState]::Active) 'd01 decline did not set Entry=3'
+$station.dayCounter=52;$store.currentClientInstance=$null
+[EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
+Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_ch20') 'Day 52 did not fall through to c19 after declining d01'
+
+Reset-Modern dual dv13;[EleanorRomance.DualState]::Relation=2;[EleanorRomance.DualState]::DailyIndex=0
+$dc1=[EleanorRomance.DualStory]::CreateScene('daily');Assert ($dc1.identifier -eq 'er_story_dual_daily_1') 'DailyIndex 0 must open dr_daily_1'
+Play-Path $dc1.mainDialogue
+$dc2=[EleanorRomance.DualStory]::CreateScene('daily');Assert ($dc2.identifier -eq 'er_story_dual_daily_2') 'DailyIndex 1 must open dr_daily_2'
+[EleanorRomance.DualState]::DailyIndex=2
+$dc3=[EleanorRomance.DualStory]::CreateScene('daily');Assert ($dc3.identifier -eq 'er_story_dual_daily_3') 'DailyIndex 2 must open dr_daily_3'
+Play-Path $dc3.mainDialogue;Assert ([EleanorRomance.DualState]::DailyIndex -eq 0) 'DailyIndex must wrap 2 -> 0'
+
+Reset-Modern maid 19;$station.dayCounter=50
+[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidState]::ProgressDay=50;[EleanorRomance.MaidV2State]::Act2Done=$true
+[EleanorRomance.RomanceState]::Chapter=20;[EleanorRomance.RomanceState]::PendingChapter=0;[EleanorRomance.RomanceState]::NextVisitDay=52
+[EleanorRomance.MaidState]::Flag('v2.wilde_intro_done',$true)
+[EleanorRomance.MaidState]::Flag('p1.paid',$true);[EleanorRomance.MaidState]::SetInt('p1.day',51)
+[EleanorRomance.MaidState]::Flag('p2.paid',$true);[EleanorRomance.MaidState]::SetInt('p2.day',51)
+$station.dayCounter=52;$store.storeClientManager.clientStack.Clear();$store.currentClientInstance=$null
+[EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
+Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_v2_v2_p1_settled') 'Same-day P1+P2 purchase did not queue v2_p1_settled on Day 52'
+$p1c=$store.storeClientManager.clientStack[0];$store.storeClientManager.clientStack.Clear();Use-Client $p1c
+Play-Path $p1c.mainDialogue;$store.TryPlayerDismissCurrentClient($true);Play-Path $ui.currentDialog
+Assert ([EleanorRomance.MaidProjects]::ResultShown(1) -and [EleanorRomance.MaidState]::Progress -eq 19) 'v2_p1_settled corrupted Progress or missed ResultShown(1)'
+$station.dayCounter=53;$store.currentClientInstance=$null
+[EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
+Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_v2_v2_a3c1') 'Day 53 did not queue v2_a3c1 after v2_p1_settled'
+
+[ModHelper]::SetModDataInt('eleanor_romance','er.text_rewrite_rev',1)
+[ModHelper]::SetModData('eleanor_romance','er.dual.cursor.d01_b010','5')
+[ModHelper]::SetModData('eleanor_romance','er.love.cursor.la3_s4','3')
+[EleanorRomance.StoryDirector]::OnGameLoadedEarly()
+Assert ([ModHelper]::GetModDataInt('eleanor_romance','er.text_rewrite_rev',0) -eq 2 -and [ModHelper]::GetModData('eleanor_romance','er.dual.cursor.d01_b010','') -eq '' -and [ModHelper]::GetModData('eleanor_romance','er.love.cursor.la3_s4','') -eq '') 'Rev-2 cursor migration did not clear stale v1.54 mid-visit cursors'
+'PASS: d01 opt-out handoff, dr_daily_1 trio rotation, same-day P1+P2 sequence, and rev-2 cursor migration.'

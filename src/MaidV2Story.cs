@@ -16,7 +16,8 @@ namespace EleanorRomance
         {
             {8,"v2_a0c1"}, {12,"v2_a0c2"},
             {13,"v2_a1c1"}, {14,"v2_a1c2"}, {15,"v2_a1c3"}, {16,"v2_a1c4"}, {17,"v2_a1c5"},
-            {18,"v2_a2c1"}, {19,"v2_a2c2"},
+            {29,"v2_apron_prep"},
+            {18,"v2_a2c1"}, {19,"v2_a2c2"}, {23,"v2_wilde_intro"}, {30,"v2_p1_settled"},
             {20,"v2_a3c1"}, {21,"v2_a3c2"}, {22,"v2_a3c3"},
             {24,"v2_salon_buzz"},
             {25,"v2_a4c1"}, {26,"v2_a4c2"}, {27,"v2_a4c3"}, {28,"v2_a4c4"},
@@ -58,19 +59,37 @@ namespace EleanorRomance
             if (code == 12) return CreateEntry();
             string id;
             if (!SceneByCode.TryGetValue(code, out id)) return null;
-            if (code >= 13 && code <= 28 && !MaidState.Active) return null;
+            if (code >= 13 && code <= 30 && !MaidState.Active) return null;
             return CreateScene(id, code);
         }
 
         public static StoreClient CreateEvent(int id)
         {
-            if (!Enabled || id < 24 || id > 28) return null;
+            if (!Enabled || id < 23 || id > 30) return null;
             return CreateChapter(id);
         }
 
         public static int EventForDay(int day)
         {
-            if (!Enabled || !MaidState.Active || !RomanceState.EpilogueDone) return 0;
+            if (!Enabled || !MaidState.Active) return 0;
+            if (MaidState.Progress == 17 && !MaidState.Flag("v2.apron_prep_done"))
+            {
+                int apronDue = MaidState.ProgressDay + 1;
+                return day >= apronDue ? 29 : 0;
+            }
+            if (MaidV2State.Act2Done && !MaidState.Flag("v2.wilde_intro_done")
+                && !MaidV2State.Act3Done && MaidState.Progress < 20 && !MaidProjects.Paid(1))
+            {
+                int introDue = MaidState.ProgressDay + 1;
+                return day >= introDue ? 23 : 0;
+            }
+            if (MaidV2State.Act2Done && MaidProjects.Paid(1) && !MaidProjects.ResultShown(1)
+                && !MaidState.Flag("v2.p1_settled_done") && MaidState.Progress < 20)
+            {
+                int p1Due = Math.Max(MaidProjects.PaidDay(1) + 1, MaidState.ProgressDay + 1);
+                return day >= p1Due ? 30 : 0;
+            }
+            if (!RomanceState.EpilogueDone) return 0;
             int progress = MaidState.Progress;
             if (progress < 24 || progress >= 28) return 0;
             if (progress == 24 && !MaidState.Flag("v2.salon_buzz_done"))
@@ -78,6 +97,8 @@ namespace EleanorRomance
                 int buzzDue = MaidState.ProgressDay + 1;
                 return day >= buzzDue ? 24 : 0;
             }
+            // v2_a4c3 (code 27) is delivered at closing shutter by MaidGalaClosing.
+            if (progress == 26) return 0;
             int next = progress == 24 ? 25 : progress + 1;
             int due = MaidState.ProgressDay + (progress == 24 ? 1 : 2);
             if (due <= 0) due = MaidState.ProgressDay + 2;
@@ -99,11 +120,31 @@ namespace EleanorRomance
             var terminals = new List<ResultTerminal>();
             Dialogue head = BuildFlow(scene, 0, terminals);
             if (head == null) return null;
-            MaidV2Text.Finish(head, () => CompleteScene(scene), () =>
+            if (scene.Id == "v2_a0c2")
             {
-                if (scene.Id == "v2_a4c3")
-                    EndingPageUI.ShowStoryScene("er_story_cg_gala_title", "er_event_maid_gala_cg", "er_story_cg_gala_text");
-            });
+                StoryEngine.OnDialogueFinished(head, () =>
+                {
+                    bool showCg = MaidV2State.CoWork && MaidState.Contract == 1 && !MaidState.Flag("v2.signature_page");
+                    CompleteScene(scene);
+                    if (!showCg)
+                    {
+                        StoryEngine.Dismiss();
+                        return;
+                    }
+                    StoryEngine.ShowMidDialogueCg(
+                        next => EndingPageUI.ShowChapterPage("er_cg_signature_title", "er_event_maid_signature_cg", "er_cg_signature_text", next),
+                        BuildSignedPostCg,
+                        StoryEngine.Dismiss);
+                });
+            }
+            else if (scene.Id == "v2_a4c3")
+            {
+                MaidV2Text.Finish(head, () => CompleteScene(scene), MaidGalaClosing.FinishFromVisit);
+            }
+            else
+            {
+                MaidV2Text.Finish(head, () => CompleteScene(scene));
+            }
             foreach (var terminal in terminals)
             {
                 string result = terminal.Result;
@@ -294,19 +335,27 @@ namespace EleanorRomance
             return head;
         }
 
+        private static string ResolveBlockId(string blockId)
+        {
+            if (RomanceState.Route == 1)
+            {
+                if (blockId == "v2_a1c5_s0") return "v2_a1c5_exchange";
+                if (blockId == "v2_a2c2_s0") return "v2_a2c2_s0_exchange";
+                if (blockId == "v2_a2c2_s1") return "v2_a2c2_s1_exchange";
+                if (blockId == "v2_a3c1_s0") return "v2_a3c1_s0_exchange";
+                if (blockId == "v2_a4c1_s0") return "v2_a4c1_s0_exchange";
+                if (blockId == "v2_a4c2_s0") return "v2_a4c2_exchange";
+            }
+            return blockId;
+        }
+
         private static Dialogue BuildFlow(MaidV2Content.Scene scene, int index, List<ResultTerminal> terminals)
         {
             if (index >= scene.Segments.Length) return null;
             var seg = scene.Segments[index];
             if (seg.Type == "lines")
             {
-                string blockId = seg.BlockId;
-                if (RomanceState.Route == 1)
-                {
-                    if (blockId == "v2_a1c5_s0") blockId = "v2_a1c5_exchange";
-                    if (blockId == "v2_a4c2_s0") blockId = "v2_a4c2_exchange";
-                }
-                Dialogue head = MaidV2Text.Build(blockId);
+                Dialogue head = MaidV2Text.Build(ResolveBlockId(seg.BlockId));
                 Dialogue next = BuildFlow(scene, index + 1, terminals);
                 if (next != null) StoryEngine.Tail(head).SetNextDialogue(next);
                 return head;
@@ -326,7 +375,7 @@ namespace EleanorRomance
             Dialogue continuation = BuildFlow(scene, index + 1, terminals);
             Dialogue choiceHead = seg.BlockId == null
                 ? StoryEngine.Text(L.Player, L.Get(seg.Choice.PromptKey))
-                : MaidV2Text.Build(seg.BlockId);
+                : MaidV2Text.Build(ResolveBlockId(seg.BlockId));
             Dialogue prompt = StoryEngine.Tail(choiceHead);
             for (int i = 0; i < seg.Choice.Options.Length; i++)
             {
@@ -415,17 +464,36 @@ namespace EleanorRomance
         private static void FinishSignedChapter()
         {
             StoryDirector.AdvanceChapter(12, 13);
-            if (MaidV2State.CoWork && MaidState.Contract == 1 && !MaidState.Flag("v2.signature_page"))
-                if (EndingPageUI.ShowChapterPage("er_cg_signature_title", "er_event_maid_signature_cg", "er_cg_signature_text"))
-                    MaidState.Flag("v2.signature_page", true);
+            if (MaidV2State.CoWork && MaidState.Contract == 1)
+                MaidState.Flag("v2.signature_page", true);
+        }
+
+        private static Dialogue BuildSignedPostCg()
+        {
+            Dialogue head = MaidV2Text.Build("v2_a0c2_post_s0");
+            Dialogue tail = MaidV2Text.Build("v2_a0c2_post_s1");
+            Dialogue o1 = MaidV2Text.Build("v2_a0c2_post_c1_o1");
+            Dialogue o2 = MaidV2Text.Build("v2_a0c2_post_c1_o2");
+            if (head == null || tail == null || o1 == null || o2 == null) return head;
+            StoryEngine.Tail(o1).SetNextDialogue(tail);
+            StoryEngine.Tail(o2).SetNextDialogue(tail);
+            Dialogue prompt = StoryEngine.Tail(head);
+            prompt.AddChoice(DirectoryMaster.Item("yes"), L.Get("er_maid_v2_v2_a0c2_post_c1_o1"), "",
+                StoryEngine.PlayerReply(L.Get("er_maid_v2_v2_a0c2_post_c1_o1"), o1), null, null);
+            prompt.AddChoice(DirectoryMaster.Item("yes"), L.Get("er_maid_v2_v2_a0c2_post_c1_o2"), "",
+                StoryEngine.PlayerReply(L.Get("er_maid_v2_v2_a0c2_post_c1_o2"), o2), null, null);
+            return head;
         }
 
         private static void CompleteScene(MaidV2Content.Scene scene)
         {
             int day = MaidState.Today;
             MaidState.LastImportantDay = day;
-            MaidState.Progress = scene.Code;
-            MaidState.ProgressDay = day;
+            if (scene.Id != "v2_wilde_intro" && scene.Id != "v2_apron_prep" && scene.Id != "v2_p1_settled")
+            {
+                MaidState.Progress = scene.Code;
+                MaidState.ProgressDay = day;
+            }
             if (MaidState.PendingVisit == scene.Code)
             {
                 MaidState.PendingVisit = 0;
@@ -455,7 +523,6 @@ namespace EleanorRomance
                     RomanceState.MotherState = 1;
                     RomanceState.DriveState = 4;
                     RomanceState.ProtectionReady = true;
-                    StoryEngine.TryFreeNutrifruit();
                     StoryDirector.AdvanceChapter(16, 17);
                     break;
                 case "v2_a1c5":
@@ -463,12 +530,22 @@ namespace EleanorRomance
                     RomanceState.MotherVisited = true;
                     StoryDirector.AdvanceChapter(17, 18);
                     break;
+                case "v2_apron_prep":
+                    MaidState.Flag("v2.apron_prep_done", true);
+                    break;
                 case "v2_a2c1":
                     StoryDirector.AdvanceChapter(18, 19);
                     break;
                 case "v2_a2c2":
                     MaidV2State.Act2Done = true;
                     StoryDirector.AdvanceChapter(19, 20);
+                    break;
+                case "v2_wilde_intro":
+                    MaidState.Flag("v2.wilde_intro_done", true);
+                    break;
+                case "v2_p1_settled":
+                    MaidState.Flag("v2.p1_settled_done", true);
+                    MaidProjects.ShowResult(1);
                     break;
                 case "v2_a3c1":
                     MaidProjects.ShowResult(2);
@@ -506,7 +583,8 @@ namespace EleanorRomance
                     EndingPageUI.ShowMaidCompletion();
                     break;
             }
-            if (scene.Id != "v2_salon_buzz")
+            if (scene.Id != "v2_salon_buzz" && scene.Id != "v2_wilde_intro"
+                && scene.Id != "v2_apron_prep" && scene.Id != "v2_p1_settled")
             {
                 CompleteOptionalProjects();
                 CollectDividends();
@@ -514,7 +592,7 @@ namespace EleanorRomance
             // Mainline v2 scenes used to update the Wilde rows silently, so the
             // project that unblocks the next chapter was easy to miss.  The tip
             // itself is sent by the next daily refresh, when no dialogue is up.
-            MaidProjects.RefreshStates();
+            MaidProjects.RefreshStates(true);
         }
 
         /// <summary>
@@ -551,6 +629,12 @@ namespace EleanorRomance
             else if (portrait == "er_portrait_mother_female_beauty")
                 client = EleanorStory.NewNpcClient("v2_" + id, L.Get("er_name_sophia"),
                     portrait, EleanorStory.FactionKind.Upper);
+            else if (portrait == "joe")
+            {
+                client = EleanorStory.NewNpcClient("v2_" + id, L.Wilde,
+                    "joe", EleanorStory.FactionKind.BlackMarket);
+                client.bubbleColor = "pink";
+            }
             else if (portrait == "upper_salon_guest")
             {
                 string sprite = "maleUpper1";

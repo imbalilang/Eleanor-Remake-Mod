@@ -4,19 +4,28 @@ using System.Linq;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 
 namespace EleanorRomance
 {
+    internal sealed class CgChoice
+    {
+        internal readonly string Label;
+        internal readonly string[] Reply;
+        internal CgChoice(string label, string[] reply) { Label = label; Reply = reply; }
+    }
+
     internal sealed class CgChapter
     {
         internal readonly string Id, Title, Caption, BedtimeCue;
-        internal readonly string[] Intro, Sold, Unsold;
-        internal CgChapter(string id, string title, string[] intro, string[] sold, string[] unsold, string caption, string bedtimeCue = null)
+        internal readonly string[] Intro, Sold, Unsold, PostCg, PostMerge;
+        internal readonly CgChoice[] PostChoices;
+        internal CgChapter(string id, string title, string[] intro, string[] sold, string[] unsold, string caption,
+            string bedtimeCue = null, string[] postCg = null, CgChoice[] postChoices = null, string[] postMerge = null)
         {
             Id = id; Title = title; Intro = intro; Sold = sold; Unsold = unsold; Caption = caption; BedtimeCue = bedtimeCue;
+            PostCg = postCg; PostChoices = postChoices; PostMerge = postMerge;
         }
-        internal bool ShowStill(Action next) => EndingPageUI.ShowScript(Title, ChapterVisits.Art[Id], Caption, next);
+        internal bool ShowStill(Action next) => EndingPageUI.ShowChapterPage(Title, ChapterVisits.Art[Id], Caption, next);
     }
 
     internal static class ChapterVisits
@@ -27,8 +36,7 @@ namespace EleanorRomance
         private static int Date => Day + StoryDirector.StoryOffset();
         private static int Get(string key) => ModHelper.GetModDataInt(ModConstants.ModId, P + key, -1);
         private static void Set(string key, int value) => ModHelper.SetModDataInt(ModConstants.ModId, P + key, value);
-        internal static bool Active => LoveA2Closing.Enabled && RomanceState.StoryActive &&
-            (LocalizationSettings.SelectedLocale?.Identifier.Code ?? "").StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+        internal static bool Active => LoveA2Closing.Enabled && RomanceState.StoryActive;
         internal static readonly Dictionary<string, string> Art = new Dictionary<string, string>
         {
             {"love_night_book", "er_event_love_book_cg"}, {"love_trade_wall", "er_event_love_wall_cg"},
@@ -82,33 +90,35 @@ namespace EleanorRomance
             bool pair = dual && DualState.Confirmed && DualDirector.RouteStoryFinished;
             bool maid = MaidState.Active && MaidV2State.CoWork && !MaidV2State.Ended;
             bool rev = RevolutionV2State.Enabled && !RomanceState.RevEndingShown && !ChapterFinales.KnockFinished;
-            bool station = rev && !RevolutionV2State.Expedition && !RomanceState.RevComplete && Date < 63;
+            bool station = rev && !RevolutionV2State.Expedition && !RomanceState.RevComplete;
+            int revReunion = ChapterFinales.ReunionDay;
+            int dv13Day = DualState.SceneDay("dv13");
             switch (id)
             {
                 case "love_night_book": return love && LoveState.T1Done && Window(54,56);
                 case "love_trade_wall": return love && LoveState.A2T2Done && Window(59,62);
                 case "love_night_supper": return love && LoveState.Act1Done && Window(61,62);
                 case "love_day_promenade": return love && LoveState.A3T1Done && !LoveState.A3T2Done && Date == 62 && LoveState.NextVisitDay > Day;
-                case "love_night_stay": return love && LoveState.A3T2Done && LoveState.LastImportantDay == Day && !LoveState.A3T3Done;
+                case "love_night_stay": return love && LoveState.A3T3Done && LoveState.LastImportantDay == Day && !LoveState.Act3Done;
                 case "love_trade_kiss": return love && LoveState.A3T2Done && Window(64,68);
                 case "love_night_bathhouse": return love && LoveState.A3T3Done && Window(67,68);
                 case "dual_trade_dice": return dual && DualState.Done("dv01") && !DualState.Done("dv04") && Window(54,56);
-                case "dual_night_bath": return pair && Window(68,69);
-                case "dual_trade_brooch": return pair && Window(70,72);
-                case "dual_night_fireworks": return pair && Window(70,71) && (Date == 71 || Get("trade") != Day);
-                case "dual_night_hotel": return pair && Date == 72;
-                case "maid_stage_soundcheck": return maid && MaidState.Progress >= 17 && MaidState.Progress < 20 && Window(46,50);
+                case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 1 && Day <= dv13Day + 2 : Window(68,69));
+                case "dual_trade_brooch": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 && Day <= dv13Day + 5 : Window(70,72));
+                case "dual_night_fireworks": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 && Day <= dv13Day + 4 && (Day == dv13Day + 4 || Get("trade") != Day) : Window(70,71) && (Date == 71 || Get("trade") != Day));
+                case "dual_night_hotel": return pair && (dv13Day >= 0 ? Day == dv13Day + 5 : Date == 72);
+                case "maid_stage_soundcheck": return maid && MaidV2State.Act2Done && MaidState.Progress < 20 && Date >= 51;
                 case "maid_trade_shopkeeper": return maid && MaidState.Progress >= 18 && Window(48,50);
-                case "maid_night_steps": return maid && MaidV2State.Act2Done && Window(51,53);
-                case "maid_trade_shutters": return maid && MaidV2State.Residency && Window(56,59);
-                case "maid_night_costume": return maid && MaidState.Progress >= 26 && Window(58,60) && (Date == 60 || MaidState.ProgressDay != Day);
-                case "maid_night_encore": return maid && MaidV2State.GalaInvited && MaidState.Progress == 27 && Window(61,63) && (Date == 63 || MaidState.ProgressDay != Day);
-                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 281 && Window(49,51);
-                case "rev_ride": return station && RevolutionV2State.Progress >= 281 && Window(49,51) && (Date == 51 || Get("trade") != Day);
-                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283 && Window(55,58);
-                case "rev_night_departure": return station && RevolutionV2State.Progress == 286 && Date == 62;
-                case "rev_night_jacket": return rev && RomanceState.RevComplete && Date == 73;
-                case "rev_night_barracks": return rev && RomanceState.RevComplete && Date == 74;
+                case "maid_night_steps": return maid && MaidV2State.Act2Done && Window(51,53) && Get("maid_stage_soundcheck") != Day;
+                case "maid_trade_shutters": return maid && MaidV2State.Residency && Date >= 56;
+                case "maid_night_costume": return maid && MaidState.Progress >= 26 && (MaidState.ProgressDay < 0 ? Window(58,60) : Day >= MaidState.ProgressDay + 1);
+                case "maid_night_encore": return maid && MaidV2State.GalaInvited && MaidState.Progress == 27 && (MaidState.ProgressDay < 0 ? Window(61,63) : Day >= MaidState.ProgressDay + 1);
+                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 283 && Window(55,57);
+                case "rev_ride": return station && RevolutionV2State.Progress >= 284 && Window(58,59);
+                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283 && Window(56,59);
+                case "rev_night_departure": return station && RevolutionV2State.Progress == 286 && Date >= 62;
+                case "rev_night_jacket": return rev && RomanceState.RevComplete && (revReunion >= 0 ? Day >= revReunion + 2 : Date == 73);
+                case "rev_night_barracks": return rev && RomanceState.RevComplete && (revReunion >= 0 ? Day >= revReunion + 3 : Date == 74);
                 default: return false;
             }
         }
@@ -122,7 +132,7 @@ namespace EleanorRomance
                 : ChapterScripts.All.FirstOrDefault(x => x.BedtimeCue != null && Eligible(x.Id));
             if (c == null) return false;
             int day = Day;
-            return WindowTalk(c.Id, c.Intro, () =>
+            return WindowTalk(c.Id, ResolveLines(c.Intro), () =>
             {
                 void Finish()
                 {
@@ -136,7 +146,7 @@ namespace EleanorRomance
                     Finish();
                 }
                 else if (!c.ShowStill(Finish)) Finish();
-            }, c.BedtimeCue);
+            }, ResolveLine(c.BedtimeCue));
         }
         // Ignore stale end actions from a dialogue belonging to another day or loaded slot.
         private static object windowTicket;
@@ -394,7 +404,7 @@ namespace EleanorRomance
             if (!string.IsNullOrEmpty(companion)) return false;
 
             var client = EleanorStory.NewEleanorClient("cg_" + scene.Id, lead, StoreClient.ClientIntent.DIALOGUE);
-            var dialogue = DialogueFor(scene.Id, "intro", scene.Intro);
+            var dialogue = DialogueFor(scene.Id, "intro", ResolveLines(scene.Intro));
             if (dialogue == null) return false;
 
             int day = Day;
@@ -438,11 +448,11 @@ namespace EleanorRomance
             "love_trade_wall" => 62,
             "love_trade_kiss" => 68,
             "dual_trade_dice" => 56,
-            "dual_trade_brooch" => 72,
+            "dual_trade_brooch" => DualState.SceneDay("dv13") >= 0 ? DualState.SceneDay("dv13") + 5 + StoryDirector.StoryOffset() : 72,
             "maid_trade_shopkeeper" => 50,
             "maid_trade_shutters" => 59,
-            "rev_trade_sill" => 51,
-            "rev_trade_wrist" => 58,
+            "rev_trade_sill" => 57,
+            "rev_trade_wrist" => 59,
             _ => 0
         };
         // Avoid putting an optional trade CG in the same daytime queue as a main/daily mod visit,
@@ -458,7 +468,7 @@ namespace EleanorRomance
             bool shopkeeper = c.Id == "maid_trade_shopkeeper";
             var (lead, companion) = PortraitsFor(c.Id);
             var intent = seller ? StoreClient.ClientIntent.SELL : StoreClient.ClientIntent.BUY;
-            var client = shopkeeper ? EleanorStory.NewNpcClient("cg_" + c.Id, "客人", lead, EleanorStory.FactionKind.Lower)
+            var client = shopkeeper ? EleanorStory.NewNpcClient("cg_" + c.Id, L.Get("er_name_customer"), lead, EleanorStory.FactionKind.Lower)
                 : EleanorStory.NewEleanorClient("cg_" + c.Id, lead, intent, !rev);
             string companionName = companion == null ? null : shopkeeper ? L.Eleanor : L.Get("er_name_lydia");
 
@@ -472,7 +482,7 @@ namespace EleanorRomance
 
             client.clientIntent = intent;
             client.dismissable = true; // Optional slot: preserve the original walk-in's early-close permission.
-            client.mainDialogue = TradeDialogue("intro", c.Intro);
+            client.mainDialogue = TradeDialogue("intro", ResolveLines(c.Intro));
             if (seller)
             {
                 client.SetWholesale(20);
@@ -489,14 +499,57 @@ namespace EleanorRomance
             bool sold = false;
             client.onItemSold += (item, price) => sold |= item != null && price > 0;
             client.onItemBought += (item, price) => sold |= item != null && price > 0;
-            StoryEngine.InterceptDismiss(client, () => TradeDialogue(sold ? "sold" : "unsold", sold ? c.Sold : c.Unsold), () =>
+            StoryEngine.InterceptDismiss(client, () => TradeDialogue(sold ? "sold" : "unsold", ResolveLines(sold ? c.Sold : c.Unsold)), () =>
             {
                 Set(c.Id, Day); Set("trade", Day);
-                if (sold) c.ShowStill(null);
-            });
+                if (!sold)
+                {
+                    StoryEngine.Dismiss(callNextWhenPossible: true);
+                    return;
+                }
+                StoryEngine.ShowMidDialogueCg(
+                    next => c.ShowStill(next),
+                    () => PostCgDialogue(c, companion, companionName),
+                    () => StoryEngine.Dismiss(callNextWhenPossible: true));
+            }, autoDismiss: false);
             client.CompleteClientCreation();
             ModHelper.SetClientSource(client, ModConstants.ModId);
             return client;
+        }
+        private static Dialogue PostCgDialogue(CgChapter c, string companion, string companionName)
+        {
+            if (c?.PostCg == null || c.PostCg.Length == 0) return null;
+            Dialogue head = DialogueFor(c.Id, "post", ResolveLines(c.PostCg), companionName);
+            if (head == null) return null;
+            if (c.PostChoices != null && c.PostChoices.Length > 0)
+            {
+                Dialogue merge = c.PostMerge != null && c.PostMerge.Length > 0
+                    ? DialogueFor(c.Id, "post_merge", ResolveLines(c.PostMerge), companionName)
+                    : null;
+                Dialogue prompt = StoryEngine.Tail(head);
+                for (int i = 0; i < c.PostChoices.Length; i++)
+                {
+                    var opt = c.PostChoices[i];
+                    Dialogue branch = opt.Reply != null && opt.Reply.Length > 0
+                        ? DialogueFor(c.Id, "post_c" + (i + 1), ResolveLines(opt.Reply), companionName)
+                        : null;
+                    if (branch != null && merge != null) StoryEngine.Tail(branch).SetNextDialogue(merge);
+                    Dialogue next = branch ?? merge;
+                    string label = L.Get(opt.Label);
+                    Dialogue reply = StoryEngine.PlayerReply(label, next);
+                    prompt.AddChoice(DirectoryMaster.Item("yes"), label, "", reply, null, null);
+                }
+            }
+            if (companion != null)
+            {
+                Action prevStart = head.startAction;
+                head.SetStartAction(() =>
+                {
+                    StoryPresentation.ShowBackups(companion, backup1Name: companionName);
+                    prevStart?.Invoke();
+                });
+            }
+            return head;
         }
         internal static bool IsChapterClient(StoreClient client) =>
             client?.identifier?.StartsWith(TradeClientPrefix, StringComparison.Ordinal) == true;
@@ -509,6 +562,16 @@ namespace EleanorRomance
             client.spriteName = PortraitCompat.Resolve(PortraitsFor(id).Lead);
             return true;
         }
+
+        private static string ResolveLine(string keyLine)
+        {
+            if (string.IsNullOrEmpty(keyLine)) return keyLine;
+            int pos = keyLine.IndexOf('　');
+            return pos < 0 ? L.Get(keyLine) : keyLine.Substring(0, pos + 1) + L.Get(keyLine.Substring(pos + 1));
+        }
+
+        private static string[] ResolveLines(string[] keyLines)
+            => keyLines == null ? null : Array.ConvertAll(keyLines, ResolveLine);
 
         private static Dialogue DialogueFor(string id, string section, string[] lines, string companionName = null)
         {
@@ -524,6 +587,7 @@ namespace EleanorRomance
                     : who == "莉迪亚" ? L.Get("er_name_lydia")
                     : who == "索菲娅" ? L.Get("er_name_sophia")
                     : who == "旁白" ? L.Get("er_name_narrator")
+                    : who == "客人" ? L.Get("er_name_customer")
                     : who;
                 bool companion = name == companionName;
                 Dialogue node = StoryEngine.Text(companion ? DialogUIManager.SEC : name, line.Substring(pos + 1));

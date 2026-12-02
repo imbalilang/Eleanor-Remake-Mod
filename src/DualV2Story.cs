@@ -279,7 +279,10 @@ namespace EleanorRomance
                 if (!DualState.Flag("cg.dv08_shown"))
                 {
                     DualState.Flag("cg.dv08_shown", true);
-                    EndingPageUI.ShowChapterPage("er_cg_dv08_title", "er_event_harem_first_kiss_cg", "er_cg_dv08_text");
+                    StoryEngine.ShowMidDialogueCg(
+                        next => EndingPageUI.ShowChapterPage("er_cg_dv08_title", "er_event_harem_first_kiss_cg", "er_cg_dv08_text", next),
+                        () => Build(null, "dv08_b005"),
+                        null);
                 }
             });
             StoryEngine.InterceptDismiss(client, () => TradeOutcome("dv08", null, tracker, seller: true), () =>
@@ -350,7 +353,7 @@ namespace EleanorRomance
                 DualText.Choice("dv13_c2_1", branch),
                 DualText.Choice("dv13_c2_2", branch3),
                 DualText.Choice("dv13_c2_3", common));
-            DualText.Finish(root, () =>
+            StoryEngine.OnDialogueFinished(root, () =>
             {
                 DualDirector.CompleteScene("dv13", () =>
                 {
@@ -358,7 +361,17 @@ namespace EleanorRomance
                     DualState.Flag("d.act4", true);
                 });
                 DualDirector.FinishRewrittenCore();
-                EndingPageUI.ShowChapterPage("er_cg_dv13_title", "er_event_harem_nod_cg", "er_cg_dv13_text");
+                StoryEngine.ShowMidDialogueCg(
+                    next => EndingPageUI.ShowChapterPage("er_cg_dv13_title", "er_event_harem_nod_cg", "er_cg_dv13_text", next),
+                    () =>
+                    {
+                        Dialogue post = Build("Lydia", "dv13_b005");
+                        if (post != null)
+                            post.SetStartAction(() => StoryPresentation.ShowBackups(
+                                ModConstants.LydiaPortraitBeauty, backup1Name: L.Get("er_name_lydia")));
+                        return post;
+                    },
+                    StoryEngine.Dismiss);
             });
             return Ready(client, root, "dv13_b001");
         }

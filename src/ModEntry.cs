@@ -32,6 +32,7 @@ namespace EleanorRomance
                 ModHook.OnModItemDirectoryInit += Items.Register;
                 ModHook.OnGameLoadedEarly += StoryDirector.OnGameLoadedEarly;
                 ModHook.OnGameLoadedLate += LoveA2Closing.OnLoaded;
+                ModHook.OnGameLoadedLate += MaidGalaClosing.OnLoaded;
                 ModHook.OnGameLoadedLate += EleanorStory.RepairLoadedUncleCrate;
                 ModHook.OnGameLoadedLate += ChapterLoadedReportPatch.OnLoaded;
                 // The native registration API touches the lazy PlayerStore singleton.
@@ -69,6 +70,7 @@ namespace EleanorRomance
                 ModHook.OnModItemDirectoryInit -= Items.Register;
                 ModHook.OnGameLoadedEarly -= StoryDirector.OnGameLoadedEarly;
                 ModHook.OnGameLoadedLate -= LoveA2Closing.OnLoaded;
+                ModHook.OnGameLoadedLate -= MaidGalaClosing.OnLoaded;
                 ModHook.OnGameLoadedLate -= EleanorStory.RepairLoadedUncleCrate;
                 ModHook.OnGameLoadedLate -= ChapterLoadedReportPatch.OnLoaded;
                 ModHook.OnGameLoadedInit -= MaidProjects.Register;

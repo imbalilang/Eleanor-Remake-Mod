@@ -347,7 +347,7 @@ namespace EleanorRomance
         /// player's next-customer button. Build it after the final transaction,
         /// so reactions use the actual prices and stock/budget state.
         /// </summary>
-        public static void InterceptDismiss(StoreClient client, Func<Dialogue> build, Action onComplete)
+        public static void InterceptDismiss(StoreClient client, Func<Dialogue> build, Action onComplete, bool autoDismiss = true)
         {
             Dialogue completion = null;
             bool built = false;
@@ -380,7 +380,7 @@ namespace EleanorRomance
                 OnDialogueFinished(completion, () =>
                 {
                     commit();
-                    Dismiss(callNextWhenPossible: true);
+                    if (autoDismiss) Dismiss(callNextWhenPossible: true);
                 });
                 return completion;
             };
@@ -443,6 +443,42 @@ namespace EleanorRomance
 
         public static void Dismiss() => Dismiss(callNextWhenPossible: false);
 
+        /// <summary>
+        /// Displays an illustration while the active customer remains at the window,
+        /// then starts a counter follow-up dialogue when the player continues and
+        /// invokes finish once the follow-up ends (or immediately if unavailable).
+        /// </summary>
+        internal static void ShowMidDialogueCg(Func<Action, bool> showCg, Func<Dialogue> buildPost, Action finish)
+        {
+            bool finished = false;
+            Action done = () =>
+            {
+                if (finished) return;
+                finished = true;
+                finish?.Invoke();
+            };
+            Action resume = () =>
+            {
+                Dialogue post = buildPost != null ? buildPost() : null;
+                if (post == null)
+                {
+                    done();
+                    return;
+                }
+                post.SetPriority(7);
+                OnDialogueFinished(post, done);
+                var ui = DialogUIManager.Instance;
+                bool started = false;
+                if (!ReferenceEquals(ui, null))
+                {
+                    try { started = ui.StartDialogue(post, forcedStart: true); }
+                    catch (Exception ex) { ModEntry.LogError("Post-CG dialogue failed: " + ex); }
+                }
+                if (!started) done();
+            };
+            if (showCg == null || !showCg(resume)) resume();
+        }
+
         // Choice prompts end before the player answers. Only terminal responses
         // may commit; a rejoined tail needs just one hook.
         public static void OnDialogueFinished(Dialogue head, Action finish)
@@ -470,7 +506,7 @@ namespace EleanorRomance
             }
         }
 
-        private static void Dismiss(bool callNextWhenPossible)
+        internal static void Dismiss(bool callNextWhenPossible)
         {
             try
             {

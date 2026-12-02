@@ -84,22 +84,38 @@ namespace EleanorRomance
                 DualText.Choice("d01_c1_2", refuse),
                 DualText.Choice("d01_c1_3", putBack));
 
-            DualText.Finish(root, () =>
+            return Ready(client, root, "d01_b001");
+        }
+
+        private static Dialogue BuildD01End(string secondBlock)
+        {
+            Dialogue branch = DualText.Build(secondBlock, "d01_b010");
+            Dialogue accept = DualText.Build("d01_b011");
+            Dialogue decline = DualText.Build("d01_b012");
+            DualText.Finish(accept, () =>
             {
                 DualState.Accept();
                 DualState.Flag("d.act1", true);
                 DualDirector.CompleteScene("entry");
             });
-            return Ready(client, root, "d01_b001");
+            DualText.Finish(decline, () =>
+            {
+                DualState.Entry = 3;
+                DualDirector.CompleteScene("entry");
+            });
+            DualText.Choices(branch, "er_d01_c3_prompt",
+                DualText.Choice("d01_c3_1", accept),
+                DualText.Choice("d01_c3_2", decline));
+            return branch;
         }
 
         private static Dialogue BuildD01Rest(string firstBlock)
         {
             Dialogue head = DualText.Build(firstBlock);
             DualText.Append(head, "d01_b006");
-            Dialogue list = DualText.Build("d01_b008", "d01_b010");
-            Dialogue noSend = DualText.Build("d01_b007", "d01_b010");
-            Dialogue take = DualText.Build("d01_b009", "d01_b010");
+            Dialogue list = BuildD01End("d01_b008");
+            Dialogue noSend = BuildD01End("d01_b007");
+            Dialogue take = BuildD01End("d01_b009");
             DualText.Choices(head, "er_d01_c2_prompt",
                 DualText.Choice("d01_c2_1", list),
                 DualText.Choice("d01_c2_2", noSend),
@@ -130,18 +146,21 @@ namespace EleanorRomance
 
         private static StoreClient CreateDaily()
         {
-            int rotation = DualState.DailyIndex % 2;
-            int index = rotation + 2;
+            int rotation = DualState.DailyIndex % 3;
+            int index = rotation + 1;
+            bool trio = index == 1;
             bool lydia = index == 2;
-            StoreClient client = lydia ? Lydia("dual_daily_" + index)
+            StoreClient client = (trio || lydia) ? Lydia("dual_daily_" + index)
                 : Eleanor("dual_daily_" + index);
-            Dialogue root = lydia
-                ? DualText.Build("dr_daily_" + index + "_open", "dr_daily_2_shop")
-                : DualText.Build("dr_daily_" + index + "_open");
+            Dialogue root = trio
+                ? DualText.BuildBackup(L.Eleanor, "dr_daily_1_open")
+                : lydia
+                    ? DualText.Build("dr_daily_2_open", "dr_daily_2_shop")
+                    : DualText.Build("dr_daily_3_open");
             if (root == null) root = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_dual_entry_resume"));
             Action advance = () =>
             {
-                DualState.DailyIndex = (rotation + 1) % 2;
+                DualState.DailyIndex = (rotation + 1) % 3;
                 DualState.LastDailyDay = DualState.Today;
             };
             if (lydia) FinishAfterTrade(client, "daily", advance, 300);
@@ -150,7 +169,7 @@ namespace EleanorRomance
                 advance();
                 DualDirector.CompleteScene("daily");
             });
-            return Ready(client, root);
+            return Ready(client, root, trio ? "dr_daily_1_open" : null);
         }
 
     }

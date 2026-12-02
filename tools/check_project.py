@@ -221,6 +221,29 @@ def main() -> int:
             errors.append('Post-ending daily generated scene set differs from source')
         print(f"post-ending daily scenes: {len(pd_ids)} (source/generated/bilingual checked)")
 
+    from build_cg_chapters import chapters as cg_chapters, parse as cg_parse, NATIVE as cg_native, extract_localization as cg_extract
+    cg_items = [cg_parse(i, t, s) for i, t, s in cg_chapters() if i not in cg_native]
+    cg_zh, _ = cg_extract(cg_items)
+    cg_en_path = os.path.join(ROOT, 'Content', 'cg_chapters_en.json')
+    if not os.path.exists(cg_en_path):
+        errors.append('Missing Content/cg_chapters_en.json')
+    else:
+        cg_en = json.load(open(cg_en_path, encoding='utf-8'))
+        for key, text_zh in cg_zh.items():
+            norm_zh = text_zh.replace('\r', '').replace('\n', '\\n')
+            if zh.get(key) != norm_zh:
+                errors.append('Stale CG chapter zh: ' + key)
+            text_en = cg_en.get(key, '')
+            if not text_en:
+                errors.append('Missing CG chapter en: ' + key)
+            else:
+                norm_en = text_en.replace('\r', '').replace('\n', '\\n')
+                if en.get(key) != norm_en:
+                    errors.append('Stale CG chapter en: ' + key)
+                if re.search(r'[\u4e00-\u9fff]', text_en):
+                    errors.append('Untranslated CG chapter English: ' + key)
+        print(f"cg chapters: {len(cg_items)}, keys: {len(cg_zh)} (source/generated/bilingual checked)")
+
     # Manifest TMP font safety: ModUIManager passes Name/Description to ScriptFontSwap.FontForText,
     # where any Hangul/Kana switches the whole box to koreanFont/japaneseFont and turns Simplified Chinese into □.
     manifest_path = os.path.join(ROOT, "manifest.xml")

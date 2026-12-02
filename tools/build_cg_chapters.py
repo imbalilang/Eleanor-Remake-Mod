@@ -18,7 +18,7 @@ NATIVE = {
 WINDOW_KEYS = {
     'love_a2_01': ['er_love_la2_s1_common_07', 'er_love_la2_s1_common_08'],
     'dual_final_shop': ['er_cg_shop_inside', 'er_cg_shop_out'],
-    'rev_final_second_knock': ['er_cg_knock_intro', 'er_cg_knock_rail', 'er_cg_knock_farewell'],
+    'rev_final_second_knock': ['er_cg_knock_cue', 'er_cg_knock_intro', 'er_cg_knock_rail', 'er_cg_knock_farewell'],
 }
 
 
@@ -40,8 +40,49 @@ def caption(text):
     return match[1].strip()
 
 
+def parse_post_cg(scene, tail):
+    _, marker, post_raw = tail.partition('\n\n**CG后**')
+    if not marker:
+        return [], [], []
+    post_cg = []
+    choices = []
+    post_merge = []
+    mode = 'post'
+    cur_choice = None
+    for raw in post_raw.splitlines():
+        line = raw.strip()
+        if not line or line.startswith('>'):
+            continue
+        mark = MARK.fullmatch(line)
+        if mark and re.fullmatch(r'选\d+', mark[1]):
+            label = (mark[2] or '').strip()
+            assert 0 < len(label) <= 24, (scene, line)
+            cur_choice = {'label': label, 'reply': []}
+            choices.append(cur_choice)
+            mode = 'choice'
+            continue
+        if mark and mark[1] == '合流':
+            mode = 'merge'
+            line = (mark[2] or '').strip()
+            if not line:
+                continue
+        who, space, speech = line.partition('　')
+        assert space and who in ('埃莉诺', '店主', '莉迪亚', '索菲娅', '客人', '旁白'), (scene, line)
+        assert 0 < len(speech) <= 32, (scene, speech)
+        if mode == 'post':
+            post_cg.append(line)
+        elif mode == 'choice':
+            assert cur_choice is not None, (scene, line)
+            cur_choice['reply'].append(line)
+        else:
+            post_merge.append(line)
+    if choices:
+        assert post_cg and all(c['reply'] for c in choices), scene
+    return post_cg, choices, post_merge
+
+
 def parse(scene, title, text):
-    body, marker, _ = text.partition('**图上 · ')
+    body, marker, tail = text.partition('**图上 · ')
     assert marker, scene
     sections = {'intro': [], 'sold': [], 'unsold': []}
     section = 'intro'
@@ -70,7 +111,9 @@ def parse(scene, title, text):
     if '_trade_' in scene:
         assert sections['sold'] and sections['unsold'], scene
     assert bool(bedtime) == ('_night_' in scene or scene in ('rev_ride', 'dual_final_shop')), scene
-    return dict(id=scene, title=title, caption=caption(text), bedtime=bedtime, **sections)
+    post_cg, post_choices, post_merge = parse_post_cg(scene, tail)
+    return dict(id=scene, title=title, caption=caption(text), bedtime=bedtime,
+                post_cg=post_cg, post_choices=post_choices, post_merge=post_merge, **sections)
 
 
 def check():
@@ -135,17 +178,91 @@ def check():
     print('36/36 chapter titles, IDs and captions match, including 12 localized runtime captions. Sophia stove image verified.')
 
 
+def extract_localization(items):
+    zh = {}
+    keyed_items = []
+    for v in items:
+        sid = v['id']
+        p = f'er_cgchap_{sid}'
+        zh[f'{p}_title'] = v['title']
+        zh[f'{p}_caption'] = v['caption']
+
+        def map_lines(sec, lines):
+            out = []
+            for idx, line in enumerate(lines, 1):
+                who, _, speech = line.partition('　')
+                key = f'{p}_{sec}_{idx:02d}'
+                zh[key] = speech
+                out.append(f'{who}　{key}')
+            return out
+
+        bedtime_keyed = None
+        if v['bedtime']:
+            who, _, speech = v['bedtime'].partition('　')
+            bkey = f'{p}_bedtime'
+            zh[bkey] = speech
+            bedtime_keyed = f'{who}　{bkey}'
+
+        post_choices_keyed = []
+        for ci, ch in enumerate(v['post_choices'], 1):
+            lkey = f'{p}_post_c{ci}_label'
+            zh[lkey] = ch['label']
+            post_choices_keyed.append({
+                'label': lkey,
+                'reply': map_lines(f'post_c{ci}', ch['reply']),
+            })
+
+        keyed_items.append({
+            'id': sid,
+            'title': f'{p}_title',
+            'caption': f'{p}_caption',
+            'bedtime': bedtime_keyed,
+            'intro': map_lines('intro', v['intro']),
+            'sold': map_lines('sold', v['sold']),
+            'unsold': map_lines('unsold', v['unsold']),
+            'post_cg': map_lines('post', v['post_cg']),
+            'post_choices': post_choices_keyed,
+            'post_merge': map_lines('post_merge', v['post_merge']),
+        })
+    return zh, keyed_items
+
+
 def build():
     items = [parse(i, t, s) for i, t, s in chapters() if i not in NATIVE]
     assert len(items) == 24
+    zh, keyed = extract_localization(items)
+    en_path = ROOT / 'Content' / 'cg_chapters_en.json'
+    en_raw = json.loads(en_path.read_text(encoding='utf-8')) if en_path.exists() else {}
+    en = {k: en_raw[k] for k in zh if k in en_raw}
+
     quote = lambda v: json.dumps(v, ensure_ascii=False)
     arr = lambda v: 'new string[] { ' + ', '.join(quote(x) for x in v) + ' }'
     body = ['// Generated from Content/CG章节 by tools/build_cg_chapters.py.', 'namespace EleanorRomance', '{', '    internal static class ChapterScripts', '    {', '        internal static readonly CgChapter[] All =', '        {']
-    for v in items:
-        ending = quote(v['caption']) + (', ' + quote(v['bedtime']) if v['bedtime'] else '')
-        body.extend(['            new CgChapter(' + quote(v['id']) + ', ' + quote(v['title']) + ',', '                ' + ',\n                '.join(arr(v[k]) for k in ('intro', 'sold', 'unsold')) + ',', '                ' + ending + '),'])
+    for v in keyed:
+        args = [quote(v['caption'])]
+        has_post = bool(v['post_cg'] or v['post_choices'] or v['post_merge'])
+        if v['bedtime'] or has_post:
+            args.append(quote(v['bedtime']) if v['bedtime'] else 'null')
+        if has_post:
+            args.append(arr(v['post_cg']))
+            if v['post_choices'] or v['post_merge']:
+                if v['post_choices']:
+                    ch_arr = 'new CgChoice[] { ' + ', '.join(
+                        f'new CgChoice({quote(c["label"])}, {arr(c["reply"])})'
+                        for c in v['post_choices']
+                    ) + ' }'
+                else:
+                    ch_arr = 'null'
+                args.append(ch_arr)
+                args.append(arr(v['post_merge']) if v['post_merge'] else 'null')
+        body.extend([
+            '            new CgChapter(' + quote(v['id']) + ', ' + quote(v['title']) + ',',
+            '                ' + ',\n                '.join(arr(v[k]) for k in ('intro', 'sold', 'unsold')) + ',',
+            '                ' + ', '.join(args) + '),',
+        ])
     body.extend(['        };', '    }', '}', ''])
     (ROOT / 'src/ChapterScripts.g.cs').write_text('\n'.join(body), encoding='utf-8')
+    return zh, en
 
 if __name__ == '__main__':
     args = argparse.ArgumentParser()

@@ -31,12 +31,10 @@ $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldfld,((GetCType $mod 'EleanorRomance.EndingP
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Stsfld,$pageFields.Text)
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldarg_2);$il.Emit([Mono.Cecil.Cil.OpCodes]::Stsfld,$pageFields.Next)
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldc_I4_1);$il.Emit([Mono.Cecil.Cil.OpCodes]::Dup);$il.Emit([Mono.Cecil.Cil.OpCodes]::Stsfld,$pageFields.NightPage);$il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
-# Preserve the enabled/story-active gates; the fixture locale is zh-CN.
+# Verify ChapterVisits.Active is locale-agnostic (same runtime logic across zh/en/ja/ko).
 $m=Method $mod 'EleanorRomance.ChapterVisits' 'get_Active'
 $locale=$m.Body.Instructions | Where-Object { $_.Operand.Name -eq 'get_SelectedLocale' } | Select-Object -First 1
-if(!$locale){throw 'Chapter locale gate changed'}
-$locale.OpCode=[Mono.Cecil.Cil.OpCodes]::Ldc_I4_1;$locale.Operand=$null
-$m.Body.GetILProcessor().InsertAfter($locale,[Mono.Cecil.Cil.Instruction]::Create([Mono.Cecil.Cil.OpCodes]::Ret))
+if($locale){throw 'ChapterVisits.Active must not gate on SelectedLocale'}
 $il=Body (Method $mod 'EleanorRomance.PortraitCompat' 'GetLocalSprite');$il.Emit([Mono.Cecil.Cil.OpCodes]::Ldnull);$il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
 # Verify sleep checkpoints against the unmodified native callback graph before substituting the scene.
 $native=GetCType $game 'EndOfDayUIManager'

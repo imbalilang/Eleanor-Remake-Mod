@@ -16,6 +16,15 @@ namespace EleanorRomance
             }
         }
 
+        public static string Wilde
+        {
+            get
+            {
+                string name = LocHelper.GetLocalizedClientName("name_joe_wild");
+                return string.IsNullOrEmpty(name) ? Get("er_name_wilde") : name;
+            }
+        }
+
         public const string Player = "PLAYER";
     }
 }

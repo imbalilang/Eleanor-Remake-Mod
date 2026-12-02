@@ -26,15 +26,12 @@ namespace EleanorRomance
 
         private static void BuildStoryCaption(Transform parent, EndingPages.Page page, TMP_FontAsset font)
         {
-            const float paddingX = 24f, paddingY = 16f, gap = 5f, maxWidth = 740f;
+            const float paddingX = 24f, paddingY = 16f, maxWidth = 740f;
             Image plate = NewImage(parent, "caption", new Color(0.06f, 0.05f, 0.09f, 0.83f));
             plate.raycastTarget = false;
-            var title = NewText(plate.transform, "title", page.LiteralTitle ?? L.Get(page.TitleKey),
-                font, 22f, TextAlignmentOptions.TopLeft, new Color(1f, 0.85f, 0.58f));
             var body = NewText(plate.transform, "body", page.Text, font, 30f, TextAlignmentOptions.TopLeft, Color.white);
 
-            float textWidth = Mathf.Clamp(Mathf.Ceil(Mathf.Max(title.preferredWidth, body.preferredWidth)) + 2f, 1f, maxWidth);
-            float titleHeight = Mathf.Ceil(title.GetPreferredValues(title.text, textWidth, Mathf.Infinity).y);
+            float textWidth = Mathf.Clamp(Mathf.Ceil(body.preferredWidth) + 2f, 1f, maxWidth);
             float bodyHeight = Mathf.Ceil(body.GetPreferredValues(body.text, textWidth, Mathf.Infinity).y);
             RectTransform box = plate.rectTransform;
             // Tabletop gestures, the pot and the countersigned paper occupy the lower edge in these shots.
@@ -47,9 +44,8 @@ namespace EleanorRomance
             };
             box.anchorMin = box.anchorMax = box.pivot = new Vector2(0f, top ? 1f : 0f);
             box.anchoredPosition = new Vector2(48f, top ? -40f : 40f);
-            box.sizeDelta = new Vector2(textWidth + 2f * paddingX, titleHeight + gap + bodyHeight + 2f * paddingY);
-            SetCaptionLine(title.rectTransform, paddingX, paddingY, textWidth, titleHeight);
-            SetCaptionLine(body.rectTransform, paddingX, paddingY + titleHeight + gap, textWidth, bodyHeight);
+            box.sizeDelta = new Vector2(textWidth + 2f * paddingX, bodyHeight + 2f * paddingY);
+            SetCaptionLine(body.rectTransform, paddingX, paddingY, textWidth, bodyHeight);
         }
 
         private static void SetCaptionLine(RectTransform line, float x, float y, float width, float height)

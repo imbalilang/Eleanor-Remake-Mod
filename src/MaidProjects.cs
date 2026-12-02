@@ -45,7 +45,9 @@ namespace EleanorRomance
         /// </summary>
         private static bool StoryVisible(int project)
         {
-            if (project == 1 || project == 2) return MaidV2State.Act2Done;
+            if (project == 1 || project == 2)
+                return MaidV2State.Act2Done
+                    && (MaidState.Flag("v2.wilde_intro_done") || MaidState.Progress >= 20 || Paid(1) || Paid(2));
             if (project == 3) return MaidState.Progress >= 24;
             if (project == 4) return MaidState.Progress >= 26;
             return false;

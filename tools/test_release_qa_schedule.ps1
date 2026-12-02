@@ -53,7 +53,18 @@ foreach($early in @($false,$true)){
                 $station.dayCounter=$day
                 for($tick=0;$tick -lt 3 -and !$finished;$tick++){
                     [EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
-                    if($store.storeClientManager.clientStack.Count -eq 0){continue}
+                    if($store.storeClientManager.clientStack.Count -eq 0){
+                        if($kind -eq 'maid' -and $tick -eq 0){
+                            $galaType = [EleanorRomance.MaidV2Story].Assembly.GetType('EleanorRomance.MaidGalaClosing')
+                            $isDue = $galaType.GetMethod('IsDue',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@([int]$day))
+                            if($isDue){
+                                $galaClient = [EleanorRomance.MaidV2Story]::CreateChapter(27)
+                                Assert ($null -ne $galaClient) 'Maid gala closing client missing'
+                                $store.storeClientManager.clientStack.Add($galaClient)
+                            }
+                        }
+                        if($store.storeClientManager.clientStack.Count -eq 0){continue}
+                    }
                     Assert ($store.storeClientManager.clientStack.Count -eq 1) 'Scheduled two visitors at once'
                     $client=$store.storeClientManager.clientStack[0]
                     $store.storeClientManager.clientStack.Clear();Use-Client $client
@@ -75,7 +86,7 @@ foreach($early in @($false,$true)){
                     }
                 }
             }
-            $expected=switch($kind){love{13}maid{if($world -eq 1){14}else{15}}rev{11}dual{16}}
+            $expected=switch($kind){love{13}maid{if($world -eq 1){16}else{17}}rev{11}dual{16}}
             Assert ($finished -and $count -eq $expected) "$kind scheduling stalled or replayed scenes ($count): $($schedule -join ', ')"
             if($kind -eq 'love'){
                 Assert ($schedule[3] -like "$((54-$offset)):er_story_love_a1_01" -and

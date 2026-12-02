@@ -8,7 +8,7 @@ namespace EleanorRomance
         private static int Today => DualState.Today;
         internal static bool ShopFinished => DualState.Flag("cg.shop.finished");
         internal static bool KnockFinished => ModHelper.GetModDataBool(ModConstants.ModId, "revv2.cg.knock", false);
-        private static int ReunionDay => ModHelper.GetModDataInt(ModConstants.ModId, "revv2.cg.reunion_day", -1);
+        internal static int ReunionDay => ModHelper.GetModDataInt(ModConstants.ModId, "revv2.cg.reunion_day", -1);
 
         internal static void MarkReunion() => ModHelper.SetModDataInt(ModConstants.ModId, "revv2.cg.reunion_day", Today);
 
@@ -43,6 +43,7 @@ namespace EleanorRomance
             };
             if (KnockFinished || ModHelper.GetModDataBool(ModConstants.ModId, "revv2.cg.knock_intro", false)) show();
             else ChapterVisits.WindowTalk("rev_final_second_knock", new[] {
+                "旁白　" + L.Get("er_cg_knock_cue"),
                 "埃莉诺　" + L.Get("er_cg_knock_intro"), "店主　" + L.Get("er_cg_knock_rail"),
                 "埃莉诺　" + L.Get("er_cg_knock_farewell")
             }, show);
@@ -60,7 +61,7 @@ namespace EleanorRomance
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
             if (sleepStarting || ChapterVisits.Talking || EndingPageUI.PageOpen || PlayerStore.Instance?.storeState != PlayerStore.StoreState.CLOSED) return false;
             Action sleep = __instance.OnEndDayButtonClick;
-            if (!LoveA2Closing.OwnsTonight && (ChapterFinales.AtBedtime(sleep) || ChapterVisits.Bedtime(sleep)))
+            if (!LoveA2Closing.OwnsTonight && !MaidGalaClosing.OwnsTonight && (ChapterFinales.AtBedtime(sleep) || ChapterVisits.Bedtime(sleep)))
             {
                 if (__instance.IsOpen) __instance.CloseUI(false);
                 return false;
@@ -78,6 +79,7 @@ namespace EleanorRomance
             if (!__runOriginal || !LoveA2Closing.Enabled || !RomanceState.StoryActive) return;
             sleepStarting = true;
             LoveA2Closing.CancelTimer();
+            MaidGalaClosing.CancelTimer();
         }
 
         private static void Finalizer(Exception __exception)

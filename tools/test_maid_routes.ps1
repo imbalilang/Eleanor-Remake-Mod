@@ -26,6 +26,7 @@ function New-MaidRun($code=12){
 function Set-Partner {
     [EleanorRomance.MaidV2State]::Enter()
     [EleanorRomance.MaidV2State]::Act2Done=$true
+    [EleanorRomance.MaidState]::Flag('v2.wilde_intro_done',$true)
     [EleanorRomance.MaidState]::Confession=1
     [EleanorRomance.RomanceState]::Romance=1
     [EleanorRomance.RomanceState]::Route=2

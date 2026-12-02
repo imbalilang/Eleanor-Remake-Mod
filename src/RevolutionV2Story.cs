@@ -30,7 +30,7 @@ namespace EleanorRomance
         };
 
         public static bool IsChapter(int chapter) => chapter >= ChR01 && chapter <= ChR11;
-        public static bool UseMorningQueue(int chapter) => chapter == ChR06 || chapter == ChR11;
+        public static bool UseMorningQueue(int chapter) => chapter == ChR06 || chapter == ChR07 || chapter == ChR11;
 
         public static StoreClient CreateChapter(int chapter)
         {
@@ -54,7 +54,34 @@ namespace EleanorRomance
             var client = ClientFor(scene);
             Dialogue head = BuildFlow(scene, 0, new List<ResultTerminal>());
             if (head == null) return null;
-            RevolutionV2Text.Finish(head, () => CompleteScene(scene), code == ChR06 ? ShowFirstKillScene : (Action)null);
+            if (code == ChR06)
+            {
+                StoryEngine.OnDialogueFinished(head, () =>
+                {
+                    CompleteScene(scene);
+                    StoryEngine.ShowMidDialogueCg(
+                        next => EndingPageUI.ShowStoryScene("er_story_cg_revolution_embrace_title",
+                            "er_event_revolution_embrace_cg", "er_story_cg_revolution_embrace_text", next),
+                        () => RevolutionV2Text.Build("v2_r3c1_post_cg"),
+                        StoryEngine.Dismiss);
+                });
+            }
+            else if (code == ChR11)
+            {
+                StoryEngine.OnDialogueFinished(head, () =>
+                {
+                    CompleteScene(scene);
+                    StoryEngine.ShowMidDialogueCg(
+                        next => EndingPageUI.ShowChapterPage("er_cg_reunion_title",
+                            "er_ending_revolution_cg", "er_cg_reunion_text", next),
+                        () => RevolutionV2Text.Build("v2_r4c4_post_cg"),
+                        StoryEngine.Dismiss);
+                });
+            }
+            else
+            {
+                RevolutionV2Text.Finish(head, () => CompleteScene(scene));
+            }
             client.mainDialogue = head;
             client.CompleteClientCreation();
             return client;
@@ -214,12 +241,6 @@ namespace EleanorRomance
             return choiceHead;
         }
 
-        private static void ShowFirstKillScene()
-        {
-            EndingPageUI.ShowStoryScene("er_story_cg_revolution_embrace_title",
-                "er_event_revolution_embrace_cg", "er_story_cg_revolution_embrace_text");
-        }
-
         private static void CompleteScene(RevolutionV2Content.Scene scene)
         {
             RevolutionV2State.Progress = scene.Code;
@@ -237,7 +258,6 @@ namespace EleanorRomance
                     StoryEngine.GiveSelfRefillingPerfume();
                     StoryDirector.AdvanceChapter(290, RomanceState.ChapterComplete);
                     ChapterFinales.MarkReunion();
-                    EndingPageUI.ShowChapterPage("er_cg_reunion_title", "er_ending_revolution_cg", "er_cg_reunion_text");
                     return;
             }
             int next;
