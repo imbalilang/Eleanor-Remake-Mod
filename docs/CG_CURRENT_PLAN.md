@@ -1,85 +1,77 @@
-# CG 计划历史版本（2026-11-19）
+# 现行 CG 排期与实装总表（v1.56）
 
-2026-11-24 的《CG规划.xlsx》已把恋爱线《停水》的收束定为「索菲娅做饭」。本文保留上一轮的格位记录。
+最后更新：2026-12-03  
+真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> 来源：`CG规划.xlsx`，2026-11-19 读取。
->
-> 这是 11 月 19 日采用的排期表；`docs/CG_CANDIDATES_BY_ROUTE.md` 是候选/扩张池，`docs/CG_LOCATION_AND_PLACEMENT_PLAN.md` 是地点、画风与制作约束。本表不代表最终画面方案，只记录作者当前选择的格位和状态。
+> 本表记录当前 v1.56 **已全部实装的 4 条路线 × 9 格 = 36 张运行 CG**。全部 36 张运行纹理均已按 [CG_STYLE_CONTRACT.md](CG_STYLE_CONTRACT.md)（v5）与 [CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md) 统一导出为 **960×540 无损 PNG**（最近邻显示）。  
+> 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
-## 11 月 19 日格位记录
+## 一、四路线实装总表（36 / 36 已实装）
 
-| 路线 | 主线 | 日常1 | 日常2 | 晚间1 | 晚间2 | 晚间3 | 店休外出 | 结局 |
-|---|---|---|---|---|---|---|---|---|
-| 恋爱线 | 索菲娅递水（需要重做） | 亲吻 | 壁咚 | 看书害羞 | 索菲娅做饭 | 一起醒来 | 公主抱约会 | 婚礼 |
-| 后宫线 | 偷袭接吻（未设计） | 争宠（未设计） | 听色情故事（未设计） | 双人接吻 | Lydia浴缸 | 双人趴床邀请（未设计） | Lydia的约会 | 双人柜台 |
-| 侍从线 | 第一场演出（未设计） | 侍从店长（未设计） | 仰视服从（未设计） | 侍从装主仆Play（未设计） | 兔女郎Play | 演出装Play（未设计） | 上层舞会 | 侍从柜台 |
-| 革命军线 | 第一次杀人 | 旧伤（未设计） | 坐在窗沿（未设计） | 出发前夜-战术背心女上位凝视（未设计） | 皮衣Play（未设计） | 按摩Play（未设计） | 皮衣摩托狂飙（未设计） | 我好想你 |
+> 接入方式说明：**独立章节（24 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（12 场）**直接挂在各路线主线场景或独立结局页。
 
-## 数量与状态
+### 1. 恋爱线（E1《回家》 · 9 张）
 
-### 格位数量
+| 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
+|---:|---|---|---|---|
+| 1 | 看书害羞 | `love_night_book` | 独立章节（夜间） | `er_event_love_book_cg.png` |
+| 2 | 索菲娅做饭 | `love_a2_01` | 内嵌主线（`LoveStory`） | `er_event_love_water_cut_cg.png` |
+| 3 | 壁咚 | `love_trade_wall` | 独立章节（营业交易） | `er_event_love_wall_cg.png` |
+| 4 | 埃莉诺的初拥 | `love_night_supper` | 独立章节（夜间） | `er_event_love_supper_cg.png` |
+| 5 | 公主抱约会 | `love_day_promenade` | 独立章节（闭店客人入场） | `er_event_love_promenade_cg.png` |
+| 6 | 一起醒来 | `love_night_stay` | 独立章节（过夜/晨间） | `er_event_love_wakeup_cg.png` |
+| 7 | 红心 Kiss | `love_trade_kiss` | 独立章节（营业交易） | `er_event_love_heart_kiss_cg.png` |
+| 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
+| 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
 
-| 类型 | 每路线 | 全路线 |
-|---|---:|---:|
-| 主线 | 1 | 4 |
-| 日常 | 2 | 8 |
-| 晚间 | 3 | 12 |
-| 店休外出 | 1 | 4 |
-| 结局 | 1 | 4 |
-| **合计** | **8** | **32** |
+### 2. 侍从线（E3《侍从柜台》 · 9 张）
 
-- 当前表按 **4 条路线 × 8 格** 排期，不含共同线。
-- 结局列属于现有结局规格，不计入 A 规制事件 CG 的新增预算。
-- 表中“需要重做”“未设计”是状态标记；“未标注”不自动等于已完成，需逐格确认。
+| 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
+|---:|---|---|---|---|
+| 1 | 用我自己的名字 | `v2_a0c2` | 内嵌主线（`MaidV2Story`） | `er_event_maid_signature_cg.png` |
+| 2 | 第一场演出 | `maid_stage_soundcheck` | 独立章节（闭店客人入场） | `er_event_maid_soundcheck_cg.png` |
+| 3 | 侍从店长 | `maid_trade_shopkeeper` | 独立章节（营业交易） | `er_event_maid_shopkeeper_cg.png` |
+| 4 | 主从 Play | `maid_night_steps` | 独立章节（夜间） | `er_event_maid_steps_cg.png` |
+| 5 | 打扫高处 | `maid_trade_shutters` | 独立章节（营业交易） | `er_event_maid_shutters_cg.png` |
+| 6 | 兔女郎 Play | `maid_night_costume` | 独立章节（夜间） | `er_event_maid_costume_cg.png` |
+| 7 | 上层舞会 | `v2_a4c3` | 内嵌主线（`MaidGalaClosing`） | `er_event_maid_gala_cg.png` |
+| 8 | 黄金体验 | `maid_night_encore` | 独立章节（夜间） | `er_event_maid_encore_cg.png` |
+| 9 | 侍从柜台 | `v2_a4c4` | 结局页 E3（`EndingPages`） | `er_ending_maid_cg.png` |
 
-### 状态统计
+### 3. 后宫线（E4《两位老板娘》 · 9 张）
 
-| 状态 | 数量 | 分布 |
-|---|---:|---|
-| 需要重做 | 1 | 恋爱线主线：索菲娅递水 |
-| 未设计 | 15 | 后宫 4、侍从 5、革命军 6 |
-| 未标注 | 16 | 待确认是已有、可用还是尚未排期 |
+| 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
+|---:|---|---|---|---|
+| 1 | 听色情故事 | `dual_trade_dice` | 独立章节（营业交易） | `er_event_harem_dice_cg.png` |
+| 2 | 偷袭接吻 | `dv08` | 内嵌主线（`DualV2Story`） | `er_event_harem_first_kiss_cg.png` |
+| 3 | 莉迪亚的约会 | `dv10` | 内嵌主线（`DualClosingDay`） | `er_event_harem_lydia_date_cg.png` |
+| 4 | 点头 | `dv13` | 内嵌主线（`DualV2Story`） | `er_event_harem_nod_cg.png` |
+| 5 | 莉迪亚邀请 | `dual_night_bath` | 独立章节（夜间） | `er_event_harem_bath_cg.png` |
+| 6 | 争宠 | `dual_trade_brooch` | 独立章节（营业交易） | `er_event_harem_rivals_cg.png` |
+| 7 | 双人接吻 | `dual_night_fireworks` | 独立章节（夜间） | `er_event_harem_fireworks_cg.png` |
+| 8 | 双人床上邀请 | `dual_night_hotel` | 独立章节（夜间） | `er_event_harem_hotel_cg.png` |
+| 9 | 两位老板娘 | `dual_final_shop` | 结局页 E4（`EndingPages` + `ChapterFinales`） | `er_ending_harem_shop_cg.png` |
 
-未设计明细：
+> 注：旧后宫结局图 `er_ending_harem_cg.png` 已由 `er_ending_harem_shop_cg.png` 取代，并于 2026-12-03 从运行纹理目录清理。
 
-- 后宫线：偷袭接吻、争宠、听色情故事、双人趴床邀请。
-- 侍从线：第一场演出、侍从店长、仰视服从、侍从装主仆Play、演出装Play。
-- 革命军线：旧伤、坐在窗沿、出发前夜-战术背心女上位凝视、皮衣Play、按摩Play、皮衣摩托狂飙。
+### 4. 革命军线（E9《第二下》 · 9 张）
 
-## 与 36 格候选池的差异
+| 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
+|---:|---|---|---|---|
+| 1 | 坐在窗沿 | `rev_trade_sill` | 独立章节（营业交易） | `er_event_revolution_sill_cg.png` |
+| 2 | 皮衣摩托狂飙 | `rev_ride` | 独立章节（夜间） | `er_event_revolution_ride_cg.png` |
+| 3 | 旧伤 | `rev_trade_wrist` | 独立章节（营业交易） | `er_event_revolution_wrist_cg.png` |
+| 4 | 第一次杀人 | `v2_r3c1` | 内嵌主线（`RevolutionV2Story`） | `er_event_revolution_embrace_cg.png` |
+| 5 | 出发前夜 | `rev_night_departure` | 独立章节（夜间） | `er_event_revolution_departure_cg.png` |
+| 6 | 门外（重逢） | `v2_r4c4` | 内嵌主线（`RevolutionV2Story`） | `er_ending_revolution_cg.png` |
+| 7 | 皮衣 Play | `rev_night_jacket` | 独立章节（夜间，柜台后行军垫） | `er_event_revolution_jacket_cg.png` |
+| 8 | 按摩 Play | `rev_night_barracks` | 独立章节（夜间） | `er_event_revolution_barracks_cg.png` |
+| 9 | 第二下 | `rev_final_second_knock` | 结局页 E9（`EndingPages` + `ChapterFinales`） | `er_ending_revolution_knock_cg.png` |
 
-当前作者表与 `CG_CANDIDATES_BY_ROUTE.md` 的 36 格候选池不是同一套数量：
+## 二、制作与校验规则
 
-- 当前表：32 格，含 4 张结局；每条路线 1 主线、2 日常、3 晚间、1 外出。
-- 36 格候选池：不含结局，含共同线 3 张；更强调主线（16）和外出（8），晚间只有 6 格。
-- 当前表把预算更多放在**晚间私密**（12 格）和**日常**（8 格），主线只有 4 格、外出只有 4 格。
-
-这意味着：当前排期更像“热恋期吸引力批次”，而不是完整覆盖 75 天剧情拐点的最终 CG 表。主线记忆点、店休外出和共同线可能需要从 36 格候选池补入，或在下一版排期里扩张。
-
-## 地点与制作确认项
-
-- **尺度**：每格的具体尺度由作者确定。Agent 不自行写入上限或下限，也不按假想分级加码、减码或删改。
-- **恋爱线日常1《亲吻》/日常2《壁咚》**：按日常排期。亲吻发生在开店中的日常访问里，壁咚发生在店门口，不另归晚间。
-- **恋爱线晚间3《一起醒来》**：过夜后次日需要回店过渡，不能默认“当铺醒来”而跳过交代；不默认存在可进入的卧室。
-- **后宫线晚间2《Lydia浴缸》/晚间3《双人趴床邀请》**：浴缸、床、室内背景由作者逐格指定；不默认游戏里存在可进入的浴室或卧室，也不新增空间系统。
-- **侍从线日常1《侍从店长》/日常2《仰视服从》**：按营业中的窗口/店门口处理；若包含私密角色扮演，地点由作者指定。
-- **侍从线晚间1/2/3、革命军线晚间1/2/3 的 Play/凝视/姿态格位**：背景、服装和尺度由作者逐格指定；不默认存在可进入的房间，也不自行按假想分级改写。
-- **革命军线外出《皮衣摩托狂飙》**：按表中休店外出格归档，但实际是夜间短插曲。一张静态 CG：埃莉诺完成一次夜间行动回来后，载着马上要睡觉的主角出去溜了一圈。它不新增驾驶系统、不新增地图、不吞掉夜间行动收益；背景由作者指定为店外/街道。
-- **所有“未设计”格位**：先写 CG brief（类别、地点、触发点、服装理由、姿态、夜景流程），再生成。
-
-## 画风
-
-- 事件 CG（主线、日常、晚间、店休外出）全部走 **A 规制**。
-- 结局列按现有结局规格处理：E1 婚礼沿用现有高清图；E3/E4/E9 维持像素 P 规制；本表不因结局名称改变画风。
-- 同一张 CG 不混 P/A；同一场景不中途换画风。
-
-## 使用方式
-
-1. 本表是当前排期，不从 `CG规划.xlsx` 之外自动增减格位。
-2. 每格先确认地点/服装/动作，再确认状态；未设计格位不得直接进入生成。
-3. 如果要把 36 格候选池里的主线/外出补进当前表，另开一次排期调整，不静默替换。
-## 已通过 CG：`harem_two_bunny_bed` — Eleanor + Lydia 双人兔女郎床上 CG，960×540，approved 2026-11-20。
-## 已通过 CG：`love_white_sleepwear_wakeup` — Eleanor 恋爱线白色睡衣起床 CG，960×540，approved 2026-11-20。
-## 已通过 CG：`love_white_sleepwear_wakeup` — B 版，960×540，approved 2026-11-20。
-## 已通过 CG：`servant_bunny_service` — 采用 image-0488bb01，960×540，approved 2026-11-20。
-## 已通过 CG：`lydia_harem_bed_pose_no_bow_no_halo` — 1291×728，approved 2026-11-20。
+1. **排期真源**：`CG规划.xlsx` 与 `Content/CG章节/E*.md` 保持一致；可通过 `python tools/build_cg_chapters.py --check-sheet` 核对工作表。
+2. **地点与尺度**：每张新增或重绘 CG 必须遵守 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md) 的售卖亭窗口边界与地点约束；尺度由作者逐格把控，Agent 不自行加码或减码。
+3. **规格与导出**：统一采用 [CG_STYLE_CONTRACT.md](CG_STYLE_CONTRACT.md)（v5）像素画风，按供应商母图尺寸验收后以 `tools/export_cg_runtime_960.py` 单次 Lanczos 导出为 **960×540 无损 PNG**。
+4. **耳饰连续性**：埃莉诺在前期常服/礼服与后期无耳饰阶段的耳饰须与当前立绘及剧情时间点一致（1.45/1.53 已全量校准）。
+5. **后续扩展**：若后续从 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md) 增补新格位（如共同线或额外外出格），先更新 `CG规划.xlsx` 与本表后再生成与接入。

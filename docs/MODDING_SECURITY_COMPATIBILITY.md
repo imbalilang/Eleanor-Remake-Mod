@@ -1,7 +1,7 @@
 # MOD API 安全更新与正式版/测试版兼容规范
 
-更新日期：2026-11-10
-适用：Eleanor Story Expand 0.77 之后的开发分支
+更新日期：2026-12-03
+适用：Eleanor Story Expand 当前开发分支（v1.56，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D）
 
 ## 结论摘要
 
@@ -113,7 +113,7 @@
    - `declared` 为空，`detected` 无阻塞项；
    - 没有 `DEPRECATED` 行；
    - 没有一律拒绝的标记。
-3. 检查发布文件夹：只包含 `manifest.xml`、`README.md`、`preview.png`、`EleanorRomance.dll`、`EleanorRomance.deps.json`、`Localization/*.csv`、`Textures/Items/*.png`；没有未列出的 DLL、脚本、可执行文件、压缩包或高熵资源。
+3. 检查发布文件夹：只包含 `manifest.xml`、`README.md`、`preview.png`、`EleanorRomance.dll`、`EleanorRomance.deps.json`、`Localization/*.csv`、`Textures/Items/*.png`、`PortraitsHD/index.csv`、`PortraitsHD/*.png`（Nexus 包另含 `NEXUS_README.txt`）；没有未列出的 DLL、脚本、可执行文件、压缩包或高熵资源。
    - 本地部署同样适用：旧DLL备份必须放在整个模组目录之外，不能在根目录或子目录保留改名为 `.bak` 的程序文件。扫描器按文件内容识别，改扩展名仍会报 `payload-file -> executable content`。
    - 文件哈希和程序集测试通过后，还须对实际安装目录运行 `pwsh -File tools/scan_package.ps1 -Managed '<游戏Managed目录>' -Package '<实际安装模组目录>'`。只扫描打包暂存目录不能发现安装残留。
 4. 递增 `<ModVersion>` 并同步 README 版本节。路线图不是发布检查项；仅在作者明确要求维护时更新 `docs/route_map.html` 与 `docs/ROUTE_MAP_MAINTENANCE.md`，并运行 `python tools/check_route_map.py`。**不递增版本号的内容更新不会触发玩家端自动更新，禁止发布**；content-only 只表示不改工坊标题和简介，不豁免版本递增。任何新增能力都会导致所有已订阅玩家重新授权，发布前先确认是否真的需要。
@@ -121,8 +121,9 @@
 
 ## 变更记录
 
+- 2026-12-03：发布包检查清单补入 `PortraitsHD/`（1.46/1.47 引入，由 `tools/pack_hd_portraits.py` 打包为 21 张完整 PNG + 94 张无损表情差分），同步当前分支基线至 v1.56 / 游戏 1.0.0.15。
 - 2026-11-11：修复本地索菲娅导入遗留的旧DLL备份导致的激活失败，将备份移至工作区 `dist/`，实际安装目录原生扫描通过（1515方法，0硬标记、0发现、0能力）。正式程序、图片及存档未改动。
-- 2026-11-09：建立本规范；把 `AddTrapWatcher` 的延迟回调从 `DialogUIManager.Instance.StartCoroutine(MetaHelper.WaitAndDo(...))` 改为 `ModHelper.Delay(ModConstants.ModId, 0.3f, ...)`，消除 `threads` 发现。该修复尚未作为新版本发布，发布时应递增 `<ModVersion>`。
+- 2026-11-09：建立本规范；把 `AddTrapWatcher` 的延迟回调从 `DialogUIManager.Instance.StartCoroutine(MetaHelper.WaitAndDo(...))` 改为 `ModHelper.Delay(ModConstants.ModId, 0.3f, ...)`，消除 `threads` 发现（已随后续版本发布）。
 
 ## 参考
 

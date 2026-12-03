@@ -1,8 +1,8 @@
-# 项目美术需求与提示词规范 v2
+# 项目美术需求与提示词规范 v3
 
-更新：2026-11-11。适用范围：角色画像、表情差分、剧情 CG、物品图标。当前任务的具体要求优先于本规范；历史草案不能覆盖用户后来确认的造型。
+更新：2026-12-03（适配 v1.56）。适用范围：角色画像（288×212 常规 + 1470×1070 高清）、表情差分、剧情 CG（960×540 像素规范）、物品图标。当前任务的具体要求优先于本规范；历史草案不能覆盖用户后来确认的造型。
 
-本版将下巴覆盖与眼部位置问题纳入正式制作和验收要求。下颌保护已实现，眼部结构修正仍待实施；规范中的要求不代表当前资源已经全部通过。
+> **v1.56 现状摘要**：运行目录现含 `Textures/Items/` 154 张 PNG（21 张基础立绘 + 94 张表情差分 + 36 张 960×540 CG + 3 张物品图标）与 `PortraitsHD/` 115 张 1470×1070 高清源图（打包时由 `tools/pack_hd_portraits.py` 自动裁切为 21 张完整底图 + 94 张无损表情差分）。1.46/1.53/1.56 已完成多轮表情面部校准与耳饰一致性修复；历史章节中的“待实施/1.03 未接入”记录已随本版更新。
 
 ## 1. 已验证的制作基础
 
@@ -41,11 +41,11 @@ Lydia 私服沿用现有约会装 `er_portrait_lydia_date_female_beauty`：玫�
 
 原版分支只作为缺失资源的防崩溃回退；不能把同一美化母图减色后当作另一套正式原版形象。已有原生资源可按回退方案复用，例如美化资源缺失时晚会回退原版上层区 Eleanor。
 
-革命线服装现状：公开/队伍场合使用 `eleanor_rev` 绿色正装（CutePortraits 设计）；R06 第一次杀人等私下场合使用黑色战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`，正式贴图为用户选定的 First Pixel Trial。缺失时回退绿正装。参见[战术背心交付](tactical-vest-expressions-2026-11-22/ART_DELIVERY.md)。
+革命线服装现状：公开/队伍场合使用 `cp_portrait_eleanor_rev` 绿色正装（CutePortraits 设计）；第一次杀人等私下场合使用黑色战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`，缺失时回退绿正装。
 
-革命军线约会装（2026-11-18 已定稿）：休假约会使用深紫色亮面连体皮衣、带蓝条的米白短夹克和细金链。服装设定的拉链一体贯穿前身，拉头停在自然腰线。胸腰比例、皮革反光与裁片按[v6 母图](eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png)校对。交接的半身像已导出为 L3 正式贴图 `er_portrait_eleanor_revolution_date_female_beauty`，待分配具体剧情场景。参见[立绘交付](revolution-date-portrait-2026-11-23/ART_DELIVERY.md)。
+革命军线约会装（已定稿并实装）：休假约会使用深紫色亮面连体皮衣、带蓝条的米白短夹克和细金链，拉链一体贯穿前身、拉头停在自然腰线，按[v6 母图](eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png)校对；已接入运行键 `er_portrait_eleanor_revolution_date_female_beauty`（常规与高清双档）。
 
-常规恋爱线的白裙私服与 E1《回家》婚礼 CG 已存入工作区和本机 1.03 的贴图目录。白裙用于 `nl05.b006` 饭后独处与 `nl06.b006` 谈婚礼，E1 结局页在 `nl08` 使用婚礼 CG。1.03 尚未接入这些场景。资源与造型见[白裙私服交付](love-intimate-outfit-2026-11-13/ART_DELIVERY.md)和[婚礼 CG 交付](love-ending-2026-11-13/ART_DELIVERY.md)。
+恋爱线的白裙私服（`er_portrait_eleanor_love_intimate_female_beauty`）与 E1《回家》婚礼 CG（`er_ending_love_wedding.png`，已统一为 960×540 像素规范）均已实装；另已实装无耳饰常服 `er_portrait_eleanor_casual_no_earrings_female_beauty`、后宫 Rivals 服装 `er_portrait_eleanor_black_mesh_halter_female_beauty` 与 `er_portrait_lydia_white_mesh_halter_female_beauty`。母图与早期交付见[白裙私服交付](love-intimate-outfit-2026-11-13/ART_DELIVERY.md)和[婚礼 CG 交付](love-ending-2026-11-13/ART_DELIVERY.md)。
 
 正常母图保留完整眼线、眼神、发束、肤色和衣物结构；不要求生成器模拟低分辨率方格、抖动、马赛克或碎点。细节应服从轮廓与体积，不能靠压缩修复错误眼睛、五官、人体或布料。
 
@@ -81,17 +81,17 @@ Lydia 新日常与约会的源包围盒略有不同，上表的 Ht/Cx 因此不�
 
 ## 5. 表情差分
 
-### 5.0 画像分级
+### 5.0 画像分级与高清双档（v1.56 实装状态）
 
-2026-11-22 定稿。默认像（`neutral`）单独计数。
+默认像（`neutral`）单独计数；**全部 21 张基础立绘 + 94 张表情差分**在 `Textures/Items/`（288×212 常规）与 `PortraitsHD/`（1470×1070 高清）成对维护：
 
-| 级别 | 画像 | 每套表情差分 |
+| 级别 | 画像族 | 每套表情差分 |
 |---|---|---|
-| L1（6 套） | `eleanor1`、`eleanor_scav`、`eleanor_gala`、`lydia_daily`、`eleanor_maid`、`eleanor_rev` | 10 张，`angry`、`sad`、`serious`、`determined`、`hurt`、`shy`、`smile`、`soft`、`tired`、`tsun` |
-| L2（4 套） | `eleanor_revolution_undersuit`、`lydia_date`、`sophia`、`sophia_home` | 6 张，`serious`、`smile`、`hurt`、`shy`、`soft`、`tired` |
-| L3（5 套） | `eleanor_love_intimate`、`eleanor_revolution_date`、`eleanor_black_mesh_halter`、`eleanor_black_sports_hoodie`、`sophia_white_halter_knit_variant` | 0 张 |
+| L1（7 套） | `eleanor1`、`eleanor1_no_earrings`、`eleanor_scav`、`eleanor_gala`、`eleanor_maid`、`eleanor_rev`、`lydia_daily` | 10 张：`angry`、`sad`、`serious`、`determined`、`hurt`、`shy`、`smile`、`soft`、`tired`、`tsun`（共 70 张） |
+| L2（4 套） | `eleanor_revolution_undersuit`、`lydia_date`、`sophia`、`sophia_home` | 6 张：`serious`、`smile`、`hurt`、`shy`、`soft`、`tired`（共 24 张） |
+| 复用/L3 | `eleanor2`、`eleanor3` 复用 `eleanor1` 表情族（1.50 起）；其余单像服装（`eleanor_love_intimate`、`eleanor_revolution_date`、`eleanor_black_mesh_halter`、`lydia_white_mesh_halter`）与旧档回退像 | 0 张独立差分 |
 
-总目标为 15 张默认像和 84 张差分。项目已接入的 11 套画像均已按档位迁移。L2 的剧情标签 `angry`、`determined` 映射到 `serious`，`sad` 映射到 `hurt`，`tsun`、`flustered` 映射到 `shy`，`tease` 映射到 `smile`。L3 直接显示相应服装的默认像。超出档位的贴图已[归档](portrait-tier-rollout-2026-11-22/rollout_manifest.json)。
+L2 的剧情标签 `angry`/`determined` 映射到 `serious`，`sad` 映射到 `hurt`，`tsun`/`flustered` 映射到 `shy`，`tease` 映射到 `smile`。打包时 `tools/pack_hd_portraits.py` 自动将 94 张 1470×1070 表情裁切为无损变化区域 patch 写入 `PortraitsHD/index.csv`。
 
 ### 2026-11-16 审阅后的制作流程
 
@@ -99,7 +99,7 @@ Lydia 新日常与约会的源包围盒略有不同，上表的 Ht/Cx 因此不�
 
 按表情需要决定改动区域。轻微表情优先保留底图眼睛，通过嘴、眉与腮红表现情绪。需要改变眼睑开合时分别确认两只眼角，保护鼻子和下颌。B/detail 负责采样，`tools/export_registered_expression.py` 负责装配和检查。源图、底图、面部坐标、出图哈希与前后对照随批次保留。发束、轮廓和服装像素以运行底图为准。
 
-`eleanor2`、`eleanor3` 本身是常服的两个既有变化姿态，使用各自基础画像。常服 2、3 的扩展表情与旧母图留在美术档案，运行包中的可切换组为其余 11 套。记录仍按既有审阅编号引用。
+`eleanor2`、`eleanor3` 本身是常服的两个既有变化姿态；自 1.50 起它们运行时复用 `eleanor1` 的表情族，使第 3 章、警告章、艰难章与数据盘章均能正常切换表情。
 
 ### 5.1 基础像与改动范围
 
@@ -145,13 +145,13 @@ Lydia 中性像略收眼睑，表现见过世面的从容。smile、flustered �
 4. 同时查看眼角标点、半透明叠加和合成接缝。叠加用于发现问题，不能把正常眼睑变化产生的重影一律判为错位；最终结合稳定结构点人工判断。
 5. 当前运行时只有美化分支启用差分；缺图回退基础像。新增资源键须与 `PortraitExpression` 对应，切换回neutral不得突然变成旧脸或旧服装。
 
-| 实现/检查 | 当前结果与限制 |
+| 实现/检查 | 当前结果与说明 |
 | --- | --- |
-| Eleanor导出器 `export_expression_assets.py` | 17张表情使用既有虹膜重心缩放/平移；该方法存在已确认的眼部问题，重跑旧导出器不会自动完成眼部修正 |
-| Lydia导出器 `export_lydia_expressions.py` | 10张表情继承定稿固定映射；该映射不能证明生图未改变眼角，仍须按新标准逐眼核对 |
-| 下颌保护与 `check_expression_jaws.py` | 27张通过下颌/颈部指定像素区回归；其中“眼眉不变”比较修下巴前后的差分，不证明与中性像结构一致 |
-| `audit_art_assets.py` | 检查清单、规格及透明轮廓等；不能据其通过宣称眼部结构或实机显示已验收 |
-| 眼部修正 | [原因与对照已记录](expression-eye-audit-2026-11-11/AUDIT.md)，尚未实施逐眼修正，不能标为完成 |
+| 1.46/1.53/1.56 表情校准 | 已完成全量 94 组常规/高清表情的面部校准（眉形、眼睑、视线、嘴线、腮红与耳饰连续性），高清与常规从同一修订母图导出 |
+| `tools/pack_hd_portraits.py` | 校验 `PortraitsHD/` 1470×1070 RGBA 规格并无损生成 94 张表情差分 patch，还原逐字节校验 |
+| 下颌保护与 `check_expression_jaws.py` | 用于表情导出回归，核对下颌线与颈部不被面部层覆盖 |
+| `audit_art_assets.py` | 检查 `Textures/Items/` 清单、规格及透明轮廓；不替代人工视觉与实机显示验收 |
+| 历史眼部审计 | 早期 2026-11-11 问题原因保留在[眼部审计记录](expression-eye-audit-2026-11-11/AUDIT.md)，供追溯 |
 
 旧288×211表情不能一律补一行后就算合格；须检查来源、风格和轮廓。旧批次的27张差分均为288×212且轮廓与各自中性像一致；这只说明规格和对应结构检查通过。Lydia 和索菲娅使用内置定稿立绘及对应表情族，定稿立绘缺失时分别回退到原游戏 `femaleUpper10` 与 `femaleUpper3`。自定义 `_vanilla` 仅用于旧档迁移。战术背心贴图缺失时回退到 `eleanor_rev` 立绘与对应表情族。
 
@@ -173,13 +173,9 @@ Lydia 中性像略收眼睑，表现见过世面的从容。smile、flustered �
 
 ## 7. CG 与物品分别交付
 
-非结局 CG 统一使用[非结局 CG 美术规范](SCENE_CG_STYLE.md)。按角色与服装、画法、场地三类参考制作，重点表现埃莉诺在对应关系阶段的性吸引力。投放地点、窗口站位和时序按[CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)执行。按供应商分流的提示词写法、中转接入、参数差异与生成后预检见[CG 提示词分流](../skills/cg-prompt-routing/SKILL.md)，安装说明见同目录的 `README.md`。
+CG 地点、窗口站位与投放约束见[CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)，人物与镜头参考见[非结局 CG 美术规范](SCENE_CG_STYLE.md)，现行 36 张已实装 CG 清单见[CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)。按供应商分流的提示词写法、中转接入、参数差异与生成后预检见[CG 提示词分流](../skills/cg-prompt-routing/SKILL.md)。
 
-CG 必须从当前结局文本取场景，不擅自增加婚礼、宫殿、人物或路线事件；玩家外观未设定时可采用玩家视角。完整画幅绘制人物与环境，预留实际 UI 的文字区域；没有明确要求不生成文字、标志、UI。
-
-侍从/后宫正式CG为用户确认的蓝紫/珊瑚色像素风、960×540、16:9完整不透明场景，详见[0.89交付记录](route-endings-pixel-2026-11-11/ART_DELIVERY.md)。该CG分支以原游戏结束图与已选革命军CG为画法依据，优先于画像默认的平滑母图要求。CG采用整幅等比面积采样，不使用画像人物高度、不补画像顶行、不加固定减色、后期抖动或锐化。0.89即时结局页上图下文、图片保比例；旧档GameOver背景图也改为保比例。不同画幅和实机文字显示仍需核对。旧[后宫v3](harem-ending-2026-11-10/ART_DELIVERY.md)保留为历史候选，不再是当前正式版本。
-
-高清插画 CG 从已选定的母图等比导出到接近原尺寸的 16:9 RGB PNG。1672×941 的母图按 1664×936 交付。游戏默认以最近邻过滤加载 `Textures/Items` 中的贴图，新增高清 CG 接入时同步把对应资源键加入 `EndingPageUI.GetCgSprite` 的双线性过滤列表。侍从、后宫和革命军的像素风结局 CG 沿用 960×540 和最近邻过滤。当前五张高清 CG 的母图、导出参数和哈希见[资源校验记录](cg-display-2026-11-18/asset_validation.json)。
+**现行 CG 运行规格（v5 合同）**：全部 36 张事件与结局 CG 均按[CG Style Contract v5](../docs/CG_STYLE_CONTRACT.md)在各供应商原生母图分辨率（OpenAI 1536×864 / Grok 1280×720 / 混元 1024×576）下验收，再按[运行图导出标准](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md)通过 `tools/export_cg_runtime_960.py` 单次 Lanczos 导出为 **960×540 无损 PNG**，游戏内采用最近邻过滤显示。旧版 1664×936 高清事件图与历史后宫结局图 `er_ending_harem_cg.png` 均已替换为 960×540 像素规范版本（后宫结局现用 `er_ending_harem_shop_cg.png`）。早期交付档案（[0.89 像素结局](route-endings-pixel-2026-11-11/ART_DELIVERY.md)、[11-18 高清校验](cg-display-2026-11-18/asset_validation.json)）保留追溯。
 
 物品先确认实际网格与显示比例，不能从 64×64 原图推断占位大小。现有手工镯为 2×1、吊坠 2×2、橱窗信物 1×1；分别有运行时裁切与 PPU 缩放。轮廓必须与实际占位、同框牙膏等实物尺度相符，避免蛇形占位或把手镯扩大成 4×2。图标不套用画像画布及排布参数。
 

@@ -1,12 +1,12 @@
 # 各路线 CG 备选方案（36 个候选格位）
 
-> **当前作者实际采用的排期是 `docs/CG_CURRENT_PLAN.md`（4 路线 × 8 格 = 32 格，含结局）；本文件是候选/扩张池，不是当前排期。**
+> **当前已实装排期见 `docs/CG_CURRENT_PLAN.md`（4 路线 × 9 格 = 36 张，已全部以 960×540 像素规范实装）；本文件是后续增量候选/扩张池，不是当前排期。**
 >
-> 依据：`docs/CG_LOCATION_AND_PLACEMENT_PLAN.md` 的 75 天单局预算；地点、A/P 画风、四类投放均按该文件执行。
+> 依据：`docs/CG_LOCATION_AND_PLACEMENT_PLAN.md` 的地点与投放约束；画风与导出按 `docs/CG_STYLE_CONTRACT.md`（v5）与 `docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md` 执行。
 >
 > 以下格位均为备选。按剧情需要择用，缺少合适镜头的格位可以空着。
 > 角色、画法、环境与现有图审阅以[非结局 CG 美术规范](../Art/SCENE_CG_STYLE.md)为准。每一格先选一个动作与一个视觉焦点，再讨论服装、机位和光。
-> 服装、姿态和构图试作可以单独留档。逐图取舍见[试作立绘与 CG 筛选](CG_SELECTED_ASSETS_ROUTE_REVIEW.md)。
+> 服装、姿态和构图试作可以单独留档。历史逐图取舍见[试作立绘与 CG 筛选（已归档）](archive/art/CG_SELECTED_ASSETS_ROUTE_REVIEW.md)。
 
 ## 预算回顾
 

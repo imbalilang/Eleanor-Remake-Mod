@@ -136,9 +136,13 @@
 4. **新 CG brief 必须标注 `P` 或 `A`**；画风与用途不符的 CG 不接入。
 5. 如果预算只允许一种：角色 CG 用 A，结局卡保留 P；不要为了统一而牺牲角色表现力。
 
-## 八、75 天单局 CG 预算
+### 2026-12-03 实装口径同步
 
-> **当前作者实际采用的排期见 `docs/CG_CURRENT_PLAN.md`：4 条路线 × 8 格 = 32 格，含结局、不含共同线。本节的 36 张是候选/扩张池，不是当前排期。** 当前表更偏晚间私密和日常；主线/外出/共同线需要时可从本节补入。
+截至 v1.56，四条路线共 **36 张 CG**（含 4 张结局 CG 与 32 张事件 CG，完整清单见 [CG_CURRENT_PLAN.md](CG_CURRENT_PLAN.md)）已全部按 [CG_STYLE_CONTRACT.md](CG_STYLE_CONTRACT.md)（v5）与 [CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md) 统一导出为 **960×540 无损像素 PNG** 并接入运行目录。上文“P/A 职责分工”与“1664×936 旧高清事件图”的描述保留为创作层级与历史对照；**实际运行交付统一采用 v5 像素 CG 导出规格**，本文件第一至六节的售卖亭空间边界、地点、站位、服装与 brief 硬约束继续完全有效。
+
+## 八、75 天单局 CG 预算（历史扩张池参考）
+
+> **当前已实装排期见 [CG_CURRENT_PLAN.md](CG_CURRENT_PLAN.md)（4 条路线 × 9 格 = 36 张，已全部实装）。** 本节与 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md) 保留为后续若扩充共同线或新增事件 CG 时的预算与候选池参考。
 
 ### 假设
 

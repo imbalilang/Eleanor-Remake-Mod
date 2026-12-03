@@ -1,170 +1,123 @@
-# 实装逻辑与文案调用图（v1.23 源码核对）
+# 实装逻辑与文案调用图（v1.56 源码核对）
 
-状态：工作参考，2026-11-20 按工作区源码与 Content 只读核对。不是规则文档，不替代 [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md) 或 `CLAUDE.md`。用途：在改文案或调查文本问题前，先确认“这段字在哪里、经过谁、最后怎么上屏”。
+状态：工作参考，2026-12-03 按 v1.56 工作区源码与 `Content/` 核对更新。不是规则文档，不替代 [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md) 或 `CLAUDE.md`。用途：在改文案、排 CG 或调查文本问题前，先确认“这段字在哪里、经过谁、最后怎么上屏”。
 
 ## 1. 端到端链路
 
 ```
-Content/*.json ──build_content.py──> src/*Content.g.cs（只有 key）+ Localization/zh.csv, en.csv
-                                        │
-运行时：各路线 Story/Text 类 ── L.Get(key) ──> ModHelper.GetLocalized ──> CSV 里的正文
-                                        │
-                                  原生 Dialogue(title=说话人名, text=正文)
-                                        │
-   DialogueSpeakers（气泡名/历史）＋ StoryPresentation（第二人物槽）＋ PortraitExpression（表情）
-                                        │
-                                  DialogUIManager 原生显示
-                                        │
-                        endAction / InterceptDismiss / OnDialogueFinished ──> 状态与章节推进
+Content/*.json ─────────────────────┐
+Content/CG章节/E*.md + cg_chapters_en.json ─┼─ tools/build_content.py ─> src/*Content.g.cs
+tools/ui_text_{zh,en}.json + en_v06_part*.json ─┘                        src/ChapterScripts.g.cs
+                                                                         src/ExpressionContent.g.cs
+                                                                         Localization/{zh,en}.csv
+                                                                              │
+  (ja: tools/ja_translations.json + ja_batch_*.py -> apply_ja_translations.py -> Localization/ja.csv)
+  (ko: Localization/ko.csv 直接维护)
+                                                                              │
+运行时：各路线 Story/Text + ChapterVisits + PostEndingDaily ── L.Get(key) ──> CSV 正文
+                                                                              │
+   DialogueSpeakers（名牌/历史）＋ StoryPresentation（副人物槽）＋ NarrationBox（独立旁白横幅）
+   ＋ PortraitCompat / PortraitQuality（常规/高清切换）＋ PortraitExpression（逐行表情）
+   ＋ EndingPageUI / StoryCgOverlay（全屏 CG / 结局页）
+                                                                              │
+                                      DialogUIManager 原生显示
+                                                                              │
+                         endAction / InterceptDismiss / OnDialogueFinished ──> 状态与章节推进
 ```
 
-关键点：**`*.g.cs` 里没有正文**，只有说话人与 key；运行时正文全部来自 Localization CSV。ja 由 `ja_translations.json` + `tools/apply_ja_translations.py` 生成，ko 直接维护 CSV。
+关键点：**`*.g.cs` 里不存正文**，只保存说话人、流程结构与本地化 key；运行时全部正文通过 `L.Get(key)` 从 `Localization/{zh,en,ja,ko}.csv` 读取。
 
 ## 2. 各类文案的真源位置
 
-| 文案类型 | 真源 | 备注 |
+| 文案类型 | 真源 | 生成物 / 备注 |
 |---|---|---|
-| 剧情正文/旁白/动作 | `Content/*.json` | 9 个内容源；`<i>…</i>` 是行内动作 |
-| 英文正文 | 路线 JSON 的 `en` 字段；共同线 `tools/en_v06_part*.json` | 生成 `Localization/en.csv` |
-| 共同线选项标签/提示/通知/结局页/名字 | `tools/ui_text_zh.json`（对应 `ui_text_en.json`） | 不进 Content JSON |
-| 路线选项标签/说明 | Content JSON 的 `choices`/`segments.options` | 构建成 `er_love_choice_*`、`er_dual_choice_*`、`er_maid_v2_*`、`er_rev_v2_*` 键 |
-| 结局页标题/正文 | `tools/ui_text_zh.json` 的 `er_ending_*` | `CgKey` 是图像 key，不在 CSV |
-| 物品名/描述/风味 | `Content/*_ui.json` | `er_item_*`、`er_dual_*` |
-| 说话人名 | `tools/ui_text_zh.json` 的 `er_name_*` | 埃莉诺名走原版 `name_eleanor` |
-| 通知/系统提示 | `tools/ui_text_zh.json` | `er_notice_*`、`er_line_*` |
-| 日/韩正文 | `Localization/ja.csv` / `ko.csv` | ja 由覆盖层生成；ko 直接维护 |
+| 共同线正文 | `Content/story_v06.json` + `tools/en_v06_part*.json` | `src/StoryV06Content.g.cs` + `zh/en.csv`（`er_v06_*`） |
+| 恋爱线正文与选项 | `Content/love_romance_v01..03.json` | `src/LoveContent.g.cs` + `zh/en.csv`（`er_love_*`） |
+| 后宫线正文与选项 | `Content/dual_romance_v04.json` | `src/DualContent.g.cs` + `zh/en.csv`（`er_dual_*`） |
+| 侍从线正文与选项 | `Content/maid_v2.json` + `Content/maid_v05.json`（仅 6 个共用入口/撤案块）+ `Content/maid_v05_en_part1.json` | `src/MaidV2Content.g.cs`、`src/MaidContent.g.cs` + `zh/en.csv`（`er_maid_v2_*`、`er_maid_*`） |
+| 革命军线正文与选项 | `Content/revolution_v2.json` | `src/RevolutionV2Content.g.cs` + `zh/en.csv`（`er_rev_v2_*`） |
+| 结局后日常（恋爱/侍从/革命军各 4 场） | `Content/post_ending_daily_v1.json` | `src/PostEndingDailyContent.g.cs` + `zh/en.csv`（`er_postdaily_*`）；后宫循环日常在 `dual_romance_v04.json`（`dr_daily_*`） |
+| 24 场独立 CG 章节（含窗口前场、图注、CG 后对白与选择） | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | `src/ChapterScripts.g.cs` + `zh/en.csv`（`er_cgchap_*`） |
+| 表情映射 | 各 Content JSON 的 `expr` 字段 + `Content/cg_expressions_v1.json` | `src/ExpressionContent.g.cs` |
+| 共同线选项/通知/结局页/名字/配置说明 | `tools/ui_text_zh.json` + `tools/ui_text_en.json` | `zh/en.csv`（`er_ending_*`、`er_cg_*`、`er_notice_*`、`er_config_*`、`er_name_*` 等） |
+| 物品/商业/王尔德/分红/拾荒 UI | `Content/*_ui.json`（`maid_ui`、`business_ui`、`dividend_ui`、`scav_ui`、`project_discount_ui`、`interaction_ui`、`relationship_choice_ui`、`dual_ui`、`love_ui`、`revolution_ui`） | `zh/en.csv` |
+| 日语 / 韩语 | 日语：`tools/ja_translations.json` + `tools/ja_batch_*.py`；韩语：`Localization/ko.csv` | 四语全部对齐 **3,693 键** |
 
-## 3. 各路线怎么把块变成对白
+> 注：旧 v1 侍从线与旧 v1 革命军线的独立剧情源码已于 1.33/1.37 退役清理；`Content/revolution_v1.json` 仅作历史索引供 `tools/render_current_reading.py` 引用，不再参与 `build_content.py` 构建。
 
-| 路线 | 构造器 | 流程/选项来源 | 断点续读 |
+## 3. 各路线怎么把内容变成对白
+
+| 路线 / 模块 | 构造器与调度 | 流程/选项来源 | 断点续读 |
 |---|---|---|---|
-| 共同线 | `StoryEngine.Build/BuildSelected/Append/Chain` + `StoryV06Content` | 硬编码在 `src/EleanorStory.cs`（章节方法 + 选择 + 交易结果块） | 无（重进按章节重播） |
-| 恋爱线 | `LoveText.Build` + `LoveContent` | 硬编码在 `src/LoveStory.cs` 的 10 个 Create 方法 | 有 `cursor.<block>` |
-| 后宫线 | `DualText.Build`/`BuildBackup` + `DualContent` | 硬编码在 `src/DualStory.cs`/`src/DualV2Story.cs`（`SimpleChoice` 等） | 有 `cursor.<block>` |
-| 侍从线旧版 | `MaidText.Build` + `MaidContent` | 硬编码在 `src/MaidStory.cs`/`src/MaidReturnStory.cs` | 无 |
-| 侍从线 v2 | `MaidV2Text.Build` + `MaidV2Content.Scene.Segments` | **数据驱动**：lines/choice/trade 段由 Content JSON 生成；进线与状态仍由代码判 | 无（场景级） |
-| 革命军线旧版 | `StoryEngine.Build` + `RevolutionContent` | 硬编码在 `src/RevolutionStory.cs` | 无 |
-| 革命军线 v2 | `RevolutionV2Text.Build` + `RevolutionV2Content.Scene.Segments` | **数据驱动**：同上 | 无（场景级） |
+| 共同线 | `StoryEngine` + `StoryV06Content` | `src/EleanorStory.cs`（第 1–24 章、失败分支、后日谈与原版保释桥接 `VanillaEleanorBridge.cs`） | 无（重进按章重播） |
+| 恋爱线 | `LoveText` + `LoveContent` | `src/LoveStory.cs` / `src/LoveDirector.cs` / `src/LoveA2Closing.cs` / `src/LoveWaterShortage.cs` | 有 `cursor.<block>`（读档不匹配时自动清游标） |
+| 后宫线 | `DualText` + `DualContent` | `src/DualStory.cs` / `src/DualV2Story.cs` / `src/DualDirector.cs` / `src/DualClosingDay.cs` | 有 `cursor.<block>` |
+| 侍从线（v2） | `MaidV2Text` + `MaidV2Content` + `MaidText`（共用块） | **数据驱动**：`maid_v2.json` 的 `segments` 定义 lines/choice/trade；`MaidV2Story.cs`、`MaidProjects.cs`、`MaidGalaClosing.cs`、`MaidStory.cs` 控制进线与王尔德项目 | 场景级 |
+| 革命军线（v2） | `RevolutionV2Text` + `RevolutionV2Content` | **数据驱动**：`revolution_v2.json` 的 `segments` 定义内容；`RevolutionV2Story.cs` 控制进线与状态 | 场景级 |
+| CG 独立章节与终章 | `ChapterVisits.cs` + `ChapterVisitHooks.cs` + `ChapterFinales.cs` + `ChapterScripts.g.cs` | `Content/CG章节/E*.md` 驱动 24 场独立 CG 章节（营业交易、闭店普通客人入场、睡前/晨间窗口对白与 CG 后选择）；12 场内嵌主线/结局 CG | 场景级 |
+| 结局后日常 | `PostEndingDaily.cs` + `PostEndingDailyContent.g.cs` | 恋爱/侍从/革命军各 4 场循环窗口来访，不推进主线 | 无 |
 
-两条 v2 路线是“JSON 定正文顺序、代码定条件和状态”；共同线、恋爱、后宫、旧侍从/革命军是“代码定顺序”。
+## 4. 运行时事实（改文案与修 bug 前必知）
 
-## 4. 运行时事实（改文案前必须知道）
+1. **块前缀 ≠ 运行章号**：共同线第 5–24 章使用 `c04`–`c23`（前缀 = 章号 − 1）；`c10` 供第 10/11 章；`c19` 供第 20 章表白；第 12 章走侍从入口（`m11` / `v2_a0c2`）。
+2. **独立旁白横幅（`src/NarrationBox.cs`）**：本 MOD 标记的旁白台词由独立无尾深色横幅 `er_narration_box` 承载，按双对话框中点动态定位，不借用 NPC 气泡，不影响原版或其他发声类 MOD。
+3. **双角色槽位与名牌**：主角色走主 NPC 槽与主气泡，同伴走副 NPC 槽与 SEC 气泡；`DialogueSpeakers.cs` 负责在原生初始化后写入同伴名牌，避免首句回退“治安部警官”。
+4. **无客人窗口对白（夜间/闭店/晨间）**：`ChapterVisits.cs` / `ChapterVisitHooks.cs` 负责启用并归还原生独白推进状态、临时移开卷帘遮罩，并在 `DialogUIManager.EndConversation` 异常中断或跨 MOD 拦截时自动清理锁与立绘。
+5. **闭店 CG 入场（1.54/1.55）**：侍从线《第一场演出》、侍从第四幕晚会与恋爱线《公主抱约会》均改为生成普通顾客从街道走入，完成后正常继续关门/睡眠流程。
+6. **表情与双档立绘**：`ExpressionContent.ByKey` 按台词 key 查表情标签（覆盖常规对白与 CG 窗口对白）；`eleanor2`/`eleanor3` 复用 `eleanor1` 表情族。`PortraitQuality.cs` 按「画像类型」（Auto / 低清晰度 / 高清晰度）在 288×212 常规纹理与 1470×1070 高清纹理间切换。
+7. **旧档兼容（1.35–1.37）**：读档时自动将旧侍从/革命军/后宫路线版本补齐为当前版本，保留章节、物品与王尔德项目；中段存档若正文改写导致对话游标失效，自动清游标并从当前场景重播。
 
-1. **块前缀 ≠ 运行章号**：第 5–24 章用 `c04`–`c23`（前缀 = 章号 − 1）；`c10` 供第 10/11 章；`c19` 用于第 20 章告白；第 12 章进入侍从入口（`m11`/`v2_a0c2` 路径）。
-2. **一条 Content 行 = 一个气泡**；恋爱/后宫/侍从 v2/革命 v2 构造器按 `\n` 拆段，共同线不拆。
-3. **选项气泡显示“下一节点文本”**：所以共同线用 `PlayerReply`、后宫用 `DualText.Option` 处理标签回显；选项说明作为原生 shortDescription 传入。
-4. **第二人物借原生 SEC 气泡**：`StoryPresentation` 摆第二个 GenericClient 槽并逐行换名；共同线第 19 章莉迪亚陪同是唯一硬编码的 backup，`story_v06.json` 的 `presentation` 字段为空。
-5. **表情按 key 查表**：`Content` 行的 `expr` → `ExpressionContent.ByKey`；显示时要求该行说话人等于当前主客 displayName；NPC/backup 没有表情。`neutral` 回底图，缺图有 shy/flustered 回退链。
-6. **死亡文案（确认无任何代码路径）**：共同线 9 块（`c17.b004/b005`、`c19.b002–b005`、`c20.b002/b003`、`ep.b006`，33 行）；后宫 4 块（`common09_add_*`、`common10_add_family`，11 行）；侍从旧版 4 块（`exit_b002`、`m12_b005`、`m20_b010/b011`，15 行）。合计 17 块 / 59 行。
-7. **永久被索引过滤掉的行（共同线）**：`c01.n003` 第4行、`c02.n002` 第1/7行、`c03.n002` 第5/6行、`c05.n002` 第1/4/9行、`c17.b101` 第8/11/19行，共 11 行；另有一批按 `held/Rescued/MotherBoughtGoods/MotherBoughtFruit/tracker.Any` 条件显示。
-8. **两种旧档分叉**：侍从 `FeatureVersion`（v1/v2）、革命 `RevVersion`（v1/v2）、后宫 `d.route + d02–d09` 是否已开始（dv / d / dr 三套）。同一“章节号”可能播完全不同的正文。
-9. **数据驱动路线的生成字段并非都被使用**：侍从 v2 的 `result` 段、`Scene.TitleKey`、`Trade.Type/Budget/Client`，后宫 `Line.Expr`、`Choice.Mainline`，革命 v2 的 `Scene.TitleKey` 等目前没有运行时读取；改这些字段不会改变游戏内容。
+## 5. v1.56 内容体量与本地化键分布
 
-## 5. 内容统计与可达性
+本地化四语（`zh.csv`、`en.csv`、`ja.csv`、`ko.csv`）键集完全对齐，共 **3,693 键**；现行 `story_v06.json` 与 `dual_romance_v04.json` 均无死块：
 
-| 路线 | 块 | 行 | 可达块 | 可达行 | 确认死亡行 |
-|---|---:|---:|---:|---:|---:|
-| 共同线 | 172 | 877 | 163 | 844 | 33 |
-| 恋爱线 | 76 | 555 | 76 | 555 | 0 |
-| 后宫线 | 181 | 1557 | 177 | 1546 | 11 |
-| 侍从旧版 | 199 | 672 | 195 | 657 | 15 |
-| 侍从 v2 | 54 | 679 | 54 | 679 | 0 |
-| 革命军旧版 | 76 | 226 | 76 | 226 | 0 |
-| 革命军 v2 | 57 | 549 | 57 | 549 | 0 |
-| 合计 | 815 | 5115 | 798 | 5056 | 59 |
-
-“可达”= 被代码/场景结构引用；**不等于同一周目全部显示**，条件块与互斥分支仍会大幅减少单次阅读量。
+| 模块 / 键前缀 | 内容源 | 场景 / 块规模 | 本地化键数 |
+|---|---|---|---:|
+| 共同线（`er_v06_`） | `Content/story_v06.json` | 139 块 / 690 行 | 690 |
+| 恋爱线（`er_love_`） | `Content/love_romance_v01..03.json` + `love_ui.json` | 76 块 / 426 行 / 20 选项 | 473 |
+| 后宫线（`er_dual_`） | `Content/dual_romance_v04.json` + `dual_ui.json` | 21 场景 / 84 块 / 531 行 / 38 选项 | 628 |
+| 侍从线 v2（`er_maid_v2_`） | `Content/maid_v2.json` | 20 场景 / 97 块 / 12 选项 | 703 |
+| 侍从共用与经营 UI（`er_maid_`） | `Content/maid_v05.json`（6 块 16 行）+ `*_ui.json` | 6 共用块 + 商业/王尔德 UI | 57 |
+| 革命军线 v2（`er_rev_v2_`） | `Content/revolution_v2.json` + `revolution_ui.json` | 11 场景 / 60 块 / 7 选项 | 411 |
+| 结局后日常（`er_postdaily_`） | `Content/post_ending_daily_v1.json` | 12 场景 / 118 行 | 118 |
+| 独立 CG 章节（`er_cgchap_`） | `Content/CG章节/E*.md` + `cg_chapters_en.json` | 24 场独立 CG 章节 | 359 |
+| 主线/终章 CG 与结局页（`er_cg_`、`er_ending_`） | `tools/ui_text_{zh,en}.json` | 4 结局页 + 终章窗口对白/图注 | 32 |
+| 系统、物品、配置、提示与人名 | `tools/ui_text_{zh,en}.json` + `Content/*_ui.json` | — | 222 |
+| **合计** | — | — | **3,693** |
 
 ## 6. 共同线章节→块（源码核对）
 
-| 运行章 | 创建方法 | 块 | 合计行 |
-|---:|---|---|---:|
-| 1 | CreateFoodChapter | c01.n001–n005, b003–b006 | 32 |
-| 2 | CreateHouseholdChapter | c02.n001–n002, b003–b006 | 29 |
-| 3 | CreateBelongingsChapter | c03.n001–n005, b003–b006 | 34 |
-| 4 | CreateUncleChapter | c04.n001–n004 | 20 |
-| 5 | 原生保释/获释（CreateClient 返回 null） | c05.b007/b009/b010 由桥接追加 | — |
-| 6 | CreateHardshipChapter | c05.n001–n005, b004, b006 | 34 |
-| 7 | CreateScavengerChapter | c06.b101, b003–b006 | 15 |
-| 8 | CreateScavengerSecondChapter | c07.b101, b003–b007, b106 | 15 |
-| 9 | CreateGiftChapter | c08.b101–b104 | 21 |
-| 10 | CreateLydiaChapter | c09.n101–n106 | 60 |
-| 11 | CreateLydiaResponseChapter（按 DPreludeStep 分三路） | c09/c10 的 prelude 块：c10.n201–n205、n206–n214 等 | 见源码 |
-| 12 | MaidStory.CreateEntry | c11.b001 / m11_b*（侍从入口） | — |
-| 13 | CreateDriveChapter | c12.b001–b003 | 37 |
-| 14 | CreateThreatChapter | c13.b001–b003 | 33 |
-| 15 | CreateDecisionChapter | c14.b001–b011 | 72 |
-| 16 | CreatePreparationChapter | c15.b002–b006 | 22 |
-| 17 | CreateReunionChapter | c16.b001–b005 | 21 |
-| 18 | CreateMotherChapter | c17.b001–b003, b101 | 37 |
-| 19 | CreateAfterReunionChapter | c18.b001–b004, b003a–c, b101 | 44 |
-| 20 | CreateConfessionChapter | c19.b001, b006, b101, b101_return, b102, b103 | 51 |
-| 21 | CreateCooperationChapter | c20.b001, b004–b006 | 8 |
-| 22 | CreateLydiaSecondChapter | c21.b001–b006 | 18 |
-| 23 | CreateFutureChapter | c22.b001–b010 | 22 |
-| 24 | CreateConclusionChapter | c23.b001–b004 | 14 |
-| 201 | CreateRouteD | rd.b001–b005 | 16 |
-| rd/ep | CreateEpilogueClient 等 | ep.b001–b006 | — |
+| 运行章 | 创建方法 | 块 |
+|---:|---|---|
+| 1 | `CreateFoodChapter` | `c01.n001–n005`, `b003–b006` |
+| 2 | `CreateHouseholdChapter` | `c02.n001–n002`, `b003–b006` |
+| 3 | `CreateBelongingsChapter` | `c03.n001–n005`, `b003–b006` |
+| 4 | `CreateUncleChapter` | `c04.n001–n004`（1.48 重做箱子放置与举报流程） |
+| 5 | 原生保释/获释桥接 | `c05.b007/b009/b010` 由桥接追加 |
+| 6 | `CreateHardshipChapter` | `c05.n001–n005`, `b004`, `b006` |
+| 7 | `CreateScavengerChapter` | `c06.b101`, `b003–b006` |
+| 8 | `CreateScavengerSecondChapter` | `c07.b101`, `b003–b007`, `b106` |
+| 9 | `CreateGiftChapter` | `c08.b101–b104` |
+| 10 | `CreateLydiaChapter` | `c09.n101–n106` |
+| 11 | `CreateLydiaResponseChapter` | `c09/c10` prelude 块（按 `DPreludeStep` 分支） |
+| 12 | `MaidStory.CreateEntry` | `c11.b001` / `m11_b*`（侍从入口） |
+| 13–17 | `CreateDrive` / `Threat` / `Decision` / `Preparation` / `Reunion` | `c12`–`c16` |
+| 18–20 | `CreateMother` / `AfterReunion` / `Confession` | `c17`–`c19` |
+| 21–24 | `CreateCooperation` / `LydiaSecond` / `Future` / `Conclusion` | `c20`–`c23` |
+| 201 / 后日谈 | `CreateRouteD` / `CreateEpilogueClient` | `rd.b001–b005`、`ep.b001–b006` |
 
-“合计行”是所引块的全部行数（含互斥交易反应/选择分支），不是单次阅读行数。
-
-## 7. 阅读文档与当前正文的漂移（重要）
-
-- [全局剧本（已归档）](archive/script_docs/全局剧本_旧汇编_2026-11-16.md)：`####` 块级汇编 540 节，覆盖旧版共同/侍从/双恋/革命军；缺 9 个现行共同线块（`c14.b009–b011`、`c17.b101`、`c18.b101`、`c19.b101/b101_return/b102/b103`）；76 个块文本与当前 Content 不同；整条恋爱线（76 块）、后宫 D/dv 改写（90 块）在块级汇编中缺失；文末“侍从线/革命军线 v2 全剧情阅读版”是旧稿（革命军结局仍是“让她进来、拎椅子进门、门在身后合上”，现行正文是窗边椅子）。
-- [侍从线 v2 阅读版（已归档）](archive/script_docs/侍从线_v2_全剧情阅读版_旧稿_2026-11-15.md)：16 个场景、595 行阅读台词，其中 346 行与当前 Content 对不上（58%）；且仍写“P2 唯一必做，P1/P3/P4 可选”，与 1.22 起 P1→P2 前置不符。
-- [革命军线 v2 阅读版（已归档）](archive/script_docs/革命军线_v2_全剧情阅读版_旧稿_2026-11-14.md)：11 个场景、409 行，361 行对不上（88%）；结尾仍是旧门/进屋写法。
-- 结论：**阅读文档不能当作当前正文的审阅本**；用于文风分析或发布宣传前必须重新生成或按 Content 重建。
-
-## 8. 改动影响面
+## 7. 改动影响面
 
 | 想改什么 | 必须动什么 | 必须重建/检查 |
 |---|---|---|
-| 一句正文/旁白 | `Content/*.json` 对应行 + 对应英文 | build_content → check_project |
-| 共同线选项标签/提示 | `tools/ui_text_zh.json` + `ui_text_en.json` | build_content → check_project |
-| 路线选项标签/说明 | Content JSON 的 choices/segments.options | build_content → check_project |
-| 选项数量/顺序/分支条件 | C#（共同/恋爱/后宫/旧侍从/旧革命军）或 Content+代码（两条 v2） | 编译 + 路径/离线回归 |
-| 交易反应文案 | Content 对应 reaction 块（代码按 F/D/O/L 选） | build_content → check_project |
-| 结局页文案 | `tools/ui_text_zh.json` 的 `er_ending_*` | build_content → check_project |
-| 表情 | Content 行 `expr` → `ExpressionContent` | build_content（含表情生成） |
-| 改名/新增说话人 | `tools/ui_text_zh.json` + 代码映射/SpeakerName | 编译 + 逐句核对 |
+| 一句剧情正文/旁白 | 对应 `Content/*.json` 中文与英文（共同线英文在 `tools/en_v06_part*.json`） | `build_content.py` → 同步日/韩 → `check_project.py` |
+| 24 场独立 CG 章节正文/选项 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | `build_content.py` → 同步日/韩 → `check_project.py` |
+| 共同线选项/通知/结局页/配置项 | `tools/ui_text_zh.json` + `tools/ui_text_en.json` | `build_content.py` → 同步日/韩 → `check_project.py` |
+| 路线选项标签/分支条件 | Content JSON（v2 路线）或对应 C# Story 文件 | `build_content.py` + `dotnet build` + 离线回归 |
+| 表情分配 | Content 行 `expr` 或 `Content/cg_expressions_v1.json` | `build_content.py`（含 `build_expressions.py`） |
+| 立绘/高清立绘/CG 贴图 | `Textures/Items/*.png` 与 `PortraitsHD/*.png` + `index.csv` | `pack_hd_portraits.py` + 更新美术资源登记 + `scan_package.ps1` |
 
-## 9. 口径与限制（适用于全文）
+## 8. 阅读底稿生成器现状
 
-- “可达”是按代码与生成场景结构静态判断，未模拟运行时分支；单周目实际行数会更少。
-- 双人/备份立绘、表情切换、结局页均依赖游戏内运行时；本图只覆盖文本与状态路径。
-- 未覆盖旧档迁移的全部历史形状（v0.6x–1.x 的存档字段）；旧档正文以对应 `FeatureVersion/RevVersion/d.route` 分支为准。
-- 阅读文档漂移的百分比按“行文本规范化后是否存在于该场景当前块”估算，含动作标签转换误差。
-
-## 10. 单周目节奏估算
-
-方法：按代码路径取“主选项 + 一次公允交易反应”，把选择提示与玩家回应各计 1 个气泡；侍从 v2/革命军 v2 由 `segments` 的 `mainline` 与交易 `outcomes` 计算，恋爱/后宫 v2 由 C# 图手工编码，共同线为按代码路径与块行数的估算（±2）。不含 CG 页、选择悬停、读档续播的重复气泡。
-
-原作的普通来访基线约为 **6–11 个气泡**（见 [文风与玩家台词基准](文风与玩家台词基准_2026-11-10.md) 与历史体检文档）。当前正文的单次来访：
-
-| 路线 | 单路径气泡范围 | 中位/典型 |
-|---|---|---|
-| 恋爱线（10 场） | 25–43 | 约 38–40，多数场景 3–6 倍原作 |
-| 后宫 v2（13 场） | 22–49 | 约 35–40 |
-| 侍从 v2（16 场） | 24–50 | 约 35–40 |
-| 革命军 v2（11 场） | 29–55 | 约 42–45 |
-| 共同线（代表章） | 8–51 | 多数普通章 12–27；关系/选择章 22–51 |
-
-共同线代表值：ch1≈24、ch2≈21、ch3≈27、ch4≈15（被捕路径≈29）、ch6≈21、ch7/ch8≈12、ch9≈13、ch10≈40、ch11≈16（掮客）/29（赎回）、ch13≈39、ch14≈25–32、ch15≈51、ch16≈23、ch17≈22、ch18≈21、ch19≈22、ch20≈29、ch21≈8、ch22≈15、ch23≈17、ch24≈17。ch5 由原生保释/获释来访承载，ch12 为侍从入口。
-
-侍从 v2 最长：`v2_a0c1`(47)、`v2_a0c2`(45)、`v2_a4c1`(45)、`v2_a2c1`(42)；革命军 v2 最长：`v2_r1c1`(51)、`v2_r1c2`(48)、`v2_r2c3`(47)、`v2_r3c2`(45)、`v2_r4c3`(45)。恋爱线最长：A1.1(43)、A1.2/A2.1/A2.2(40)；后宫最长：dv07(47)、dv05(46)、dv01(45)。
-
-## 11. 阅读稿生成器现状
-
-旧阅读稿已于 2026-11-20 归档，对应生成器也已退役到 `tools/legacy/`；当前阅读底稿改用 `tools/render_current_reading.py`。
-
-| 脚本 | 状态 | 说明 |
-|---|---|---|
-| `tools/render_current_reading.py` | **现行** | 从全部 `Content/*.json` 生成 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)：共同线按运行章节、恋爱/后宫按场景、侍从/革命军 v2 按 segments、结局页、旧档索引、未上屏附录。块级底稿，不是单周目回放。 |
-| `tools/legacy/render_maid_v2_reading.py` | 已退役 | 旧侍从 v2 阅读版生成器；不渲染交易结果块，硬编码 P2/DAYS/ENDS 已落后。不要运行。 |
-| `tools/legacy/render_revolution_v2_reading.py` | 已退役 | 旧革命军 v2 阅读版生成器；不渲染交易结果块，元数据为手写。不要运行。 |
-| `tools/legacy/render_all_story_reading.py` | 已退役 | 旧“本MOD全剧情阅读版_2026-11-09”四件套；不读恋爱线。不要运行。 |
-| `tools/legacy/render_dual_reading.py` | 已退役 | 旧后宫 v0.5 阅读稿。不要运行。 |
-| （无） | — | 旧 `全局剧本` 的 `####` 块级汇编没有生成器，已归档为历史材料。 |
-
-结论：当前可用的阅读底稿是 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)；旧阅读稿只当历史文本，不再用于文风评审或发布文案。单周目主线路版尚未生成。
-
+- **现行**：`python tools/render_current_reading.py` → 输出 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)，聚合共同线、四条主线、CG 独立章节、结局页与结局后日常。每次改动正文后重新生成，不手改该文件。
+- **已退役**：`tools/legacy/render_*` 及其产物已归档到 [archive/script_docs/](archive/script_docs/)，不要运行。

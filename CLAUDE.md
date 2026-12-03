@@ -32,7 +32,7 @@ Before any multi-step edit or review task, read `docs/COLLABORATION_PROTOCOL.md`
 
 For artwork generation, edits, expression variants or export, read `Art/ART_REQUIREMENTS.md` and the relevant templates in `Art/PROMPT_TEMPLATES.md`. Use the verified author B/detail pipeline for new portrait work; old BOX and fixed-palette notes are historical. Preserve any user-deferred artwork scope and distinguish candidates from runtime replacements.
 
-For any CG generation, placement or review, read `docs/CG_LOCATION_AND_PLACEMENT_PLAN.md`. Its location, staging and placement constraints are mandatory. Do not invent back rooms, beds, sofas or bathrooms in the kiosk; do not place private clothing, lying poses or kisses in ordinary daily shop visits. The currently adopted CG slate is `docs/CG_CURRENT_PLAN.md` (4 routes × 8 slots, endings included); the 36-slot route document is a candidate/expansion pool, not the current schedule. CG style is two-track: **P (pixel/original)** for endings, news, documents and world cards; **A (anime)** for portraits, relationship, daily/private and outing CGs. Label every brief P or A and do not mix them in one image.
+For any CG generation, placement or review, read `docs/CG_LOCATION_AND_PLACEMENT_PLAN.md`. Its location, staging and placement constraints are mandatory. Do not invent back rooms, beds, sofas or bathrooms in the kiosk; do not place private clothing, lying poses or kisses in ordinary daily shop visits. The currently shipped CG slate is `docs/CG_CURRENT_PLAN.md` (4 routes × 9 slots = 36 CGs, all exported at 960×540 under `docs/CG_STYLE_CONTRACT.md` v5 and `docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md`, synced with `CG规划.xlsx`); `docs/CG_CANDIDATES_BY_ROUTE.md` is a candidate/expansion pool, not the current schedule. Do not mix styles within one image.
 
 ## Route map maintenance (author-requested only)
 
@@ -69,11 +69,13 @@ When maintaining the map, run `python tools/check_route_map.py`; it verifies the
 
 - For new Simplified Chinese scenes and choices, use the [dialogue writing guide](docs/新章对白写作指引.md) when outlining the visit, drafting it, and reading each new branch into its shared continuation. Apply the examples to the new material and its immediate context. Keep facts used for verification in the scene notes. If using NovelWorkFlow, carry the scene decisions through the selected world book under the pipeline rules below.
 - **Author update, 2026-11-17:** The author has lifted the default ban on Agent-authored prose revisions. Agents may directly edit dialogue and narration to reduce AI-like writing, while preserving canon, character appeal and runtime behavior. This supersedes older documents that require every substantive wording change to originate from NovelWorkFlow or Super QA. The current comparison task produces reviewable revisions alongside the published text and historical pipeline candidates; it does not authorize publication or deployment. Writer template and system prompt rules below remain in force.
-- Shipped localization is generated from the Content JSON via `tools/build_content.py`; the JSON is the real source.
+- Shipped localization is generated from `Content/*.json` and `Content/CG章节/E*.md` (+ `Content/cg_chapters_en.json`) via `tools/build_content.py`; the Content files are the real source.
 - **Do not run `tools/legacy/parse_v06.py`** — it overwrites `Content/story_v06.json` from the stale text script. Kept only as an archived legacy parser.
 - Run `python tools/build_content.py` and `python tools/check_project.py` after content changes.
-- The dual route source is `Content/dual_romance_v04.json`; the scene logic is in `src/DualStory.cs`.
+- The dual route source is `Content/dual_romance_v04.json`; the scene logic is in `src/DualStory.cs` / `src/DualV2Story.cs`.
 - The solo romance (恋爱线) source is `Content/love_romance_v01.json`, `Content/love_romance_v02.json` and `Content/love_romance_v03.json`; scene logic is in `src/LoveStory.cs` / `src/LoveDirector.cs`, with generated text in `src/LoveContent.g.cs`.
+- Standalone CG chapters (24 scenes) live in `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` (compiled by `tools/build_cg_chapters.py` into `src/ChapterScripts.g.cs`, driven by `src/ChapterVisits.cs`); post-ending dailies live in `Content/post_ending_daily_v1.json`.
+- High-resolution portrait sources live in `PortraitsHD/` (`index.csv` + 1470×1070 PNGs) and are packed into lossless expression patches during build/packaging via `tools/pack_hd_portraits.py`.
 
 ## Writer pipeline usage rules (user requirement)
 
@@ -108,5 +110,5 @@ Operational notes:
 - Do not push to GitHub, Steam Workshop, or Nexus unless the user explicitly asks.
 - Workshop change notes are owner-only. Agents must never create, edit, or publish Workshop changelogs/update notes (`WORKSHOP_CHANGELOG_*`, or Steam's update-notes field), even for content releases. Publish content-only with `-KeepDescription` and no notes; if a tool requires a notes file, stop and ask the author instead of writing one.
 - Build with `bash build.sh` only when a deploy to the local game is intended; use `dotnet build` for compile-only checks.
-- Keep release evidence in `dist/` and release notes in `docs/RELEASE_*.md`.
+- Keep release evidence in `dist/` and release notes in `docs/archive/releases/RELEASE_*.md`.
 - Keep all DLL/executable rollback copies outside the entire installed mod directory (for example in workspace `dist/`). Renaming a DLL to `.bak` inside the mod still triggers the game's `payload-file` rejection. After any local deployment, run `tools/scan_package.ps1` against the actual installed mod directory, not only a staging package, before reporting success.

@@ -3,8 +3,8 @@
 Status: active  
 Scope: all in-game CG assets  
 
-- Sole CG style master: [Eleanor reclining](../Art/cg_style_master.png), 1280 × 720.
-- Supporting references: `Art/场景参考` for locations and `Art/原图参考` for character identity and costume.
+- Sole CG style master: Eleanor reclining 1280 × 720 style anchor (maintained in author's local art archive; verify runtime consistency against shipped 960 × 540 CGs in `Textures/Items/er_event_*.png`).
+- Supporting references: `场景参考/` and `Art/game-scene-reference-2026-11-23/` for locations; `PortraitsHD/` and `Textures/Items/` for character identity and costume.
 - Existing approved CGs: content references only; not style masters
 
 ## 1. Canonical geometry
@@ -38,7 +38,7 @@ Rationale: OpenAI 16:9 defaults to 1536×864 and Grok 1K 16:9 is 1280×720. All 
 
 ## 2. Scene grammar
 
-Location references: `Art/场景参考/*`. Apply the rendering of the sole CG style master to the selected location.
+Location references: `场景参考/*` and `Art/game-scene-reference-2026-11-23/*`. Apply the rendering of the sole CG style master to the selected location.
 
 - Closed lower-district space-station spaces; no unobstructed open horizon (enclosed glass atrium with structural mullions is allowed when the source content requires it)
 - Roof, upper deck, beams, cable trays or low ceiling at the top of every exterior view
@@ -58,7 +58,7 @@ Scene type references:
 
 ## 3. Character grammar
 
-Use the corresponding portrait in `Art/原图参考` to establish identity, expression, and costume. Compare the rendering of the character against the sole CG style master.
+Use the corresponding portrait in `PortraitsHD/` (or author's local portrait masters) to establish identity, expression, and costume. Compare the rendering of the character against the sole CG style master.
 
 - Build on a clean low-resolution logical grid, then integer nearest-neighbor upscale
 - 3–5 hard cel-shading steps per material
@@ -97,8 +97,8 @@ Not allowed:
 
 One production run uses:
 
-- the single CG style master, `Art/cg_style_master.png`
-- a location reference and the applicable character identity references
+- the single CG style master (1280 × 720 Eleanor reclining anchor)
+- a location reference (`场景参考/`) and the applicable character identity references (`PortraitsHD/`)
 - one source CG for the event
 - one fixed prompt template
 - one fixed provider/model/size/quality/reference order

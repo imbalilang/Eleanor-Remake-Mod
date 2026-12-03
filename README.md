@@ -670,55 +670,44 @@
 - 新增903条剧情文本及72条界面文本，均有英语。全部中英键共2019条。章节映射与验证边界见 `docs/archive/audits/MAID_IMPLEMENTATION.md`。
 - 已完成编译与离线回归；实机验证由用户进行。当前开发记录不包含完整经营平衡的实测结论。
 
-## v0.6 内容结构
+## 内容结构
 
-- 从第 23 天起重写 Eleanor 的完整个人线，共 23 章核心剧情 + 路线丙 8 段 + 路线丁 4 段 + 第 60 天后的可选短日常。
-- 主要载体是原生柜台访客、买卖、物品检视、举报、拘捕与新闻，不新建后间、通讯中心或案卷 UI。
-- 关键行为会改变结果：公平收购、压价、让利、零价食物援助、假叔叔箱子、举报、警告、800 信用点调查款、数据盘保管人、保护渠道与最终公开/归还决定。
-- 路线甲“把她接回来”：归还研究换母亲来到下层区，可发展完整恋爱。
-- 路线乙“留下种子”：先落实保护，再处理研究；母女在下层区团聚，研究有机会公开。
-- 路线丙“种子与代价”：未保护便公开，母亲遇害，Eleanor 加入革命军。
-- 路线丁“生意做到这里”：擅自处置数据盘、收私钱、瞒着她公开或正常退出，关系结束。
-- 朋友路线：可以救人而不恋爱；不会撤销救援成果。
+- 从第 23 天（或选择「旧日回想」天赋从第 12 天）起扩展 Eleanor 个人线，包含共同线核心剧情与 **恋爱线（E1）、后宫线（E4）、侍从线（E3）、革命军线（E9）** 四条正式路线，另有朋友结局（E2）、背叛/退出失败分支与各线结局后循环日常。
+- 主要载体是原生售卖亭窗口访客、买卖、物品检视、举报、拘捕、王尔德项目、新闻与经营流程；不新建后间、通讯中心或独立案卷 UI。
+- 四条路线共实装 **36 张 960×540 像素 CG**（其中 24 场独立 CG 章节含窗口前场、图注与 CG 后对白选择，12 场内嵌主线与 E1/E3/E4/E9 独立结局页）。
+- 关键经营与关系行为决定走向：公平收购、压价、让利、援助、假叔叔箱子与举报/警告、800 信用点调查款、数据盘保管、保护渠道与研究处理（归还/保留仅作为经营与背景台词风味，不拆分关系结局；未保护便立即公开则转入革命军线）。
 
 ## 开局时间
 
 - **普通模式**：第 23 天开始，保留原版 Eleanor 剧情节奏。
 - **旧日回想**：在「新游戏 → 天赋」选择这个 0 点中立开局特性，占用一个天赋栏位，可搭配不同专精。
-  - 埃莉诺剧情从第 12 天开始，目标日程整体提前 11 天，基础线约第 48 天收束；归来篇再按实际付款与前章完成日期排期。
+  - 埃莉诺剧情从第 12 天开始，目标日程整体提前 11 天；后续路线与归来篇按实际完成日期和项目付款排期。
   - 调查款、声望门槛和章节间隔的相对节奏保持一致。
-  - 适合想早点进入 Eleanor 线的玩家；平衡仍在实机验证中。
 
 ## 行为与状态
 
-- `RomanceState` 分开记录母亲状态、研究/数据盘去向、恋爱状态、工作去向与行为事实，不再用一个 true_ending 布尔值承担所有含义。
-- 第 1–6 章已换成 Opus-5-5 第一幕文本；第 1/3/4/6 章增加对话选择；原生食品/家居/旧货交易、叔叔箱子/举报/拘捕、警告/谢礼、救援/保释和 50 信用点援助全部保留。
+- `RomanceState` 与各路线状态类分开记录母亲状态、研究/数据盘去向、恋爱/后宫/侍从/革命军进度与行为事实，不再用单一布尔值承担全部含义。
 - 常规买卖通过 `onItemBought` / `onItemSold` 读取真实成交价，并按物品基础价值判断公平、让利、抬价或压价；第 7–8 章拾荒和第 10 章手镯沿用原生交易与砍价界面，成交后按实际价格分支。
-- 第 7–8 章拾荒走原生收购：玩家可在原生交易/砍价界面按 -10%／-25% 等实际价格成交；成交后按公平／让利／压价／未成交播放对应回应。付款逐笔计入调查款，最多 800；未成交只记一次未成交来访。若玩家收货不足，她会在第 42 天前用其他售货与短工补齐，不会凭空要求玩家掏整笔钱。
-- 第 10 章莉迪亚的手镯走原生收购与砍价：实际成交价至少为基础价值 90% 时记录“莉迪亚认可的公道价”，低于 90% 不记录；成交后接新的工作对话。
-- 假叔叔箱子沿用原生物品与举报/拘捕流程；警告她会解除陷阱。举报和“只是起疑”是两回事。
-- 被捕后的保释交回原版埃莉诺调度：两天后警官来访，支付 500 信用点或治安部声望 40 免费担保，次日释放回访后接回重制章节；可先回去筹钱。旧 MOD 被捕存档使用原版迁移规则补齐日期。
+- 第 7–8 章拾荒走原生收购：付款逐笔计入调查款，最多 800；若玩家收货不足，她会在第 42 天前用其他售货与短工补齐。
+- 第 10 章莉迪亚的手镯走原生收购与砍价：实际成交价至少为基础价值 90% 时记录“莉迪亚认可的公道价”，低于 90% 不记录。
+- 假叔叔箱子沿用原生物品与举报/拘捕流程（1.48 重做柜台放置与价格修正流程）；警告她会解除陷阱。
+- 被捕后的保释交回原版埃莉诺调度：两天后警官来访，支付 500 信用点或治安部声望 40 免费担保，次日释放回访后接回重制章节。
 - 困境援助可选择原版的 50 信用点现金选项，也可继续用食物帮助她；同次援助与好感只结算一次。
-- 数据盘由保管人决定谁能交出。玩家不保管时不能出售不存在的盘。
-- 路线乙的保护渠道：治安部只需声望30（另付300信用点），不再要求此前举报或已有威胁记录；上层区需声望30、持有数据盘并付400；旧案渠道需曾举报假叔叔并付200。条件不足会自动转成有完整内容的路线甲，不再只剩悲剧。
-- 恋爱必须双方明确同意；朋友路线与“慢一点”都不会扣好感或撤销救援成果。
-- 0.74起，事业成立后提供按游戏日累计、由埃莉诺来访结算的合作分红；筹备期普通买卖和合作分红分别记账。
+- 数据盘由保管人决定谁能交出；玩家不保管时不能出售不存在的盘。
+- 研究保留保护渠道：治安部仅需治安部声望 30 + 300 信用点；上层区需声望 30、持有数据盘并付 400；旧案渠道需曾举报假叔叔并付 200。条件不足自动转入研究归还流程。
+- 恋爱必须双方明确同意；朋友结局与“慢一点”都不会扣好感或撤销救援成果。
+- 事业成立后提供按游戏日累计、由埃莉诺来访结算的合作分红；筹备期普通买卖和合作分红分别记账。
 
 ## 终局奖励
 
-- **自我补充的神经活性香水**：原版 Eleanor9 的纪念物，已恢复为终局奖励。母亲生还路线（甲/乙）在核心收束时直接发放并放到柜台；路线丙在离别时留下同一瓶香水。价值 1000、5 次使用、会自动补充，可自用或出售。朋友路线同样直接获得；旧存档的待领取状态会在加载或开店时自动补发。
-- **营养果种子解锁**：路线乙和路线丙按原版规则解除种子限制；路线甲研究被收回，不解除。
-- 朋友路线也能收到香水；路线丁（背叛/退出）没有终局纪念物。
-- **拾荒协助**：恋爱确认的路线甲/乙在收束后解锁垃圾填埋场事件 **「埃莉诺的协助」**；路线丙/丁与朋友路线不追加。原版每日随机事件阶段有 **70%** 概率出现，持续当天，事件面板明确显示 **拾荒次数 +2、拾荒时不会受伤**。未出现时没有额外加成。复用原版地点事件、存档和免伤机制，保留原版固定日事件的优先级，以及致残/0 次拾荒限制。
-- 警告谢礼复用原版 `EleanorWarned` 的自由奖励选择：便携净水器（当前原版 175 耐久）/ 信息素香水（5 次）由原版 barter UI 选择，物品归属和柜台/背包转移由原版处理；不再走自定义领取/满仓重试菜单。
-- 吊坠使用原生重要物品标签，已有吊坠读档时补齐保护，避免夜间失窃或抵债回收。
+- **自我补充的神经活性香水**：原版 Eleanor9 纪念物。母亲生还的恋爱/后宫/侍从核心收束直接发放并放到柜台，革命军线在离别时留下同一瓶香水；朋友结局同样发放，背叛/退出失败分支不发放。价值 1000、5 次使用、自动补充，可自用或出售。
+- **营养果种子解锁**：研究保留线与革命军线按原版规则解除种子限制；研究归还线不解除。
+- **拾荒协助**：恋爱确认收束后解锁垃圾填埋场事件 **「埃莉诺的协助」**；朋友结局、革命军线与失败分支不追加。原版每日随机事件阶段有 **70%** 概率出现，持续当天，效果为 **拾荒次数 +2、拾荒时不会受伤**。
+- **警告谢礼与吊坠保护**：警告谢礼复用原版 `EleanorWarned` 自由奖励选择；吊坠带原生重要物品标签，读档时自动补齐保护。
 
 ## 原版数值效果对齐
 
-- **归还路线 300 信用点**：路线甲母女确认安全后出现明确选择。
-  - 收下：+300 信用点。
-  - 转交母女当生活费：玩家不入账，+1 好感。
-  - 拒绝：玩家不入账，+1 好感。
+- **研究归还 300 信用点**：母女确认安全后可选择收下（+300 信用点）、转交母女当生活费（+1 好感）或拒绝（+1 好感）；读档/推进只结算一次。
 - **食物援助 2 倍交易声望**：困境章节恢复原版 `tradeReputationMultiplier = 2.0`。
 
 ## 安装
@@ -739,39 +728,35 @@
 
 ## 存档支持
 
-本 MOD 支持从 1.03 左右剧情重制后开始的周目。读取重制前的 MOD 存档时，埃莉诺剧情会暂停，原有进度保留。继续旧剧情需使用当时的 MOD 版本。
-
-为了不破坏已经推进到中后期的原版 Eleanor 剧情，本 MOD 默认**不会**接管这类存档。第一次开店时会出现一个“下层区档案员”事件，询问是否重置：
-
-- **重置**：清除原版与 MOD 的 Eleanor 剧情标记，从下一次开店/过天开始重制线。已获得的物品不会消失。
-- **保留原版**：本次存档继续运行原版 Eleanor 故事，重制线不会启用。
-
-开发调试时也可以在 F9 菜单使用“重置埃莉诺剧情线”。F9 需要游戏根目录存在 `dev.txt`。
+- 1.35–1.37 起放行旧版路线存档：读档时自动将旧侍从/革命军/后宫路线版本补为当前版本，保留章节、物品、王尔德项目与已购买进度；中段存档若正文改写导致对话游标失效，自动清游标并从当前场景重播。
+- 对于推进到中后期的原版 Eleanor 存档，本 MOD 默认**不会**强行接管：第一次开店时会出现“下层区档案员”询问是否重置（重置保留已获物品，或选择继续原版故事）。
+- 通关任一结局后亦可通过通关后档案员卷宗重置并体验其他路线；开发调试时可在 F9 菜单使用“重置埃莉诺剧情线”。
 
 ## 构建
 
-需要 .NET SDK 与游戏 Managed 目录中的引用程序集。
+需要 .NET SDK、Python 3（含 Pillow）与游戏 Managed 目录中的引用程序集。
 
 ```bash
 cd EleanorRomanceDev
-python tools/build_content.py    # 从 Content/*.json 生成 *.g.cs 与中英 CSV
-bash build.sh                    # 构建到 bin/Release，再部署到 Mods/EleanorRomance
+python tools/build_content.py    # 从 Content/*.json 与 Content/CG章节/E*.md 生成 *.g.cs 与中英 CSV
+python tools/check_project.py    # 校验键、块、生成物、场景图与 manifest 字体安全
+bash build.sh                    # 编译 Release、打包 PortraitsHD 无损差分并部署到 Mods/EleanorRomance
 ```
 
-`Content/story_v06.json` 与 `Content/dual_romance_v04.json` 是文本源。旧版 `tools/legacy/parse_v06.py` 会覆盖当前源，已归档且不要运行。
+`Content/*.json` 与 `Content/CG章节/E*.md` 是正文真源。旧版 `tools/legacy/parse_v06.py` 会覆盖当前源，已归档且不要运行。
 
-`build.sh` 会在覆盖安装目录前保留一份 `dist/rollback_*` 备份，并检查 DLL 与 CSV 非空。
+`build.sh` 会在覆盖安装目录前保留一份 `dist/rollback_*` 备份，并通过 `tools/pack_hd_portraits.py` 将 `PortraitsHD/` 打包为 21 张完整高清底图 + 94 张无损表情差分，最后检查 DLL 与 CSV 非空。
 
-发布前请按 [`docs/MODDING_SECURITY_COMPATIBILITY.md`](docs/MODDING_SECURITY_COMPATIBILITY.md) 核对 public/open_beta 分支，并在游戏 F8 控制台运行 `mod-scan eleanor_romance` 自查能力与 `DEPRECATED` 项。
+发布前请按 [`docs/MODDING_SECURITY_COMPATIBILITY.md`](docs/MODDING_SECURITY_COMPATIBILITY.md) 核对 public/open_beta 分支、对实际安装目录运行 `tools/scan_package.ps1`，并在游戏 F8 控制台运行 `mod-scan eleanor_romance` 自查能力与 `DEPRECATED` 项。
 
-交易与物品占格的离线回归（PowerShell 7，先完成构建）：
+交易与剧情流程的离线回归（PowerShell 7，先完成构建）：
 
 ```powershell
-pwsh -File tools/test_runtime_flows.ps1 -Managed '<游戏根目录>\Probably Stolen_Data\Managed'
-pwsh -File tools/test_runtime_flows.ps1 -Managed '<游戏根目录>\Probably Stolen_Data\Managed' -Maid
+pwsh -File tools/test_runtime_flows.ps1 -Managed '<游戏根目录>\Probably Stolen_Data\Managed' -ReleaseQA
+pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably Stolen_Data\Managed'
 ```
 
-测试在内存中替换渲染、本地化等边界。使用 `-ReleaseQA` 检查当前路线的选项和排期。测试不会写入游戏存档。
+测试在内存中替换渲染、本地化等边界，不会写入游戏存档。
 
 ## 0.66 原版兼容
 
@@ -794,77 +779,68 @@ pwsh -File tools/test_runtime_flows.ps1 -Managed '<游戏根目录>\Probably Sto
 
 ## 开发测试（F9）
 
-- 游戏根目录存在 `dev.txt` 时启用 F9 调试面板和 F8 控制台；已为本机创建该文件，重启游戏后生效。
-- F9 → Command 中有章节跳转预设：假叔叔、警告、救援、调查款、数据盘、威胁、方向、准备、团聚、表白、收束、路线丙/丁、后日谈等。
-- `测试：准备资源` 会加 10000 信用点并拉满全部声望；`测试：打印当前剧情状态` 可查看章节、路线、母亲、数据盘、恋爱和 ScavAssist。
-- 完整测试步骤、每个按钮设置的状态和验收清单见 `docs/TESTING_CONSOLE.md`。
+- 游戏根目录存在 `dev.txt` 时启用 F9 调试面板和 F8 控制台，重启游戏后生效。
+- F9 → Command 提供共同线、恋爱线、后宫线 v2、侍从线 v2、革命军线与档案员的直达跳转预设及状态打印按钮。
+- 完整按钮清单、验收点与离线回归命令见 [`docs/TESTING_CONSOLE.md`](docs/TESTING_CONSOLE.md)。
 - 调试跳章直接改状态，不能替代正常周目的经济/日程验收；请使用独立测试存档。
 
 ## 本地化状态
 
-- 简体中文：当前生成 6,014 个键，覆盖剧情、界面和系统文本。
-- English：当前生成 6,259 个键，包含全部内容键并与中文内容键对齐；英文来源和人工意译记录仍按各分段文件维护。
-- 其他语言回退英文。
-- 英文为人工意译，优先保持人物语气和可读性，不逐字直译；后续可按母语审校意见微调。
+- 四语完全对齐：**简体中文 / English / 日本語 / 한국어** 均为 **3,693 键**（覆盖共同线、四条主线、24 场独立 CG 章节、结局后日常、结局页、配置项与全部 UI）。
+- `zh.csv` 与 `en.csv` 由 `tools/build_content.py` 从 `Content/` 与 `tools/ui_text_*.json` 生成；`ja.csv` 由 `tools/ja_translations.json` 覆盖层经 `tools/apply_ja_translations.py` 生成；`ko.csv` 直接维护（含 1.52 社区校对成果）。
+- 其他未覆盖语言按原版机制回退英文。
 
 ## 美术与立绘兼容
 
 - 本 MOD 已内置经作者授权的《少女当铺 / CutePortraits》Eleanor 基础立绘：`cp_portrait_eleanor1/2/3/scav/rev`，并与《少女当铺》基础包（工坊 3829696854）及高清包（工坊 3842430578）兼容，可同时启用。基础包/高清包继续为原版和通用 NPC 提供立绘；本 MOD 的剧情客户使用自己的立绘与表情切换，高清包启用时由「画像类型」的 Auto 使用高清资源。无需为了本 MOD 停用基础包或高清包。
-- **莉迪亚：** 日常使用 `er_portrait_lydia_female_beauty`，约会使用 `er_portrait_lydia_date_female_beauty`。美化文件缺失时会回退到 `femaleUpper10`。
-- **母亲索菲娅：** 日常使用 `er_portrait_mother_female_beauty`，私服使用 `er_portrait_mother_home_female_beauty`。美化文件缺失时会回退到 `femaleUpper3`。
-- **埃莉诺服装：** 女仆 `er_portrait_eleanor_maid_female_beauty`；礼服 `er_portrait_eleanor_gala_female_beauty`；基础常服走内置 `cp_portrait_eleanor*`。
-- **革命线：** 公开/队伍场合绿色正装 `eleanor_rev`（少女当铺设计，内置 `cp_portrait_eleanor_rev`）；R06 第一次杀人后的私下/亲密场合用黑色战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`（用户设计，v3 已导入）。资源缺失时回退绿色正装；现在与革命结局 CG/宣传图一致。
-- **恋爱线：** 亲密私服与婚礼结局CG已接入；统一为E1，营养果开源只切换背景台词，不新增另一套结局。
-- **画像类型：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（跟随《少女当铺》高清版：启用高清包时使用高清晰度，否则使用低清晰度）。也可手动选择「低清晰度」或「高清晰度」。高清晰度可能在部分分辨率下表现异常，如遇异常可手动切换到低清晰度。高清覆盖 21 张基础立绘和 94 张表情差分，使用 1470×1070 透明纹理和与常规版相同的显示站位。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式。
-- 资源缺失时保留防崩溃回退：莉迪亚→`femaleUpper10`，母亲→`femaleUpper3`，女仆/礼服→当前常服，战术背心→`eleanor_rev`。
-- 实现位于 `src/PortraitCompat.cs`：从本 MOD 的 `LoadedMod.Sprites` 读取内置 `cp_portrait_*` / `er_portrait_*`，桥接到游戏 SpriteDict；`cute_portraits` / `cute_portraits_hd` 被识别为兼容来源，不会让本 MOD 的剧情立绘与表情切换让位。
-- Credits：CutePortraits by 远风肆业（Steam Workshop 3829696854），included with the author's permission。
-- 上方历史版本记录中的“启用/未启用少女当铺”开关已废弃，仅作历史参考。
-- 物品图标已替换为正式 16 色像素图：吊坠、上层区手工镯。
-- `preview.png` 已使用 `workshop_cover_master.png` 生成的 768×768 版本。
+- **莉迪亚：** 日常 `er_portrait_lydia_female_beauty`、约会 `er_portrait_lydia_date_female_beauty`、Rivals 服装 `er_portrait_lydia_white_mesh_halter_female_beauty`；缺失时回退 `femaleUpper10`。
+- **母亲索菲娅：** 日常 `er_portrait_mother_female_beauty`、私服 `er_portrait_mother_home_female_beauty`；缺失时回退 `femaleUpper3`。
+- **埃莉诺服装：** 基础常服 `cp_portrait_eleanor1/2/3/scav/rev`（1.50 起 `eleanor2/3` 复用 `eleanor1` 表情族）、无耳饰常服 `er_portrait_eleanor_casual_no_earrings_female_beauty`、女仆 `er_portrait_eleanor_maid_female_beauty`、礼服 `er_portrait_eleanor_gala_female_beauty`、恋爱私服 `er_portrait_eleanor_love_intimate_female_beauty`、Rivals 服装 `er_portrait_eleanor_black_mesh_halter_female_beauty`、革命军战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`、革命军约会皮衣 `er_portrait_eleanor_revolution_date_female_beauty`。
+- **CG 与物品：** 运行目录 `Textures/Items/` 共 154 张 PNG（21 张 288×212 基础立绘 + 94 张表情差分 + 36 张 960×540 像素事件/结局 CG + 3 张 64×64 物品图标）。
+- **画像类型：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（跟随《少女当铺》高清包：启用时使用高清晰度，否则使用低清晰度），也可手动切换「低清晰度」或「高清晰度」。高清晰度可能在部分分辨率下表现异常，如遇异常可手动切换到低清晰度。高清源图存放在 `PortraitsHD/`（21 张 1470×1070 基础底图 + 94 张表情，打包时无损裁切为变化区域 patch）。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式（`portrait_mode`）。
+- 实现位于 `src/PortraitCompat.cs`、`src/PortraitQuality.cs` 与 `src/PortraitExpression.cs`；Credits：CutePortraits by 远风肆业（Steam Workshop 3829696854），included with the author's permission。
+- 详细资源清单与 SHA-256 见 [`docs/美术资源登记_1.56_2026-12-03.json`](docs/美术资源登记_1.56_2026-12-03.json)。
 
 ## 兼容与限制
 
-- 不再按游戏版本号停用剧情：`Application.version` 只记录日志；兼容性由编译基线、Harmony 补丁结果和运行日志确认。存档结构不兼容时仍由 `IncompatibleSave` 暂停并保留数据。当前已在 1.0.0.15 构建加载并应用 38 个 Harmony 补丁。
+- 不再按游戏版本号停用剧情：`Application.version` 只记录日志；兼容性由编译基线、Harmony 补丁结果和运行日志确认。当前兼容 1.0.0.15（及 0.46D / 1.0.0.13 / 1.0.0.14），源码含 70 处 Harmony 补丁声明。
 - Modding API 安全规则（空能力清单、禁止 threads/反射/文件/网络用法、正式版优先的编译基线）见 [`docs/MODDING_SECURITY_COMPATIBILITY.md`](docs/MODDING_SECURITY_COMPATIBILITY.md)。
-- 选择性复用原版 Eleanor 保释调度，桥接层隔离其他原版访客并接回重制章节；谢礼放置拦截只在本 MOD 同步调用原版奖励动作时生效。保留立绘和结束界面的补丁；拾荒协助使用原版地点事件接口。
-- 与其他修改 Eleanor 调度的 MOD 可能冲突；启动日志会记录状态。
-- 1.12 离线回归和原生扫描已完成；完整实机周目验收按用户决定暂跳过，R-01 至 R-08 记录在 `dist/qa-2026-11-16/runtime-matrix.md`。
-- 路线丙/丁、母亲来访、第 21 章合作买家等场景的运行时顺序与中断恢复保留为后续实机批次。
-
+- 独立旁白横幅（`src/NarrationBox.cs`）使用独立克隆节点，不影响原版气泡与发声类 MOD（如 `PawnshopMurmurs`）；跨 MOD 睡前拦截保护见 1.42 说明。
+- 选择性复用原版 Eleanor 保释调度与谢礼奖励工厂，与其他直接改写 Eleanor 调度的 MOD 可能冲突；启动日志会记录状态。
 
 ## 项目文件索引
 
-- 文档导航、权威性说明与当前待定事项：[docs/INDEX.md](docs/INDEX.md)
+- 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
-- 历史文档（发布证据、旧设计、旧审查、工坊记录）：[docs/archive/](docs/archive/README.md)
+- 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
+- 历史文档（0.67–1.56 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单、版本、游戏版本范围 |
-| `src/` | C# 源码与生成的内容类 |
-| `Content/*.json` | 正文与 UI 文本真源（九个内容源） |
-| `Localization/{zh,en,ja,ko}.csv` | 生成的发布文本（不要手改；ko 直接维护） |
-| `Textures/Items/` | 随包发布的立绘、表情、CG 与物品图标 |
-| `Books/` | 旧版纸质笔记，当前流程不强制使用 |
+| `manifest.xml` | MOD 清单与当前版本（1.56） |
+| `src/` | C# 源码（69 个 `.cs` 文件，含生成的 `*.g.cs`） |
+| `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
+| `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |
+| `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（3,693 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
+| `Textures/Items/` | 随包发布的 154 张 PNG（288×212 立绘与表情、36 张 960×540 CG、3 张物品图标） |
+| `PortraitsHD/` | 115 张 1470×1070 高清立绘/表情源图与 `index.csv`（打包时由 `tools/pack_hd_portraits.py` 无损压缩） |
 | `preview.png` | 工坊/模组预览图 |
-| `build.sh` / `EleanorRomance.csproj` | 编译 Release 并部署到 `Mods/EleanorRomance` |
+| `build.sh` / `EleanorRomance.csproj` | 编译 Release、打包高清立绘差分并部署到 `Mods/EleanorRomance` |
 
 ### 生成物与忽略目录
 
 - `bin/`、`obj/`：编译产物，已忽略。
-- `dist/`：本地打包、发布证据、回滚备份与临时分析，已忽略；不提交。
-- `Localization/*.csv`、`src/*Content.g.cs`：由 `tools/build_content.py` 生成，不手改。
+- `dist/`：本地最新打包与平台回执证据，已忽略；不提交。
+- `Localization/{zh,en,ja}.csv`、`src/*Content.g.cs`、`src/ChapterScripts.g.cs`、`src/ExpressionContent.g.cs`：由脚本生成，不手改。
 
 ### 维护规则
 
-- 文本源是 `Content/*.json`；修改后运行 `python tools/build_content.py` 与 `python tools/check_project.py`。
+- 文本源是 `Content/*.json` 与 `Content/CG章节/E*.md`；修改后运行 `python tools/build_content.py` 与 `python tools/check_project.py`。
 - 路线图仅在作者明确要求维护时更新；默认不随剧情改动或发布同步，也不需要运行 `python tools/check_route_map.py`。
 - 不运行 `tools/legacy/parse_v06.py`；它会用旧台本覆盖当前内容源。
-- 文档新增、移动或归档时同步 `docs/INDEX.md`；历史材料放入 `docs/archive/`，不要留在根目录。
-- 线上工坊/Nexus 文案以作者在平台手写的版本为准；仓库内 `WORKSHOP_*`、`NEXUS_*` 只是 AI 记录或打包输入。
-- 实机验收不由 Agent 负责（历次尝试未成功）；Agent 只做离线检查、编译、原生扫描与打包证据。
-- Git 提交与平台推送必须由作者明确指令，Agent 不自动提交。
-- 未经明确要求，不推送 GitHub、Steam 工坊或 Nexus。
+- 文档新增、移动或归档时同步 `docs/INDEX.md` 与 `docs/archive/README.md`；发布记录放入 `docs/archive/releases/`，历史材料归档到 `docs/archive/`。
+- 线上工坊/Nexus 文案以作者在平台手写的版本为准；仓库内 `NEXUS_README.txt` 与归档工坊文件不是权威发布稿。
+- 实机验收不由 Agent 负责；Agent 只做离线检查、编译、原生扫描与打包证据。
+- Git 提交与平台推送必须由作者明确指令，Agent 不自动提交或推送（GitHub / Steam 工坊 / Nexus 同理）。
