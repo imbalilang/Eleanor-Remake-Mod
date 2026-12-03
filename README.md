@@ -4,8 +4,16 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.55
+- MOD版本：1.56
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.56：画像类型配置与立绘无损压缩
+
+- MOD 配置新增「画像类型」，可选 Auto（跟随《少女当铺》高清包：启用时高清晰度，否则低清晰度）、低清晰度、高清晰度。
+- 高清晰度可能在部分分辨率下表现异常，选项说明中新增提示，可手动切换到低清晰度。
+- 同步更新 76 组表情的高清/常规两档贴图（高清 76 张、常规 74 张，共 150 张），调整视线、眼睑与嘴线等表情细节。
+- 本地化键数增至 3,693，简中/英/日/韩键集一致。
+- 不改剧情、路线、选项、目标日、排期或结局；保留 1.55 及更早内容与修复。
 
 ## 1.55：王尔德流程补全、CG 章节多语言与 CG 后对话
 
@@ -801,13 +809,13 @@ pwsh -File tools/test_runtime_flows.ps1 -Managed '<游戏根目录>\Probably Sto
 
 ## 美术与立绘兼容
 
-- 本 MOD 已内置经作者授权的《少女当铺 / CutePortraits》Eleanor 基础立绘：`cp_portrait_eleanor1/2/3/scav/rev`，并与《少女当铺》基础包（工坊 3829696854）及高清包（工坊 3842430578）兼容，可同时启用。基础包/高清包继续为原版和通用 NPC 提供立绘；本 MOD 的剧情客户使用自己的立绘与表情切换，高清包启用时由画质 Auto 使用高清资源。无需为了本 MOD 停用基础包或高清包。
+- 本 MOD 已内置经作者授权的《少女当铺 / CutePortraits》Eleanor 基础立绘：`cp_portrait_eleanor1/2/3/scav/rev`，并与《少女当铺》基础包（工坊 3829696854）及高清包（工坊 3842430578）兼容，可同时启用。基础包/高清包继续为原版和通用 NPC 提供立绘；本 MOD 的剧情客户使用自己的立绘与表情切换，高清包启用时由「画像类型」的 Auto 使用高清资源。无需为了本 MOD 停用基础包或高清包。
 - **莉迪亚：** 日常使用 `er_portrait_lydia_female_beauty`，约会使用 `er_portrait_lydia_date_female_beauty`。美化文件缺失时会回退到 `femaleUpper10`。
 - **母亲索菲娅：** 日常使用 `er_portrait_mother_female_beauty`，私服使用 `er_portrait_mother_home_female_beauty`。美化文件缺失时会回退到 `femaleUpper3`。
 - **埃莉诺服装：** 女仆 `er_portrait_eleanor_maid_female_beauty`；礼服 `er_portrait_eleanor_gala_female_beauty`；基础常服走内置 `cp_portrait_eleanor*`。
 - **革命线：** 公开/队伍场合绿色正装 `eleanor_rev`（少女当铺设计，内置 `cp_portrait_eleanor_rev`）；R06 第一次杀人后的私下/亲密场合用黑色战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`（用户设计，v3 已导入）。资源缺失时回退绿色正装；现在与革命结局 CG/宣传图一致。
 - **恋爱线：** 亲密私服与婚礼结局CG已接入；统一为E1，营养果开源只切换背景台词，不新增另一套结局。
-- **立绘画质：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（自动）。启用《少女当铺》高清包（工坊 3842430578）时使用高清，其他情况使用常规。也可手动选择 `Standard`（常规）或 `HD`（高清）。高清覆盖 21 张基础立绘和 94 张表情差分，使用 1470×1070 透明纹理和与常规版相同的显示站位。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式。
+- **画像类型：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（跟随《少女当铺》高清版：启用高清包时使用高清晰度，否则使用低清晰度）。也可手动选择「低清晰度」或「高清晰度」。高清晰度可能在部分分辨率下表现异常，如遇异常可手动切换到低清晰度。高清覆盖 21 张基础立绘和 94 张表情差分，使用 1470×1070 透明纹理和与常规版相同的显示站位。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式。
 - 资源缺失时保留防崩溃回退：莉迪亚→`femaleUpper10`，母亲→`femaleUpper3`，女仆/礼服→当前常服，战术背心→`eleanor_rev`。
 - 实现位于 `src/PortraitCompat.cs`：从本 MOD 的 `LoadedMod.Sprites` 读取内置 `cp_portrait_*` / `er_portrait_*`，桥接到游戏 SpriteDict；`cute_portraits` / `cute_portraits_hd` 被识别为兼容来源，不会让本 MOD 的剧情立绘与表情切换让位。
 - Credits：CutePortraits by 远风肆业（Steam Workshop 3829696854），included with the author's permission。

@@ -1,4 +1,4 @@
-Eleanor Story Expand 1.53 — Nexus package
+Eleanor Story Expand 1.56 — Nexus package
 ==========================================
 
 中文
@@ -36,10 +36,20 @@ Eleanor Story Expand 1.53 — Nexus package
 复用原版交易、检视、举报、拘捕、新闻和经营流程，不新建后间或独立案卷 UI。
 旧存档默认受保护，可选择重置。
 
+1.56 更新
+MOD 设置新增「画像类型」：Auto（跟随《少女当铺》高清包）/ 低清晰度 / 高清晰度；高清晰度在部分分辨率下可能显示异常，如遇异常可手动切换到低清晰度。
+更新 76 组表情的高清/常规两档共 150 张贴图，微调视线、眼睑与嘴线等表情细节。
+1.55 更新
+侍从线王尔德流程补全：王尔德会先专门来访介绍项目；购买 P1「安顿」后会触发埃莉诺的专用回访，不再出现付款后长时间无人来访。
+新增《改裙与围裙》等侍从线过渡来访；第四幕晚会改为闭店时普通客人入场，完成后直接进入睡眠并继续原有关门流程。
+24 个独立 CG 章节新增 English / 日本語 / 한국어 文本，并补入 CG 后继续对白与选择；后宫结局后日常轮换扩展。
+1.54 的闭店 CG 普通客人入场、1.53 表情校准、1.52 韩语校对与更早内容全部保留。
+
 画面与兼容
 本 Nexus 包已内置经作者授权的《少女当铺 / CutePortraits》埃莉诺基础立绘，以及本 MOD 的莉迪亚、母亲、女仆和礼服立绘；无需另装《少女当铺》，基础包/高清包也可以继续启用并与本 MOD 兼容。
 可与《少女当铺 / CutePortraits》基础包（工坊 3829696854）及高清包（3842430578）同时启用；它们继续负责原版和通用 NPC 立绘，本 MOD 的剧情客户使用内置立绘与表情切换。
 如果基础包/高清包以外的其他 MOD 覆盖了当前可见立绘，本 MOD 会让位，并暂停表情切换，避免闪烁。
+MOD 设置中的「画像类型」可选 Auto / 低清晰度 / 高清晰度；Auto 跟随《少女当铺》高清包。高清晰度在部分分辨率下可能显示异常，如遇异常可手动切换到低清晰度。
 1.11 起，MOD 设置新增「立绘 / Portraits → Eleanor portrait mode」，可选 Auto / Force / Other 三种立绘模式。
 1.14 起，游戏版本号不再作为停用剧情的前置条件；游戏补丁更新后继续加载已有存档。
 
@@ -58,7 +68,7 @@ Eleanor Story Expand 1.53 — Nexus package
 另有朋友结局：不发展恋爱关系，但保留彼此的信任与来往。
 
 实用信息
-版本 1.53，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
+版本 1.56，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
 解压 EleanorRomance 文件夹到 Probably Stolen/Mods/EleanorRomance，在模组菜单启用并重启游戏。
 不需要其他 MOD。手动版与 Steam 工坊版只保留一个，不要同时使用；也不要同时安装两个 Nexus 副本。
 
@@ -101,10 +111,20 @@ Simplified Chinese, English, Japanese and Korean.
 Native trade, inspection, reporting, arrest, news and shop systems; no separate backroom or case-file UI.
 Old saves are protected by default; an optional reset is available.
 
+Updated in 1.56
+The mod settings now include “Portrait type”: Auto (follow the Maiden’s Pawnshop HD pack) / Low quality / High quality. High quality may display incorrectly at some resolutions; switch to Low quality manually if it does.
+150 HD and standard expression textures across 76 expression groups were updated, refining gaze, eyelids and mouth lines.
+Updated in 1.55
+The attendant route's Wilde flow is complete: Wilde visits to introduce the projects, and buying the 1,000-credit housing project triggers a dedicated follow-up visit from Eleanor instead of a long silent wait.
+New attendant-route transition visits, including the apron fitting; the Act 4 gala now begins with the guest walking in at closing, then continues into the original sleep-and-close flow.
+All 24 independent CG chapters now include English, Japanese and Korean text, with post-CG continuation dialogue and choices; the harem post-ending daily rotation is expanded.
+The 1.54 closing-CG walk-in, 1.53 expression calibration, 1.52 Korean proofreading and all earlier content remain.
+
 For the best look
 This Nexus package already bundles the authorized CutePortraits / Maiden's Pawnshop Eleanor base portraits, along with this mod's Lydia, Mother, maid and gala portraits. The separate CutePortraits / Maiden's Pawnshop mod is not required, and its base/HD packs can stay enabled alongside this mod.
 CutePortraits / Maiden's Pawnshop and its HD pack can stay enabled alongside this mod. They keep covering vanilla and generic NPCs, while this mod's story clients use the bundled portraits and expression switching.
 If a different portrait mod (outside the CutePortraits base/HD packs) overrides the visible portrait, this mod yields and pauses expression switching instead of forcing its own art back.
+The mod's “Portrait type” setting offers Auto / Low quality / High quality; Auto follows the Maiden’s Pawnshop HD pack. High quality may display incorrectly at some resolutions; switch to Low quality manually if it does.
 Since 1.11, the mod settings include “Portraits → Eleanor portrait mode” with Auto, Force and Other options.
 Since 1.14, game version strings no longer gate the story; game patch updates keep loading existing saves.
 
@@ -123,7 +143,7 @@ Revolution route: join the revolution with Eleanor as comrades-in-arms and face 
 There is also a friends ending: no romance, but the trust and visits remain.
 
 Practical notes
-Version 1.53, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
+Version 1.56, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
 Extract the EleanorRomance folder into Mods\EleanorRomance, enable it in the Mods menu and restart.
 No other mods are required. Use either the manual copy or the Steam Workshop copy — not both. Do not install two Nexus copies at the same time.
 

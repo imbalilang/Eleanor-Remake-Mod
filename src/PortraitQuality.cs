@@ -31,7 +31,7 @@ namespace EleanorRomance
         private static readonly Dictionary<Sprite, Entry> Standards = new Dictionary<Sprite, Entry>();
         private static readonly Dictionary<Sprite, Entry> HdSprites = new Dictionary<Sprite, Entry>();
         private static LoadedMod indexedMod;
-        private static ConfigEntry<Quality> setting;
+        private static ConfigEntry<string> setting;
         private static Quality quality;
         private static bool enabled;
         private static long clock;
@@ -43,19 +43,39 @@ namespace EleanorRomance
             {
                 if (setting == null)
                 {
-                    setting = ModHelper.GetConfig(ModConstants.ModId).DefineEnum(
+                    var config = ModHelper.GetConfig(ModConstants.ModId);
+                    setting = config.Define(
                         "portrait_quality",
-                        Quality.Auto,
+                        "Auto",
                         "立绘 / Portraits",
                         () => L.Get("er_config_portrait_quality"),
-                        () => L.Get("er_config_portrait_quality_tip"));
+                        new[] { "Auto", "低清晰度", "高清晰度" },
+                        () => L.Get("er_config_portrait_quality_tip") + "\n"
+                            + L.Get("er_config_portrait_quality_warning"));
                     setting.OnChanged += OnQualityChanged;
                 }
-                quality = Resolve(setting.Value);
+                quality = Resolve(ParseQuality(setting.Value));
             }
             catch (Exception ex)
             {
                 StoryDirector.LogError("Portrait quality config unavailable: " + ex);
+            }
+        }
+
+        private static Quality ParseQuality(string value)
+        {
+            switch ((value ?? "").Trim())
+            {
+                case "高清晰度":
+                case "High":
+                case "HD":
+                    return Quality.HD;
+                case "低清晰度":
+                case "Low":
+                case "Standard":
+                    return Quality.Standard;
+                default:
+                    return Quality.Auto;
             }
         }
 
@@ -66,9 +86,9 @@ namespace EleanorRomance
             return ModLoader.IsModEnabled(HdPackId) ? Quality.HD : Quality.Standard;
         }
 
-        private static void OnQualityChanged(Quality value)
+        private static void OnQualityChanged(string value)
         {
-            quality = Resolve(value);
+            quality = Resolve(ParseQuality(value));
             if (!enabled) return;
             RefreshVisible();
             if (quality == Quality.Standard) Clear();
