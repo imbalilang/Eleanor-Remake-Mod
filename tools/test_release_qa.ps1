@@ -1,5 +1,12 @@
 # Current rewrite: every authored choice path plus trade/cash/scheduler regressions.
 [PlayerStore]::TestReleaseStock=[System.Collections.Generic.List[string]]::new()
+# Register the game's item IDs as Unity's directory Awake would.
+$directoryAwake=[ItemDirectory].BaseType.GetMethod('Awake',[Reflection.BindingFlags]'Instance,NonPublic')
+foreach($type in @([MaterialDirectory],[ToolDirectory],[FoodItemDirectory],[AmenitiesItemDirectory],[ConstructionItemDirectory],[MeleeWeaponItemDirectory],[GunsItemDirectory])){
+    $directoryAwake.Invoke((Blank $type),@())
+}
+$stockDraws=@{materialTable='nuts_metal';toolTable='welder';householdTable='shampoo';packedFoodTable='cup_noodle'}
+[TableMaster]::TestStockDraw=[Func[string,string]]{param($table) $stockDraws[$table]}
 function Reset-Modern($kind,$code){
     Reset-Run $(if($kind -eq 'dual'){20}else{$code})
     $station.dayCounter=80
@@ -246,7 +253,7 @@ foreach($code in @(280,287,288,289)){
     Reset-Modern rev $code
     $client=Modern-Client rev $code;Use-Client $client
     Play-Path $client.mainDialogue
-    $expected=if($code -in @(287,288)){3}else{2}
+    $expected=if($code -eq 287){5}else{4}
     Assert ([PlayerStore]::TestReleaseStock.Count -eq $expected) "Revolution $code has no selling stock: $([PlayerStore]::TestReleaseStock -join ',')"
     Play-Path $client.mainDialogue
     Assert ([PlayerStore]::TestReleaseStock.Count -eq $expected) "Revolution $code duplicates stock"
@@ -255,11 +262,62 @@ foreach($pair in @(@('maid',20),@('dual','dv08'))){
     Reset-Modern $pair[0] $pair[1]
     $client=Modern-Client $pair[0] $pair[1];Use-Client $client
     Play-Path $client.mainDialogue
-    Assert ([PlayerStore]::TestReleaseStock.Count -eq 2) "$($pair[0]) $($pair[1]) has no selling stock: $([PlayerStore]::TestReleaseStock -join ',')"
+    Assert ([PlayerStore]::TestReleaseStock.Count -eq 5) "$($pair[0]) $($pair[1]) has incomplete selling stock: $([PlayerStore]::TestReleaseStock -join ',')"
+    if($pair[0] -eq 'dual'){
+        Assert ([PlayerStore]::TestReleaseStock -contains 'cup_noodle' -and [PlayerStore]::TestReleaseStock -contains 'kotton_fabric') 'The ration scene offered unrelated goods.'
+    }
     Play-Path $client.mainDialogue
-    Assert ([PlayerStore]::TestReleaseStock.Count -eq 2) "$($pair[0]) $($pair[1]) duplicates stock"
+    Assert ([PlayerStore]::TestReleaseStock.Count -eq 5) "$($pair[0]) $($pair[1]) duplicates stock"
 }
 'PASS: all four revolution sellers plus maid a3c1 and harem dv08 produce stock after dialogue exactly once.'
+
+$visits=[EleanorRomance.StoryDirector].Assembly.GetType('EleanorRomance.ChapterVisits')
+$staticMethods=[Reflection.BindingFlags]'Public,NonPublic,Static'
+foreach($case in @(@('love_trade_wall','scrap_metal'),@('maid_trade_shutters','screwdriver'),@('rev_trade_wrist','wire_cutter'))){
+    Reset-Modern common 20
+    $chapter=$visits.GetMethod('Find',$staticMethods).Invoke($null,@($case[0]))
+    foreach($replay in 1..2){
+        $client=$visits.GetMethod('Trade',$staticMethods).Invoke($null,@($chapter));Use-Client $client
+        if($replay -eq 1){Assert ([PlayerStore]::TestReleaseStock.Count -eq 0) "$($case[0]) stocked before its intro"}
+        Play-Path $client.mainDialogue
+        Assert ([PlayerStore]::TestReleaseStock.Count -eq 4 -and [PlayerStore]::TestReleaseStock[0] -ceq $case[1]) "$($case[0]) lost or duplicated its lot"
+    }
+}
+'PASS: all three chapter sellers stock their four-item lots after the intro and do not duplicate them on re-entry.'
+
+Reset-Modern maid 20
+$routine=[EleanorRomance.MaidBusiness]::CreateEvent(911);Use-Client $routine
+Assert ($routine.isOfferWholesale -and $routine.wholesaleDiscount -eq -30 -and !$routine.isRegularSellDisable) 'Routine seller lost wholesale or individual purchases.'
+[EmporiumEntry]::TestfrontInvinvElement=New-Inventory
+[EmporiumEntry]::TestbackInvinvElement=New-Inventory
+foreach($value in @(30,70,100)){
+    $item=New-Item '1' 1;$item.unitValue=$value
+    (Inventory-Items ([EmporiumEntry]::TestfrontInvinvElement)).Add($item)
+}
+Assert ($store.GetWholesalePrice() -eq 140) 'Native routine wholesale quote for 200 credits of goods should be 140.'
+[EmporiumEntry]::TestfrontInvinvElement=$null
+[EmporiumEntry]::TestbackInvinvElement=$null
+[PlayerStore]::TestBlockedItem='welder'
+Play-Path $routine.mainDialogue
+Assert (([PlayerStore]::TestReleaseStock -join ',') -ceq 'nuts_metal,common_electronic,nuts_metal,shampoo') 'Routine stock did not use the native material and household draws.'
+$stockDraws.toolTable='wire_cutter'
+[PlayerStore]::TestBlockedItem=$null
+$routine=[EleanorRomance.MaidBusiness]::CreateEvent(911);Use-Client $routine
+Play-Path $routine.mainDialogue
+Assert (([PlayerStore]::TestReleaseStock -join ',') -ceq 'nuts_metal,common_electronic,nuts_metal,shampoo,welder') 'Partial placement rerolled the tool or duplicated existing goods.'
+[EleanorRomance.MaidState]::SetInt('biz.routine.serial',1)
+$stockDraws.householdTable='missing_item'
+$routine=[EleanorRomance.MaidBusiness]::CreateEvent(911);Use-Client $routine
+Play-Path $routine.mainDialogue
+Assert ([PlayerStore]::TestReleaseStock.Count -eq 10 -and [PlayerStore]::TestReleaseStock -contains 'wire_cutter' -and [PlayerStore]::TestReleaseStock[9] -eq 'toothpaste') 'A new visit did not draw its own batch or use the fallback for an unknown item.'
+$stockDraws.householdTable='shampoo'
+Assert (!([EleanorRomance.MaidBusiness]::CreateEvent(912)).isOfferWholesale) 'A buying visit offered wholesale.'
+[EleanorRomance.MaidState]::SetInt('biz.routine.serial',2)
+$routine=[EleanorRomance.MaidBusiness]::CreateEvent(911);Use-Client $routine
+[EleanorRomance.MaidState]::Flag(('biz.'+$routine.identifier+'.stock'),$true)
+Play-Path $routine.mainDialogue
+Assert ([PlayerStore]::TestReleaseStock.Count -eq 10) 'A lot fully offered by the previous version restocked after an upgrade.'
+'PASS: routine seller offers a 30% lot discount, per-visit rolls and a stable retry after partial placement.'
 
 # Same-day harem follow-up must pass through the public scheduler.
 Reset-Modern dual 20
@@ -414,6 +472,29 @@ Assert ($null -eq (Choice-Node $client.mainDialogue)) 'Ineligible confession off
 Play-Path $client.mainDialogue
 Assert ([EleanorRomance.RomanceState]::Romance -eq 3) 'Ineligible confession failed to remain friends'
 'PASS: common drive/threat choices, all three world outcomes, eligible love/friend choices and the positive-deal boundary.'
+foreach($kind in @('common','maid')){
+    foreach($choice in @('0','2')){
+        Reset-Modern $kind 15
+        $news=[StoreEventManager]::new();$station.storeEventManager=$news
+        $client=[EleanorRomance.EleanorStory]::CreateClient(15);Use-Client $client
+        Assert ($client.nonShootable -and !$client.forceShootable -and !$client.CanReport()) "$kind Eleanor lost protection"
+        Play-Path $client.mainDialogue $choice
+        $returning=$choice -eq '0'
+        $expectedCash=if($returning){5300}else{5000}
+        $expectedNews=if($returning){0}else{1}
+        foreach($replay in 1..2){
+            Assert ($store.playerCash -eq $expectedCash -and $news.futurEvents.Count -eq $expectedNews) "$kind drive choice $choice lost or duplicated its reward or news"
+            if($replay -eq 1){[EleanorRomance.StoryDirector]::OnGameLoadedEarly()}
+        }
+        if(!$returning){
+            Assert (!$news.IsEventActive('eleanorLeak') -and $news.IsEventActiveInDay('eleanorLeak',1) -and $news.futurEvents[0].startDay -eq 81) "$kind leak was not scheduled for tomorrow"
+            $station.dayCounter++;$news.HandleFuturEvent()
+            Assert ($news.IsEventActive('eleanorLeak') -and $news.futurEvents.Count -eq 0) "$kind leak was not published the following day"
+        }
+        $station.storeEventManager=$null
+    }
+}
+'PASS: protected Eleanor, one 300-credit drive reward and next-day leak news on both common and attendant paths.'
 foreach($rescued in @($false,$true)){
     Reset-Modern common 15
     [EleanorRomance.RomanceState]::Rescued=$rescued

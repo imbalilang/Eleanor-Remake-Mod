@@ -4,10 +4,17 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.56
+- MOD版本：1.57
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
 
-## 1.56：画像类型配置与立绘无损压缩
+## 1.57：路线卖家货批扩充与稳定落货
+
+- 侍从线日常收购来访改为 5 件随机货批，支持整批 30% 折扣（七折）；对白同步四语言。
+- 侍从、后宫与革命军线的卖家来访扩充为 4-5 件货批；可零买，也可按原生批发价整批结算。
+- 新增统一落货逻辑：逐件独立收据；柜台满、读档或部分放置后重试只补未放下的货，不重抽、不重复；未知货表抽取回退到安全物品。
+- 不改主线剧情、路线、目标日、排期或结局；保留 1.56 及更早内容与修复。
+
+## 1.56：画像类型配置与表情更新
 
 - MOD 配置新增「画像类型」，可选 Auto（跟随《少女当铺》高清包：启用时高清晰度，否则低清晰度）、低清晰度、高清晰度。
 - 高清晰度可能在部分分辨率下表现异常，选项说明中新增提示，可手动切换到低清晰度。
@@ -813,13 +820,13 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
 - 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
-- 历史文档（0.67–1.56 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
+- 历史文档（0.67–1.57 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.56） |
+| `manifest.xml` | MOD 清单与当前版本（1.57） |
 | `src/` | C# 源码（69 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |

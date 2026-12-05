@@ -117,32 +117,25 @@ namespace EleanorRomance
 
         private static void SpawnStock(RevolutionV2Content.Scene scene)
         {
-            string[] ids;
+            string receipt = "revv2.stock." + scene.Code;
             switch (scene.Code)
             {
-                case 280: ids = new[] { "screwdriver", "wire_cutter" }; break;
-                case 287: ids = new[] { "scrap_metal", "scrap_metal", "metal_ingot" }; break;
-                case 288: ids = new[] { "revolver", "revolver", "small_pistol_ammo_nl" }; break;
-                case 289: ids = new[] { "combat_knife", "pipe_weapon" }; break;
-                default: return;
-            }
-            for (int i = 0; i < ids.Length; i++)
-            {
-                string key = "revv2.stock." + scene.Code + "." + i;
-                if (ModHelper.GetModDataBool(ModConstants.ModId, key, false)) continue;
-                try
-                {
-                    GameItem item = ItemSpawner.Spawn(ids[i]);
-                    if (item == null) throw new InvalidOperationException("Missing item " + ids[i]);
-                    ItemFeatureHelper.SetSecondHand(item);
-                    PlayerStore.Instance.AddDirectSellingItemToTable(item, isOwend: false,
-                        isStolen: scene.Code != 287);
-                    ModHelper.SetModDataBool(ModConstants.ModId, key, true);
-                }
-                catch (Exception ex)
-                {
-                    ModEntry.LogError("Revolution v2 stock " + ids[i] + ": " + ex);
-                }
+                case 280:
+                    StoryEngine.StockCounter(receipt, true, true, ("screwdriver", null), ("wire_cutter", null),
+                        ("crowbar", TableMaster.toolTable), ("welder", TableMaster.toolTable));
+                    break;
+                case 287:
+                    StoryEngine.StockCounter(receipt, true, false, ("scrap_metal", null), ("nuts_metal", null),
+                        ("metal_ingot", null), ("wire", TableMaster.materialTable), ("printer_plastic", TableMaster.materialTable));
+                    break;
+                case 288:
+                    StoryEngine.StockCounter(receipt, true, true, ("revolver", null), ("handmade_pistol", null),
+                        ("small_pistol_ammo_nl", null), ("small_pistol_ammo", null));
+                    break;
+                case 289:
+                    StoryEngine.StockCounter(receipt, true, true, ("combat_knife", null), ("pipe_weapon", null),
+                        ("combat_knife", null), ("hatchet", null));
+                    break;
             }
         }
 

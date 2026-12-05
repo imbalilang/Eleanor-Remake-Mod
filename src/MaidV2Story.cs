@@ -273,24 +273,9 @@ namespace EleanorRomance
 
         private static void SpawnA3C1Stock()
         {
-            string[] ids = { "scrap_metal", "wire_cutter" };
-            for (int i = 0; i < ids.Length; i++)
-            {
-                string key = "v2.stock.a3c1." + i;
-                if (MaidState.Flag(key)) continue;
-                try
-                {
-                    GameItem item = ItemSpawner.Spawn(ids[i]);
-                    if (item == null) throw new InvalidOperationException("Missing item " + ids[i]);
-                    ItemFeatureHelper.SetSecondHand(item);
-                    PlayerStore.Instance.AddDirectSellingItemToTable(item, isOwend: false, isStolen: false);
-                    MaidState.Flag(key, true);
-                }
-                catch (Exception ex)
-                {
-                    ModEntry.LogError("Maid v2 a3c1 stock " + ids[i] + ": " + ex);
-                }
-            }
+            StoryEngine.StockCounter("er.maid.v2.stock.a3c1", true, false,
+                ("scrap_metal", null), ("wire_cutter", null), ("wire", null),
+                ("common_electronic", TableMaster.materialTable), ("screwdriver", TableMaster.toolTable));
         }
 
         private static Dialogue CommonScavOutcome(StoryEngine.DealTracker tracker) => StoryEngine.Build(

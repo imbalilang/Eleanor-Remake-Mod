@@ -165,24 +165,10 @@ namespace EleanorRomance
 
         private static void SpawnDv08Stock()
         {
-            string[] ids = { "scrap_metal", "common_electronic" };
-            for (int i = 0; i < ids.Length; i++)
-            {
-                string key = "stock.dv08." + i;
-                if (DualState.Flag(key)) continue;
-                try
-                {
-                    GameItem item = ItemSpawner.Spawn(ids[i]);
-                    if (item == null) throw new InvalidOperationException("Missing item " + ids[i]);
-                    ItemFeatureHelper.SetSecondHand(item);
-                    PlayerStore.Instance.AddDirectSellingItemToTable(item, isOwend: false, isStolen: false);
-                    DualState.Flag(key, true);
-                }
-                catch (Exception ex)
-                {
-                    ModEntry.LogError("Dual dv08 stock " + ids[i] + ": " + ex);
-                }
-            }
+            if (!DualState.Writable) return;
+            StoryEngine.StockCounter("er.dual.stock.dv08", false, false,
+                ("cup_noodle", TableMaster.packedFoodTable), ("processed_meat", TableMaster.packedFoodTable),
+                ("water_ration_small", null), ("kotton_fabric", null), ("kotton_fabric", null));
         }
 
         private static StoreClient CreateDv02()

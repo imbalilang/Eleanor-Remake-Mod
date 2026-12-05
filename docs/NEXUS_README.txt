@@ -1,4 +1,4 @@
-Eleanor Story Expand 1.56 — Nexus package
+Eleanor Story Expand 1.57 — Nexus package
 ==========================================
 
 中文
@@ -36,6 +36,9 @@ Eleanor Story Expand 1.56 — Nexus package
 复用原版交易、检视、举报、拘捕、新闻和经营流程，不新建后间或独立案卷 UI。
 旧存档默认受保护，可选择重置。
 
+1.57 更新
+路线卖家来访货批扩充为 4-5 件；侍从线日常收购来访支持整批七折，零买与整批结算均可。
+新增稳定落货：逐件独立收据，柜台满、读档或部分放置后重试不重抽、不重复；未知货表抽取回退到安全物品。
 1.56 更新
 MOD 设置新增「画像类型」：Auto（跟随《少女当铺》高清包）/ 低清晰度 / 高清晰度；高清晰度在部分分辨率下可能显示异常，如遇异常可手动切换到低清晰度。
 更新 76 组表情的高清/常规两档共 150 张贴图，微调视线、眼睑与嘴线等表情细节。
@@ -68,7 +71,7 @@ MOD 设置中的「画像类型」可选 Auto / 低清晰度 / 高清晰度；Au
 另有朋友结局：不发展恋爱关系，但保留彼此的信任与来往。
 
 实用信息
-版本 1.56，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
+版本 1.57，兼容游戏 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D（build 26525552 或更新）。游戏版本号不再作为停用剧情的前置条件。
 解压 EleanorRomance 文件夹到 Probably Stolen/Mods/EleanorRomance，在模组菜单启用并重启游戏。
 不需要其他 MOD。手动版与 Steam 工坊版只保留一个，不要同时使用；也不要同时安装两个 Nexus 副本。
 
@@ -111,6 +114,9 @@ Simplified Chinese, English, Japanese and Korean.
 Native trade, inspection, reporting, arrest, news and shop systems; no separate backroom or case-file UI.
 Old saves are protected by default; an optional reset is available.
 
+Updated in 1.57
+Route seller visits now stock 4-5 item lots; Eleanor's routine buying visit supports a 30% whole-lot discount while still allowing individual purchases.
+Stock placement now uses per-item receipts: a full counter, reload or partial placement retries without rerolling or duplicating goods, and unknown table rolls fall back to a safe item.
 Updated in 1.56
 The mod settings now include “Portrait type”: Auto (follow the Maiden’s Pawnshop HD pack) / Low quality / High quality. High quality may display incorrectly at some resolutions; switch to Low quality manually if it does.
 150 HD and standard expression textures across 76 expression groups were updated, refining gaze, eyelids and mouth lines.
@@ -143,7 +149,7 @@ Revolution route: join the revolution with Eleanor as comrades-in-arms and face 
 There is also a friends ending: no romance, but the trust and visits remain.
 
 Practical notes
-Version 1.56, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
+Version 1.57, compatible with Probably Stolen 1.0.0.15 / 1.0.0.14 / 1.0.0.13 / 0.46D (build 26525552 or later). Game version strings no longer gate the story.
 Extract the EleanorRomance folder into Mods\EleanorRomance, enable it in the Mods menu and restart.
 No other mods are required. Use either the manual copy or the Steam Workshop copy — not both. Do not install two Nexus copies at the same time.
 

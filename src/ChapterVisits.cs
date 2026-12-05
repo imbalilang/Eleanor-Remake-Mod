@@ -486,8 +486,17 @@ namespace EleanorRomance
             if (seller)
             {
                 client.SetWholesale(20);
-                string stock = c.Id == "love_trade_wall" ? "scrap_metal" : c.Id == "rev_trade_wrist" ? "wire_cutter" : "screwdriver";
-                StoryEngine.OnDialogueFinished(client.mainDialogue, () => StoryEngine.SpawnForSale(stock));
+                StoryEngine.OnDialogueFinished(client.mainDialogue, () =>
+                {
+                    string receipt = P + c.Id + ".stock";
+                    if (c.Id == "love_trade_wall")
+                        StoryEngine.StockCounter(receipt, true, false, ("scrap_metal", null),
+                            ("nuts_metal", null), ("wire", null), ("metal_ingot", TableMaster.materialTable));
+                    else
+                        StoryEngine.StockCounter(receipt, true, false,
+                            (rev ? "wire_cutter" : "screwdriver", null), ("crowbar", null),
+                            ("welder", TableMaster.toolTable), ("wire_cutter", TableMaster.toolTable));
+                });
             }
             else
             {

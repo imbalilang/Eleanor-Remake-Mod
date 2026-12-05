@@ -14,26 +14,7 @@ namespace EleanorRomance
         public static int Number(string key,int fallback=0)=>MaidState.Int(K(key),fallback);
         public static bool Done(string key)=>MaidState.Flag(K(key));
         private static void Set(string key,int value)=>MaidState.SetInt(K(key),value);
-        private static void Mark(string key)=>MaidState.Flag(K(key),true);
         public static Dialogue Say(string key,params object[] args)=>StoryEngine.Text(L.Eleanor,L.Get("er_biz_"+key,args));
-        private static string Receipt(StoreClient c)=>c.identifier+".stock";
-
-        private static void PutStock(GameItem item)=>PlayerStore.Instance.AddDirectSellingItemToTableMiddle(item,isOwend:false);
-        private static void Stock(StoreClient c,params string[] ids)
-        {
-            if(Done(Receipt(c)))return;
-            // Each successfully placed item has its own receipt: a failed second
-            // placement cannot respawn the first item after loading.
-            for(int i=0;i<ids.Length;i++)
-            {
-                string key=Receipt(c)+"."+i;
-                if(Done(key))continue;
-                var item=DirectoryMaster.Item(ids[i]);
-                StolenHelper.RemoveStolenStatus(item);
-                PutStock(item);Mark(key);
-            }
-            Mark(Receipt(c));
-        }
         private static bool SafeItem(GameItem item)=>item!=null && !item.IsTag("IMPORTANT_TAG") &&
             !StolenHelper.IsStolenItem(item);
         public static bool RefusesBusinessItem(StoreClient client,GameItem item)=>
@@ -154,7 +135,19 @@ namespace EleanorRomance
             Action done=()=>
             {Set("routine.next",MaidState.Today+4);Set("routine.cycle",Number("routine.cycle")+1);Complete(id);};
             client.mainDialogue=Say(id==SellVisit?"routine_sell":"routine_buy");
-            if(id==SellVisit)client.mainDialogue.SetEndAction(()=>Stock(client,"scrap_metal","screwdriver"));
+            if(id==SellVisit)
+            {
+                client.SetWholesale(StoreClientUniqueList.ELEANOR_SCAV_WHOLESALE);
+                client.mainDialogue.SetEndAction(() =>
+                {
+                    string receipt = client.identifier + ".stock";
+                    if (Done(receipt)) return; // A previous version already offered this visit's lot.
+                    StoryEngine.StockCounter("er.maid.biz." + receipt, false, false,
+                        ("wire", TableMaster.materialTable), ("screwdriver", TableMaster.toolTable),
+                        ("common_electronic", null), ("scrap_metal", TableMaster.materialTable),
+                        ("toothpaste", TableMaster.householdTable));
+                });
+            }
             else Buyer(client,350,"routine.spent."+serial);
             StoryEngine.InterceptDismiss(client,()=>MaidDividends.WithReceipt(Say("routine_end")),done);
             client.CompleteClientCreation();return client;

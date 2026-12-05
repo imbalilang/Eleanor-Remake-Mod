@@ -602,6 +602,41 @@ namespace EleanorRomance
             }
         }
 
+        // Keep the rolled item and the placement receipt separate. Rebuilding a visit
+        // can retry a full counter without changing the draw or replacing sold goods.
+        internal static void StockCounter(string receipt, bool secondHand, bool stolen,
+            params (string fallback, string table)[] slots)
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                string key = receipt + "." + i;
+                if (ModHelper.GetModDataBool(ModConstants.ModId, key, false)) continue;
+                var slot = slots[i];
+                string id = slot.fallback;
+                try
+                {
+                    if (slot.table != null)
+                    {
+                        string saved = ModHelper.GetModData(ModConstants.ModId, key + ".item");
+                        id = string.IsNullOrEmpty(saved) ? TableMaster.Roll(slot.table) : saved;
+                        // DirectoryMaster.Item makes a dummy item for an unknown ID.
+                        if (string.IsNullOrEmpty(id) || (!DirectoryMaster.Has<GameItem>(id) && !PreBuiltItemHelper.preBuiltItems.ContainsKey(id)))
+                            id = slot.fallback;
+                        if (id != saved)
+                            ModHelper.SetModData(ModConstants.ModId, key + ".item", id);
+                    }
+                    GameItem item = ItemSpawner.Spawn(id);
+                    if (item == null && id != slot.fallback) item = ItemSpawner.Spawn(slot.fallback);
+                    if (item == null) { StoryDirector.LogError("Missing sale item for " + key + ": " + id); continue; }
+                    if (secondHand) ItemFeatureHelper.SetSecondHand(item);
+                    if (!stolen) StolenHelper.RemoveStolenStatus(item);
+                    if (PlayerStore.Instance.TryAddDirectSellingItemToTable(item, isOwend: false, isStolen: stolen))
+                        ModHelper.SetModDataBool(ModConstants.ModId, key, true);
+                }
+                catch (Exception ex) { StoryDirector.LogError("Could not offer " + id + " for " + key + ": " + ex); }
+            }
+        }
+
         /// <summary>
         /// Vanilla Eleanor9's keepsake, restored as the endgame reward for the
         /// mother-alive routes and as Eleanor's parting gift on route C.
