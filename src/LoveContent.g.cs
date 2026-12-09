@@ -106,8 +106,8 @@ case "la3_s4_e1": return "cursor.r2.la3_s4_e1";
 case "la3_s4_small_e1": return "cursor.r2.la3_s4_small_e1";
 default: return "cursor." + id; } }
 private static readonly Dictionary<string,StoryPresentationSpec> Presentations = new Dictionary<string,StoryPresentationSpec> {
-{"la1_s1_pre",new StoryPresentationSpec("immediate", "eleanor1", "", "", "")},
-{"la2_s3_pre",new StoryPresentationSpec("immediate", "eleanor1", "", "", "")},
+{"la1_s1_pre",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "", "", "")},
+{"la2_s3_pre",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "", "", "")},
 {"la3_s1",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "", "", "")},
 {"la3_s3_pre",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "", "", "")},
 };

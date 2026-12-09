@@ -129,7 +129,7 @@ case "dv13_b004": return "cursor.r2.dv13_b004";
 default: return "cursor." + id; } }
 private static readonly Dictionary<string,StoryPresentationSpec> Presentations = new Dictionary<string,StoryPresentationSpec> {
 {"d01_b001",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "埃莉诺", "", "")},
-{"dr_daily_1_open",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "埃莉诺", "", "")},
+{"dr_daily_1_open",new StoryPresentationSpec("immediate", "eleanor1", "埃莉诺", "", "")},
 {"dv01_b001",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "埃莉诺", "", "")},
 {"dv02_b001",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "埃莉诺", "", "")},
 {"dv03_b001",new StoryPresentationSpec("immediate", "er_portrait_eleanor_casual_no_earrings_female_beauty", "埃莉诺", "", "")},

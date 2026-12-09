@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.57</ModVersion>
-  <Description>1.57 expands route seller visits to 4-5 item lots. Eleanor's routine buying visit now offers a 30% whole-lot discount, and the shared stock counter keeps each rolled item and placement receipt separate, so a full counter, reload or partial placement retries without rerolling or duplicating goods; unknown table rolls fall back to a safe item. All 1.56 portrait type and expression refresh, 1.55 Wilde flow and CG localization, 1.54 closing-CG walk-in, 1.53 expression calibration, 1.52 Korean proofreading and earlier content remain. 1.57 扩大路线卖家来访的货批：各卖家改为 4-5 件，侍从线日常收购来访支持整批七折；新增统一落货逻辑，逐件独立收据，柜台满、读档或部分放置后重试不会重抽或重复，未知货表抽取回退到安全物品。保留 1.56 画像类型与表情更新、1.55 王尔德流程与 CG 多语言、1.54 闭店 CG 入店、1.53 表情校准、1.52 韩语校对及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.58</ModVersion>
+  <Description>1.58 cleans up the expression set and fixes the attendant outfit timeline. Expressions now cover only portraits with matching art: 84 obsolete HD/standard textures were removed, the remaining sets and the portrait index were updated, and CG expression cues are validated against the actual speaker lines so they cannot target narration, the player, or an out-of-range line. The attendant route keeps the scav and plain outfits until the gala reveal, where the gala gown now arrives with two new reveal lines; the wedding uses Eleanor's intimate portrait, and restored saves recover the correct outfit per scene. All 1.57 seller lots, 1.56 portrait type, 1.55 Wilde flow and earlier content remain. 1.58 整理表情资源并修正侍从线礼服时序：表情只保留有对应立绘的服装，移除 84 张不再使用的高清/常规贴图，更新剩余表情与立绘索引；CG 表情提示新增校验，必须落在对应台词内且不能指向旁白、店主等无立绘角色。侍从线在晚会揭示前保持拾荒装/常服，红金礼服首次出现时新增两句揭示对白；婚礼使用亲密私服立绘，读档按场景恢复正确服装。保留 1.57 卖家货批、1.56 画像类型、1.55 王尔德流程及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

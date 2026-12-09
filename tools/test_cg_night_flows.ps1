@@ -202,6 +202,8 @@ foreach($loaded in @('none','OPEN','CLOSED','stale')) {
     Assert ($counts.close -eq 0 -and $counts.bell -eq 1 -and $null -ne $store.currentClientInstance -and $store.currentClientInstance.storeClient.identifier -eq 'er_story_v2_v2_a4c3') 'Gala visit did not intercept closing shutter.'
     Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Gala closing visit left interactions unlocked.'
     $ui = [DialogUIManager]::TestInstance; $node = $ui.currentDialog
+    Assert ($store.currentClientInstance.storeClient.spriteName -ceq [EleanorRomance.PortraitCompat]::GalaKey) 'The gala gown must be visible as soon as Eleanor arrives.'
+    Assert ($node.plainText -ceq 'er_maid_v2_v2_a4c3_reveal_01' -and $node.nextDialogue.plainText -ceq 'er_maid_v2_v2_a4c3_reveal_02') 'The gala reveal must precede the invitation dialogue.'
     while ($node) {
         if ($node.choices.Count) { $node = $node.choices[0].Item2 }
         elseif ($node.nextDialogue) { $node = $node.nextDialogue }

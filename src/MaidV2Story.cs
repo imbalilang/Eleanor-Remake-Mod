@@ -605,8 +605,21 @@ namespace EleanorRomance
             MaidDividends.Collect();
         }
 
+        private static string OutfitFor(string id, string portrait)
+            => id == "v2_a2c1" && !MaidState.Flag("v2.apron_prep_done") ? "eleanor_scav" : portrait;
+
+        internal static void RestoreEleanorPortrait(StoreClient client)
+        {
+            const string prefix = "er_story_v2_";
+            if (client.identifier?.StartsWith(prefix, StringComparison.Ordinal) != true) return;
+            var scene = MaidV2Content.GetScene(client.identifier.Substring(prefix.Length));
+            if (scene?.Client is not ("Eleanor" or "埃莉诺")) return;
+            client.spriteName = PortraitCompat.Resolve(OutfitFor(scene.Id, scene.Portrait));
+        }
+
         private static StoreClient ClientFor(string id, string portrait, string intent)
         {
+            portrait = OutfitFor(id, portrait);
             StoreClient client;
             if (portrait == "maleBM5")
                 client = EleanorStory.NewNpcClient("v2_" + id, L.Get("er_name_thug"),

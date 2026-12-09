@@ -313,7 +313,7 @@
             {
               "speaker": "Eleanor",
               "text": "谈不拢就算了，我把东西装回去。",
-              "expr": "tired",
+              "expr": "serious",
               "en": "If we can't agree, forget it. I'll pack it back up."
             },
             {
@@ -446,7 +446,7 @@
               "speaker": "Eleanor",
               "text": "（叹气）泛黄就泛黄吧。拿回去用开水煮过照样能用。",
               "en": "(sighs) Yellowed is yellowed. Boil them when I get back and they'll still work.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -545,7 +545,7 @@
               "speaker": "Eleanor",
               "text": "等队里再凑批旧货出手吧。今天把口袋翻烂也凑不够那个数。",
               "en": "When the team gets another batch of old goods to sell. I can't scrape together that much today even if I turn my pockets inside out.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -581,7 +581,7 @@
               "speaker": "Eleanor",
               "text": "你趁火打劫的本事倒是一点没变。要不是队里急着救人……钱给你！",
               "en": "You haven't lost your knack for price-gouging. If the team weren't in a hurry to save someone... here's your money!",
-              "expr": "tired"
+              "expr": "angry"
             }
           ]
         },
@@ -898,7 +898,7 @@
             {
               "speaker": "Eleanor",
               "text": "我就是顺路走过来，在外面待一会儿。",
-              "expr": "tired",
+              "expr": "neutral",
               "en": "I was passing by. I'll just stay out here a while."
             }
           ]
@@ -1091,7 +1091,7 @@
             {
               "speaker": "Eleanor",
               "text": "我又来了，今天还是不买东西。",
-              "expr": "tired",
+              "expr": "neutral",
               "en": "Me again. Still not buying anything."
             },
             {
@@ -1204,7 +1204,7 @@
             {
               "speaker": "Eleanor",
               "text": "……算了，你说得对，是我自己在钻牛角尖。",
-              "expr": "tired",
+              "expr": "neutral",
               "en": "...Forget it. You're right. I'm just tying myself in knots."
             },
             {
@@ -1423,7 +1423,7 @@
               "speaker": "Eleanor",
               "text": "那股味跟长在布料里一样，怎么都散不干净。",
               "en": "The smell's like it grew into the fabric. It won't come out no matter what.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Player",
@@ -1475,7 +1475,7 @@
               "speaker": "Eleanor",
               "text": "可笑吧，前阵子我还是个连子弹都会装反的人。",
               "en": "Funny, right? Not long ago I'd load bullets in backwards.",
-              "expr": "smile"
+              "expr": "hurt"
             },
             {
               "speaker": "Eleanor",
@@ -1518,7 +1518,7 @@
               "speaker": "Eleanor",
               "text": "……我眼睛有点酸，吹了太多冷风。",
               "en": "...My eyes are stinging. Too much cold wind.",
-              "expr": "sad"
+              "expr": "hurt"
             },
             {
               "speaker": "Narrator",
@@ -1577,7 +1577,7 @@
               "speaker": "Eleanor",
               "text": "刚才的事，你最好给我烂在肚子里。",
               "en": "What just happened — you'd better take it to your grave.",
-              "expr": "tired"
+              "expr": "serious"
             },
             {
               "speaker": "Player",
@@ -1641,7 +1641,7 @@
             {
               "speaker": "Eleanor",
               "text": "（接过面包咬了一小口）干得简直能噎死人。",
-              "expr": "shy",
+              "expr": "neutral",
               "en": "(Takes the bread and bites off a little.) Dry enough to choke on."
             },
             {
@@ -1725,7 +1725,7 @@
             {
               "speaker": "Eleanor",
               "text": "谁答应过你还有下次了？",
-              "expr": "shy",
+              "expr": "neutral",
               "en": "Who said there'd be a next time?"
             },
             {
@@ -2528,7 +2528,7 @@
             {
               "speaker": "Eleanor",
               "text": "你今天倒是起得挺早。",
-              "expr": "tired",
+              "expr": "neutral",
               "en": "You're up early today."
             },
             {
@@ -2623,7 +2623,7 @@
             {
               "speaker": "Eleanor",
               "text": "（手指轻轻摩挲着椅背）既然你都这么说了，那我就再占你一点时间。",
-              "expr": "shy",
+              "expr": "soft",
               "en": "(Fingers lightly tracing the chair back) Well, since you put it that way, I'll take a little more of your time."
             },
             {
@@ -2640,7 +2640,7 @@
             },
             {
               "speaker": "Eleanor",
-              "expr": "shy",
+              "expr": "soft",
               "text": "趁这会儿街上没人……你往窗边靠过来一点。",
               "en": "While there's no one on the street... come a little closer to the window."
             }
@@ -2671,7 +2671,7 @@
             {
               "speaker": "Eleanor",
               "text": "……平时闷半天不憋一个字，挑我刚回来的时候说这种话干什么。",
-              "expr": "shy",
+              "expr": "neutral",
               "en": "...Barely a word out of you most days, and you pick the moment I get back to say something like that."
             },
             {
@@ -2707,7 +2707,7 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "expr": "shy",
+              "expr": "neutral",
               "text": "（轻咳一声退开半步）……行了，站太久腿都麻了。",
               "en": "(clears throat and steps back half a pace) ...All right, my legs have gone numb from standing."
             },

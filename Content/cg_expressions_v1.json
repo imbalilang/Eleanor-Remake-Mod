@@ -1,60 +1,44 @@
 {
   "version": "1.0",
-  "description": "Expression tags for L1/L2 independent CG chapters and finale WindowTalks (compiled by tools/build_expressions.py). L3/L4 portraits are intentionally untagged.",
+  "description": "Expression cues for the currently equipped window portraits in CG chapters and finales.",
   "scenes": {
     "dual_final_shop": {
       "intro": {
         "2": "smile"
       }
     },
-    "dual_night_bath": {
-      "intro": {
-        "1": "tsun",
-        "3": "smile",
-        "6": "soft",
-        "10": "shy"
-      }
-    },
     "dual_night_fireworks": {
       "intro": {
-        "2": "smile",
         "3": "smile",
         "6": "tsun",
-        "9": "shy"
+        "9": "soft"
       }
     },
     "dual_night_hotel": {
       "intro": {
-        "2": "smile",
-        "3": "shy",
-        "7": "angry",
-        "8": "soft",
+        "3": "neutral",
+        "7": "tsun",
         "9": "determined",
-        "10": "smile",
         "11": "tsun"
       }
     },
     "dual_trade_dice": {
       "intro": {
-        "2": "smile",
-        "3": "smile",
-        "6": "shy"
-      },
-      "unsold": {
-        "1": "serious"
+        "3": "smile"
       }
     },
-    "love_night_bathhouse": {
+    "love_night_stay": {
       "intro": {
-        "2": "soft",
-        "5": "smile"
+        "2": "smile",
+        "8": "soft",
+        "11": "tsun"
       }
     },
     "maid_night_costume": {
       "intro": {
         "2": "smile",
         "4": "tsun",
-        "6": "shy",
+        "6": "neutral",
         "8": "soft"
       }
     },
@@ -77,7 +61,7 @@
     "maid_stage_soundcheck": {
       "intro": {
         "5": "tsun",
-        "7": "shy",
+        "7": "serious",
         "10": "tsun"
       }
     },
@@ -86,8 +70,8 @@
         "2": "smile"
       },
       "sold": {
-        "2": "shy",
-        "5": "tsun"
+        "2": "neutral",
+        "4": "smile"
       }
     },
     "maid_trade_shutters": {
@@ -97,30 +81,29 @@
       },
       "sold": {
         "2": "soft",
-        "5": "shy"
+        "5": "tsun"
       }
     },
     "rev_final_second_knock": {
       "intro": {
-        "1": "smile",
-        "3": "soft"
+        "2": "smile",
+        "4": "soft"
       }
     },
     "rev_night_barracks": {
       "intro": {
-        "2": "tired",
+        "2": "neutral",
         "3": "hurt",
         "4": "soft",
         "7": "smile",
-        "9": "shy"
+        "9": "soft"
       }
     },
     "rev_night_departure": {
       "intro": {
-        "2": "smile",
-        "4": "tired",
-        "5": "soft",
-        "9": "shy"
+        "2": "soft",
+        "4": "neutral",
+        "5": "soft"
       }
     },
     "rev_trade_sill": {
@@ -139,13 +122,15 @@
     "rev_trade_wrist": {
       "intro": {
         "4": "tsun",
-        "7": "shy"
+        "7": "soft"
       },
       "sold": {
-        "3": "tsun"
+        "3": "tsun",
+        "5": "hurt",
+        "7": "soft"
       },
       "unsold": {
-        "1": "hurt"
+        "1": "serious"
       }
     }
   }

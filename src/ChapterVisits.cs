@@ -55,7 +55,7 @@ namespace EleanorRomance
         private static (string Lead, string Companion) PortraitsFor(string id) => id switch
         {
             "love_night_book" or "love_trade_wall" or "love_night_supper" or "love_day_promenade"
-                or "love_night_stay" or "love_trade_kiss" => (ModConstants.EleanorIntimatePortrait, null),
+                or "love_trade_kiss" => (ModConstants.EleanorIntimatePortrait, null),
             "love_night_bathhouse" => (ModConstants.EleanorIntimatePortrait, ModConstants.MotherHomePortraitBeauty),
             "dual_trade_dice" or "dual_night_hotel" => (ModConstants.EleanorPlainCasualPortrait, ModConstants.LydiaPortraitBeauty),
             "dual_final_shop" => ("eleanor1", ModConstants.LydiaPortraitBeauty),

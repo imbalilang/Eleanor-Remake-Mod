@@ -91,7 +91,7 @@
             {
               "speaker": "eleanor",
               "text": "……哼。也好。",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -137,7 +137,7 @@
             {
               "speaker": "eleanor",
               "text": "好意我收下。就这一次。",
-              "expr": "shy"
+              "expr": "soft"
             }
           ]
         },
@@ -384,7 +384,7 @@
             {
               "speaker": "eleanor",
               "text": "……我才不怕黑。",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "narrator",
@@ -939,7 +939,7 @@
             {
               "speaker": "eleanor",
               "text": "下回我先看标签。",
-              "expr": "shy"
+              "expr": "serious"
             }
           ]
         },
@@ -1080,7 +1080,7 @@
             {
               "speaker": "eleanor",
               "text": "今天的事，不许说出去。",
-              "expr": "shy"
+              "expr": "serious"
             },
             {
               "speaker": "narrator",
@@ -1202,7 +1202,7 @@
             {
               "speaker": "eleanor",
               "text": "嘿！我又回来了！",
-              "expr": "tired"
+              "expr": "smile"
             },
             {
               "speaker": "eleanor",
@@ -1255,7 +1255,7 @@
             {
               "speaker": "eleanor",
               "text": "真是这个数？我还以为要吵一架。",
-              "expr": "shy"
+              "expr": "neutral"
             }
           ]
         },
@@ -1294,7 +1294,7 @@
             {
               "speaker": "eleanor",
               "text": "一件都不收。",
-              "expr": "tired"
+              "expr": "serious"
             }
           ]
         }
@@ -1402,7 +1402,7 @@
             {
               "speaker": "eleanor",
               "text": "对，是送你的。别再问了。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "narrator",
@@ -1419,7 +1419,7 @@
             {
               "speaker": "eleanor",
               "text": "你倒收得痛快。",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -1441,7 +1441,7 @@
             {
               "speaker": "eleanor",
               "text": "我说过，它是给你的。",
-              "expr": "shy"
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
@@ -1514,8 +1514,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "哎呀，这巷子比我想的还窄。",
-              "expr": "smile"
+              "text": "哎呀，这巷子比我想的还窄。"
             },
             {
               "speaker": "lydia",
@@ -1531,8 +1530,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "你这人话真少。",
-              "expr": "tsun"
+              "text": "你这人话真少。"
             },
             {
               "speaker": "lydia",
@@ -1544,13 +1542,11 @@
             },
             {
               "speaker": "lydia",
-              "text": "几年。就守着这一屋子旧东西。",
-              "expr": "serious"
+              "text": "几年。就守着这一屋子旧东西。"
             },
             {
               "speaker": "lydia",
-              "text": "……我不是那个意思。我嘴快，你别往心里去。",
-              "expr": "shy"
+              "text": "……我不是那个意思。我嘴快，你别往心里去。"
             },
             {
               "speaker": "narrator",
@@ -1590,13 +1586,11 @@
             },
             {
               "speaker": "lydia",
-              "text": "咦，里头居然还刻着字？我都没注意。",
-              "expr": "serious"
+              "text": "咦，里头居然还刻着字？我都没注意。"
             },
             {
               "speaker": "lydia",
-              "text": "……大概是哪年店里的旧印子吧，你眼睛真尖。",
-              "expr": "shy"
+              "text": "……大概是哪年店里的旧印子吧，你眼睛真尖。"
             },
             {
               "speaker": "player",
@@ -1612,8 +1606,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "哈。行。",
-              "expr": "smile"
+              "text": "哈。行。"
             },
             {
               "speaker": "narrator",
@@ -1641,13 +1634,11 @@
             },
             {
               "speaker": "lydia",
-              "text": "咦，里头居然还刻着字？我都没注意。",
-              "expr": "serious"
+              "text": "咦，里头居然还刻着字？我都没注意。"
             },
             {
               "speaker": "lydia",
-              "text": "……大概是哪年店里的旧印子吧，你眼睛真尖。",
-              "expr": "shy"
+              "text": "……大概是哪年店里的旧印子吧，你眼睛真尖。"
             },
             {
               "speaker": "player",
@@ -1663,8 +1654,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "哈。行。",
-              "expr": "smile"
+              "text": "哈。行。"
             },
             {
               "speaker": "narrator",
@@ -1692,8 +1682,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "你这儿最近有没有一个女孩来卖东西？",
-              "expr": "serious"
+              "text": "你这儿最近有没有一个女孩来卖东西？"
             },
             {
               "speaker": "lydia",
@@ -1705,8 +1694,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "她真的来。",
-              "expr": "hurt"
+              "text": "她真的来。"
             },
             {
               "speaker": "lydia",
@@ -1722,8 +1710,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "我气得半夜没睡，第二天照样给她发消息。",
-              "expr": "tired"
+              "text": "我气得半夜没睡，第二天照样给她发消息。"
             },
             {
               "speaker": "lydia",
@@ -1735,8 +1722,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "我就是想知道，她到底吃没吃饭。",
-              "expr": "soft"
+              "text": "我就是想知道，她到底吃没吃饭。"
             },
             {
               "speaker": "lydia",
@@ -1744,8 +1730,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "我过几天来赎。",
-              "expr": "determined"
+              "text": "我过几天来赎。"
             }
           ]
         },
@@ -1757,13 +1742,11 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "我来找谁？",
-              "expr": "serious"
+              "text": "我来找谁？"
             },
             {
               "speaker": "lydia",
-              "text": "……你这人真不绕弯。",
-              "expr": "smile"
+              "text": "……你这人真不绕弯。"
             },
             {
               "speaker": "lydia",
@@ -1787,18 +1770,15 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "不收？",
-              "expr": "serious"
+              "text": "不收？"
             },
             {
               "speaker": "lydia",
-              "text": "你连成色都不看就说不要。",
-              "expr": "tsun"
+              "text": "你连成色都不看就说不要。"
             },
             {
               "speaker": "lydia",
-              "text": "行，那我换一家。",
-              "expr": "neutral"
+              "text": "行，那我换一家。"
             },
             {
               "speaker": "narrator",
@@ -1974,7 +1954,7 @@
             {
               "speaker": "eleanor",
               "text": "……她看着还好吧？",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -2031,7 +2011,7 @@
             {
               "speaker": "eleanor",
               "text": "今天懒得跟你还价，按你的规矩收。",
-              "expr": "tired"
+              "expr": "neutral"
             }
           ]
         },
@@ -2147,8 +2127,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "五百信用点，我想赎回那只镯子……你先别嫌少。",
-              "expr": "shy"
+              "text": "五百信用点，我想赎回那只镯子……你先别嫌少。"
             }
           ]
         },
@@ -2164,8 +2143,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "哎？我五百都数好了……那多出来的我可真收回去啦。",
-              "expr": "smile"
+              "text": "哎？我五百都数好了……那多出来的我可真收回去啦。"
             }
           ]
         },
@@ -2177,13 +2155,11 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "送？你这人怎么这样啊，那我之前攒钱算什么……",
-              "expr": "tsun"
+              "text": "送？你这人怎么这样啊，那我之前攒钱算什么……"
             },
             {
               "speaker": "lydia",
-              "text": "你别这么盯着我看！",
-              "expr": "shy"
+              "text": "你别这么盯着我看！"
             },
             {
               "speaker": "narrator",
@@ -2191,8 +2167,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "那我可真收下了。人情我欠着了，下回补给你。",
-              "expr": "soft"
+              "text": "那我可真收下了。人情我欠着了，下回补给你。"
             }
           ]
         },
@@ -2204,8 +2179,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "我都怕报低了被你当成占便宜，就五百，你别再往回退了。",
-              "expr": "shy"
+              "text": "我都怕报低了被你当成占便宜，就五百，你别再往回退了。"
             }
           ]
         },
@@ -2229,8 +2203,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "我真以为那就是只早淘汰的旧铁环，随手从杂物柜底翻出来凑借口的！",
-              "expr": "serious"
+              "text": "我真以为那就是只早淘汰的旧铁环，随手从杂物柜底翻出来凑借口的！"
             },
             {
               "speaker": "lydia",
@@ -2246,8 +2219,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "总算赶上了，往后我干脆天天戴在手上看着，再不敢乱放了。",
-              "expr": "neutral"
+              "text": "总算赶上了，往后我干脆天天戴在手上看着，再不敢乱放了。"
             },
             {
               "speaker": "lydia",
@@ -2259,8 +2231,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "第二回好不容易堵着人，她倒好，当着我的面就把门关上了。",
-              "expr": "hurt"
+              "text": "第二回好不容易堵着人，她倒好，当着我的面就把门关上了。"
             },
             {
               "speaker": "lydia",
@@ -2268,8 +2239,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "她平时大包小包提着东西，每天都是怎么摸黑走上去的啊……",
-              "expr": "sad"
+              "text": "她平时大包小包提着东西，每天都是怎么摸黑走上去的啊……"
             },
             {
               "speaker": "player",
@@ -2277,8 +2247,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "可不是吗，死要面子，连我都瞒着。",
-              "expr": "smile"
+              "text": "可不是吗，死要面子，连我都瞒着。"
             },
             {
               "speaker": "lydia",
@@ -2286,8 +2255,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "我还就不信请不动她了，下回我一定把她一块儿拉过来。",
-              "expr": "determined"
+              "text": "我还就不信请不动她了，下回我一定把她一块儿拉过来。"
             },
             {
               "speaker": "lydia",
@@ -2314,7 +2282,7 @@
               "speaker": "eleanor",
               "text": "码头那家收旧货的简直黑透了。",
               "en": "That secondhand dealer at the docks is a total crook.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "eleanor",
@@ -2392,7 +2360,7 @@
               "speaker": "eleanor",
               "text": "手上的灰又碍不着谁……不过还是谢了。",
               "en": "The dirt on my hands isn't bothering anyone... but thanks.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -2439,7 +2407,7 @@
               "speaker": "eleanor",
               "text": "上面设了锁，我折腾了一整宿。",
               "en": "It was locked, and I worked at it all night.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "eleanor",
@@ -2514,7 +2482,7 @@
               "speaker": "eleanor",
               "text": "侦探拿了那八百块，嫌这东西烫手，当场就抽身不管了。",
               "en": "The detective took the 800 credits, found it too hot to handle, and backed out on the spot.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "eleanor",
@@ -2559,7 +2527,7 @@
               "speaker": "eleanor",
               "text": "我可没求你帮我藏。",
               "en": "I didn't ask you to hide it for me.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "narrator",
@@ -2845,7 +2813,7 @@
               "speaker": "eleanor",
               "text": "换作是你，你会怎么走？",
               "en": "If you were me, what would you do?",
-              "expr": "tired"
+              "expr": "serious"
             }
           ]
         },
@@ -2976,7 +2944,7 @@
               "speaker": "eleanor",
               "text": "我在治安部门口坐了一整天。",
               "en": "I sat outside the Security Department all day.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "eleanor",
@@ -3163,8 +3131,7 @@
             },
             {
               "speaker": "mother",
-              "text": "她去打工了，出门前嘱咐我别乱走，也别看见便宜就全买。",
-              "expr": "smile"
+              "text": "她去打工了，出门前嘱咐我别乱走，也别看见便宜就全买。"
             }
           ]
         },
@@ -3176,8 +3143,7 @@
           "lines": [
             {
               "speaker": "mother",
-              "text": "以前都是我这么嘱咐她，她那时候可从来都当没听见。",
-              "expr": "soft"
+              "text": "以前都是我这么嘱咐她，她那时候可从来都当没听见。"
             },
             {
               "speaker": "mother",
@@ -3189,8 +3155,7 @@
             },
             {
               "speaker": "mother",
-              "text": "比说她自己多多了。",
-              "expr": "smile"
+              "text": "比说她自己多多了。"
             }
           ]
         },
@@ -3202,13 +3167,11 @@
           "lines": [
             {
               "speaker": "mother",
-              "text": "研究交回去了，我心里不好受。",
-              "expr": "hurt"
+              "text": "研究交回去了，我心里不好受。"
             },
             {
               "speaker": "mother",
-              "text": "但别让她觉得，把我接回来是一件需要跟我认错的事。",
-              "expr": "serious"
+              "text": "但别让她觉得，把我接回来是一件需要跟我认错的事。"
             }
           ]
         },
@@ -3225,8 +3188,7 @@
             {
               "speaker": "mother",
               "text": "配给站往东第三个窗口……埃莉诺画的地图比我的排班表还细。",
-              "en": "The third window east of the ration station... The map Eleanor drew is more detailed than my shift schedule.",
-              "expr": "smile"
+              "en": "The third window east of the ration station... The map Eleanor drew is more detailed than my shift schedule."
             },
             {
               "speaker": "mother",
@@ -3251,8 +3213,7 @@
             {
               "speaker": "mother",
               "text": "配给站批发的？果皮发暗，里面多半是空的。",
-              "en": "Wholesale from the ration station? The skin's dull; they're probably empty inside.",
-              "expr": "serious"
+              "en": "Wholesale from the ration station? The skin's dull; they're probably empty inside."
             },
             {
               "speaker": "narrator",
@@ -3287,8 +3248,7 @@
             {
               "speaker": "mother",
               "text": "研究成了大家的，我手里反倒空了。",
-              "en": "The research became everyone's, and I'm left with nothing.",
-              "expr": "hurt"
+              "en": "The research became everyone's, and I'm left with nothing."
             },
             {
               "speaker": "mother",
@@ -3323,8 +3283,7 @@
             {
               "speaker": "mother",
               "text": "日用品和果子我挑好了，你按平常的价算吧。",
-              "en": "I've picked out daily goods and fruit. Charge me the usual price.",
-              "expr": "neutral"
+              "en": "I've picked out daily goods and fruit. Charge me the usual price."
             },
             {
               "speaker": "player",
@@ -3339,8 +3298,7 @@
             {
               "speaker": "mother",
               "text": "别看我穿着这身看护灰外套，就给我少算钱。",
-              "en": "Don't undercharge me just because I'm wearing this gray caregiver's coat.",
-              "expr": "smile"
+              "en": "Don't undercharge me just because I'm wearing this gray caregiver's coat."
             },
             {
               "speaker": "mother",
@@ -3350,8 +3308,7 @@
             {
               "speaker": "mother",
               "text": "她要来，会自己来，我只是来买东西的。",
-              "en": "If she wants to come, she'll come herself. I'm just here to buy things.",
-              "expr": "neutral"
+              "en": "If she wants to come, she'll come herself. I'm just here to buy things."
             },
             {
               "speaker": "narrator",
@@ -3412,8 +3369,7 @@
             {
               "speaker": "lydia",
               "text": "说好了是我带她来的！结果她天天自己往这儿跑，我这算什么？",
-              "en": "We agreed I'd be the one to bring her! Then she starts running over here by herself every day — what does that make me?",
-              "expr": "smile"
+              "en": "We agreed I'd be the one to bring her! Then she starts running over here by herself every day — what does that make me?"
             },
             {
               "speaker": "eleanor",
@@ -3454,8 +3410,7 @@
             {
               "speaker": "lydia",
               "text": "家里最近在查我的账，我得赶在晚饭前回去。人我送到了。",
-              "en": "My family's been going through my accounts lately. I have to be back before dinner. I got her here.",
-              "expr": "serious"
+              "en": "My family's been going through my accounts lately. I have to be back before dinner. I got her here."
             },
             {
               "speaker": "lydia",
@@ -3647,7 +3602,7 @@
             {
               "speaker": "eleanor",
               "text": "我喜欢你。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -3671,7 +3626,7 @@
             {
               "speaker": "eleanor",
               "text": "……你答得倒快。我想了整整三天。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "player",
@@ -3794,7 +3749,7 @@
             {
               "speaker": "eleanor",
               "text": "我喜欢你。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -3858,7 +3813,7 @@
             {
               "speaker": "eleanor",
               "text": "有这么聪明的女朋友，还不够？",
-              "expr": "shy"
+              "expr": "smile"
             },
             {
               "speaker": "eleanor",
@@ -3895,13 +3850,11 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "今天我可是真来买东西的。",
-              "expr": "smile"
+              "text": "今天我可是真来买东西的。"
             },
             {
               "speaker": "lydia",
-              "text": "上次替埃莉诺做主把她气着了，我去道了歉。",
-              "expr": "hurt"
+              "text": "上次替埃莉诺做主把她气着了，我去道了歉。"
             },
             {
               "speaker": "lydia",
@@ -3909,8 +3862,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "我也见着她母亲了，人是瘦了点，脾气可没变，照样不许人乱夸。",
-              "expr": "smile"
+              "text": "我也见着她母亲了，人是瘦了点，脾气可没变，照样不许人乱夸。"
             }
           ]
         },
@@ -3938,8 +3890,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "从前我挑礼物，只怕挑得不够贵。",
-              "expr": "smile"
+              "text": "从前我挑礼物，只怕挑得不够贵。"
             },
             {
               "speaker": "lydia",
@@ -3947,8 +3898,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "话是在理，就是她那语气，真让人一时半会儿拉不下脸认。",
-              "expr": "hurt"
+              "text": "话是在理，就是她那语气，真让人一时半会儿拉不下脸认。"
             }
           ]
         },
@@ -3960,8 +3910,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "埃莉诺直接跟我说你们在一起了，压根没打算征求我的意见。",
-              "expr": "serious"
+              "text": "埃莉诺直接跟我说你们在一起了，压根没打算征求我的意见。"
             },
             {
               "speaker": "lydia",
@@ -3973,8 +3922,7 @@
             },
             {
               "speaker": "lydia",
-              "text": "那些人是冲埃莉诺去的，我可不能让他们乱嚼舌根。",
-              "expr": "smile"
+              "text": "那些人是冲埃莉诺去的，我可不能让他们乱嚼舌根。"
             }
           ]
         },
@@ -3986,8 +3934,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "埃莉诺跟我说，你是个值得来往的朋友。",
-              "expr": "smile"
+              "text": "埃莉诺跟我说，你是个值得来往的朋友。"
             },
             {
               "speaker": "lydia",
@@ -4003,8 +3950,7 @@
           "lines": [
             {
               "speaker": "lydia",
-              "text": "以后要是有合适的生意，我就让人直接来找你谈。",
-              "expr": "smile"
+              "text": "以后要是有合适的生意，我就让人直接来找你谈。"
             },
             {
               "speaker": "player",
@@ -4086,7 +4032,7 @@
             {
               "speaker": "eleanor",
               "text": "我想接着干活，也想接着见你。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -4128,7 +4074,7 @@
             {
               "speaker": "eleanor",
               "text": "那次问了价，最后没卖。这个，你还记得吗？",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
@@ -4150,7 +4096,7 @@
             {
               "speaker": "eleanor",
               "text": "拿去吧。别跟柜台上的货摆在一起。我可没那么大方。",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -4316,7 +4262,7 @@
             {
               "speaker": "eleanor",
               "text": "给，我妈多做了一份饭，顺手让我带过来。",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "eleanor",
@@ -4364,7 +4310,7 @@
             {
               "speaker": "eleanor",
               "text": "我又不是只会让你照顾，我也会照顾人。",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",

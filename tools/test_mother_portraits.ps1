@@ -84,7 +84,13 @@ foreach ($pair in @(
     $null = $script:portraits.Add($pair[0])
     Assert ((Restore-Portrait $pair[0] $pair[1]) -eq $pair[0]) 'Restored attendant scene lost its outfit.'
 }
-'PASS: daily/home selection, generic fallback resolution and home outfit preservation.'
+$galaKey = [EleanorRomance.PortraitCompat]::GalaKey
+$plainKey = [EleanorRomance.ModConstants]::EleanorPlainCasualPortrait
+foreach ($id in @('v2_a3c2','v2_a3c3','v2_a4c1')) {
+    Assert ((Restore-Portrait $galaKey "er_story_v2_$id") -eq $plainKey) "Restored $id still shows the gala gown."
+}
+Assert ((Restore-Portrait $plainKey 'er_story_v2_v2_a4c3') -eq $galaKey) 'Restored gala reveal is missing the gown.'
+'PASS: daily/home selection and saved attendant outfits, including the gala reveal.'
 $null = $script:portraits.Remove($homeKey)
 Assert ([EleanorRomance.PortraitCompat]::ResolveMotherHome() -eq $daily) 'Missing home art did not fall back to daily.'
 Assert ((Restore-Portrait $homeKey) -eq $daily) 'Saved home key did not recover from missing art.'

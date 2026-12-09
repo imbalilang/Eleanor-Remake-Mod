@@ -22,8 +22,8 @@ WINDOW_KEYS = {
 }
 
 
-def chapters():
-    for path in sorted((ROOT / 'Content/CG章节').glob('E*.md')):
+def chapters(root=ROOT):
+    for path in sorted((root / 'Content/CG章节').glob('E*.md')):
         source = path.read_text(encoding='utf-8-sig')
         matches = list(HEAD.finditer(source))
         if len(matches) != 9:

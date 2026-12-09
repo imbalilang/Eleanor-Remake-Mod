@@ -161,7 +161,7 @@
           "speaker": "Eleanor",
           "text": "慢着，话还没传完呢。",
           "en": "Hold on—the message isn't finished yet.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Eleanor",
@@ -178,7 +178,7 @@
           "speaker": "Eleanor",
           "text": "这两条，可是我自己硬塞进去的新规矩。",
           "en": "Those two? Those are new rules I wedged in myself.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Player",
@@ -231,7 +231,7 @@
           "speaker": "Eleanor",
           "text": "以前隔着这扇窗，我满脑子都在算计怎么跟你压价还债。",
           "en": "Back when it was just this window between us, all I could think about was how to haggle you down and pay off my debt.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Eleanor",
@@ -362,7 +362,7 @@
           "speaker": "Eleanor",
           "text": "连乐师都没听全呢，词写得太羞人，我才不唱给别人听。",
           "en": "Even the musicians haven't heard all of it. The lyrics are far too scandalous — I won't sing them for anyone else.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Player",
@@ -488,7 +488,7 @@
           "speaker": "Eleanor",
           "text": "……这还差不多，算你会说话。",
           "en": "...That's more like it. I suppose you know how to talk.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Eleanor",
@@ -536,7 +536,7 @@
           "speaker": "Eleanor",
           "text": "笑什么呀，配给站刚发的，揣兜里正好捂热了嘛。",
           "en": "What's that laugh for? The ration station just handed them out. They warmed up nicely in my pocket, that's all.",
-          "expr": "shy"
+          "expr": "neutral"
         },
         {
           "speaker": "Eleanor",
@@ -577,7 +577,7 @@
           "speaker": "Eleanor",
           "text": "可算逃出来了……操练场的哨声吵得我太阳穴直跳。",
           "en": "Finally, a clean escape... Those drill-yard whistles had my temples throbbing.",
-          "expr": "tired"
+          "expr": "neutral"
         },
         {
           "speaker": "Eleanor",

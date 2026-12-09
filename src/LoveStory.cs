@@ -318,7 +318,7 @@ namespace EleanorRomance
         private static StoreClient CreateAct3Wedding()
         {
             StoreClient client = EleanorStory.NewEleanorClient(
-                "love_a3_04", ModConstants.EleanorPlainCasualPortrait, StoreClient.ClientIntent.DIALOGUE);
+                "love_a3_04", ModConstants.EleanorIntimatePortrait, StoreClient.ClientIntent.DIALOGUE);
             string weddingBlock = LoveState.A3SmallWedding
                 ? (RomanceState.Route == 1 ? "la3_s4_small_e1" : "la3_s4_small")
                 : (RomanceState.Route == 1 ? "la3_s4_e1" : "la3_s4");

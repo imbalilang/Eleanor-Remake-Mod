@@ -46,14 +46,13 @@
             {
               "speaker": "Lydia",
               "text": "噗，他平时跟你待在一块也这么惜字如金吗？",
-              "en": "Pfft, is he this sparing with words when he's with you too?",
-              "expr": "smile"
+              "en": "Pfft, is he this sparing with words when he's with you too?"
             },
             {
               "speaker": "SEC",
               "text": "才没有呢，他平时跟我说话可从来不省字数。",
               "en": "Not at all. He never skimps on words when he talks to me.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Lydia",
@@ -85,7 +84,7 @@
               "speaker": "SEC",
               "text": "定什么定，他都还没正式开口呢。",
               "en": "Official what? He hasn't even properly asked yet.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "SEC",
@@ -110,8 +109,7 @@
             {
               "speaker": "Lydia",
               "text": "行啦我不逗你了，还是先挑正经礼物要紧。",
-              "en": "Fine, I'll stop teasing. Picking a proper gift comes first.",
-              "expr": "neutral"
+              "en": "Fine, I'll stop teasing. Picking a proper gift comes first."
             },
             {
               "speaker": "Lydia",
@@ -126,8 +124,7 @@
             {
               "speaker": "Lydia",
               "text": "谁让某人从以前就一直惦记着这一口脆硬糖呢。",
-              "en": "Because a certain someone's always had a thing for crunchy hard candy.",
-              "expr": "smile"
+              "en": "Because a certain someone's always had a thing for crunchy hard candy."
             },
             {
               "speaker": "Player",
@@ -137,8 +134,7 @@
             {
               "speaker": "Lydia",
               "text": "对，老板你按店里的实价给我算清楚就行。",
-              "en": "Yes. Just charge me the shop's real price.",
-              "expr": "serious"
+              "en": "Yes. Just charge me the shop's real price."
             },
             {
               "speaker": "Lydia",
@@ -169,8 +165,7 @@
             {
               "speaker": "Lydia",
               "text": "数额算得这么痛快，埃莉诺看人的眼光确实不错。",
-              "en": "Such a clean, quick tally. Eleanor really does have a good eye for people.",
-              "expr": "smile"
+              "en": "Such a clean, quick tally. Eleanor really does have a good eye for people."
             },
             {
               "speaker": "SEC",
@@ -188,8 +183,7 @@
             {
               "speaker": "Lydia",
               "text": "哎呀，这个数额明显比平时便宜了一截吧？",
-              "en": "Oh my, that's quite a bit cheaper than usual, isn't it?",
-              "expr": "smile"
+              "en": "Oh my, that's quite a bit cheaper than usual, isn't it?"
             },
             {
               "speaker": "SEC",
@@ -230,8 +224,7 @@
             {
               "speaker": "Lydia",
               "text": "没买成甜食总不好空手登门，我再去别家铺子看看吧。",
-              "en": "I can't show up empty-handed without sweets. I'll try another shop.",
-              "expr": "sad"
+              "en": "I can't show up empty-handed without sweets. I'll try another shop."
             },
             {
               "speaker": "SEC",
@@ -378,7 +371,7 @@
               "speaker": "Eleanor",
               "text": "催什么催，我又没说要拒绝你。",
               "en": "Don't rush me. I never said I'd refuse.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -429,7 +422,7 @@
               "speaker": "Eleanor",
               "text": "……平时省字省成那样，突然一口气说这么多干什么……",
               "en": "...You barely spare a word on a normal day—why say so much all at once now...",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -453,7 +446,7 @@
               "speaker": "Eleanor",
               "text": "（拿起一颗营养果又放回台面）你从刚才起就一直盯着我瞧。",
               "en": "(Picks up a Nutrifruit, then sets it back down) You've been staring at me this whole time.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -516,7 +509,7 @@
               "speaker": "Eleanor",
               "text": "罚你今晚打烊前，把刚才那三个字再多说两遍。",
               "en": "Your penalty: before closing, say those three words twice more.",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -653,8 +646,7 @@
             {
               "speaker": "Sophia",
               "text": "前两天刚定完那晚过后，大清早床头就有人直勾勾盯着我看了。",
-              "en": "Just days after we settled that night, first thing in the morning someone was staring right at me from beside the bed.",
-              "expr": "smile"
+              "en": "Just days after we settled that night, first thing in the morning someone was staring right at me from beside the bed."
             },
             {
               "speaker": "Sophia",
@@ -692,8 +684,7 @@
             {
               "speaker": "Sophia",
               "text": "删归删，单子上的东西今天全都由我来付钱。",
-              "en": "Cuts or not, I'm paying for everything on this list today.",
-              "expr": "serious"
+              "en": "Cuts or not, I'm paying for everything on this list today."
             },
             {
               "speaker": "Sophia",
@@ -754,8 +745,7 @@
             {
               "speaker": "Sophia",
               "text": "你记性倒是细，连哪家有几个孩子都挂在心上。",
-              "en": "You've got a keen memory. You even remember who has how many kids.",
-              "expr": "soft"
+              "en": "You've got a keen memory. You even remember who has how many kids."
             }
           ]
         },
@@ -783,8 +773,7 @@
             {
               "speaker": "Sophia",
               "text": "我前两天刚念叨过一模一样的话，当时你还嫌我操心太多。",
-              "en": "I said the exact same thing a few days ago, and you said I worry too much.",
-              "expr": "smile"
+              "en": "I said the exact same thing a few days ago, and you said I worry too much."
             },
             {
               "speaker": "SEC",
@@ -828,8 +817,7 @@
             {
               "speaker": "Sophia",
               "text": "我先看看成色，挑中了就照店里的老价钱结账。",
-              "en": "Let me check the quality first. Whatever I pick, we'll pay the shop's usual price.",
-              "expr": "serious"
+              "en": "Let me check the quality first. Whatever I pick, we'll pay the shop's usual price."
             }
           ]
         },
@@ -852,8 +840,7 @@
             {
               "speaker": "Sophia",
               "text": "过道老太太那边也不用挂心，等办完事我装一兜甜食送去。",
-              "en": "Don't worry about the old lady down the corridor. I'll bring her a bag of sweets afterward.",
-              "expr": "soft"
+              "en": "Don't worry about the old lady down the corridor. I'll bring her a bag of sweets afterward."
             },
             {
               "speaker": "SEC",
@@ -882,8 +869,7 @@
             {
               "speaker": "Sophia",
               "text": "前阵子停水大家互相照应过，请过来热闹一下也好。",
-              "en": "Everyone helped each other during the water outage. It'd be nice to have them over.",
-              "expr": "smile"
+              "en": "Everyone helped each other during the water outage. It'd be nice to have them over."
             }
           ]
         },
@@ -895,8 +881,7 @@
             {
               "speaker": "Sophia",
               "text": "碗底厚实布料也密，这钱花得确实踏实。",
-              "en": "Thick-bottomed bowls, tightly woven cloth. Money well spent.",
-              "expr": "smile"
+              "en": "Thick-bottomed bowls, tightly woven cloth. Money well spent."
             },
             {
               "speaker": "SEC",
@@ -914,8 +899,7 @@
             {
               "speaker": "Sophia",
               "text": "明明说好了按实价付，少收的这部分我改天买东西补上。",
-              "en": "We agreed on full price. I'll make up the difference next time I shop.",
-              "expr": "serious"
+              "en": "We agreed on full price. I'll make up the difference next time I shop."
             },
             {
               "speaker": "SEC",
@@ -933,8 +917,7 @@
             {
               "speaker": "Sophia",
               "text": "趁着家里办喜事抬价，老板这算盘打得可真响。",
-              "en": "Raising prices during our family's wedding. Quite the scheme, shopkeeper.",
-              "expr": "serious"
+              "en": "Raising prices during our family's wedding. Quite the scheme, shopkeeper."
             },
             {
               "speaker": "SEC",
@@ -1010,14 +993,12 @@
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来对名单起太早了。",
-              "en": "Nonsense—I got up too early going over the name list.",
-              "expr": "shy"
+              "en": "Nonsense—I got up too early going over the name list."
             },
             {
               "speaker": "SEC",
               "text": "对了，早上农场刚递来信，那批营养果结出活籽了。",
-              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now.",
-              "expr": "serious"
+              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now."
             },
             {
               "speaker": "SEC",
@@ -1027,8 +1008,7 @@
             {
               "speaker": "SEC",
               "text": "行了，扣子拨正了，我退开半步，省得挡着你们。",
-              "en": "All right, clasp's fixed. I'll step back so I'm not in your way.",
-              "expr": "soft"
+              "en": "All right, clasp's fixed. I'll step back so I'm not in your way."
             },
             {
               "speaker": "Eleanor",
@@ -1083,14 +1063,12 @@
             {
               "speaker": "Eleanor",
               "text": "手给我伸出来。",
-              "en": "Hold out your hand.",
-              "expr": "soft"
+              "en": "Hold out your hand."
             },
             {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
-              "en": "If we're agreed, hurry—the old woman and kids in the aisle are clutching wedding candy that's about to melt.",
-              "expr": "smile"
+              "en": "If we're agreed, hurry—the old woman and kids in the aisle are clutching wedding candy that's about to melt."
             },
             {
               "speaker": "Eleanor",
@@ -1123,14 +1101,12 @@
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来核对桌椅起太早了。",
-              "en": "Nonsense—I got up too early checking the tables and chairs.",
-              "expr": "shy"
+              "en": "Nonsense—I got up too early checking the tables and chairs."
             },
             {
               "speaker": "SEC",
               "text": "对了，早上农场刚递来信，那批营养果结出活籽了。",
-              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now.",
-              "expr": "serious"
+              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now."
             },
             {
               "speaker": "SEC",
@@ -1140,8 +1116,7 @@
             {
               "speaker": "SEC",
               "text": "行了，扣子拨正了，我退开半步，把场子留给你们。",
-              "en": "All right, clasp's fixed. I'll step back half a pace and leave the floor to you two.",
-              "expr": "soft"
+              "en": "All right, clasp's fixed. I'll step back half a pace and leave the floor to you two."
             },
             {
               "speaker": "Eleanor",
@@ -1196,14 +1171,12 @@
             {
               "speaker": "Eleanor",
               "text": "手给我伸出来。",
-              "en": "Hold out your hand.",
-              "expr": "soft"
+              "en": "Hold out your hand."
             },
             {
               "speaker": "SEC",
               "text": "说定了就准备开席吧，过道那几户的回礼甜食我明天装袋送去。",
-              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them.",
-              "expr": "smile"
+              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them."
             },
             {
               "speaker": "Eleanor",
@@ -1236,14 +1209,12 @@
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来对名单起太早了。",
-              "en": "Nonsense. I just got up too early this morning to go over the list.",
-              "expr": "shy"
+              "en": "Nonsense. I just got up too early this morning to go over the list."
             },
             {
               "speaker": "SEC",
               "text": "行了，扣子拨正了，我退开半步，省得挡着你们。",
-              "en": "All right, the clasp is fixed. I'll step back half a pace so I'm not in your way.",
-              "expr": "soft"
+              "en": "All right, the clasp is fixed. I'll step back half a pace so I'm not in your way."
             },
             {
               "speaker": "Eleanor",
@@ -1298,8 +1269,7 @@
             {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
-              "en": "Once it's settled, hurry up. The old lady and children in the corridor are clutching their wedding candy, and it's about to melt.",
-              "expr": "smile"
+              "en": "Once it's settled, hurry up. The old lady and children in the corridor are clutching their wedding candy, and it's about to melt."
             },
             {
               "speaker": "Eleanor",
@@ -1337,14 +1307,12 @@
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来核对桌椅起太早了。",
-              "en": "Nonsense. I just got up too early this morning checking the tables and chairs.",
-              "expr": "shy"
+              "en": "Nonsense. I just got up too early this morning checking the tables and chairs."
             },
             {
               "speaker": "SEC",
               "text": "行了，扣子拨正了，我退开半步，把场子留给你们。",
-              "en": "All right, the clasp is fixed. I'll step back half a pace and leave the floor to you two.",
-              "expr": "soft"
+              "en": "All right, the clasp is fixed. I'll step back half a pace and leave the floor to you two."
             },
             {
               "speaker": "Eleanor",
@@ -1399,8 +1367,7 @@
             {
               "speaker": "SEC",
               "text": "说定了就准备开席吧，过道那几户的回礼甜食我明天装袋送去。",
-              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them.",
-              "expr": "smile"
+              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them."
             },
             {
               "speaker": "Eleanor",

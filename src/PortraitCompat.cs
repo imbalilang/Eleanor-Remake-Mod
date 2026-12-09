@@ -683,10 +683,8 @@ namespace EleanorRomance
             }
             if (key == GalaKey)
             {
-                // The gala look is also used by maid v2 stage scenes, so it
-                // cannot be gated on the standalone gala story.  Register it
-                // whenever requested; if the file is missing, show our default
-                // Eleanor rather than the game's random-scav fallback.
+                // The gown is shared by the attendant gala and the harem celebration.
+                // Keep the key registered even if we need the bundled Eleanor fallback.
                 if (!EnsureLocalPortrait(GalaKey))
                     AliasLocalPortrait(Resolve("eleanor1"), GalaKey);
                 return;
@@ -796,6 +794,13 @@ namespace EleanorRomance
         {
             if (client == null || string.IsNullOrEmpty(client.spriteName)) return;
             if (ChapterVisits.RestoreTradePortrait(client)) return;
+            MaidV2Story.RestoreEleanorPortrait(client);
+
+            if (client.identifier == "er_story_love_a3_04")
+            {
+                client.spriteName = Resolve(ModConstants.EleanorIntimatePortrait);
+                return;
+            }
 
             if (IsEleanorClient(client) && IsOurEleanorClient(client))
             {

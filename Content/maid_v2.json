@@ -57,7 +57,7 @@
               "speaker": "Eleanor",
               "text": "都在这儿了，你点点。",
               "en": "That's all of it. Count it.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -101,7 +101,7 @@
               "speaker": "Eleanor",
               "text": "我眼下只攒了五百出头，还差一大截。",
               "en": "I've only saved a little over five hundred so far. I'm still far short.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -221,7 +221,7 @@
               "speaker": "Eleanor",
               "text": "算了，谁让我急着凑够八百信用点呢。",
               "en": "Forget it. I'm desperate to scrape together eight hundred credits.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -411,7 +411,7 @@
               "speaker": "Eleanor",
               "text": "还有，我可只叫你店主。",
               "en": "And I'll only ever call you shopkeeper.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Player",
@@ -473,7 +473,7 @@
               "speaker": "Eleanor",
               "text": "少瞧不起人，立了约自然按旧规矩作数。",
               "en": "Don't underestimate me. Once it's signed, I'll honor the old customs, of course.",
-              "expr": "shy"
+              "expr": "determined"
             },
             {
               "speaker": "Narrator",
@@ -493,7 +493,7 @@
               "speaker": "Eleanor",
               "text": "看什么，立契的规矩而已！",
               "en": "What are you staring at? It's just the contract custom!",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -1140,7 +1140,7 @@
               "speaker": "Eleanor",
               "text": "……前几天，我其实差一点就把盘交出去了。",
               "en": "...A few days ago, I almost handed the drive over.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -1156,7 +1156,7 @@
               "speaker": "Eleanor",
               "text": "你帮我递记录跑腿这事，不算工钱，也不算我借你的债。",
               "en": "You running the record over for me isn't wages, and it isn't a debt I owe you.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -1200,8 +1200,7 @@
             {
               "speaker": "Sophia",
               "text": "你好。埃莉诺说，在这儿买东西，老板会先把毛病告诉你。",
-              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first.",
-              "expr": "serious"
+              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first."
             },
             {
               "speaker": "Sophia",
@@ -1221,8 +1220,7 @@
             {
               "speaker": "Sophia",
               "text": "行，摆得稳就行。比上面那些只写好话的报告实在多了。",
-              "en": "Fine, as long as it sits steady. More honest than those reports upstairs that only say good things.",
-              "expr": "smile"
+              "en": "Fine, as long as it sits steady. More honest than those reports upstairs that only say good things."
             },
             {
               "speaker": "Sophia",
@@ -1237,8 +1235,7 @@
             {
               "speaker": "Sophia",
               "text": "她就那个脾气，心里越有事，嘴上越不肯让人看出来。",
-              "en": "That's her temper. The more she's worrying, the less she'll let it show.",
-              "expr": "soft"
+              "en": "That's her temper. The more she's worrying, the less she'll let it show."
             },
             {
               "speaker": "Sophia",
@@ -1253,8 +1250,7 @@
             {
               "speaker": "Sophia",
               "text": "后来长大了，怕人笑话，倒把嗓子藏起来不唱了。",
-              "en": "Then she grew up, afraid of being laughed at, and hid her voice away.",
-              "expr": "smile"
+              "en": "Then she grew up, afraid of being laughed at, and hid her voice away."
             },
             {
               "speaker": "Sophia",
@@ -1269,8 +1265,7 @@
             {
               "speaker": "Sophia",
               "text": "就这些。按平常的实价算，别因为我是她母亲就少收。",
-              "en": "That's all. Charge your usual rate. Don't charge me less because I'm her mother.",
-              "expr": "serious"
+              "en": "That's all. Charge your usual rate. Don't charge me less because I'm her mother."
             }
           ]
         },
@@ -1279,8 +1274,7 @@
             {
               "speaker": "Sophia",
               "text": "账算得干净。难怪她那个人，肯天天往你这儿跑。",
-              "en": "Clean accounting. No wonder she's willing to run here every day.",
-              "expr": "smile"
+              "en": "Clean accounting. No wonder she's willing to run here every day."
             },
             {
               "speaker": "Sophia",
@@ -1294,8 +1288,7 @@
             {
               "speaker": "Sophia",
               "text": "这个数你可就亏了。她不肯白拿东西这点，确实像我。",
-              "en": "At that price you're taking a loss. Her refusal to take things for free—that's definitely from me.",
-              "expr": "serious"
+              "en": "At that price you're taking a loss. Her refusal to take things for free—that's definitely from me."
             },
             {
               "speaker": "Sophia",
@@ -1309,8 +1302,7 @@
             {
               "speaker": "Sophia",
               "text": "这盏灯和杯子倒比我想的贵一点，不过急着用，先拿回去吧。",
-              "en": "The lamp and cups are a bit pricier than I expected, but I need them. I'll take them.",
-              "expr": "tired"
+              "en": "The lamp and cups are a bit pricier than I expected, but I need them. I'll take them."
             },
             {
               "speaker": "Sophia",
@@ -1338,8 +1330,7 @@
             {
               "speaker": "Sophia",
               "text": "你好。埃莉诺说，在这儿买东西，老板会先把毛病告诉你。",
-              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first.",
-              "expr": "serious"
+              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first."
             },
             {
               "speaker": "Sophia",
@@ -1359,8 +1350,7 @@
             {
               "speaker": "Sophia",
               "text": "行，摆得稳就行。比上面那些只写好话的报告实在多了。",
-              "en": "Fine, as long as it sits steady. Far more honest than those Upper Level reports that only say good things.",
-              "expr": "smile"
+              "en": "Fine, as long as it sits steady. Far more honest than those Upper Level reports that only say good things."
             },
             {
               "speaker": "Sophia",
@@ -1375,8 +1365,7 @@
             {
               "speaker": "Sophia",
               "text": "她就那个脾气，心里越有事，嘴上越不肯让人看出来。",
-              "en": "That's her temper. The more she has on her mind, the less she'll let it show.",
-              "expr": "soft"
+              "en": "That's her temper. The more she has on her mind, the less she'll let it show."
             },
             {
               "speaker": "Sophia",
@@ -1391,8 +1380,7 @@
             {
               "speaker": "Sophia",
               "text": "后来长大了，怕人笑话，倒把嗓子藏起来不唱了。",
-              "en": "Then she grew up, afraid of being laughed at, and hid her voice and stopped singing.",
-              "expr": "smile"
+              "en": "Then she grew up, afraid of being laughed at, and hid her voice and stopped singing."
             },
             {
               "speaker": "Sophia",
@@ -1407,8 +1395,7 @@
             {
               "speaker": "Sophia",
               "text": "就这些。按平常的实价算，别因为我是她母亲就少收。",
-              "en": "That's all. Charge the usual real price. Don't take less just because I'm her mother.",
-              "expr": "serious"
+              "en": "That's all. Charge the usual real price. Don't take less just because I'm her mother."
             }
           ]
         }
@@ -1461,7 +1448,7 @@
               "speaker": "Eleanor",
               "text": "……喂，你一直盯着我看什么？",
               "en": "...Hey, what are you staring at me for?",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -1533,7 +1520,7 @@
               "speaker": "Eleanor",
               "text": "你又偷偷抹零头……说好了人情归人情，可不准混进工钱里。",
               "en": "You shaved off the change again... We agreed: favors are favors. Don't mix them into my wages.",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -1582,7 +1569,7 @@
       "title_zh": "按人摆",
       "title_en": "Sorted by Person",
       "client": "Eleanor",
-      "portrait": "eleanor_scav",
+      "portrait": "er_portrait_eleanor_maid_female_beauty",
       "intent": "BUY",
       "next_code": 19,
       "trades": [
@@ -1695,7 +1682,7 @@
               "speaker": "Eleanor",
               "text": "……你那时候明明在里屋清点工具，怎么连这都听见了。",
               "en": "...You were in the back counting tools. How did you even hear that?",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -1808,7 +1795,7 @@
               "speaker": "Eleanor",
               "text": "一上午跟好几拨客人讲货，说得我嗓子都有点干了。",
               "en": "Pitching goods to customers all morning. My throat's gone a little dry.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -1824,7 +1811,7 @@
               "speaker": "Eleanor",
               "text": "现在整条巷子都没别人，只有我们两个。",
               "en": "There's no one else in the whole alley now. Just the two of us.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -1882,7 +1869,7 @@
               "speaker": "Eleanor",
               "text": "喂，怎么又偷偷抹了零头？这回算我领你的情，下回不许再少算。",
               "en": "Hey, did you knock the odd change off again? I'll accept it this once, but don't undercharge me next time.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -2035,7 +2022,7 @@
               "speaker": "Eleanor",
               "text": "我喜欢你。",
               "en": "I like you.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -2070,7 +2057,7 @@
               "speaker": "Eleanor",
               "text": "（偏开脸）……平时惜字如金，这会儿倒会挑好听的说，主人。",
               "en": "(Looks away) ...So stingy with words most days, and now you suddenly know what to say, Master.",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -2244,7 +2231,7 @@
               "speaker": "Eleanor",
               "text": "我喜欢你。",
               "en": "I like you.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -2456,8 +2443,8 @@
             },
             {
               "speaker": "Wilde",
-              "text": "从住处安顿、上层通行证和礼服，到沙龙常驻与晚会打点全能接上！",
-              "en": "From setting up her quarters, an Upper Level pass, and gowns, to a salon residency and gala arrangements—I can arrange it all!"
+              "text": "从住处安顿、上层通行证和试唱行头，到沙龙常驻与晚会打点，全能接上！",
+              "en": "A place to live, an Upper Level pass, something to wear for her audition, a salon residency, the gala. I can arrange it all!"
             }
           ]
         },
@@ -2489,8 +2476,8 @@
             },
             {
               "speaker": "Wilde",
-              "text": "得了吧，全空间站谁会给管账店员花大钱办上层通行证和礼服？",
-              "en": "Come on—who in the whole station would shell out big for an Upper Level pass and gowns for a bookkeeping clerk?"
+              "text": "得了吧，全空间站谁会给管账店员花大钱办上层通行证，还给她备试唱的衣服？",
+              "en": "Come on. Who else on this station would pay for an Upper Level pass and an audition outfit for a bookkeeper?"
             },
             {
               "speaker": "Wilde",
@@ -2599,7 +2586,7 @@
               "speaker": "Eleanor",
               "text": "你守着柜台攒这点钱有多难，我每天记账还不清楚吗……",
               "en": "How hard you work to save this money at the counter—I do the books every day, don't you think I know...",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Narrator",
@@ -2635,7 +2622,7 @@
               "speaker": "Eleanor",
               "text": "才刚欠了你一千信用点，怎么连日用品还让着我……谢谢你，主人。",
               "en": "I already owe you a thousand credits—why are you still cutting me slack on supplies...? Thank you, Master.",
-              "expr": "shy"
+              "expr": "soft"
             }
           ]
         },
@@ -2850,8 +2837,8 @@
             },
             {
               "speaker": "Player",
-              "text": "登台礼服的凭条也在里头。",
-              "en": "The claim ticket for the stage gown is in there too."
+              "text": "试唱那身衣服的取件条也在里头。",
+              "en": "The claim ticket for your audition outfit is in there too."
             },
             {
               "speaker": "Narrator",
@@ -2871,8 +2858,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "现在连回上层的路子和礼服，你也一声不吭全替我铺平了？",
-              "en": "and now you've quietly paved the whole way back to the Upper Level for me—even the gown?"
+              "text": "现在连回上层的路子和试唱的行头，你也一声不吭全替我铺平了？",
+              "en": "and now you've quietly sorted out my way back to the Upper Level, right down to what I'll wear to the audition?"
             },
             {
               "speaker": "Eleanor",
@@ -2910,7 +2897,7 @@
               "speaker": "Eleanor",
               "text": "……谢谢你，主人。等我唱完下来，第一趟就回这扇窗前找你。",
               "en": "...Thank you, Master. When I come down after singing, this window is the first place I'll come to find you.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -2942,7 +2929,7 @@
               "speaker": "Eleanor",
               "text": "这两样成色也就一般，你故意多给的钱我可记在账上了。",
               "en": "These pieces were only average—I've logged the extra you slipped in.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -2962,8 +2949,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "钱收好了，我回去试礼服、顺顺嗓子。",
-              "en": "The money's put away. I'm heading back to try on the dress and warm up my voice.",
+              "text": "钱收好了，我回去试试那身衣服、顺顺嗓子。",
+              "en": "I've put the money away. I'll head back, try on the outfit, and warm up my voice.",
               "expr": "serious"
             }
           ]
@@ -2978,8 +2965,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "单据我收贴身了，回去先试礼服、练练歌。",
-              "en": "I've got the receipts on me. When I get back, I'll try on the dress and rehearse first.",
+              "text": "单据我收贴身了，回去先试衣服、练练歌。",
+              "en": "I've got the receipts on me. I'll try on the outfit and rehearse when I get back.",
               "expr": "neutral"
             }
           ]
@@ -3060,7 +3047,7 @@
       "title_zh": "唱快了",
       "title_en": "Too Fast",
       "client": "Eleanor",
-      "portrait": "er_portrait_eleanor_gala_female_beauty",
+      "portrait": "er_portrait_eleanor_casual_no_earrings_female_beauty",
       "intent": "DIALOGUE",
       "next_code": 22,
       "segments": [
@@ -3111,14 +3098,14 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "深夜，埃莉诺拎着沾灰的晚会礼服裙摆走到窗前，侧身坐上旧凳子。",
-              "en": "Late at night, Eleanor lifts the dusty hem of her gala gown, walks to the window, and sits sideways on the old stool."
+              "text": "深夜，换回常服的埃莉诺走到窗前，侧身坐上旧凳子。",
+              "en": "Late that night, Eleanor comes to the window in her usual clothes and sits sideways on the old stool."
             },
             {
               "speaker": "Eleanor",
               "text": "这双高跟鞋简直能把脚后跟磨掉一层皮。",
               "en": "These heels could strip the skin right off my heels.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -3201,7 +3188,7 @@
               "speaker": "Eleanor",
               "text": "……这会儿夜深了，巷子两头都没人。",
               "en": "...It's late now. No one's at either end of the alley.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -3299,7 +3286,7 @@
               "speaker": "Eleanor",
               "text": "这几天下了工我就回屋自己练，你可不许凑过来偷听。",
               "en": "I'll practice in my room after work these next few days. Don't you dare come eavesdrop.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Player",
@@ -3314,8 +3301,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "（扶住柜台起身）下次再来，我一定正正经经走过来，不再提着裙子了。",
-              "en": "(Steadies herself on the counter and stands) Next time I come, I'll walk over properly. No more hitching up my skirt."
+              "text": "（扶住柜台起身）下次再来，我一定站稳了跟你说，一个拍子也没抢。",
+              "en": "(She pushes herself up from the counter.) Next time I'll stand right here and tell you I didn't rush a single beat."
             }
           ]
         },
@@ -3353,7 +3340,7 @@
       "title_zh": "再唱一晚",
       "title_en": "One More Night",
       "client": "Eleanor",
-      "portrait": "er_portrait_eleanor_gala_female_beauty",
+      "portrait": "er_portrait_eleanor_casual_no_earrings_female_beauty",
       "intent": "DIALOGUE",
       "next_code": 0,
       "segments": [
@@ -3373,8 +3360,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "巷口的脚步声渐渐远去，礼服裙摆停在窗台下的阴影里。",
-              "en": "Footsteps at the alley mouth fade away; the gown's hem comes to rest in the shadow beneath the windowsill."
+              "text": "巷口的脚步声渐渐远去。换了常服的埃莉诺往窗边挪了半步。",
+              "en": "Footsteps fade at the mouth of the alley. Back in her usual clothes, Eleanor takes half a step closer to the window."
             },
             {
               "speaker": "Eleanor",
@@ -3448,12 +3435,12 @@
               "speaker": "Eleanor",
               "text": "巷子两头这会儿没人经过……主人。",
               "en": "No one's passing either end of the alley right now... Master.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
-              "text": "你从刚才起就一直盯着这身礼服看什么？",
-              "en": "What have you been staring at this gown for?"
+              "text": "你从刚才起就一直盯着我，看什么呢？",
+              "en": "You've been staring at me this whole time. What are you looking at?"
             },
             {
               "speaker": "Eleanor",
@@ -3734,7 +3721,7 @@
       "title_zh": "多搬了一排椅子",
       "title_en": "An Extra Row of Chairs",
       "client": "Eleanor",
-      "portrait": "er_portrait_eleanor_gala_female_beauty",
+      "portrait": "er_portrait_eleanor_casual_no_earrings_female_beauty",
       "intent": "DIALOGUE",
       "next_code": 26,
       "segments": [
@@ -3783,8 +3770,8 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "她提着礼服裙摆停在窗口外，扶住窗台缓了口气。",
-              "en": "She stops outside the window holding up her gown, steadies herself on the sill, and catches her breath."
+              "text": "她在窗口外站定，扶住窗台缓了口气。",
+              "en": "She stops outside the window and rests a hand on the sill to catch her breath."
             },
             {
               "speaker": "Eleanor",
@@ -3816,7 +3803,7 @@
               "speaker": "Eleanor",
               "text": "还不是散场后那个沙龙老板。",
               "en": "It's that salon owner after the show.",
-              "expr": "angry"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -3853,7 +3840,7 @@
               "speaker": "Eleanor",
               "text": "哪怕下回台底下空一半的座，我也只凭自己的名字唱。",
               "en": "Even if half the seats are empty next time, I'll sing under my own name alone.",
-              "expr": "tired"
+              "expr": "determined"
             },
             {
               "speaker": "Eleanor",
@@ -3919,7 +3906,7 @@
               "speaker": "Eleanor",
               "text": "……主人。",
               "en": "...Master.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -3943,8 +3930,8 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "她提着礼服裙摆停在窗口外，扶住窗台缓了口气。",
-              "en": "She stops outside the window holding up her gown, steadies herself on the sill, and catches her breath."
+              "text": "她在窗口外站定，扶住窗台缓了口气。",
+              "en": "She stops outside the window and rests a hand on the sill to catch her breath."
             },
             {
               "speaker": "Eleanor",
@@ -3976,7 +3963,7 @@
               "speaker": "Eleanor",
               "text": "还不是散场后那个沙龙老板。",
               "en": "It's that salon owner after the show.",
-              "expr": "angry"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -4013,7 +4000,7 @@
               "speaker": "Eleanor",
               "text": "哪怕下回台底下空一半的座，我也只凭自己的名字唱。",
               "en": "Even if half the seats are empty next time, I'll sing under my own name alone.",
-              "expr": "tired"
+              "expr": "determined"
             },
             {
               "speaker": "Eleanor",
@@ -4036,7 +4023,7 @@
       "title_zh": "旧约那一页",
       "title_en": "That Page of the Old Contract",
       "client": "Eleanor",
-      "portrait": "er_portrait_eleanor_gala_female_beauty",
+      "portrait": "er_portrait_eleanor_maid_female_beauty",
       "intent": "DIALOGUE",
       "next_code": 27,
       "segments": [
@@ -4134,7 +4121,7 @@
               "speaker": "Eleanor",
               "text": "你在账本后头给我留张空页，我照样过来点货记账。",
               "en": "Leave me a blank page at the back of the ledger. I'll still come take stock and keep the books.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -4211,7 +4198,7 @@
               "speaker": "Eleanor",
               "text": "（往巷口扫了一眼）……主人。",
               "en": "(Glances toward the alley mouth) ...Master.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -4226,8 +4213,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "第一次唱砸了拎着裙子回来时，你这扇窗里的灯还亮着。",
-              "en": "The first time I bombed and came back holding up my skirt, your window's light was still on."
+              "text": "第一次唱砸了，半夜走回来的时候，你这扇窗里的灯还亮着。",
+              "en": "The first time I botched the song and walked back in the middle of the night, your window was still lit."
             },
             {
               "speaker": "Eleanor",
@@ -4289,7 +4276,7 @@
               "speaker": "Eleanor",
               "text": "你在账本后头给我留张空页，我照样过来点货记账。",
               "en": "Leave me a blank page at the back of the ledger. I'll still come count stock and keep the books.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -4311,6 +4298,10 @@
       "intent": "DIALOGUE",
       "next_code": 28,
       "segments": [
+        {
+          "type": "lines",
+          "block": "v2_a4c3_reveal"
+        },
         {
           "type": "lines",
           "block": "v2_a4c3_s0"
@@ -4352,6 +4343,21 @@
         }
       ],
       "blocks": {
+        "v2_a4c3_reveal": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺穿着镶金边的晚会礼服走到窗前。柜台灯一照，耳坠轻轻闪了一下。",
+              "en": "Eleanor comes to the window in her gold-trimmed gala gown. Her earrings catch the light from the counter."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "怎么样，主人……这一身算不算给你的惊喜？我在镜子前折腾了好久才出门。",
+              "en": "Well, Master... did I surprise you? I spent ages in front of the mirror before I came over.",
+              "expr": "smile"
+            }
+          ]
+        },
         "v2_a4c3_s0": {
           "lines": [
             {
@@ -4390,7 +4396,7 @@
               "speaker": "Eleanor",
               "text": "（低头写下两个字又划掉重落笔）……写好了，你自己看。",
               "en": "(Writes a few words, crosses them out, writes again) ...Done. See for yourself.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Player",
@@ -4401,7 +4407,7 @@
               "speaker": "Eleanor",
               "text": "谁让你念出声了，检查站只认沙龙的印章又不管我怎么填！",
               "en": "Who told you to read it aloud? The checkpoint only cares about the salon's seal, not what I write!",
-              "expr": "angry"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",
@@ -4424,7 +4430,7 @@
               "speaker": "Eleanor",
               "text": "所以……今晚你跟不跟我去？",
               "en": "So... are you coming with me tonight?",
-              "expr": "shy"
+              "expr": "neutral"
             }
           ]
         },
@@ -4445,7 +4451,7 @@
               "speaker": "Eleanor",
               "text": "要是带旁人去，我第二首唱到一半连眼神都没处放。",
               "en": "If I brought someone else, I'd have nowhere to look halfway through the second song.",
-              "expr": "shy"
+              "expr": "neutral"
             }
           ]
         },
@@ -4470,7 +4476,7 @@
               "speaker": "Eleanor",
               "text": "……谁准你把那四个字又念一遍的，别得意忘形了，给个准话。",
               "en": "...Who told you to read those words aloud again? Don't get smug—just give me a straight answer.",
-              "expr": "shy"
+              "expr": "tsun"
             }
           ]
         },
@@ -4497,7 +4503,7 @@
               "speaker": "Eleanor",
               "text": "（往巷口扫了一眼）……主人，今晚上了楼你可别在台下笑场。",
               "en": "(Glances toward the alley entrance) ...Master, don't you dare laugh in the audience tonight.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -4547,7 +4553,7 @@
               "speaker": "Eleanor",
               "text": "……主人。",
               "en": "...Master.",
-              "expr": "shy"
+              "expr": "soft"
             },
             {
               "speaker": "Player",
@@ -4579,7 +4585,7 @@
               "speaker": "Eleanor",
               "text": "看够了没有，反正这么晚巷子里也没旁人，你想看就看吧。",
               "en": "Done staring? Well, there's no one else in the alley this late. Look all you want.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Eleanor",

@@ -7,8 +7,7 @@ import json
 from pathlib import Path
 
 ALLOWED = {
-    "neutral", "angry", "sad", "shy", "soft", "serious",
-    "tired", "determined", "tsun", "smile", "tease", "hurt", "flustered",
+    "neutral", "angry", "sad", "soft", "serious", "determined", "tsun", "smile", "hurt",
 }
 
 
@@ -83,12 +82,33 @@ def _add_post_daily(exprs, data):
                 exprs[f"er_postdaily_{sid}_{index:02d}"] = expr
 
 
-def _add_cg_expressions(exprs, data):
+def _add_cg_expressions(exprs, data, root):
+    from build_cg_chapters import chapters, parse
+
+    authored = {scene: parse(scene, title, body) for scene, title, body in chapters(root)}
     for scene_id, sections in data.get("scenes", {}).items():
+        chapter = authored.get(scene_id)
+        if chapter is None:
+            raise ValueError(f"Unknown CG chapter in expression cues: {scene_id}")
+        lines = {
+            "intro": chapter["intro"], "sold": chapter["sold"], "unsold": chapter["unsold"],
+            "bedtime": [chapter["bedtime"]] if chapter["bedtime"] else [],
+            "post": chapter["post_cg"], "post_merge": chapter["post_merge"],
+        }
+        lines.update({f"post_c{i}": choice["reply"] for i, choice in enumerate(chapter["post_choices"], 1)})
         for section, items in sections.items():
             for idx_str, expr in items.items():
-                if expr:
-                    exprs[f"er_cg_{scene_id}_{section}_{int(idx_str):02d}"] = expr
+                if not expr:
+                    continue
+                index = int(idx_str)
+                key = f"er_cg_{scene_id}_{section}_{index:02d}"
+                sequence = lines.get(section, [])
+                if not 1 <= index <= len(sequence):
+                    raise ValueError(f"Expression cue points outside its CG dialogue: {key}")
+                speaker = sequence[index - 1].split("　", 1)[0]
+                if speaker in ("旁白", "店主"):
+                    raise ValueError(f"Expression cue targets a speaker without a portrait: {key}")
+                exprs[key] = expr
 
 
 def build(root):
@@ -100,11 +120,13 @@ def build(root):
                      ("dual_romance_v04.json", _add_dual),
                      ("love_romance_v01.json", _add_love), ("love_romance_v02.json", _add_love),
                      ("love_romance_v03.json", _add_love),
-                     ("post_ending_daily_v1.json", _add_post_daily),
-                     ("cg_expressions_v1.json", _add_cg_expressions)):
+                     ("post_ending_daily_v1.json", _add_post_daily)):
         path = root / "Content" / name
         if path.exists():
             fn(exprs, json.loads(path.read_text(encoding="utf-8")))
+    cg_path = root / "Content" / "cg_expressions_v1.json"
+    if cg_path.exists():
+        _add_cg_expressions(exprs, json.loads(cg_path.read_text(encoding="utf-8")), root)
     bad = sorted({v for v in exprs.values() if v not in ALLOWED})
     if bad:
         raise SystemExit("Unknown expression tags: " + ", ".join(bad))

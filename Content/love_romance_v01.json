@@ -30,8 +30,7 @@
             {
               "speaker": "Sophia",
               "text": "又见面了，上次在你这儿挑的瓶子挺顺手。",
-              "en": "We meet again. That bottle I picked last time has been working out nicely.",
-              "expr": "smile"
+              "en": "We meet again. That bottle I picked last time has been working out nicely."
             },
             {
               "speaker": "Sophia",
@@ -64,7 +63,7 @@
               "speaker": "SEC",
               "text": "我才没有，他哪能算别人。",
               "en": "Of course not. He's hardly just anyone.",
-              "expr": "shy"
+              "expr": "tsun"
             },
             {
               "speaker": "Sophia",
@@ -74,14 +73,13 @@
             {
               "speaker": "Sophia",
               "text": "老板，这次替我挑只严实些的，新屋装干货用。",
-              "en": "Shopkeeper, pick me a tighter one this time. For dry goods at my new place.",
-              "expr": "serious"
+              "en": "Shopkeeper, pick me a tighter one this time. For dry goods at my new place."
             }
           ],
           "presentation": {
             "mode": "immediate",
             "backup1": {
-              "sprite": "eleanor1",
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
               "name": ""
             }
           },
@@ -154,8 +152,7 @@
             {
               "speaker": "Sophia",
               "text": "数目很实在，难怪埃莉诺总夸你做事公道。",
-              "en": "A very honest price. No wonder Eleanor keeps praising how fair you are.",
-              "expr": "soft"
+              "en": "A very honest price. No wonder Eleanor keeps praising how fair you are."
             },
             {
               "speaker": "SEC",
@@ -177,8 +174,7 @@
             {
               "speaker": "Sophia",
               "text": "这数目不对吧，你是看在埃莉诺的面子上让了价？",
-              "en": "This price isn't right. Did you knock it down for Eleanor's sake?",
-              "expr": "serious"
+              "en": "This price isn't right. Did you knock it down for Eleanor's sake?"
             },
             {
               "speaker": "Sophia",
@@ -223,8 +219,7 @@
             {
               "speaker": "Sophia",
               "text": "没挑到合适的就算了，回去先拿旧毛巾顶几天。",
-              "en": "If nothing suits, never mind. We'll make do with old towels for a few days.",
-              "expr": "tired"
+              "en": "If nothing suits, never mind. We'll make do with old towels for a few days."
             },
             {
               "speaker": "SEC",
@@ -275,8 +270,7 @@
             {
               "speaker": "Sophia",
               "text": "她从小就吃腻了这东西，我以前却成天对着它们做研究。",
-              "en": "She got sick of these as a child, while I spent my days researching them.",
-              "expr": "soft"
+              "en": "She got sick of these as a child, while I spent my days researching them."
             },
             {
               "speaker": "Sophia",
@@ -301,8 +295,7 @@
             {
               "speaker": "Sophia",
               "text": "那我考考你，埃莉诺跟花不完的钱你选哪个？",
-              "en": "Then here's a test: Eleanor, or endless money. Which do you choose?",
-              "expr": "smile"
+              "en": "Then here's a test: Eleanor, or endless money. Which do you choose?"
             }
           ],
           "cursor_revision": 2
@@ -325,8 +318,7 @@
             {
               "speaker": "Sophia",
               "text": "难得听你一口气说出这么长一句，先帮我挑几个果子吧。",
-              "en": "Rare to hear that many words from you in one breath. Now help me pick some fruit.",
-              "expr": "smile"
+              "en": "Rare to hear that many words from you in one breath. Now help me pick some fruit."
             }
           ],
           "cursor_revision": 2
@@ -372,8 +364,7 @@
             {
               "speaker": "Sophia",
               "text": "培育组已经把研究公开了，往后这果子兴许能重新结籽。",
-              "en": "The breeding team has made its research public. Someday this fruit might bear seeds again.",
-              "expr": "soft"
+              "en": "The breeding team has made its research public. Someday this fruit might bear seeds again."
             },
             {
               "speaker": "Sophia",
@@ -390,14 +381,12 @@
             {
               "speaker": "Sophia",
               "text": "反正项目已经交回去了，往后结不结籽都跟我无关。",
-              "en": "The project's been handed back anyway. Whether it ever seeds again is none of my concern.",
-              "expr": "hurt"
+              "en": "The project's been handed back anyway. Whether it ever seeds again is none of my concern."
             },
             {
               "speaker": "Sophia",
               "text": "先不想那些烦心事了，今天挑几个现成的拎回去。",
-              "en": "Enough of those worries. Today I'll pick a few ready ones to take home.",
-              "expr": "smile"
+              "en": "Enough of those worries. Today I'll pick a few ready ones to take home."
             }
           ]
         },
@@ -426,8 +415,7 @@
             {
               "speaker": "Sophia",
               "text": "我年轻时选过钱，后来全投进研究里也从没后悔。",
-              "en": "When I was young, I chose money. Then I poured it all into research and never regretted it.",
-              "expr": "serious"
+              "en": "When I was young, I chose money. Then I poured it all into research and never regretted it."
             }
           ],
           "cursor_revision": 2
@@ -445,8 +433,7 @@
             {
               "speaker": "Sophia",
               "text": "你这人说话真滑头，半天都不肯正面挑一个。",
-              "en": "You're a slippery one. All this time and you still won't pick one outright.",
-              "expr": "smile"
+              "en": "You're a slippery one. All this time and you still won't pick one outright."
             }
           ],
           "cursor_revision": 2
@@ -459,8 +446,7 @@
             {
               "speaker": "Sophia",
               "text": "好坏各算各的，你做买卖确实实在。",
-              "en": "Good and bad priced separately. You really are an honest dealer.",
-              "expr": "smile"
+              "en": "Good and bad priced separately. You really are an honest dealer."
             },
             {
               "speaker": "Sophia",
@@ -482,8 +468,7 @@
             {
               "speaker": "Sophia",
               "text": "往后我过来买东西，你照实算别看她的面子。",
-              "en": "From now on when I shop here, charge me fairly. Not for her sake.",
-              "expr": "serious"
+              "en": "From now on when I shop here, charge me fairly. Not for her sake."
             }
           ]
         },
@@ -495,8 +480,7 @@
             {
               "speaker": "Sophia",
               "text": "连带碰伤的次果，你也跟着好货一起要价？",
-              "en": "You're charging the same for bruised seconds as for the good ones?",
-              "expr": "serious"
+              "en": "You're charging the same for bruised seconds as for the good ones?"
             },
             {
               "speaker": "Sophia",
@@ -518,8 +502,7 @@
             {
               "speaker": "Sophia",
               "text": "要是埃莉诺问起来，我就说嫌这边的果子贵。",
-              "en": "If Eleanor asks, I'll say the fruit here was too pricey.",
-              "expr": "smile"
+              "en": "If Eleanor asks, I'll say the fruit here was too pricey."
             }
           ]
         }
@@ -567,7 +550,7 @@
               "speaker": "Eleanor",
               "text": "在配给站排了大半天队，站得我腿都发硬了。",
               "en": "I stood in line at the ration station most of the day. My legs have gone stiff.",
-              "expr": "tired"
+              "expr": "neutral"
             },
             {
               "speaker": "Player",
@@ -632,7 +615,7 @@
               "speaker": "Eleanor",
               "text": "说起来，上次我替你理领口，她在旁边盯着看了好久。",
               "en": "Speaking of which, last time I fixed your collar, she watched us for a long time.",
-              "expr": "shy"
+              "expr": "neutral"
             },
             {
               "speaker": "Player",

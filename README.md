@@ -4,8 +4,16 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.57
+- MOD版本：1.58
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.58：表情资源整理与侍从礼服时序修正
+
+- 表情差分只保留当前有匹配立绘的服装：移除 84 张不再使用的高清/常规表情贴图，更新剩余表情与 `PortraitsHD/index.csv`。
+- CG 表情提示新增构建校验：必须落在对应台词范围内，且不能指向旁白、店主等没有立绘的说话人。
+- 侍从线礼服时序修正：晚会揭示前保持拾荒装/常服；红金礼服首次出现在 A4C3 揭示场景，并新增两句揭示对白；读档恢复时按场景还原正确服装。
+- 婚礼使用埃莉诺的亲密私服立绘；A3C1 等文本将“礼服”改为“试唱服/行头”，四语言键集增至 3,695。
+- 不改路线、目标日、排期或结局；保留 1.57 及更早内容与修复。
 
 ## 1.57：路线卖家货批扩充与稳定落货
 
@@ -820,13 +828,13 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
 - 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
-- 历史文档（0.67–1.57 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
+- 历史文档（0.67–1.58 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.57） |
+| `manifest.xml` | MOD 清单与当前版本（1.58） |
 | `src/` | C# 源码（69 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |

@@ -95,57 +95,22 @@ namespace EleanorRomance
             if (string.IsNullOrEmpty(baseKey) || string.IsNullOrEmpty(speaker)) return false;
             if (baseKey.StartsWith("eleanor", StringComparison.Ordinal))
                 return speaker == L.Eleanor || speaker == "埃莉诺" || speaker == "Eleanor";
-            if (baseKey.StartsWith("lydia", StringComparison.Ordinal))
-                return speaker == L.Get("er_name_lydia") || speaker == "莉迪亚" || speaker == "Lydia";
-            if (baseKey.StartsWith("sophia", StringComparison.Ordinal))
-                return speaker == L.Get("er_name_sophia") || speaker == L.Get("er_name_mother")
-                    || speaker == "索菲娅" || speaker == "索菲亚" || speaker == "Sophia"
-                    || speaker == "母亲" || speaker == "Mother";
             return false;
         }
 
         private static Sprite FindExpression(string baseKey, string expression)
         {
-            switch (baseKey)
+            if (baseKey == "eleanor_revolution_undersuit")
             {
-                case "eleanor_revolution_undersuit":
-                case "lydia_date":
-                case "sophia":
-                case "sophia_home":
-                    // L2 uses the nearest of the six authored expressions while
-                    // keeping the original dialogue tags for other outfits.
-                    switch (expression)
-                    {
-                        case "angry":
-                        case "determined":
-                            expression = "serious";
-                            break;
-                        case "sad":
-                            expression = "hurt";
-                            break;
-                        case "tsun":
-                        case "flustered":
-                            expression = "shy";
-                            break;
-                        case "tease":
-                            expression = "smile";
-                            break;
-                    }
-                    break;
+                expression = expression switch
+                {
+                    "angry" or "determined" => "serious",
+                    "sad" => "hurt",
+                    _ => expression
+                };
             }
 
-            string prefix = "er_expr_" + baseKey + "_";
-            Sprite sprite = PortraitCompat.GetLocalSprite(prefix + expression);
-            if (sprite != null) return sprite;
-
-            switch (expression)
-            {
-                case "shy": return PortraitCompat.GetLocalSprite(prefix + "flustered");
-                case "flustered":
-                case "tsun": return PortraitCompat.GetLocalSprite(prefix + "shy");
-                case "tease": return PortraitCompat.GetLocalSprite(prefix + "smile");
-                default: return null;
-            }
+            return PortraitCompat.GetLocalSprite($"er_expr_{baseKey}_{expression}");
         }
 
         private static Sprite BaseSprite(StoreClient blueprint)
@@ -181,13 +146,10 @@ namespace EleanorRomance
             }
             switch (spriteName)
             {
-                // L1 (10 expressions): eleanor1, eleanor_scav, eleanor_rev, eleanor_maid, eleanor_gala, lydia_daily
-                // eleanor2/3 are alternate casual bases with the same outfit and
-                // pose as eleanor1; use the eleanor1 expression set so their
-                // tagged scenes do not stay static.
+                // These two casual portraits already lost the earrings.
                 case "eleanor2":
                 case "eleanor3":
-                    return "eleanor1";
+                    return "eleanor1_no_earrings";
                 case "eleanor1":
                 case "eleanor_scav":
                 case "eleanor_rev":
@@ -195,13 +157,8 @@ namespace EleanorRomance
                 case ModConstants.EleanorPlainCasualPortrait: return "eleanor1_no_earrings";
                 case PortraitCompat.MaidKey: return "eleanor_maid";
                 case PortraitCompat.GalaKey: return "eleanor_gala";
-                case ModConstants.LydiaPortraitBeauty: return "lydia_daily";
-                // L2 (6 expressions): eleanor_revolution_undersuit, lydia_date, sophia, sophia_home
                 case ModConstants.EleanorVestPortrait: return "eleanor_revolution_undersuit";
-                case PortraitCompat.LydiaDateBeautyKey: return "lydia_date";
-                case ModConstants.MotherPortraitBeauty: return "sophia";
-                case ModConstants.MotherHomePortraitBeauty: return "sophia_home";
-                // L3 / legacy static portraits (no expression assets): return null
+                // Other outfits use their default portrait.
                 default:
                     return null;
             }
