@@ -573,7 +573,7 @@ namespace EleanorRomance
             if (RomanceState.MotherState != 1) return false;
             if (RomanceState.Route == 3) return false;
             if (RomanceState.Romance == 4) return false;
-            bool risk = RomanceState.UncleReported || RomanceState.Rescued || RomanceState.ThreatRecorded;
+            bool risk = RomanceState.UncleReported || RomanceState.UncleWarned || RomanceState.Rescued || RomanceState.ThreatRecorded;
             return PositiveDeals >= 3 && risk;
         }
 
@@ -720,6 +720,10 @@ namespace EleanorRomance
                 store.ModCash(300, playSound: false);
                 RomanceState.DriveBountyPaid = true;
                 StoryDirector.Notify(LocHelper.GetLocalizedMechanic("mech_notify_eleanor_drive_bounty", 300));
+            }
+            else if (RomanceState.DriveState == 4)
+            {
+                TryFreeNutrifruit();
             }
             else if (RomanceState.DriveState == 5 && !RomanceState.LeakNewsQueued)
             {

@@ -466,13 +466,13 @@
             },
             {
               "speaker": "Player",
-              "text": "上层区立约，不讲个礼数？",
-              "en": "In the Upper Level, don't you observe any courtesies when making a contract?"
+              "text": "上层区签这种约，不该行个礼？",
+              "en": "In the Upper Level, don't you show proper homage when signing a contract like this?"
             },
             {
               "speaker": "Eleanor",
-              "text": "少瞧不起人，立了约自然按旧规矩作数。",
-              "en": "Don't underestimate me. Once it's signed, I'll honor the old customs, of course.",
+              "text": "少拿这话激我——既然签字把人押给了你，认主的礼数我照样给得起。",
+              "en": "Don't dare me—if I signed myself over to you, I'm more than proud enough to pay a servant's homage.",
               "expr": "determined"
             },
             {
@@ -491,8 +491,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "看什么，立契的规矩而已！",
-              "en": "What are you staring at? It's just the contract custom!",
+              "text": "看什么！……契都立了，认主的礼数我当然给足！",
+              "en": "What are you staring at! ...A deal's a deal—I paid my homage in full!",
               "expr": "tsun"
             }
           ]
@@ -501,8 +501,8 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "别混为一谈！这只是结契的旧礼。",
-              "en": "Don't lump them together! This is only the old ritual for sealing a contract.",
+              "text": "别得意忘形！……手是给你吻了，可明早来上工，我照样只叫你店主。",
+              "en": "Don't get ahead of yourself! ...I kissed your hand, fine, but tomorrow morning on shift I'm still only calling you shopkeeper.",
               "expr": "angry"
             },
             {
@@ -516,14 +516,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "明明是你自己先问礼数的！",
-              "en": "You were the one who brought up courtesies first!",
+              "text": "明明是你自己先讨礼数的！",
+              "en": "You're the one who asked for homage first!",
               "expr": "angry"
             },
             {
               "speaker": "Eleanor",
-              "text": "现在礼也行过了，你可别想反悔赖账。",
-              "en": "Now that the courtesy's done, don't even think about backing out and welshing on it."
+              "text": "现在手都给你吻过了，你可别想反悔赖账。",
+              "en": "You've already had your hand kissed—don't even think about backing out now."
             }
           ]
         },
@@ -1204,7 +1204,7 @@
             },
             {
               "speaker": "Sophia",
-              "text": "看护准我出来买东西，给了一小时，人还在街口等着。",
+              "text": "监管员准我出来买东西，给了一小时，人还在街口等着。",
               "en": "My caretaker let me out to shop for an hour. She's waiting at the corner."
             },
             {
@@ -2413,7 +2413,7 @@
             },
             {
               "speaker": "Wilde",
-              "text": "整条巷子都在传，你这冷清窗口前多了位上层来的女掌柜。",
+              "text": "整条巷子都在传，你这冷清窗口前多了位上层来的女老板。",
               "en": "The whole alley's talking—how your quiet little window has gained a lady manager from the Upper Level."
             },
             {
@@ -2438,13 +2438,13 @@
             },
             {
               "speaker": "Wilde",
-              "text": "我正好在人脉网里给她腾出了几条路子——",
-              "en": "I happen to have cleared a few paths for her in Wilde's Network—"
+              "text": "我手头正好给她腾出了几条门路——",
+              "en": "I happen to have cleared a few channels for her through my contacts—"
             },
             {
               "speaker": "Wilde",
-              "text": "从住处安顿、上层通行证和试唱行头，到沙龙常驻与晚会打点，全能接上！",
-              "en": "A place to live, an Upper Level pass, something to wear for her audition, a salon residency, the gala. I can arrange it all!"
+              "text": "从住处安顿、上层通行卡和试唱行头，到上层演艺中心正式出道与年度盛典打点，全能接上！",
+              "en": "A place to live, an Upper Level pass, audition outfits, an official debut at the Upper Level Performance Center, and the annual gala. I can arrange it all!"
             }
           ]
         },
@@ -2457,7 +2457,7 @@
             },
             {
               "speaker": "Wilde",
-              "text": "哈哈，铁树开花，全街最抠门的掌柜也有今天！",
+              "text": "哈哈，铁树开花，全街最抠门的老板也有今天！",
               "en": "Ha! The iron tree has bloomed—the stingiest shopkeeper on the whole street has finally had his day!"
             },
             {
@@ -2476,7 +2476,7 @@
             },
             {
               "speaker": "Wilde",
-              "text": "得了吧，全空间站谁会给管账店员花大钱办上层通行证，还给她备试唱的衣服？",
+              "text": "得了吧，全空间站谁会给管账店员花大钱办上层通行卡，还给她备试唱的衣服？",
               "en": "Come on. Who else on this station would pay for an Upper Level pass and an audition outfit for a bookkeeper?"
             },
             {
@@ -2509,8 +2509,8 @@
           "lines": [
             {
               "speaker": "Wilde",
-              "text": "单子我已经挂进人脉网了，你哪天攒够了信用点，随时点开找我拍板。",
-              "en": "I've already posted the list on Wilde's Network. Whenever you've saved enough credits, open it and find me to seal the deal."
+              "text": "门路和报价我都替你列好了，哪天攒够了信用点，随时来找我拍板。",
+              "en": "I've got the channels and prices lined up for you. Whenever you've saved enough credits, come find me and we'll seal the deal."
             },
             {
               "speaker": "Wilde",
@@ -2535,7 +2535,7 @@
       "id": "v2_p1_settled",
       "act": 2,
       "code": 30,
-      "title_zh": "新屋安顿",
+      "title_zh": "安顿新住处",
       "title_en": "Settled Into the New Flat",
       "client": "埃莉诺",
       "portrait": "er_portrait_eleanor_casual_no_earrings_female_beauty",
@@ -2557,7 +2557,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "整整一千信用点……你托王尔德办新屋的事，怎么半个字都不提？",
+              "text": "整整一千信用点……你托王尔德办新住处的事，怎么半个字都不提？",
               "en": "A full thousand credits... You had Wilde sort out the new place, and not a single word?",
               "expr": "serious"
             },
@@ -2568,7 +2568,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "新屋有两道新门锁，还配了暖灯和结实的工作台。",
+              "text": "新住处有两道新门锁，还配了暖灯和结实的工作台。",
               "en": "The new place has two new door locks, plus a warm lamp and a sturdy workbench.",
               "expr": "soft"
             },
@@ -2600,7 +2600,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "新屋还缺些日用品，今天按实价卖我，可不许再悄悄贴钱了。",
+              "text": "新住处还缺些日用品，今天按实价卖我，可不许再悄悄贴钱了。",
               "en": "We still need some household goods for the new place. Charge me full price today—no more quietly covering the difference.",
               "expr": "smile"
             }
@@ -2610,7 +2610,7 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "正好，新屋洗漱和掌灯都用得上。对了，钥匙我也替你多配了一把。",
+              "text": "正好，新住处洗漱和照明都用得上。对了，钥匙我也替你多配了一把。",
               "en": "Just what we need—for washing up and lighting in the new place. Oh, I also had an extra key cut for you.",
               "expr": "smile"
             }
@@ -2761,8 +2761,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我想先去上层区的沙龙里，哪怕只上台试唱一首也行。",
-              "en": "I want to go to a salon on the Upper Level, even just to try one song on stage."
+              "text": "我想先去上层演艺中心的选拔场，哪怕只上台试唱一首也行。",
+              "en": "I want to try the audition stage at the Upper Level Performance Center, even for just one song."
             },
             {
               "speaker": "Eleanor",
@@ -2772,17 +2772,17 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我的名字还在禁入名录里挂着，连张通行许可证都办不下来。",
-              "en": "My name's still on the banned list. I can't even get a pass."
+              "text": "我的名字还在禁入名录里挂着，连张临时通行卡都办不下来。",
+              "en": "My name's still on the banned list. I can't even get a temporary pass."
             },
             {
               "speaker": "Eleanor",
-              "text": "手头更没有能进沙龙的体面衣服，总不能穿成这样上台。",
-              "en": "And I have nothing decent enough for a salon. I can't go on stage dressed like this."
+              "text": "手头更没有能登演艺中心舞台的体面衣服，总不能穿成这样上台。",
+              "en": "And I have nothing decent enough for the Performance Center stage. I can't go up there dressed like this."
             },
             {
               "speaker": "Eleanor",
-              "text": "就算能混进场子里，演出的台次名单也没人给我留空位。",
+              "text": "就算能混进场子里，演出的排班名单也没人给我留空位。",
               "en": "Even if I sneak in, nobody's saving me a slot on the performance list."
             },
             {
@@ -2822,7 +2822,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "歌早就熟在肚子里了，现在拦路的是门和台次。",
+              "text": "歌早就熟在肚子里了，现在拦路的是通行卡和上台名额。",
               "en": "I know that song by heart. What's blocking me is the door and the slot.",
               "expr": "serious"
             }
@@ -2832,7 +2832,7 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "通行证和试唱台次，王尔德办妥了。",
+              "text": "通行卡和试唱场次，王尔德办妥了。",
               "en": "Wilde got the pass and the audition slot sorted."
             },
             {
@@ -2853,7 +2853,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "前头刚花了不少钱替我和母亲安顿新屋，",
+              "text": "前头刚花了不少钱替我和母亲安顿新住处，",
               "en": "You just spent a fortune settling my mother and me into the new place,"
             },
             {
@@ -2933,7 +2933,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "连着新屋和上层的开销，等唱完这趟一并跟主人算清。",
+              "text": "连着新住处和上层的开销，等唱完这趟一并跟主人算清。",
               "en": "Once this singing engagement is done, I'll settle the costs for the new place and the Upper Level trip with you all at once.",
               "expr": "soft"
             }
@@ -3001,8 +3001,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我想先去上层区的沙龙里，哪怕只上台试唱一首也行。",
-              "en": "I want to go to a salon on the Upper Level, even just to try one song on stage."
+              "text": "我想先去上层演艺中心的选拔场，哪怕只上台试唱一首也行。",
+              "en": "I want to try the audition stage at the Upper Level Performance Center, even for just one song."
             },
             {
               "speaker": "Eleanor",
@@ -3012,17 +3012,17 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我的名字还在禁入名录里挂着，连张通行许可证都办不下来。",
-              "en": "My name's still on the banned list. I can't even get a pass."
+              "text": "我的名字还在禁入名录里挂着，连张临时通行卡都办不下来。",
+              "en": "My name's still on the banned list. I can't even get a temporary pass."
             },
             {
               "speaker": "Eleanor",
-              "text": "手头更没有能进沙龙的体面衣服，总不能穿成这样上台。",
-              "en": "And I have nothing decent enough for a salon. I can't go on stage dressed like this."
+              "text": "手头更没有能登演艺中心舞台的体面衣服，总不能穿成这样上台。",
+              "en": "And I have nothing decent enough for the Performance Center stage. I can't go up there dressed like this."
             },
             {
               "speaker": "Eleanor",
-              "text": "就算能混进场子里，演出的台次名单也没人给我留空位。",
+              "text": "就算能混进场子里，演出的排班名单也没人给我留空位。",
               "en": "Even if I sneak in, nobody's saving me a slot on the performance list."
             },
             {
@@ -3109,8 +3109,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "一路踩着石板路走回来，脚踝都快麻木了。",
-              "en": "Walking back on those flagstones, my ankles nearly went numb."
+              "text": "一路踩着冷硬的金属走道走回来，脚踝都快麻木了。",
+              "en": "Walking back on those cold metal walkways, my ankles nearly went numb."
             },
             {
               "speaker": "Eleanor",
@@ -3197,8 +3197,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "在沙龙里我一直绷着脸，半点破绽都没露出来。",
-              "en": "In the salon I kept a straight face the whole time. Didn't show a single crack."
+              "text": "在演艺中心里我一直绷着脸，半点破绽都没露出来。",
+              "en": "At the Performance Center I kept a straight face the whole time. Didn't show a single crack."
             },
             {
               "speaker": "Eleanor",
@@ -3208,8 +3208,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "哪怕坐在这儿吹了半天夜风，到现在也还没停。",
-              "en": "I've sat here in the night wind for ages, and it still hasn't stopped."
+              "text": "哪怕坐在这儿吹了半天冷风，到现在也还没停。",
+              "en": "I've sat here in the cold draft for ages, and it still hasn't stopped."
             },
             {
               "speaker": "Eleanor",
@@ -3290,7 +3290,7 @@
             },
             {
               "speaker": "Player",
-              "text": "台次我去问？",
+              "text": "上台名额我去问？",
               "en": "Should I ask about a slot?"
             },
             {
@@ -3460,8 +3460,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "她凑近窗沿压低嗓子，顺着夜风轻哼了两句慢调，又在第三句前轻轻收住。",
-              "en": "She leans close to the windowsill, lowers her voice, hums two slow bars into the night wind, and stops softly before the third."
+              "text": "她凑近窗沿压低嗓子，在安静的廊道里轻哼了两句慢调，又在第三句前轻轻收住。",
+              "en": "She leans close to the windowsill, lowers her voice, hums two slow bars into the quiet corridor, and stops softly before the third."
             },
             {
               "speaker": "Eleanor",
@@ -3555,8 +3555,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "说起来，前两天我在上层沙龙，可撞见一桩奇事。",
-              "en": "Speaking of which, a couple of days ago at an Upper Level salon, I came across quite a curious sight."
+              "text": "说起来，前两天我在上层演艺中心，可撞见一桩奇事。",
+              "en": "Speaking of which, a couple of days ago at the Upper Level Performance Center, I witnessed quite a sensation."
             },
             {
               "speaker": "UpperBuyer",
@@ -3580,8 +3580,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "听说沙龙老板正盘算着把她直接签成常驻。",
-              "en": "Word is the salon owner is figuring out how to sign her on as a resident act."
+              "text": "听说演艺中心老板正盘算着把她正式签下来，当王牌新人捧出道。",
+              "en": "Word is the Performance Center boss is planning to sign her officially and debut her as their headline star."
             }
           ]
         },
@@ -3613,8 +3613,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "哟，你这下层小当铺的掌柜，路子居然通到上层沙龙去了？",
-              "en": "Oh? A little Lower Level pawnshop keeper with connections all the way up to an Upper Level salon?"
+              "text": "哟，你这下层小店的老板，路子居然通到上层演艺中心去了？",
+              "en": "Oh? A little Lower Level shopkeeper with connections all the way up to the Upper Level Performance Center?"
             },
             {
               "speaker": "UpperBuyer",
@@ -3651,8 +3651,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "挑两件成色好的老物件给我，晚上去沙龙正好送人。",
-              "en": "Pick me a couple of fine old pieces — they'll make good gifts at the salon tonight."
+              "text": "挑两件成色好的老物件给我，晚上去演艺中心看演出正好送人。",
+              "en": "Pick me a couple of fine old pieces — they'll make good gifts at the Performance Center tonight."
             }
           ]
         },
@@ -3665,8 +3665,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "东西我拿走了，还得赶在开场前去沙龙占个好座。",
-              "en": "I'll take these. I need to get to the salon and grab a good seat before the show starts."
+              "text": "东西我拿走了，还得赶在开场前去演艺中心占个好座。",
+              "en": "I'll take these. I need to get to the Performance Center and grab a good seat before the show starts."
             }
           ]
         },
@@ -3693,8 +3693,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "算了，东西包好，我得赶去沙龙听曲了。",
-              "en": "Fine, wrap them up. I have to get to the salon for the music."
+              "text": "算了，东西包好，我得赶去演艺中心看她开唱了。",
+              "en": "Fine, wrap them up. I have to rush to the Performance Center to catch her set."
             }
           ]
         },
@@ -3707,8 +3707,8 @@
             },
             {
               "speaker": "UpperBuyer",
-              "text": "不跟你耗了，去晚了沙龙那边连站票都悬。",
-              "en": "No point wasting more time on you — any later and there won't even be standing room at the salon."
+              "text": "不跟你耗了，去晚了演艺中心那边连站票都悬。",
+              "en": "No point wasting more time on you — any later and even standing tickets at the Performance Center will be gone."
             }
           ]
         }
@@ -3801,8 +3801,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "还不是散场后那个沙龙老板。",
-              "en": "It's that salon owner after the show.",
+              "text": "还不是散场后演艺中心那个老板。",
+              "en": "It's that Performance Center boss after the show.",
               "expr": "tsun"
             },
             {
@@ -3893,8 +3893,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "那老板重抄完也没敢赶我，约了我过两天去谈常驻的事。",
-              "en": "The salon owner finished recopying it and didn't dare shoo me off. He set a time in a couple of days to talk about a regular gig.",
+              "text": "那老板重抄完也没敢赶我，约了我过两天去谈正式出道合约的事。",
+              "en": "The boss finished recopying it and didn't dare shoo me off. He set a time in a couple of days to talk about my official debut contract.",
               "expr": "smile"
             },
             {
@@ -3961,8 +3961,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "还不是散场后那个沙龙老板。",
-              "en": "It's that salon owner after the show.",
+              "text": "还不是散场后演艺中心那个老板。",
+              "en": "It's that Performance Center boss after the show.",
               "expr": "tsun"
             },
             {
@@ -4077,19 +4077,19 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "沙龙老板今天把驻场的日子定下来了，每个月固定两晚。",
-              "en": "The salon owner set my residency today. Two fixed nights a month.",
+              "text": "演艺中心今天把正式出道合约敲定了，每月两晚我的个人主打专场。",
+              "en": "The Performance Center finalized my official debut contract today—two headline solo nights a month.",
               "expr": "smile"
             },
             {
               "speaker": "Eleanor",
-              "text": "常驻名单上直接挂我的全名，一个多余的字都没加。",
-              "en": "The resident list carries my full name. Not one extra word."
+              "text": "宣传海报和头牌名单上直接印我的全名，一个多余的字都没加。",
+              "en": "The headline posters and billing carry my full name. Not one extra word."
             },
             {
               "speaker": "Eleanor",
-              "text": "往后上去都由沙龙出面担保通行，岗哨不再查旧禁入单了。",
-              "en": "From now on, the salon vouches for my passage up. The checkpoint won't check the old ban list anymore."
+              "text": "演艺中心按签约艺人替我办了备案通行卡，加上案子进了复核，岗哨那边不再拦我了。",
+              "en": "The Performance Center filed a signed-artist pass for me, and with the case under review, the checkpoint finally lets me through."
             },
             {
               "speaker": "Player",
@@ -4104,13 +4104,13 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "虽然案子复核还没结束，那枚数据盘也还攥在我手里。",
-              "en": "The case review isn't over yet, and I'm still holding that data disk."
+              "text": "案子复核刚递上去拿到回执，那枚数据盘也还攥在我手里。",
+              "en": "The case-review receipt has just been officially filed, and I'm still holding on to that data drive."
             },
             {
               "speaker": "Eleanor",
-              "text": "但我现在唱歌有固定进项了，前面安顿屋子和跑上层的垫款，下个月起按月还你。",
-              "en": "But I have a steady income from singing now. Starting next month, I'll pay you back monthly for the advance on the housing and the Upper Level expenses."
+              "text": "出道合约签完，专场票房和音源点播都走分成——前面安顿住处和跑上层的本钱，我也算你一股，往后直接从账上按天给你记一份。",
+              "en": "With my debut contract signed, box office and station-broadcast royalties run on a share—your outlay for our place and Upper Level costs counts as your stake, so I'm putting a daily share on the books for you."
             },
             {
               "speaker": "Player",
@@ -4154,8 +4154,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "每月头一晚和月中那晚，排期出来我提前三天报给你。",
-              "en": "The first night of each month and the mid-month one. I'll tell you three days ahead once the schedule's out.",
+              "text": "每月头一晚和月中那晚，真要临时调班我提前三天报给你。",
+              "en": "The first night of each month and mid-month. If they ever shift a date, I'll tell you three days ahead.",
               "expr": "serious"
             },
             {
@@ -4232,19 +4232,19 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "沙龙老板今天把驻场的日子定下来了，每个月固定两晚。",
-              "en": "The salon owner set my residency today. Two fixed nights a month.",
+              "text": "演艺中心今天把正式出道合约敲定了，每月两晚我的个人主打专场。",
+              "en": "The Performance Center finalized my official debut contract today—two headline solo nights a month.",
               "expr": "smile"
             },
             {
               "speaker": "Eleanor",
-              "text": "常驻名单上直接挂我的全名，一个多余的字都没加。",
-              "en": "The resident list carries my full name. Not one extra word."
+              "text": "宣传海报和头牌名单上直接印我的全名，一个多余的字都没加。",
+              "en": "The headline posters and billing carry my full name. Not one extra word."
             },
             {
               "speaker": "Eleanor",
-              "text": "往后上去都由沙龙出面担保通行，岗哨不再查旧禁入单了。",
-              "en": "From now on the salon vouches for my passage up. The checkpoint won't check the old ban list anymore."
+              "text": "母亲的案子已经了结，演艺中心又按签约艺人替我办了备案通行卡，岗哨那边不再拦我了。",
+              "en": "With Mother's case closed and the Performance Center filing a signed-artist pass for me, the checkpoint finally lets me through."
             },
             {
               "speaker": "Player",
@@ -4264,8 +4264,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我现在唱歌有固定进项了，前面安顿屋子和跑上层的垫款，下个月起按月还你。",
-              "en": "I have a steady income from singing now. Starting next month, I'll pay you back monthly for the advance on the housing and the Upper Level trips."
+              "text": "出道合约签完，专场票房和音源点播都走分成——前面安顿住处和跑上层的本钱，我也算你一股，往后直接从账上按天给你记一份。",
+              "en": "With my debut contract signed, box office and station-broadcast royalties run on a share—your outlay for our place and Upper Level costs counts as your stake, so I'm putting a daily share on the books for you."
             },
             {
               "speaker": "Player",
@@ -4367,8 +4367,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "上层沙龙一年一度的晚会定在今晚，请我连唱两首。",
-              "en": "The Upper Level salon's annual gala is tonight. They want two songs from me."
+              "text": "上层演艺中心一年一度的盛典定在今晚，请我压轴连唱两首。",
+              "en": "The Upper Level Performance Center's annual gala is tonight. They booked me to headline two songs."
             },
             {
               "speaker": "Eleanor",
@@ -4405,8 +4405,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "谁让你念出声了，检查站只认沙龙的印章又不管我怎么填！",
-              "en": "Who told you to read it aloud? The checkpoint only cares about the salon's seal, not what I write!",
+              "text": "谁让你念出声了！通行卡号我早报给演艺中心备案了，卡片上这栏只给门童看，我想怎么填就怎么填！",
+              "en": "Who told you to read it aloud? I already registered your pass number with the Performance Center—this line on the card is just for the door host, so I can write whatever I like!",
               "expr": "tsun"
             },
             {
@@ -4507,8 +4507,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "卷帘早点放下来吧，请柬我放你手边了——换好外套出来，我在沙龙台阶前等你。",
-              "en": "Pull the shutter down early; the invitation's right by your hand—put on your coat and meet me at the salon steps."
+              "text": "卷帘早点放下来吧，请柬我放你手边了——换好外套出来，我在演艺中心台阶前等你。",
+              "en": "Pull the shutter down early; the invitation's right by your hand—put on your coat and meet me at the Performance Center steps."
             }
           ]
         }

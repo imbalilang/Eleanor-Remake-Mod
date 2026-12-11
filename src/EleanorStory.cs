@@ -684,6 +684,87 @@ namespace EleanorRomance
         // 9. First return gift
         // ------------------------------------------------------------------
 
+        private const string ReturnGiftItemId = "common_electronic";
+
+        private static GameItem FindReturnGiftDisplay()
+        {
+            try
+            {
+                int id = RomanceState.ReturnGiftDisplayId;
+                if (id == 0) return null;
+                var shop = EmporiumEntry.Instance;
+                if (shop == null) return null;
+                return shop.GetAllItems().FirstOrDefault(item => item != null
+                    && item.identifier == ReturnGiftItemId && item.uniqueId == id);
+            }
+            catch (Exception ex)
+            {
+                StoryDirector.LogError("FindReturnGiftDisplay failed: " + ex);
+                return null;
+            }
+        }
+
+        private static GameItem EnsureReturnGiftDisplay()
+        {
+            if (RomanceState.ReturnGiftChoice != 0) return null;
+            GameItem existing = FindReturnGiftDisplay();
+            if (existing != null) return existing;
+            GameItem item = null;
+            try
+            {
+                item = ItemSpawner.Spawn(ReturnGiftItemId);
+                if (item == null)
+                {
+                    StoryDirector.LogError("Could not spawn the return gift display.");
+                    return null;
+                }
+                ItemFeatureHelper.SetSecondHand(item);
+                GeneralHelper.SetItemOwned(item, own: false);
+                var shop = EmporiumEntry.Instance;
+                if (shop == null)
+                {
+                    GraphUtils.DestroyIfUnplaced(item, "return gift counter space");
+                    return null;
+                }
+                int remaining = GraphUtils.TryAcceptAllMid(shop.frontInvinvElement, item);
+                if (remaining > 0)
+                {
+                    remaining = GraphUtils.TryAcceptAll(shop.backInvinvElement, item, remaining);
+                }
+                if (remaining > 0)
+                {
+                    GraphUtils.DestroyIfUnplaced(item, "return gift counter space");
+                    StoryDirector.LogError("Return gift display had no counter space.");
+                    return null;
+                }
+                RomanceState.ReturnGiftDisplayId = item.GetUniqueID();
+                return item;
+            }
+            catch (Exception ex)
+            {
+                if (item != null) GraphUtils.DestroyIfUnplaced(item, "return gift placement failed");
+                StoryDirector.LogError("EnsureReturnGiftDisplay failed: " + ex);
+                return null;
+            }
+        }
+
+        private static void ClearReturnGiftDisplay()
+        {
+            GameItem display = FindReturnGiftDisplay();
+            if (display != null && !GeneralHelper.IsItemOwned(display) && display.parentInventory != null)
+            {
+                try
+                {
+                    display.Destroy();
+                }
+                catch (Exception ex)
+                {
+                    StoryDirector.LogError("Could not remove the return gift display: " + ex);
+                }
+            }
+            RomanceState.ReturnGiftDisplayId = 0;
+        }
+
         private static StoreClient CreateGiftChapter()
         {
             StoreClient client = NewEleanorClient("ch9", "eleanor_scav", StoreClient.ClientIntent.DIALOGUE);
@@ -706,6 +787,7 @@ namespace EleanorRomance
 
             if (RomanceState.ReturnGiftChoice != 0)
             {
+                ClearReturnGiftDisplay();
                 Dialogue resume;
                 if (RomanceState.ReturnGiftChoice == 1)
                 {
@@ -728,8 +810,12 @@ namespace EleanorRomance
             }
             else
             {
+                GameItem giftDisplay = null;
                 Dialogue menu = StoryEngine.Text(L.Player, L.Get("er_op55a2_c08_prompt"));
-                StoryEngine.Tail(root).SetNextDialogue(menu);
+                // The component is on the counter while the player decides.
+                Dialogue last = StoryEngine.Tail(root);
+                last.startAction += () => giftDisplay = EnsureReturnGiftDisplay();
+                last.SetNextDialogue(menu);
                 Dialogue retry = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_return_gift_retry"));
                 retry.SetNextDialogue(menu);
                 void AddGiftOption(string labelKey, string descKey, Dialogue success, bool paid)
@@ -737,7 +823,7 @@ namespace EleanorRomance
                     Dialogue response = StoryEngine.Text(L.Player, L.Get(labelKey));
                     response.SetNextDialogue(success);
                     menu.AddChoice(DirectoryMaster.Item("yes"), L.Get(labelKey), L.Get(descKey), response,
-                        () => response.SetNextDialogue(TryReceiveReturnGift(paid) ? success : retry),
+                        () => response.SetNextDialogue(TryReceiveReturnGift(paid, giftDisplay) ? success : retry),
                         paid ? (Func<bool>)(() => StoryEngine.HasCash(20)) : null);
                 }
                 AddGiftOption("er_op55a2_c08_opt1", "er_choice_accept_gift_desc", accept, false);
@@ -746,7 +832,9 @@ namespace EleanorRomance
                 menu.AddChoice(DirectoryMaster.Item("yes"), L.Get("er_op55a2_c08_opt3"),
                     L.Get("er_choice_refuse_gift_desc"), refuseReply, () =>
                     {
-                        if (RomanceState.ReturnGiftChoice == 0) RomanceState.ReturnGiftChoice = 3;
+                        if (RomanceState.ReturnGiftChoice != 0) return;
+                        RomanceState.ReturnGiftChoice = 3;
+                        ClearReturnGiftDisplay();
                     }, null);
                 client.mainDialogue = root;
             }
@@ -754,18 +842,31 @@ namespace EleanorRomance
             return client;
         }
 
-        private static bool TryReceiveReturnGift(bool paid)
+        private static bool TryReceiveReturnGift(bool paid, GameItem giftDisplay)
         {
             int choice = paid ? 2 : 1;
             if (RomanceState.ReturnGiftChoice != 0) return RomanceState.ReturnGiftChoice == choice;
-            // Reserve the price first, then refund immediately if placement fails.
-            // A failed selection retains the menu and does not advance the chapter.
+            // Reserve the price first, then refund immediately if the handover
+            // fails. A failed selection retains the menu and does not advance.
             if (paid && !StoryEngine.Spend(20)) return false;
-            if (!StoryEngine.GiveToPlayer("common_electronic"))
+            GameItem display = giftDisplay ?? FindReturnGiftDisplay() ?? EnsureReturnGiftDisplay();
+            try
             {
+                if (display == null)
+                {
+                    StoryDirector.LogError("Return gift display is missing at handover.");
+                    if (paid) StoryEngine.AddCredit(20);
+                    return false;
+                }
+                GeneralHelper.SetItemOwned(display, own: true);
+            }
+            catch (Exception ex)
+            {
+                StoryDirector.LogError("Return gift handover failed: " + ex);
                 if (paid) StoryEngine.AddCredit(20);
                 return false;
             }
+            RomanceState.ReturnGiftDisplayId = 0;
             RomanceState.ReturnGiftChoice = choice;
             return true;
         }

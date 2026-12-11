@@ -329,6 +329,7 @@ namespace EleanorRomance
             {
                 LoveDirector.Complete(10);
                 StoryEngine.GiveSelfRefillingPerfume();
+                MaidWorldEvents.SubmitReceipt();
                 StoryDirector.CompleteCore();
                 EndingPageUI.ShowLoveCompletion();
                 StoryEngine.Dismiss();

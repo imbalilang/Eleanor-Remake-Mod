@@ -8,28 +8,28 @@
     "A pass and formal clothes"
   ],
   "er_maid_project_3": [
-    "曲谱与常驻筹备",
-    "Scores and residency prep"
+    "曲谱与出道筹备",
+    "Scores and debut prep"
   ],
   "er_maid_project_4": [
-    "年度晚会与长期合约",
-    "Annual gala and long-term contract"
+    "年度盛典与长期合约",
+    "Annual gala and agency contract"
   ],
   "er_maid_project_desc_1": [
     "给她们母女找个能长住的地方，添上门锁、灯和一张工作台。",
     "A lasting home for mother and daughter, with a lock, lights and room for a worktable."
   ],
   "er_maid_project_desc_2": [
-    "办妥埃莉诺的上层区通行手续，打通沙龙试唱台次，并备好试唱服。",
-    "Arrange Eleanor's Upper Level pass, secure a salon audition slot, and prepare an outfit for the audition."
+    "办妥埃莉诺的上层区通行手续，打通上层演艺中心试唱名额，并备好试唱服。",
+    "Arrange Eleanor's Upper Level pass, secure an audition slot at the Upper Level Performance Center, and prepare an outfit for the audition."
   ],
   "er_maid_project_desc_3": [
-    "替她约好固定伴奏乐手、租下排练间，并打点沙龙常驻档期。",
-    "Book a steady accompanist, rent a rehearsal room, and arrange her salon residency slots."
+    "替她约好固定伴奏、租下排练间，并打点上层演艺中心的出道专场档期。",
+    "Book a steady accompanist, rent a rehearsal room, and arrange her debut solo slots at the Upper Level Performance Center."
   ],
   "er_maid_project_desc_4": [
-    "打点年度晚会的礼服翻新、乐队排练与长期演出合约，替她彻底站稳舞台。",
-    "Arrange gown tailoring, band rehearsals, and a long-term salon contract to secure her place on stage."
+    "打点年度盛典的礼服翻新、乐队排练与长期演艺合约，替她彻底站稳上层主舞台。",
+    "Arrange gown tailoring, band rehearsals, and a long-term agency contract to cement her place on the Upper Level main stage."
   ],
   "er_maid_plan_cash": [
     "现金方案",
@@ -48,11 +48,11 @@
     "Requires Upper Level reputation ≥{0}; spends {1}."
   ],
   "er_maid_project_lower_cost": [
-    "需下城区声望≥{0}，消耗{1}。",
+    "需下层区声望≥{0}，消耗{1}。",
     "Requires Lower Level reputation ≥{0}; spends {1}."
   ],
   "er_maid_paid_record": [
-    "已结清：{0}\n实际现金支出：{1}\n王尔德抵付额度支出：{2}\n上层区声望支出：{3}\n下城区声望支出：{4}\n{5}",
+    "已结清：{0}\n实际现金支出：{1}\n王尔德抵付额度支出：{2}\n上层区声望支出：{3}\n下层区声望支出：{4}\n{5}",
     "Settled: {0}\nCash spent: {1}\nWilde's credit spent: {2}\nUpper Level reputation spent: {3}\nLower Level reputation spent: {4}\n{5}"
   ],
   "er_maid_result_waiting": [
@@ -76,12 +76,12 @@
     "Requires completing the earlier attendant route milestone and settling 'A place to live' first."
   ],
   "er_maid_prereq_3": [
-    "需要埃莉诺完成上层沙龙首次成功登台，并已办妥「通行与正装」。",
-    "Requires Eleanor's successful Upper Level salon debut and 'A pass and formal clothes' settled."
+    "需要埃莉诺完成上层演艺中心首次成功登台，并已办妥「通行与正装」。",
+    "Requires Eleanor's successful debut at the Upper Level Performance Center and 'A pass and formal clothes' settled."
   ],
   "er_maid_prereq_4": [
-    "需要埃莉诺敲定沙龙常驻排期，并已办妥「曲谱与常驻筹备」。",
-    "Requires Eleanor's salon residency schedule to be settled and 'Scores and residency prep' completed."
+    "需要埃莉诺敲定上层演艺中心出道专场档期，并已办妥「曲谱与出道筹备」。",
+    "Requires Eleanor's Performance Center debut schedule to be settled and 'Scores and debut prep' completed."
   ],
   "er_maid_purchase_terms": [
     "可延期，无期限、利息或催缴；不买不影响救母或已有恋爱。每项仅一个现金方案，有声望优惠的项目达标后自动降价，不消耗声望，最多结算一次。明确解除约定后，后续项目关闭，已付款支持仍交付，资源不退还。",

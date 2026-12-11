@@ -589,9 +589,55 @@ $station.dayCounter=53;$store.currentClientInstance=$null
 [EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
 Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_v2_v2_a3c1') 'Day 53 did not queue v2_a3c1 after v2_p1_settled'
 
-[ModHelper]::SetModDataInt('eleanor_romance','er.text_rewrite_rev',1)
+[ModHelper]::SetModDataInt('eleanor_romance','er.text_rewrite_rev',2)
 [ModHelper]::SetModData('eleanor_romance','er.dual.cursor.d01_b010','5')
 [ModHelper]::SetModData('eleanor_romance','er.love.cursor.la3_s4','3')
 [EleanorRomance.StoryDirector]::OnGameLoadedEarly()
-Assert ([ModHelper]::GetModDataInt('eleanor_romance','er.text_rewrite_rev',0) -eq 2 -and [ModHelper]::GetModData('eleanor_romance','er.dual.cursor.d01_b010','') -eq '' -and [ModHelper]::GetModData('eleanor_romance','er.love.cursor.la3_s4','') -eq '') 'Rev-2 cursor migration did not clear stale v1.54 mid-visit cursors'
-'PASS: d01 opt-out handoff, dr_daily_1 trio rotation, same-day P1+P2 sequence, and rev-2 cursor migration.'
+Assert ([ModHelper]::GetModDataInt('eleanor_romance','er.text_rewrite_rev',0) -eq 3 -and [ModHelper]::GetModData('eleanor_romance','er.dual.cursor.d01_b010','') -eq '' -and [ModHelper]::GetModData('eleanor_romance','er.love.cursor.la3_s4','') -eq '') 'Rev-3 cursor migration did not clear stale v1.58 mid-visit cursors'
+'PASS: d01 opt-out handoff, dr_daily_1 trio rotation, same-day P1+P2 sequence, and rev-3 cursor migration.'
+
+# Maid v2 keep-research branch (v2_a1c4) must free nutrifruit seeds, and SettleDriveOutcome must heal old DriveState=4 saves.
+Reset-Modern maid 16
+[EleanorRomance.RomanceState]::Route=2
+[EleanorRomance.RomanceState]::DriveState=2
+$store.storeClientData.nutrifruitSeedsFreed=$false
+$a1c4=Modern-Client maid 16;Use-Client $a1c4
+Play-Path $a1c4.mainDialogue
+Assert ([EleanorRomance.RomanceState]::DriveState -eq 4 -and $store.storeClientData.nutrifruitSeedsFreed) 'Maid v2_a1c4 did not free nutrifruit seeds.'
+$store.storeClientData.nutrifruitSeedsFreed=$false
+[EleanorRomance.StoryDirector]::OnGameLoadedEarly()
+Assert ($store.storeClientData.nutrifruitSeedsFreed) 'OnGameLoadedEarly / SettleDriveOutcome did not heal DriveState=4 nutrifruit unlock.'
+Reset-Modern maid 15
+$store.storeClientData.nutrifruitSeedsFreed=$false
+[EleanorRomance.RomanceState]::DriveState=2
+$a1c3=Modern-Client maid 15;Use-Client $a1c3
+Play-Path $a1c3.mainDialogue '0'
+Assert ([EleanorRomance.RomanceState]::Route -eq 1 -and [EleanorRomance.RomanceState]::DriveState -eq 3 -and !$store.storeClientData.nutrifruitSeedsFreed) 'Maid v2_a1c3 return-drive branch unexpectedly freed nutrifruit seeds.'
+'PASS: Maid v2_a1c4 frees nutrifruit seeds, old DriveState=4 saves self-heal on load, and return-drive stays locked.'
+
+# Regression for private warning trust (CanConfess) and mother acquittal receipt across Love/Harem/Attendant routes.
+Reset-Modern common 20
+[EleanorRomance.RomanceState]::Route=1
+[EleanorRomance.RomanceState]::FairDeals=3
+[EleanorRomance.RomanceState]::UncleReported=$false
+[EleanorRomance.RomanceState]::Rescued=$false
+[EleanorRomance.RomanceState]::ThreatRecorded=$false
+[EleanorRomance.RomanceState]::UncleWarned=$true
+Assert ([EleanorRomance.StoryEngine]::CanConfess()) 'Private trap warning (UncleWarned) did not satisfy CanConfess() on Route 1.'
+[EleanorRomance.RomanceState]::UncleWarned=$false
+Assert (![EleanorRomance.StoryEngine]::CanConfess()) 'CanConfess() succeeded with zero trust/risk flags.'
+
+foreach($pair in @(@('love',10),@('dual','dv13'),@('maid',26))){
+    foreach($route in @(1,2)){
+        Reset-Modern $pair[0] $pair[1]
+        [EleanorRomance.RomanceState]::Route=$route
+        [EleanorRomance.RomanceState]::ProtectionReady=($route -eq 2)
+        [EleanorRomance.RomanceState]::DriveState=$(if($route -eq 2){4}else{3})
+        [EleanorRomance.MaidWorldEvents]::State=0
+        $c=Modern-Client $pair[0] $pair[1];Use-Client $c
+        Play-Path $c.mainDialogue '0'
+        $expectedState=if($route -eq 2){1}else{0}
+        Assert ([EleanorRomance.MaidWorldEvents]::State -eq $expectedState) "$($pair[0]) $($pair[1]) route=$route left MaidWorldEvents.State=$([EleanorRomance.MaidWorldEvents]::State), expected $expectedState"
+    }
+}
+'PASS: UncleWarned unlocks CanConfess() and Love/Harem/Attendant routes submit mother acquittal receipt only on Route 2.'

@@ -108,7 +108,7 @@ Operational notes:
 ## Publishing
 
 - Do not push to GitHub, Steam Workshop, or Nexus unless the user explicitly asks.
-- Workshop change notes are owner-only. Agents must never create, edit, or publish Workshop changelogs/update notes (`WORKSHOP_CHANGELOG_*`, or Steam's update-notes field), even for content releases. Publish content-only with `-KeepDescription` and no notes; if a tool requires a notes file, stop and ask the author instead of writing one.
+- Agents may create, edit, and publish Workshop change notes/update notes (`WORKSHOP_CHANGELOG_*`, or Steam's update-notes field) as part of a release. Write accurate player-facing notes and pass `-NotesFile` to `tools/publish_workshop.ps1`; content-only releases may still omit notes. Workshop title/description remain owner-controlled: use `-KeepDescription` unless the author explicitly asks to change them.
 - Build with `bash build.sh` only when a deploy to the local game is intended; use `dotnet build` for compile-only checks.
 - Keep release evidence in `dist/` and release notes in `docs/archive/releases/RELEASE_*.md`.
 - Keep all DLL/executable rollback copies outside the entire installed mod directory (for example in workspace `dist/`). Renaming a DLL to `.bak` inside the mod still triggers the game's `payload-file` rejection. After any local deployment, run `tools/scan_package.ps1` against the actual installed mod directory, not only a staging package, before reporting success.

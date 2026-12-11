@@ -40,7 +40,12 @@ $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldsfld,$qaStock)
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Ldstr,'native_scav_stock')
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Callvirt,$game.MainModule.ImportReference([System.Collections.Generic.List[string]].GetMethod('Add')))
 $il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
-Ret $mod 'EleanorRomance.StoryEngine' 'FreeNutrifruitOnce'
+$il=Body (Method $game 'PlantList' 'FreeNutrifruit')
+$il.Emit([Mono.Cecil.Cil.OpCodes]::Call,(Method $game 'PlayerStore' 'get_Instance'))
+$il.Emit([Mono.Cecil.Cil.OpCodes]::Ldfld,(($qaStore.Fields | Where-Object Name -eq 'storeClientData' | Select-Object -First 1)))
+$il.Emit([Mono.Cecil.Cil.OpCodes]::Ldc_I4_1)
+$il.Emit([Mono.Cecil.Cil.OpCodes]::Stfld,(((GetCType $game 'StoreClientData').Fields | Where-Object Name -eq 'nutrifruitSeedsFreed' | Select-Object -First 1)))
+$il.Emit([Mono.Cecil.Cil.OpCodes]::Ret)
 Ret $mod 'EleanorRomance.MetaProgress' 'UnlockTrueEnding'
 if(!$ChapterNight){Ret $mod 'EleanorRomance.LoveA2Closing' 'CloseAndSleep'}
 # This fixture has no native reputation/perk tree. Economy and native quotes

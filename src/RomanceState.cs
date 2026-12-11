@@ -185,6 +185,14 @@ namespace EleanorRomance
             set => SetInt("return_gift_choice", value);
         }
 
+        // Unique ID of the unowned component displayed on the counter while
+        // the player decides. 0 when no display exists.
+        public static int ReturnGiftDisplayId
+        {
+            get => GetInt("return_gift_display_id", 0);
+            set => SetInt("return_gift_display_id", value);
+        }
+
 
         public static bool HardshipAidGiven
         {
@@ -633,6 +641,7 @@ namespace EleanorRomance
             UncleWarned = false;
             WarningGiftGiven = false;
             ReturnGiftChoice = 0;
+            ReturnGiftDisplayId = 0;
             HardshipAidGiven = false;
             HardshipCashGiven = false;
             CrateKept = false;

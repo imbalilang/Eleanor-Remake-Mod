@@ -235,7 +235,7 @@ namespace EleanorRomance
         private static void MigrateRewrittenDialogueCursors()
         {
             const string key = "er.text_rewrite_rev";
-            const int currentRev = 2;
+            const int currentRev = 3;
             if (!RomanceState.StoryActive) return;
             if (ModHelper.GetModDataInt(ModConstants.ModId, key, 0) >= currentRev) return;
             int cleared = 0;

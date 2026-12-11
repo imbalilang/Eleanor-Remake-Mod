@@ -19,8 +19,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "我说今天带你过来，没食言吧？",
-              "en": "I said I'd bring you today. Kept my word, didn't I?"
+              "text": "昨天不是说好改天再来嘛，出门正好撞上她也拎着包。",
+              "en": "Didn't we agree yesterday that you'd come another day? I ran right into her on my way out—she was carrying a bag too."
             },
             {
               "speaker": "SEC",
@@ -45,8 +45,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "原来你平时说的店就这么大一点儿。",
-              "en": "So the shop you always talk about is this tiny."
+              "text": "昨天光顾着送人没细看，原来你这铺子就这么大一点儿。",
+              "en": "Yesterday I was too busy seeing someone off to look around. So your shop really is this small."
             },
             {
               "speaker": "Lydia",
@@ -530,15 +530,15 @@
           "id": "d01_c3_1",
           "label_zh": "把第二把凳子递出去",
           "label_en": "Pass out the second stool",
-          "description_zh": "留她们改天一起坐。",
-          "description_en": "Let them both come back and sit together."
+          "description_zh": "留她们往后一起常来窗前坐（进入后宫线）。",
+          "description_en": "Invite them both to sit by the window regularly (enter the Harem Route)."
         },
         {
           "id": "d01_c3_2",
           "label_zh": "窗口窄，各忙各的吧",
           "label_en": "The window's narrow—stick to your own errands",
-          "description_zh": "谢过修灯的事，不留她常来。",
-          "description_en": "Thank her for the light, but don't invite regular visits."
+          "description_zh": "谢过修灯的事，不留莉迪亚常来（保留恋爱线）。",
+          "description_en": "Thank Lydia for the light without inviting regular visits (stay on the Romance Route)."
         }
       ]
     },
@@ -581,8 +581,8 @@
             },
             {
               "speaker": "Player",
-              "text": "某人的新耳坠也很抢眼。",
-              "en": "And someone's new earrings are pretty eye-catching too."
+              "text": "埃莉诺的新耳坠也很抢眼。",
+              "en": "Eleanor's new earrings catch the eye too."
             },
             {
               "speaker": "Lydia",
@@ -591,8 +591,8 @@
             },
             {
               "speaker": "SEC",
-              "text": "莉迪亚你少多嘴……喂，我只是顺手戴上的，好看吗？",
-              "en": "Lydia, keep your mouth shut— ...hey, I just threw them on. Do they look good?",
+              "text": "莉迪亚你少多嘴……我只是顺手戴上的，真好看吗？",
+              "en": "Hush, Lydia... I just threw them on without thinking. Do they really look good?",
               "expr": "soft"
             },
             {
@@ -602,13 +602,13 @@
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺耳尖微热，却顺着你的话和莉迪亚一块儿贴近了窗台。",
-              "en": "Eleanor's ears go warm, but she follows your lead and leans close to the windowsill beside Lydia."
+              "text": "埃莉诺嘴上不饶人，人却跟着莉迪亚一块儿往窗台凑近了半步。",
+              "en": "Sharp-tongued as ever, Eleanor still steps half a pace closer to the windowsill alongside Lydia."
             },
             {
               "speaker": "SEC",
-              "text": "靠这么近够了吧……不许敷衍，仔细说说到底哪儿好看。",
-              "en": "This is close enough, isn't it... No half-hearted answers. Tell me exactly what looks good.",
+              "text": "靠这么近够了吧？别敷衍，仔细说说到底哪儿好看。",
+              "en": "Close enough? Don't brush it off—tell us properly what looks good.",
               "expr": "tsun"
             }
           ],
@@ -720,18 +720,18 @@
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺手肘支上窗沿，忽然倾身凑近窗口，眼尾弯起得意弧度。",
-              "en": "Eleanor props her elbow on the windowsill, then suddenly leans in close to the window, the corners of her eyes curving with a smug little arc."
+              "text": "埃莉诺手肘支上窗沿，探身往前一靠，笑得挺得意。",
+              "en": "Eleanor props an elbow on the windowsill and leans forward with a smug grin."
             },
             {
               "speaker": "Eleanor",
-              "text": "不过她到之前这段空档，全归我一个人。",
-              "en": "But until she gets here, this whole stretch of free time belongs to me alone."
+              "text": "不过她到之前这段空档，先归我了。",
+              "en": "Until she gets here, though, this stretch of time is mine."
             },
             {
               "speaker": "Eleanor",
-              "text": "后半句是我自己加的，你不许划掉，也把手里账本合上。",
-              "en": "That last part I added myself—no crossing it out, and put that ledger down while you're at it."
+              "text": "后半句是我自己加的，账本先合上。",
+              "en": "I added that last part myself. Close the ledger."
             },
             {
               "speaker": "Player",
@@ -746,8 +746,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "她耳尖微热，手指却理直气壮地勾住窗框边缘，半点没退开。",
-              "en": "The tips of her ears warm slightly, yet her fingers hook over the edge of the window frame with perfect self-assurance, not retreating even a little."
+              "text": "她理直气壮地单手压住窗框，半步没往后退。",
+              "en": "She plants a hand squarely on the window frame and doesn't back up half a step."
             },
             {
               "speaker": "Eleanor",
@@ -789,8 +789,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "所以我们商量好了，明天干脆不带你，省得某人又在旁边嫌烦。",
-              "en": "So we've decided—tomorrow we're simply not bringing you along. Spare someone the grumbling.",
+              "text": "所以我们商量好了，明天干脆不带你，省得你又在旁边嫌烦。",
+              "en": "So we agreed to leave you out tomorrow, so you won't be sighing beside us again.",
               "expr": "tsun"
             },
             {
@@ -805,8 +805,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺顺手替你理平袖口折痕，耳尖微红地凑近半步。",
-              "en": "Eleanor reaches over and smooths a crease from your cuff, ears faintly pink as she leans half a step closer."
+              "text": "埃莉诺顺手替你扯平卷起的袖口，往窗边靠了半步。",
+              "en": "Eleanor straightens your rolled cuff and steps half a pace closer to the window."
             },
             {
               "speaker": "Eleanor",
@@ -926,8 +926,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "莉迪亚耳尖微红，轻轻撞了下埃莉诺的肩膀，转头看向窗内的你。",
-              "en": "Lydia's ears go pink. She bumps Eleanor's shoulder lightly, then turns to look at you through the window."
+              "text": "莉迪亚被戳穿，拿肩膀轻轻撞了下埃莉诺，转头冲你笑。",
+              "en": "Caught out, Lydia bumps Eleanor's shoulder lightly and turns to smile at you."
             },
             {
               "speaker": "Lydia",
@@ -947,8 +947,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "两人的目光在窗前碰了一下，埃莉诺指尖轻搭在台沿，神色柔和下来。",
-              "en": "Their eyes meet by the window. Eleanor rests her fingertips on the counter's edge, her expression softening."
+              "text": "两人在窗前对视了一眼，埃莉诺松开手里的袋子，脸色柔和下来。",
+              "en": "The two exchange a glance at the window; Eleanor lets go of her bag, her expression softening."
             },
             {
               "speaker": "Eleanor",
@@ -1087,13 +1087,13 @@
             },
             {
               "speaker": "Player",
-              "text": "那是矿上的人押的。",
-              "en": "Someone from the mine pawned that."
+              "text": "那是外环采矿队的人押的。",
+              "en": "Someone from an outer-belt mining crew pawned that."
             },
             {
               "speaker": "Player",
-              "text": "缝里的灰是井下带出来的。",
-              "en": "The dust in the seams came up from the shaft."
+              "text": "缝里的灰是小行星矿区带回来的。",
+              "en": "The dust in the seams came back from the asteroid mines."
             },
             {
               "speaker": "Player",
@@ -1185,8 +1185,8 @@
             },
             {
               "speaker": "Player",
-              "text": "当年井上停工，押表换钱撑到复工。",
-              "en": "The shaft shut down. The watch got him through to reopening."
+              "text": "当年外环矿船停工，押表换钱撑到复工。",
+              "en": "The outer-belt mining rigs shut down. The watch got him through to reopening."
             },
             {
               "speaker": "Lydia",
@@ -1216,8 +1216,8 @@
             },
             {
               "speaker": "Player",
-              "text": "去年冬天后，没再来了。",
-              "en": "Not since last winter."
+              "text": "去年底以后，没再来了。",
+              "en": "Not since the end of last year."
             },
             {
               "speaker": "Lydia",
@@ -1236,8 +1236,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "上层拍卖行只认价签，头一回见有人替老主顾守着一只停摆的铜表。",
-              "en": "Upper Level auction houses only care about price tags. First time I've seen anyone hold onto a stopped brass watch for an old customer."
+              "text": "上层拍卖行只认标价，头一回见有人替老主顾守着一只停摆的铜表。",
+              "en": "Upper Level auction houses only care about prices. First time I've seen anyone hold onto a stopped brass watch for an old customer."
             },
             {
               "speaker": "SEC",
@@ -1614,8 +1614,8 @@
             },
             {
               "speaker": "Player",
-              "text": "她爹井下挖的头一块。",
-              "en": "First piece her dad dug up in the shaft."
+              "text": "她爹在小行星带采的第一块矿。",
+              "en": "First chunk her dad pulled from the asteroid belt."
             },
             {
               "speaker": "Lydia",
@@ -2208,8 +2208,8 @@
             },
             {
               "speaker": "SEC",
-              "text": "你这人真是嘴硬，夜里把窗板早点落锁。",
-              "en": "You're so stubborn. Lock the shutters early tonight."
+              "text": "你这人真是嘴硬，夜里把卷帘早点落锁。",
+              "en": "You're so stubborn. Lock the rolling shutter early tonight."
             },
             {
               "speaker": "Narrator",
@@ -2941,6 +2941,21 @@
             },
             {
               "speaker": "Lydia",
+              "text": "顺带也托家里帮埃莉诺和伯母把上层的住籍和通行卡重新落好了，过两天她们就能搬回上层住。",
+              "en": "While I was at it, I had my family restore Eleanor and her mother's Upper Level residency and passes—they can move back up in a couple of days."
+            },
+            {
+              "speaker": "Player",
+              "text": "她肯搬回去？",
+              "en": "She agreed to move back?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "嘴上硬着说不欠我人情，可为了伯母还是松口了——不过放心，她才舍不得离你这扇窗太远。",
+              "en": "She acted stubborn about not owing me favors, though she gave in for her mother's sake—don't worry though, she'd never bear to stay far from your window."
+            },
+            {
+              "speaker": "Lydia",
               "text": "（深吸一口气）不过我今天过来，其实有件正事要谈。",
               "en": "(Takes a deep breath) But I actually came today on serious business."
             },
@@ -3194,8 +3209,8 @@
             },
             {
               "speaker": "Lydia",
-              "text": "其实从你肯替埃莉诺修灯、留着那只老铜表起，我就老想往这扇窗前跑。",
-              "en": "Honestly, ever since you agreed to fix Eleanor's lamp and kept that old brass watch, I've been itching to run to this window."
+              "text": "其实从你递出第二把凳子、又替老主顾留着那只铜表起，我就老想往这扇窗前跑。",
+              "en": "Honestly, ever since you passed out that second stool and kept that brass watch for an old customer, I've been itching to run to this window."
             },
             {
               "speaker": "Lydia",

@@ -48,12 +48,12 @@
 ### 4.3 校验与发布
 
 - 离线检查：`python tools/check_project.py`、`dotnet build EleanorRomance.csproj -c Release`、`tools/test_*.ps1`、`tools/scan_package.ps1`（实际安装目录原生安全扫描，要求 0 能力 / 0 硬标记 / 0 弃用）。
-- 发布纪律：每次上传必须递增 `manifest.xml` `<ModVersion>` 并同步 `README.md`；发布记录存入 [archive/releases/](archive/releases/)；`dist/` 仅保留本地打包与回执证据（不入库）；Steam / Nexus 对外文案与工坊更新说明由作者维护；实机验收由作者决定；Git 提交与推送须由作者明确指令。
+- 发布纪律：每次上传必须递增 `manifest.xml` `<ModVersion>` 并同步 `README.md`；发布记录存入 [archive/releases/](archive/releases/)；`dist/` 仅保留本地打包与回执证据（不入库）；Steam / Nexus 对外文案（标题与简介）由作者维护，工坊更新说明可由 Agent 随发布创建、编辑和提交；实机验收由作者决定；Git 提交与推送须由作者明确指令。
 
 ## 5. 版本节奏
 
-- `docs/archive/releases/` 现保存 **90 份**发布记录（0.67–1.56，覆盖 2026-11-08 至 2026-12-03）。
-- 1.56（2026-12-03）为当前最新版本：新增「画像类型」配置并刷新 76 组共 150 张高清/常规表情贴图，四语 3,693 键，运行资源 154 张 `Textures/Items/` PNG + 115 张 `PortraitsHD/` 高清源图。
+- `docs/archive/releases/` 现保存 **93 份**发布记录（0.67–1.59，覆盖 2026-11-08 至 2026-12-11）。
+- 1.59（2026-12-11）为当前最新版本：全线路、CG 章节与结局后日常文本整修，后宫/恋爱选项说明与结局衔接补全，第 9 章回礼显示修复，侍从线营养果种子释放与 `DriveState=4` 旧存档自愈；四语 3,701 键。
 
 ## 6. 文档与资产整理记录
 

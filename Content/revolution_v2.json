@@ -79,13 +79,19 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我现在进了革命军，队里对单和出货都归我管。",
-              "en": "I'm with the Revolution now. I handle the unit's orders and shipments."
+              "text": "资料贴满全站第二天，上头替帕斯泰尔捂盖子，直接叫治安部封街搜人，是同查营养果案的队伍带我脱了身。",
+              "en": "The day after the research hit the walls, the Upper Level covered for Pastel and had Security lock down the street for me. The crew digging into the Nutrifruit case pulled me out."
             },
             {
               "speaker": "Eleanor",
-              "text": "贴资料那天正好撞上同样查营养果案的队伍，他们把我带走了。",
-              "en": "The day I put up the files, I ran right into the team investigating the nutrifruit case too. They took me away."
+              "text": "他们正缺认得上层货号和账目的人。我留下来接手清点单子和管补给了。",
+              "en": "They were short on people who knew Upper Level stock codes and ledgers, so I stayed to handle order checks and shipments."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "难道缩在暗处等上面摸上门？母亲这笔账，还有上面这套吃人的规矩，我得亲手算清。",
+              "en": "Was I supposed to hide in the dark and wait for the Upper Level to come knocking? My mother's score—and the whole rotten system up there—I'm settling it myself.",
+              "expr": "determined"
             },
             {
               "speaker": "Player",
@@ -153,9 +159,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "资料贴出去当晚，治安部通知我去认尸。",
+              "text": "头天夜里，治安部通知我去认尸。",
               "expr": "sad",
-              "en": "The night the files went up, the Security Department called me in to identify a body."
+              "en": "That first night, the Security Department called me in to identify a body."
             },
             {
               "speaker": "Eleanor",
@@ -169,8 +175,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "签完字走出来，满站贴的都是营养果的研究资料。",
-              "en": "Walked out after signing—the whole station was plastered with nutrifruit research papers."
+              "text": "签完字走出来，外头已经满站贴着母亲的营养果研究资料。",
+              "en": "When I walked out after signing, my mother's Nutrifruit research was already plastered all over the station."
             },
             {
               "speaker": "Eleanor",
@@ -509,7 +515,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "别多想，我只是嫌别家掌柜的账目太乱，信不过他们。",
+              "text": "别多想，我只是嫌别家店主的账目太乱，信不过他们。",
               "en": "Don't get any ideas. I just find other shopkeepers' ledgers too messy to trust."
             }
           ]
@@ -1209,7 +1215,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "有时候我真不知道，除了跑单子和点子弹，我还剩什么。",
+              "text": "有时候我真不知道，除了跑物资和点子弹，我还剩什么。",
               "en": "Sometimes I honestly don't know what's left of me besides running lists and counting bullets."
             },
             {
@@ -1714,8 +1720,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "对了，队里明早有趟远路要跑，这几天大概不过来。",
-              "en": "Oh, right—the squad's got a long haul tomorrow morning. I probably won't come by for a few days."
+              "text": "对了，队里明早要进外环封锁区跑一趟，这几天大概不过来。",
+              "en": "Oh, right—the squad's heading into the outer sealed sector tomorrow morning. I probably won't come by for a few days."
             },
             {
               "speaker": "Player",
@@ -1768,13 +1774,13 @@
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "你就是这家当铺的掌柜吧？",
+              "text": "你就是这家店的老板吧？",
               "en": "You're the shopkeeper here?"
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "埃莉诺昨早天还没亮就跟着队伍出发了，这一趟少说得十天。",
-              "en": "Eleanor set out with the squad before dawn yesterday. This run'll take ten days at least."
+              "text": "埃莉诺昨早天还没亮就跟着队伍进外环封锁区了，这一趟少说得十天。",
+              "en": "Eleanor headed into the outer sealed sector with the squad before dawn yesterday. This run'll take ten days at least."
             },
             {
               "speaker": "RevQuartermaster",
@@ -2003,8 +2009,8 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一名裤腿沾满泥的革命军战士一瘸一拐地走到营业窗口前。",
-              "en": "A Revolutionary Fighter, pants caked in mud, limps up to the service window."
+              "text": "一名裤腿沾满机油和锈灰的革命军战士一瘸一拐地走到营业窗口前。",
+              "en": "A Revolutionary Fighter, pants streaked with grease and rust dust, limps up to the service window."
             },
             {
               "speaker": "RevFighter",
@@ -2018,8 +2024,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "大部队还在前头，我走到第三天夜里踩空崴了脚。",
-              "en": "The main group's still ahead. On the third night I missed a step and twisted my ankle."
+              "text": "前面那拨人还在外环，我走到第三天夜里踩空铁栅崴了脚。",
+              "en": "The rest of the squad's still in the outer ring. On the third night I missed a grating and twisted my ankle."
             },
             {
               "speaker": "RevFighter",
@@ -2028,8 +2034,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "半道上我们端了对面一个哨卡，缴获了点手枪和弹药。",
-              "en": "On the way we took out an enemy checkpoint and seized some pistols and ammo."
+              "text": "半道上我们端了上面派来的安保哨卡，缴获了点手枪和弹药。",
+              "en": "On the way we hit an Upper Level security checkpoint and seized some pistols and ammo."
             },
             {
               "speaker": "RevFighter",
@@ -2043,8 +2049,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "可不是嘛，前两天经过一段塌方的窄道。",
-              "en": "You said it. A couple days back we went through a narrow, half-collapsed passage."
+              "text": "可不是嘛，前两天钻了一段震塌的旧维修管道。",
+              "en": "You said it. A couple days back we crawled through a collapsed maintenance duct."
             },
             {
               "speaker": "RevFighter",
@@ -2063,8 +2069,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "那么黑的塌方道，硬是一个没落地全让她带出来了。",
-              "en": "That collapsed passage was black as anything, and she got every one of us out."
+              "text": "那么黑的断电管廊，硬是一个没落地全让她带出来了。",
+              "en": "That blacked-out duct was pitch dark, and she got every one of us through."
             },
             {
               "speaker": "RevFighter",
@@ -2178,8 +2184,8 @@
             },
             {
               "speaker": "RevFighter",
-              "text": "钱我收好了，这就回驻地养脚等大部队回来。",
-              "en": "Got the money. I'll head back to base, rest my foot, and wait for the others."
+              "text": "钱我收好了，这就回据点养脚等他们回来。",
+              "en": "Got the money. I'll head back to the hideout, rest my foot, and wait for the others."
             }
           ]
         },
@@ -2263,23 +2269,23 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一名风尘仆仆的革命军游击队大步走到营业窗口前。",
+              "text": "一名风尘仆仆的革命军游击队员大步走到营业窗口前。",
               "en": "A travel-worn Revolutionary Guerrilla strides up to the service window."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "老板，先给你报个天大的好消息！",
-              "en": "Boss, I've got huge news!"
+              "text": "老板，队里已经撤出外环封锁线，正往下层区赶呢！",
+              "en": "Boss, the crew's pulled clear of the outer blockade and is heading back to the Lower Level!"
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "我们整支队伍全平平安安回来了，一个人也没少！",
-              "en": "Our whole unit made it back safe. Not one missing!"
+              "text": "我是前哨侦察兵，先一步摸回来的，人马明后天就能回据点！",
+              "en": "I'm the advance scout—slipped back ahead of them. The rest'll make the hideout tomorrow or the day after!"
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "我是前哨先一步赶回来的，大部队明后天就能进站。",
-              "en": "I'm the advance scout. The main group reaches the station in a day or two."
+              "text": "埃莉诺让我先替她报个平安，省得你干惦记着。",
+              "en": "Eleanor asked me to let you know she's safe, so you wouldn't keep worrying."
             },
             {
               "speaker": "RevGuerrilla",
@@ -2313,13 +2319,13 @@
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "埃莉诺硬是主动揽了殿后的活，一路盯着大伙的脚程。",
-              "en": "Eleanor insisted on taking the rear and kept an eye on everyone's pace the whole way."
+              "text": "埃莉诺硬是主动揽了殿后的活，一路替大伙断后盯脚程。",
+              "en": "Eleanor insisted on taking the rear guard herself, covering everyone and keeping an eye on their pace the whole way."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "队里最年轻那小子也算争气，咬着牙一步都没落下。",
-              "en": "The youngest kid in the squad did well too. Gritted his teeth and never fell behind."
+              "text": "我先一步赶回来报信，具体人数还得等她回来清点完才准。",
+              "en": "I raced back ahead to bring word. The exact headcount won't be certain until she gets back and finishes the count."
             },
             {
               "speaker": "RevGuerrilla",
@@ -2333,13 +2339,13 @@
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "前天翻一堵塌了一半的矮墙，她拿左手托了别人一把。",
-              "en": "Day before yesterday, climbing a half-collapsed wall, she gave someone a boost with her left hand."
+              "text": "前天翻一道断了一半的旧隔舱板，她拿左手托了别人一把。",
+              "en": "Day before yesterday, climbing over a sheared bulkhead partition, she gave someone a boost with her left hand."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "结果左胳膊让墙头翘起的铁皮划了一道口子。",
-              "en": "A piece of sheet metal sticking up on top sliced her left arm open."
+              "text": "结果左胳膊让板边翘起的铁皮划了一道口子。",
+              "en": "A jagged edge of sheet metal sticking up sliced her left arm open."
             },
             {
               "speaker": "RevGuerrilla",
@@ -2383,7 +2389,7 @@
             },
             {
               "speaker": "Narrator",
-              "text": "游击队解下背上的帆布袋，把几把格斗刀和重铁管放上柜台。",
+              "text": "游击队员解下背上的帆布袋，把几把格斗刀和重铁管放上柜台。",
               "en": "The guerrilla unslings a canvas bag and sets several combat knives and heavy iron pipes on the counter."
             },
             {
@@ -2402,8 +2408,8 @@
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "能量棒你可得给她留好，这两天就能进站。",
-              "en": "You'd better save those energy bars for her—she'll be at the station in a day or two."
+              "text": "能量棒你可得给她留好，这两天人就回来了。",
+              "en": "You'd better save that energy bar for her—she'll be back in a day or two."
             }
           ]
         },
@@ -2416,8 +2422,8 @@
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "那我就替后头的大部队先谢过你了，回见！",
-              "en": "I'll thank you on behalf of the main group behind me. See you!"
+              "text": "那我就替后头的弟兄们先谢过你了，回见！",
+              "en": "I'll thank you on behalf of the crew behind me. See you!"
             }
           ]
         },
@@ -2691,7 +2697,7 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "肯定又是前哨那家伙多嘴，明明千叮万嘱让他别乱说的。",
+              "text": "肯定又是前哨那个侦察兵多嘴，明明千叮万嘱让他别乱说的。",
               "expr": "serious",
               "en": "Bet that guy at the outpost ran his mouth again. I told him a hundred times to keep quiet."
             },
@@ -2713,8 +2719,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "要是叫营里那帮家伙撞见，我以后还怎么带队。",
-              "en": "If those lot back at camp caught us, how would I ever lead them again?"
+              "text": "要是叫据点那帮家伙撞见，我以后还怎么带队。",
+              "en": "If that lot back at the hideout caught us, how would I ever lead them again?"
             },
             {
               "speaker": "Player",

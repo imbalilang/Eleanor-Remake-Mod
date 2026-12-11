@@ -101,6 +101,7 @@ namespace EleanorRomance
             if (!DualState.Active || !RouteStoryFinished || DualState.CoreCommitted) return;
             DualState.CoreCommitted = true;
             StoryEngine.GiveSelfRefillingPerfume();
+            MaidWorldEvents.SubmitReceipt();
             StoryDirector.CompleteCore();
             DualState.LastDailyDay = DualState.SceneDay("dv13");
         }

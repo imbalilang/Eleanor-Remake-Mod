@@ -2,7 +2,7 @@
 
 最后整理：2026-12-10（1.58 发布后）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
 
-> **线上发布文案以作者在 Steam / Nexus 平台手写的版本为准。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是权威发布稿；不要拿本地记录去推断线上现状。
+> **线上工坊标题与简介由作者维护；工坊更新说明可由 Agent 随发布创建并提交。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是线上状态的权威副本；不要拿本地记录去推断线上现状。
 
 ## 1. 真相源链（先看这里）
 
@@ -44,7 +44,7 @@
 |---|---|---|
 | `Content/*.json` 与 `Content/CG章节/E*.md` | 现行 | 正文与 CG 章节真源；见 §1 |
 | [RUNTIME_TEXT_MAP.md](RUNTIME_TEXT_MAP.md) | **现行工作参考（v1.56）** | 源码核对的正文/CG 章节/结局后日常调用链、键分布与改动影响面 |
-| [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md) | **当前阅读底稿（v1.58）** | 由 `tools/render_current_reading.py` 从 `Content/` 生成；改内容后重建，不手改 |
+| [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md) | **当前阅读底稿（v1.59）** | 由 `tools/render_current_reading.py` 从 `Content/` 生成；改内容后重建，不手改 |
 | [TEXT_STYLE_AUDIT_STANDARD.md](TEXT_STYLE_AUDIT_STANDARD.md) | 专项审计参考 | 记录 AI 感成因假设及盲测方法；日常写作优先用 [新章对白写作指引.md](新章对白写作指引.md) |
 | [archive/script_docs/后宫收束_手动改写工作稿_2026-11-15.md](archive/script_docs/后宫收束_手动改写工作稿_2026-11-15.md) | 作者手稿（已归档，原样保留） | `dv12`/`dv13` 作者原始改写底稿；禁止覆写 |
 
@@ -85,11 +85,12 @@
 
 | 文档/路径 | 用途 |
 |---|---|
-| [JA_LOCALIZATION_STYLE.md](JA_LOCALIZATION_STYLE.md)、[KO_LOCALIZATION_STYLE.md](KO_LOCALIZATION_STYLE.md) | 日语/韩语本地化风格规则；当前四语（ZH/EN/JA/KO）均对齐为 3,693 键 |
+| [JA_LOCALIZATION_STYLE.md](JA_LOCALIZATION_STYLE.md)、[KO_LOCALIZATION_STYLE.md](KO_LOCALIZATION_STYLE.md) | 日语/韩语本地化风格规则；当前四语（ZH/EN/JA/KO）均对齐为 3,701 键 |
 | [NEXUS_README.txt](NEXUS_README.txt) | Nexus 打包输入（当前已同步至 1.58；线上页面文案仍以作者手动同步为准） |
-| [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.56 版本脉络、生产方式与文档演变 |
-| `docs/archive/workshop/` | 旧工坊/Nexus 简介历史记录（非权威；更新说明由作者维护，仓库不保存） |
-| `docs/archive/releases/` | 0.67–1.58 全部 92 份发布记录（变更与验证证据） |
+| [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.59 版本脉络、生产方式与文档演变 |
+| `docs/archive/workshop/` | 旧工坊/Nexus 简介与更新说明历史记录（0.61–1.23；非权威） |
+| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34 与 1.59 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
+| `docs/archive/releases/` | 0.67–1.59 全部 93 份发布记录（变更与验证证据） |
 | `dist/` | 本地最新打包与平台回执证据（不入库） |
 
 ## 6. 写作生产管线（本地工具）
@@ -100,7 +101,7 @@
 
 1. 正文改动：`Content/*.json` / `Content/CG章节/E*.md` → `python tools/build_content.py` → `python tools/check_project.py`；不手改 `.g.cs` 或 `zh.csv`/`en.csv`。
 2. 路线图：仅作者主动要求时维护 [route_map.html](route_map.html) 与 [ROUTE_MAP_MAINTENANCE.md](ROUTE_MAP_MAINTENANCE.md)，维护时跑 `python tools/check_route_map.py`；默认不随剧情改动或发布更新。
-3. 发布：递增 `manifest.xml` 版本 + 同步 `README.md` 版本节；发布记录放入 [archive/releases/](archive/releases/)。创意工坊更新说明由作者手动维护，Agent 不创建、不发布 `WORKSHOP_CHANGELOG_*`。
+3. 发布：递增 `manifest.xml` 版本 + 同步 `README.md` 版本节；发布记录放入 [archive/releases/](archive/releases/)。创意工坊更新说明可由 Agent 随发布创建、编辑和提交（源文件 `docs/WORKSHOP_CHANGELOG_<版本>.txt`，用 `-NotesFile` 传入；旧版移入 `archive/workshop/`）；工坊标题与简介仍由作者控制。
 4. 文档整理：现行规范与参考放 `docs/` 根；被取代的设计、已完成审计、一次性实验与发布记录归入 `docs/archive/<类别>/`，同步更新本文件与 [archive/README.md](archive/README.md)。
 5. 实机验收：Agent 只负责离线检查、Release 编译、原生扫描与打包证据；实机验证由作者决定与执行。
 6. Git 提交与推送：必须由作者明确指令，Agent 不自动提交或推送（GitHub / Steam 工坊 / Nexus 同理）。

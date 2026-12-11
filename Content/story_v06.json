@@ -849,7 +849,7 @@
           "lines": [
             {
               "speaker": "narrator",
-              "text": "巡街的警官来得很快，帽檐上还挂着雾水。"
+              "text": "巡街的警官来得很快，帽檐上还沾着管道滴下的冷凝水。"
             },
             {
               "speaker": "officer",
@@ -885,7 +885,7 @@
           "lines": [
             {
               "speaker": "narrator",
-              "text": "第二天她来得比平时晚，鞋边沾着半干的泥。"
+              "text": "第二天她来得比平时晚，鞋边沾着半干的灰垢。"
             },
             {
               "speaker": "eleanor",
@@ -2882,8 +2882,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "我去抄一份副本。赶在交出原盘前把资料送进公开档。",
-              "en": "I'll go make a copy. Get the data into the public archive before we hand over the original drive."
+              "text": "趁三天期限没到，我先递保释单再公开副本，原盘自己留着。",
+              "en": "Before the three-day deadline hits, I'll file the bail form first, then release the copy—and keep the original drive myself."
             },
             {
               "speaker": "narrator",
@@ -2928,7 +2928,7 @@
         {
           "id": "c14.b005",
           "scene": "三条路",
-          "label": "看护单",
+          "label": "监管单",
           "lines": [
             {
               "speaker": "security_notice",
@@ -3182,7 +3182,7 @@
           "lines": [
             {
               "speaker": "narrator",
-              "text": "穿着灰外套的女人停在窗口外，胸前别着看护登记牌。",
+              "text": "穿着灰外套的女人停在窗口外，胸前别着监管登记牌。",
               "en": "A woman in a gray coat stops outside the window, a caregiver registration badge pinned to her chest."
             },
             {
@@ -3297,7 +3297,7 @@
             },
             {
               "speaker": "mother",
-              "text": "别看我穿着这身看护灰外套，就给我少算钱。",
+              "text": "别看我穿着这身监管灰外套，就给我少算钱。",
               "en": "Don't undercharge me just because I'm wearing this gray caregiver's coat."
             },
             {

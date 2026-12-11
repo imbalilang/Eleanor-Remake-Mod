@@ -1,7 +1,7 @@
 # Updates the existing owned item using the game's bundled Steamworks client.
 # No credentials or new item are created. -CheckOnly performs authentication only.
-# Workshop change notes are owner-only: agents must not pass -NotesFile or write
-# update notes. Content-only publishes may omit -NotesFile entirely.
+# Workshop change notes may be created and published by agents: pass -NotesFile
+# with player-facing update notes. Content-only publishes may omit it.
 param(
     [string]$GameRoot='D:/Program Files (x86)/Steam/steamapps/common/Probably Stolen',
     [string]$ContentFolder,

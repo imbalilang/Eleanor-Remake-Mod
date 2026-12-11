@@ -508,6 +508,7 @@ namespace EleanorRomance
                     RomanceState.MotherState = 1;
                     RomanceState.DriveState = 4;
                     RomanceState.ProtectionReady = true;
+                    StoryEngine.TryFreeNutrifruit();
                     StoryDirector.AdvanceChapter(16, 17);
                     break;
                 case "v2_a1c5":
@@ -556,6 +557,7 @@ namespace EleanorRomance
                     break;
                 case "v2_a4c2":
                     MaidState.Progress = 26;
+                    MaidWorldEvents.SubmitReceipt();
                     break;
                 case "v2_a4c3":
                     MaidV2State.GalaInvited = true;
@@ -565,6 +567,7 @@ namespace EleanorRomance
                     MaidV2State.Ended = true;
                     MaidState.Progress = 28;
                     MaidState.Contract = 3;
+                    MaidWorldEvents.SubmitReceipt();
                     EndingPageUI.ShowMaidCompletion();
                     break;
             }

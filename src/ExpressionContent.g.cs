@@ -444,6 +444,7 @@ public static readonly Dictionary<string,string> ByKey = new Dictionary<string,s
 {"er_postdaily_rev_daily_4_08","soft"},
 {"er_postdaily_rev_daily_4_10","determined"},
 {"er_rev_v2_v2_r1c1_s0_02","serious"},
+{"er_rev_v2_v2_r1c1_s0_07","determined"},
 {"er_rev_v2_v2_r1c1_s1_03","sad"},
 {"er_rev_v2_v2_r1c1_s1_12","serious"},
 {"er_rev_v2_v2_r1c1_s1_16","determined"},

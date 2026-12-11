@@ -14,18 +14,18 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "索菲娅拎着两只空水壶和一壶水走到窗口前，袖口湿了一截。",
-              "en": "Sophia walks up to the window carrying two empty canteens and a jug of water, her cuffs half soaked."
+              "text": "索菲娅拎着两只空水桶和一壶封装水走到窗口前，袖口蹭了些水渍。",
+              "en": "Sophia walks up to the window carrying two empty water jugs and a sealed canteen, her cuffs damp."
             },
             {
               "speaker": "Sophia",
-              "text": "配给站那根主水管裂了大口子，刚放了一半就彻底断了水。",
-              "en": "The ration station's main water pipe split wide open. The water cut out completely halfway through."
+              "text": "水处理厂往下层配给站供水的总阀坏了，刚放到一半就彻底停了水。",
+              "en": "The main supply valve from the water treatment plant to the ration station failed. Water cut out completely halfway through distribution."
             },
             {
               "speaker": "Sophia",
-              "text": "维修工拿破布胡乱缠了两圈，推说要到下午才能修好。",
-              "en": "The repairman wrapped a couple of rags around it and said it won't be fixed until afternoon."
+              "text": "维修班临时锁了阀口，说换完密封件得等到下午才能恢复供水。",
+              "en": "The maintenance crew locked off the valve and said supply won't resume until they swap the seals this afternoon."
             },
             {
               "speaker": "Player",
@@ -49,8 +49,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "刚才隔着两条街都有人趁机哄抬，一壶水竟要抵三天营养果。",
-              "en": "Two streets over, people are already gouging. One jug of water for three days of Nutrifruit!"
+              "text": "刚才隔着两条街都有人趁机哄抬，一壶基础水竟要抵三天营养果。",
+              "en": "Two streets over, people are already gouging. One jug of basic water for three days of Nutrifruit!"
             },
             {
               "speaker": "Player",
@@ -156,8 +156,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "（她下意识按住腰间的钱袋）你这孩子怎么还小看人呢？",
-              "en": "(She instinctively presses a hand to the purse at her waist) Are you looking down on me, young one?"
+              "text": "（她下意识按住衣袋里的信用点卡）你这孩子怎么还小看人呢？",
+              "en": "(She instinctively presses a hand over the credit card in her pocket) Are you looking down on me, young one?"
             },
             {
               "speaker": "Sophia",
@@ -333,8 +333,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "配给站那根裂口的水管已经裹上铁皮修好了。",
-              "en": "The cracked pipe at the ration station has been wrapped in sheet metal and fixed."
+              "text": "水处理厂那边换完密封件了，配给站今早已经恢复正常供水。",
+              "en": "The water treatment plant finished swapping the seals. Normal water distribution resumed at the ration station this morning."
             },
             {
               "speaker": "Player",
@@ -383,13 +383,13 @@
             },
             {
               "speaker": "Sophia",
-              "text": "反倒是你这儿的货价，昨天从头到尾也只微调了一半。",
-              "en": "Your prices, though, only went up half as much all day yesterday."
+              "text": "反倒是你这儿，昨天从头到尾真就守着原价一分没多加。",
+              "en": "Meanwhile, you stuck to your usual price all day yesterday without adding a single credit."
             },
             {
               "speaker": "Sophia",
-              "text": "别家都涨成那样了，你这儿怎么只加了一半？",
-              "en": "Everyone else hiked theirs like that. Why only half here?"
+              "text": "别家都趁乱翻倍赚，你这儿怎么愣是一点没涨？",
+              "en": "Everyone else doubled their prices during the shortage. Why didn't you raise yours at all?"
             }
           ]
         },
@@ -524,8 +524,8 @@
             },
             {
               "speaker": "Sophia",
-              "text": "要是老太太问起在哪儿买的，我就直接报你这家当铺。",
-              "en": "If the old lady asks where I got it, I'll point her to your pawnshop."
+              "text": "要是老太太问起在哪儿买的，我就直接报你这家店。",
+              "en": "If the old lady asks where I got it, I'll point her straight to your shop."
             }
           ]
         },
