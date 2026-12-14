@@ -639,121 +639,81 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "埃莉诺把那张折过的补给单拍在窗口柜台上。",
-              "en": "Eleanor slaps a folded supply list onto the counter."
+              "text": "一张对折过的纸单拍在窗台上，最上面一行被铅笔涂黑了。",
+              "en": "A folded paper list slaps down on the counter, its top line blacked out in pencil."
             },
             {
               "speaker": "Eleanor",
-              "text": "把上次留下的单子下半截拿出来吧，今天只拿枪和子弹。",
+              "text": "今天拿上次留下的下半截单子。枪，还有配套的子弹。",
               "expr": "serious",
-              "en": "Get out the bottom half of the list I left last time. Today it's just guns and ammo."
+              "en": "Today it's the bottom half of the list I left last time. A gun, and the ammunition that goes with it."
             },
             {
               "speaker": "Player",
-              "text": "发烧的那个好了？",
-              "en": "The one with the fever better?"
+              "text": "上次发烧的那个人退烧了？",
+              "en": "Did the one with the fever pull through?"
             },
             {
               "speaker": "Eleanor",
-              "text": "烧已经退干净了，昨晚还有力气嫌配给的营养果没味道。",
-              "en": "Fever's gone. Last night he had the energy to complain the ration Nutrifruit has no taste."
+              "text": "早退了。昨晚还有力气嫌配发的营养果难吃。",
+              "expr": "neutral",
+              "en": "It broke days ago. Last night he had the strength to complain the ration Nutrifruit tasted awful."
             },
             {
               "speaker": "Player",
-              "text": "最上面那行涂死了？",
-              "en": "Top line's blacked out?"
+              "text": "单子最上面那行涂掉的是什么？",
+              "en": "What's blacked out on the top line?"
             },
             {
               "speaker": "Eleanor",
-              "text": "（她低头用指尖压住那道黑印）原本写的是护膝带。",
+              "text": "护膝带。给队里那个膝盖有旧伤的人写的。",
               "expr": "sad",
-              "en": "(She looks down, pressing a fingertip to the black mark) It said knee brace."
+              "en": "A knee brace. I wrote it in for the one in the unit with the old knee injury."
             },
             {
               "speaker": "Eleanor",
-              "text": "队里有个人膝盖受过伤，一到阴冷天走路就吃力。",
-              "en": "Someone in the unit had a bad knee. Cold, damp days made walking hard."
+              "text": "不用拿了。两晚前出去四个，天亮走回来三个。",
+              "en": "You don't need to bring it. Four went out two nights ago. Three walked back at dawn."
             },
             {
               "speaker": "Eleanor",
-              "text": "两天前晚上四个人出去办事，天快亮的时候只走回来三个。",
-              "en": "Two nights ago, four went out on a job. Near dawn, only three came back."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "他被人抬回来的时候已经没气了，这东西自然也就用不上了。",
-              "en": "He was already dead when they carried him in. So he won't be needing it."
+              "text": "他让人抬回来的时候，已经没气了。",
+              "expr": "hurt",
+              "en": "By the time they carried him back, he was already gone."
             },
             {
               "speaker": "Player",
-              "text": "你也去了？",
-              "en": "You went too?"
+              "text": "那晚你也去了？",
+              "en": "Were you out there that night too?"
             },
             {
               "speaker": "Eleanor",
-              "text": "没有，我留在据点里核对库存和单子。",
-              "en": "No. I stayed at the base checking inventory and lists."
+              "text": "没有，我留在据点核对账目。天亮去搭手的时候才看见。",
+              "expr": "sad",
+              "en": "No. I stayed at the base checking the accounts. I only saw it at dawn when I went out to help."
             },
             {
               "speaker": "Eleanor",
-              "text": "我是天亮听见动静出去帮忙的时候，才看到他被抬进来的。",
-              "en": "I heard the commotion at dawn and went out to help. That's when I saw them carry him in."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "领队说得对，再不把家伙补齐，下次少的人只会更多。",
+              "text": "领队说得对，不把家伙补齐，下次名单上划掉的人更多。",
               "expr": "determined",
-              "en": "The squad leader's right. If we don't restock our weapons, we'll lose more next time."
-            },
-            {
-              "speaker": "Narrator",
-              "text": "她用掌心把单子按平，抬眼看向窗口内侧。",
-              "en": "She smooths the list flat with her palm and looks up into the window."
+              "en": "The leader is right. If we don't fill out our gear, more names get crossed off the list next time."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天别的都不用拿，你把店里现有的枪和弹药取出来就行。",
-              "en": "Nothing else today. Just bring out whatever guns and ammo you have."
-            },
-            {
-              "speaker": "Player",
-              "text": "要哪种？",
-              "en": "Which kind?"
+              "text": "我把丑话说在前头，我以前没碰过枪，前几天压子弹还塞反过两次。",
+              "expr": "tsun",
+              "en": "I'll say this up front: I've never handled a gun. A few days ago I loaded bullets backwards. Twice."
             },
             {
               "speaker": "Eleanor",
-              "text": "我直说了吧，其实我以前根本没碰过这些东西。",
-              "en": "I'll be blunt. I've never actually touched these things before."
+              "text": "枪机要是发涩、有卡壳的毛病，你现在就直说，我不懂拆检。",
+              "expr": "serious",
+              "en": "If the actions are stiff, if they jam, tell me now. I don't know how to strip them down and check."
             },
             {
               "speaker": "Eleanor",
-              "text": "前几天在队里学压子弹，我还把方向塞反过两次，被旁边的人笑话了半天。",
-              "en": "A few days ago I was learning to load rounds and put them in backwards twice. They laughed at me for ages."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "所以我丑话说在前面，枪要是会卡壳或者有暗病，你必须当面讲清楚。",
-              "en": "So fair warning: if a gun jams or has a hidden flaw, you tell me to my face."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "弹药我只要整盒没拆封的，拆散的我得在柜台上一颗颗数过。",
-              "en": "Ammo only in sealed boxes. Loose rounds, I count one by one on this counter."
-            },
-            {
-              "speaker": "Player",
-              "text": "有毛病的不拿。",
-              "en": "No faulty ones."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "价钱你也照实报，别因为我刚才说的话就私下给我抹零。",
-              "en": "And quote me the real price. Don't knock anything off because of what I just said."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "把你备好的枪和子弹推过来吧，我现在就清点。",
-              "en": "Push over the guns and ammo you've got ready. I'll count them now."
+              "text": "弹药只要整盒没拆封的。价钱照实报，别因为刚才的话给我抹零。",
+              "en": "Ammunition only in unopened boxes. Quote the real price. Don't knock anything off because of what I just said."
             }
           ]
         },
@@ -761,13 +721,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "数目和成色我都看过了，这批枪和子弹够队里应付一阵子了。",
-              "en": "Count and condition check out. These guns and rounds will hold the unit for a while."
+              "text": "数目和封条都对，账目清楚，回去我也好交差。",
+              "expr": "neutral",
+              "en": "The counts and seals match, and the books are clear. That makes my report easy."
             },
             {
               "speaker": "Eleanor",
-              "text": "东西我先装包带走，等下次凑齐了经费再来找你。",
-              "en": "I'll pack these up. I'll be back once we scrape the funds together."
+              "text": "剩下的药单我过两天再送过来。",
+              "en": "I'll bring the rest of the medicine list in a couple of days."
             }
           ]
         },
@@ -775,14 +736,15 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "这价钱不对吧，你是不是又在私下给我算便宜了？",
+              "text": "我刚才说了，公家的账不用你私下算便宜。",
               "expr": "angry",
-              "en": "That price is wrong. Are you quietly giving me a discount again?"
+              "en": "I told you before: the unit's account doesn't need your quiet discounts."
             },
             {
               "speaker": "Eleanor",
-              "text": "这批货算队里公家的，你别拿可怜人那套来应付生意。",
-              "en": "This is the unit's purchase. Don't treat it like charity."
+              "text": "少算的这部分我记在下次的药费里，一分都不会欠你的。",
+              "expr": "tsun",
+              "en": "I'll put what you undercharged toward the next medicine order. Not a single credit owed."
             }
           ]
         },
@@ -790,14 +752,15 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "看着我们急需武器就临时抬价，你这生意做得真够狠的。",
+              "text": "这种时候坐地起价，你倒是一点不手软。",
               "expr": "angry",
-              "en": "Raising the price because we're desperate for weapons. That's ruthless business."
+              "en": "Raising the price at a time like this. You really don't flinch."
             },
             {
               "speaker": "Eleanor",
-              "text": "队里现在等着用枪，今天这口气我先咽下了。",
-              "en": "The unit needs guns now, so I'll swallow it today."
+              "text": "队里急着用，这笔我先认了，溢价的部分我记着。",
+              "expr": "serious",
+              "en": "The unit needs them now. I'll accept this one, and I'll remember the markup."
             }
           ]
         },
@@ -805,14 +768,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "（她合上手里的单子）拿去保命的枪可不能随便凑合。",
+              "text": "这是拿去拼命的东西，成色和价钱一点都不能凑合。",
               "expr": "serious",
-              "en": "(She closes the list in her hand) I can't cut corners on guns that keep us alive."
+              "en": "This is gear people bet their lives on. Neither the quality nor the price can be fudged."
             },
             {
               "speaker": "Eleanor",
-              "text": "这价钱我拿不下来，只能先回去跟领队想别的办法了。",
-              "en": "I can't afford that. I'll have to go back and find another way with the squad leader."
+              "text": "单子我先收回去，跟领队商量过再另想办法。",
+              "en": "I'll take the list back. I'll talk it over with the leader and find another way."
             }
           ]
         }

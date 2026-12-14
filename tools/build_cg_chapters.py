@@ -61,6 +61,18 @@ def parse_post_cg(scene, tail):
             choices.append(cur_choice)
             mode = 'choice'
             continue
+        if mark and mark[1] == '切图':
+            cg_key = (mark[2] or '').strip()
+            assert re.fullmatch(r'[a-z0-9_]+', cg_key), (scene, line)
+            directive = '切图　' + cg_key
+            if mode == 'post':
+                post_cg.append(directive)
+            elif mode == 'choice':
+                assert cur_choice is not None, (scene, line)
+                cur_choice['reply'].append(directive)
+            else:
+                post_merge.append(directive)
+            continue
         if mark and mark[1] == '合流':
             mode = 'merge'
             line = (mark[2] or '').strip()
@@ -189,8 +201,13 @@ def extract_localization(items):
 
         def map_lines(sec, lines):
             out = []
-            for idx, line in enumerate(lines, 1):
+            idx = 0
+            for line in lines:
                 who, _, speech = line.partition('　')
+                if who == '切图':
+                    out.append(line)
+                    continue
+                idx += 1
                 key = f'{p}_{sec}_{idx:02d}'
                 zh[key] = speech
                 out.append(f'{who}　{key}')

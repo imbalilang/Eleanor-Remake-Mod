@@ -81,6 +81,10 @@ namespace EleanorRomance
     internal static class ChapterWindowDialogueContinuePatch
     {
         private static bool Prefix(DialogUIManager __instance) => ChapterVisits.CanAdvance(__instance);
+        private static void Postfix(DialogUIManager __instance)
+        {
+            if (CgStageBackdrop.Active) CgStageBackdrop.SyncElevations(__instance);
+        }
     }
 
     [HarmonyPatch(typeof(DialogUIManager), nameof(DialogUIManager.RemoveCurrentDialog))]

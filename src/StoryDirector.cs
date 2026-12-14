@@ -340,9 +340,9 @@ namespace EleanorRomance
 
         public static int StoryOffset()
         {
-            // Early Start begins on day 12 instead of day 23: shift the whole
-            // chapter schedule by 11 days while keeping the same relative gaps.
-            return RomanceState.EarlyStart ? 11 : 0;
+            // Early Start begins on day 2 instead of day 23: shift the whole
+            // chapter schedule by 21 days while keeping the same relative gaps.
+            return RomanceState.EarlyStart ? 21 : 0;
         }
 
         public static int StoryDay(int day)

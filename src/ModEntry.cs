@@ -24,6 +24,7 @@ namespace EleanorRomance
         {
             DialogueSpeakers.Enabled=true;
             NarrationBox.Enabled=true;
+            EleanorBargainPilot.Enabled=true;
             DualClosingDay.Enabled=true;
             LoveA2Closing.Enabled=true;
             LoveWaterShortage.Enabled=true;
@@ -57,6 +58,7 @@ namespace EleanorRomance
         {
             DialogueSpeakers.Enabled=false;
             NarrationBox.Enabled=false;
+            EleanorBargainPilot.Enabled=false;
             NarrationBox.Clear();
             DualClosingDay.Enabled=false;
             LoveA2Closing.Enabled=false;

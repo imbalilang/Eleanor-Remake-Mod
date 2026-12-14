@@ -3063,9 +3063,9 @@
           "options": [
             {
               "id": "C2_o1",
-              "label": "递热茶，安抚她",
+              "label": "不看她的手，安抚她",
               "mainline": true,
-              "label_en": "Hand her hot tea and reassure her",
+              "label_en": "Don't look at her hands. Comfort her.",
               "block": "v2_a3c2_c2_o1",
               "merge": true
             },
@@ -3098,123 +3098,98 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "深夜，换回常服的埃莉诺走到窗前，侧身坐上旧凳子。",
-              "en": "Late that night, Eleanor comes to the window in her usual clothes and sits sideways on the old stool."
+              "text": "深夜的巷子没人，换回常服的埃莉诺一瘸一拐走到窗口前。",
+              "en": "The alley is empty late at night. Eleanor, back in her everyday clothes, limps up to the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "这双高跟鞋简直能把脚后跟磨掉一层皮。",
-              "en": "These heels could strip the skin right off my heels.",
-              "expr": "neutral"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "一路踩着冷硬的金属走道走回来，脚踝都快麻木了。",
-              "en": "Walking back on those cold metal walkways, my ankles nearly went numb."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "行了你先别开口，听我把话讲完。",
-              "en": "Don't talk yet. Let me finish."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "今晚的试唱已经结束了，被我彻底唱砸了。",
-              "en": "Tonight's audition is over. I completely blew it.",
-              "expr": "serious"
+              "expr": "hurt",
+              "text": "那双高跟鞋磨死我了。",
+              "en": "These heels are killing me."
             },
             {
               "speaker": "Player",
-              "text": "我在听。",
-              "en": "I'm listening."
+              "text": "唱得怎么样？",
+              "en": "How did the singing go?"
             },
             {
               "speaker": "Eleanor",
-              "text": "我排在第三个上台，刚站定前排还在碰杯聊订婚。",
-              "en": "I was third up. When I took my place, the front row was still clinking glasses about an engagement."
+              "expr": "hurt",
+              "text": "砸了。",
+              "en": "I botched it."
             },
             {
               "speaker": "Eleanor",
-              "text": "那些闲话一字不落地飘进耳朵里，吵得人心烦。",
-              "en": "Every word of that gossip drifted right into my ears. Infuriating."
+              "text": "我排第三个上台，前排那桌客人一直在碰杯聊订婚。",
+              "en": "I went on third. The table in the front row kept clinking glasses and talking about an engagement."
             },
             {
               "speaker": "Eleanor",
-              "text": "唱到高音那段台下还没静下来，我心里一下子急了。",
-              "en": "By the high notes, the crowd still hadn't quieted, and I panicked."
+              "expr": "angry",
+              "text": "笑声全飘到台上来，吵得要命。",
+              "en": "Their laughter kept drifting up to the stage. Deafening."
             },
             {
               "speaker": "Eleanor",
-              "text": "我越唱越快，生生把伴奏都带偏了半拍。",
-              "en": "I sped up more and more, and dragged the accompaniment half a beat off."
+              "expr": "sad",
+              "text": "快到高音底下还没静下来，我心里一急，嘴就赶在伴奏前头了。",
+              "en": "It still hadn't quieted down when I got near the high notes. I panicked, and my voice ran ahead of the backing track."
             },
             {
               "speaker": "Eleanor",
-              "text": "明明四分钟的曲子，三分多钟就被我草草收了尾。",
-              "en": "A four-minute song, and I rushed it to an end in just over three."
+              "text": "越唱越快，硬生生把伴奏带偏了半拍。",
+              "en": "I kept singing faster and dragged the backing track half a beat off."
             },
             {
               "speaker": "Eleanor",
-              "text": "台下那点掌声纯粹是客气，散场后老板只留了一句话。",
-              "en": "The applause was pure politeness. Afterward, the owner left me just one line."
+              "text": "四分钟的歌，三分多钟就草草收了尾。",
+              "en": "A four-minute song, and I rushed it to an ending in a little over three."
             },
             {
               "speaker": "Eleanor",
-              "text": "他说我嗓子底子还在，至于登台的事以后再看。",
-              "en": "He said my voice still has a foundation, and we'll see about performing later."
+              "expr": "neutral",
+              "text": "散场时老板倒是客气，说什么“嗓子底子还在，以后再看”。",
+              "en": "The owner was polite enough after the show. 'Your voice still has a foundation. We'll see later on,' he said."
             },
             {
               "speaker": "Eleanor",
-              "text": "这种委婉的逐客令，我以前在上层区从小听惯了。",
-              "en": "That polite brush-off, I grew up hearing it on the Upper Level."
+              "expr": "sad",
+              "text": "呵，上层区体面人的逐客令，我从小听得够多了。",
+              "en": "Heh. Polite people in the Upper Level have been showing me the door my whole life."
             },
             {
               "speaker": "Player",
-              "text": "曲子太急了。",
-              "en": "The song was too fast."
+              "text": "你太急了。",
+              "en": "You rushed it."
             },
             {
               "speaker": "Eleanor",
-              "text": "这事不怪曲子，是我自己太急着让人一次记住了。",
-              "en": "It's not the song's fault. I was too desperate to be remembered in one go.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "text": "我知道。光顾着盯台下那帮人，早忘了自己上去是干什么的。",
+              "en": "I know. I was too busy watching the crowd. I forgot what I went up there for."
             },
             {
               "speaker": "Eleanor",
-              "text": "在台上满脑子只顾着台下静没静，反倒忘了歌是唱给谁的。",
-              "en": "On stage, all I cared about was whether the crowd was quiet. I forgot who I was singing for."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "……这会儿夜深了，巷子两头都没人。",
-              "en": "...It's late now. No one's at either end of the alley.",
-              "expr": "neutral"
-            },
-            {
-              "speaker": "Eleanor",
+              "expr": "soft",
               "text": "……主人。",
               "en": "...Master."
             },
             {
               "speaker": "Eleanor",
-              "text": "在演艺中心里我一直绷着脸，半点破绽都没露出来。",
-              "en": "At the Performance Center I kept a straight face the whole time. Didn't show a single crack."
+              "expr": "sad",
+              "text": "我在台上一直端着架子，半点怯都没露。",
+              "en": "I held my posture the whole time onstage. I didn't show a flicker of nerves."
             },
             {
               "speaker": "Eleanor",
-              "text": "可其实从走下台那刻起，我两只手就一直在发抖。",
-              "en": "But the moment I stepped off that stage, both my hands haven't stopped shaking.",
-              "expr": "sad"
+              "text": "可一下台，这手就一直在抖，吹了一路冷风还没停。",
+              "en": "But the moment I came offstage, these hands started shaking, and the cold wind the whole way back hasn't stopped them."
             },
             {
               "speaker": "Eleanor",
-              "text": "哪怕坐在这儿吹了半天冷风，到现在也还没停。",
-              "en": "I've sat here in the cold draft for ages, and it still hasn't stopped."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "你别低头看我的手了。",
-              "en": "Stop looking down at my hands."
+              "expr": "tsun",
+              "text": "……别盯着我的手看。",
+              "en": "...Don't stare at my hands."
             }
           ]
         },
@@ -3223,24 +3198,30 @@
             {
               "speaker": "Player",
               "text": "今晚学到什么了？",
-              "en": "Learn anything tonight?"
+              "en": "So what did you learn tonight?"
             },
             {
               "speaker": "Eleanor",
-              "text": "少摆出给人上课的架势，我心里清楚得很。",
-              "en": "Spare me the lecture. I know perfectly well.",
-              "expr": "angry"
+              "expr": "angry",
+              "text": "我都这样了，你还端着架子教训人？",
+              "en": "I'm like this already. Do you still have to put on airs and lecture me?"
             },
             {
               "speaker": "Eleanor",
-              "text": "台下乱是台下的事，我自己绝不该跟着乱了阵脚。",
-              "en": "If the crowd's in chaos, that's their business. I should never lose my footing with them.",
-              "expr": "serious"
+              "expr": "sad",
+              "text": "……行，怪我沉不住气，被几个酒鬼带乱了阵脚。",
+              "en": "...Fine. My fault for losing my head. A few drunks threw off my rhythm."
             },
             {
               "speaker": "Eleanor",
-              "text": "所以我打算换掉快歌，改唱前些天理货时哼的那首慢调子。",
-              "en": "So I'm dropping the fast song for that slow tune I hummed while sorting stock the other day."
+              "expr": "serious",
+              "text": "那首快歌不适合镇场子，我得换掉。",
+              "en": "That fast song isn't fit to hold a room. I have to replace it."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "就唱前几天我理货时哼的那首慢调。",
+              "en": "I'll sing that slow tune I was humming while sorting stock the other day."
             }
           ]
         },
@@ -3248,19 +3229,31 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "换首稳的。",
-              "en": "Pick a steadier one."
+              "text": "下次换首稳一点的歌。",
+              "en": "Pick a steadier song next time."
             },
             {
               "speaker": "Eleanor",
-              "text": "唱什么曲子由我自己定，但你这个稳字倒是说对了。",
-              "en": "I choose what I sing, but you're right about \"steady.\"",
-              "expr": "serious"
+              "expr": "angry",
+              "text": "唱什么歌我自己定，用不着你教。",
+              "en": "I decide what I sing. I don't need you to teach me."
             },
             {
               "speaker": "Eleanor",
-              "text": "我打算换掉那首快歌，改唱前些天理货时哼的慢调子。",
-              "en": "I'm dropping the fast song for that slow tune I hummed while sorting stock the other day."
+              "expr": "neutral",
+              "text": "但“稳”这个字你说对了。",
+              "en": "But you were right about the word 'steady'."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "serious",
+              "text": "越吵越不能赶拍子。那首快歌我不要了。",
+              "en": "The louder it gets, the less you can rush the beat. I'm done with that fast song."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "换前几天我在店里理货时哼的那首慢调。",
+              "en": "I'll switch to that slow tune I was humming while sorting stock the other day."
             }
           ]
         },
@@ -3268,66 +3261,80 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "那首慢歌没有花哨的高音，全靠一口气稳稳压着唱。",
-              "en": "That slow song has no flashy high notes. It's all about holding one steady breath.",
-              "expr": "determined"
+              "expr": "determined",
+              "text": "那首慢歌不靠伴奏带，全凭一口气稳稳压住全场。",
+              "en": "That slow song doesn't lean on the backing track. One steady breath holds the whole room."
             },
             {
               "speaker": "Eleanor",
-              "text": "下次再登台，底下只要有人开口说话我就立刻停下。",
-              "en": "Next time I'm on stage, the moment anyone talks, I stop."
+              "text": "下次台下再有人说话，我就停下来看着他们，等全场静了再开口。",
+              "en": "Next time anyone talks down there, I'll stop and look at them, and not open my mouth again until the room is quiet."
             },
             {
               "speaker": "Eleanor",
-              "text": "我就站在台上等，非等到那句话落地、全场静了再接着唱。",
-              "en": "I'll stand there and wait until they finish and the room goes quiet. Then I'll go on."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这几天下了工我就回屋自己练，你可不许凑过来偷听。",
-              "en": "I'll practice in my room after work these next few days. Don't you dare come eavesdrop.",
-              "expr": "tsun"
+              "expr": "tsun",
+              "text": "这几天做完店里的活，我回屋自己练，你不许凑过来偷听。",
+              "en": "For the next few days, after I finish work at the shop, I'll practice in my room. You're not allowed to sneak over and listen."
             },
             {
               "speaker": "Player",
-              "text": "上台名额我去问？",
-              "en": "Should I ask about a slot?"
+              "text": "上台的名额，要我去替你问吗？",
+              "en": "Want me to ask about a slot for you?"
             },
             {
               "speaker": "Eleanor",
-              "text": "不用，那位老板既然说了以后再看，位置我自己去要回来。",
-              "en": "No. That owner said \"we'll see,\" so I'll win the spot back myself.",
-              "expr": "serious"
+              "expr": "angry",
+              "text": "不用你插手。",
+              "en": "Don't get involved."
             },
             {
               "speaker": "Eleanor",
-              "text": "（扶住柜台起身）下次再来，我一定站稳了跟你说，一个拍子也没抢。",
-              "en": "(She pushes herself up from the counter.) Next time I'll stand right here and tell you I didn't rush a single beat."
+              "expr": "determined",
+              "text": "那个老板不是说了“以后再看”吗？我就当真话去堵他。",
+              "en": "The owner said 'we'll see later,' didn't he? I'll take him at his word and pin him down."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "丢掉的场子，我自己去要回来。",
+              "en": "The stage I lost, I'll take back myself."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "smile",
+              "text": "等我练熟了，下回一个拍子都不会抢。",
+              "en": "Once I've got it down, I won't rush a single beat next time."
             }
           ]
         },
         "v2_a3c2_c2_o1": {
           "lines": [
             {
-              "speaker": "Narrator",
-              "text": "你隔着窗沿推过去一杯热茶，指节轻轻碰了碰她发凉的手背。",
-              "en": "You push a cup of hot tea across the sill, your knuckles lightly brushing the cold back of her hand."
-            },
-            {
               "speaker": "Player",
-              "text": "好，我不看你的手。",
-              "en": "Fine. I won't look at your hands."
-            },
-            {
-              "speaker": "Player",
-              "text": "在台上一直绷到谢幕才走下来，你已经比大多数人撑得稳了。",
-              "en": "You held yourself together all the way to the curtain call. That's steadier than most people ever manage."
+              "text": "不看手。那么吵的场子你能撑到谢幕，已经很稳了。",
+              "en": "Fine, no hands. You held on through that racket to curtain call. That's steady."
             },
             {
               "speaker": "Eleanor",
-              "text": "就你会顺着我说。我打算换掉快歌，改唱前些天哼的慢调。",
-              "en": "Only you know how to humor me. I'm thinking of dropping the fast number and singing that slow tune I was humming the other day.",
-              "expr": "soft"
+              "expr": "hurt",
+              "text": "唱砸了就是唱砸了，别拿好话哄我。",
+              "en": "A botched song is a botched song. Don't butter me up."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "soft",
+              "text": "……不过确实没在台上出丑。",
+              "en": "...Though I suppose I didn't make a fool of myself onstage."
+            },
+            {
+              "speaker": "Eleanor",
+              "expr": "serious",
+              "text": "那首快歌太吃拍子，我不唱了。",
+              "en": "That fast song is too demanding on the beat. I'm not singing it."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "换前几天我在店里理货时哼的那首慢调。",
+              "en": "I'll switch to that slow tune I was humming while sorting stock the other day."
             }
           ]
         }

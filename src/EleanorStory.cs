@@ -208,6 +208,8 @@ namespace EleanorRomance
         {
             StoreClient client = NewEleanorClient("ch3", "eleanor2", StoreClient.ClientIntent.SELL);
             client.SetWholesale(30);
+            client.acceptDealDialogue = StoryEngine.Text(L.Eleanor, L.Get("er_ch3_trade_accept"));
+            PortraitExpression.ApplyDirect(client.acceptDealDialogue, "soft", L.Eleanor);
 
             StoryEngine.DealTracker tracker = new StoryEngine.DealTracker();
             client.onItemSold = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: true);

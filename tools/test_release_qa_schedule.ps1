@@ -45,7 +45,7 @@ foreach($early in @($false,$true)){
             [EleanorRomance.RomanceState]::NextVisitDay=1
             [EleanorRomance.RomanceState]::LastQueuedDay=-1
             [EleanorRomance.MaidState]::LastImportantDay=-1
-            $offset=if($early){11}else{0}
+            $offset=if($early){21}else{0}
             $first=switch($kind){love{48}maid{41}rev{46}dual{48}}
             $first-=$offset
             $count=0;$finished=$false;$schedule=[System.Collections.Generic.List[string]]::new()

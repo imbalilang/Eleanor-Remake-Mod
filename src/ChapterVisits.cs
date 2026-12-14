@@ -145,7 +145,13 @@ namespace EleanorRomance
                     Set("wake", day + 1);
                     Finish();
                 }
-                else if (!c.ShowStill(Finish)) Finish();
+                else
+                {
+                    Action afterStill = HasPostCg(c)
+                        ? () => { if (!StartCgStageTalk(c, Finish)) Finish(); }
+                        : (Action)Finish;
+                    if (!c.ShowStill(afterStill)) afterStill();
+                }
             }, ResolveLine(c.BedtimeCue));
         }
         // Ignore stale end actions from a dialogue belonging to another day or loaded slot.
@@ -174,11 +180,13 @@ namespace EleanorRomance
             }
             if (windowPortraitsShown) StoryPresentation.Clear();
             windowPortraitsShown = false;
+            CgStageBackdrop.Hide();
             RestoreWindowShutter();
         }
         internal static bool CanAdvance(DialogUIManager ui)
         {
             if (ReferenceEquals(ui, null) || !IsOwningDialogue(ui.currentDialog)) return true;
+            if (CgStageBackdrop.Active) CgStageBackdrop.SyncElevations(ui);
             if (!ui.isSecMonologuePlaying)
             {
                 ui.isSecMonologuePlaying = true;
@@ -243,8 +251,10 @@ namespace EleanorRomance
         {
             // Normal completion calls EndConversation on the final node right before ExecuteEndAction.
             // Only treat an early EndConversation on a non-final node as an external abort.
-            if (!Talking || ReferenceEquals(ui, null)) return;
-            if (IsOwningDialogue(ui.currentDialog) && ui.currentDialog.nextDialogue != null)
+            if (!Talking || ReferenceEquals(ui, null) || ui.currentDialog == null) return;
+            bool isTerminal = ui.currentDialog.nextDialogue == null
+                && (ui.currentDialog.choices == null || ui.currentDialog.choices.Count == 0);
+            if (IsOwningDialogue(ui.currentDialog) && !isTerminal)
                 ResetWindow();
         }
         internal static void OnLeaveStore()
@@ -364,9 +374,89 @@ namespace EleanorRomance
             if (ReferenceEquals(windowTicket, ticket)) ResetWindow();
             return false;
         }
+        private static bool HasPostCg(CgChapter c) => c?.PostCg != null && c.PostCg.Length > 0;
+
+        private static HashSet<Dialogue> CollectDialogueNodes(Dialogue start)
+        {
+            var nodes = new HashSet<Dialogue>();
+            var stack = new Stack<Dialogue>();
+            if (start != null) stack.Push(start);
+            while (stack.Count > 0)
+            {
+                var n = stack.Pop();
+                if (n == null || !nodes.Add(n)) continue;
+                if (n.nextDialogue != null) stack.Push(n.nextDialogue);
+                if (n.choices != null)
+                {
+                    for (int i = 0; i < n.choices.Count; i++)
+                    {
+                        var ch = n.choices[i];
+                        if (ch.Item2 != null) stack.Push(ch.Item2);
+                    }
+                }
+            }
+            return nodes;
+        }
+
+        internal static bool StartCgStageTalk(CgChapter c, Action finish)
+        {
+            var ui = DialogUIManager.Instance;
+            if (Talking || ReferenceEquals(ui, null) || !HasPostCg(c) || !Art.TryGetValue(c.Id, out string cgKey))
+                return false;
+            Dialogue head = PostCgDialogue(c, companion: null, companionName: null);
+            if (head == null) return false;
+
+            var nodes = CollectDialogueNodes(head);
+            var ticket = new object();
+            windowTicket = ticket;
+            windowNodes = nodes;
+            if (!ui.isSecMonologuePlaying)
+            {
+                ui.isSecMonologuePlaying = true;
+                windowMonologueOwned = true;
+            }
+
+            Action onDone = () =>
+            {
+                if (!ReferenceEquals(windowTicket, ticket)) return;
+                ResetWindow();
+                finish?.Invoke();
+            };
+            foreach (var n in nodes)
+            {
+                n.SetPriority(7);
+                bool isLeaf = n.nextDialogue == null && (n.choices == null || n.choices.Count == 0);
+                if (isLeaf)
+                {
+                    Action prevEnd = n.endAction;
+                    n.SetEndAction(() =>
+                    {
+                        prevEnd?.Invoke();
+                        onDone();
+                    });
+                }
+            }
+
+            if (!CgStageBackdrop.Show(cgKey, ui))
+            {
+                ResetWindow();
+                return false;
+            }
+            try
+            {
+                if (ui.StartDialogue(head, forcedStart: true))
+                {
+                    CgStageBackdrop.SyncElevations(ui);
+                    return true;
+                }
+            }
+            catch (Exception ex) { ModEntry.LogError("CG stage dialogue: " + ex); }
+            if (ReferenceEquals(windowTicket, ticket)) ResetWindow();
+            return false;
+        }
         internal static void Morning()
         {
-            if (!Active || EndingPageUI.PageOpen) return;
+            if (!Active || EndingPageUI.PageOpen || Talking) return;
             int day = Day;
             if (day <= 0 || Get("wake") != day) return;
             const string stay = "love_night_stay";
@@ -376,7 +466,12 @@ namespace EleanorRomance
                 ModEntry.Log("Skipped wake CG on day " + day + ": missing proposal or previous night's stay.");
                 return;
             }
-            Find(stay).ShowStill(() => Set("wake", -1));
+            var c = Find(stay);
+            Action done = () => Set("wake", -1);
+            Action afterStill = HasPostCg(c)
+                ? () => { if (!StartCgStageTalk(c, done)) done(); }
+                : done;
+            if (!c.ShowStill(afterStill)) afterStill();
         }
         internal static bool AtClosing(Action close)
         {
@@ -422,7 +517,10 @@ namespace EleanorRomance
             Action finish = () =>
             {
                 Set(scene.Id, day);
-                if (!scene.ShowStill(dismiss)) dismiss();
+                Action afterStill = HasPostCg(scene)
+                    ? () => { if (!StartCgStageTalk(scene, dismiss)) dismiss(); }
+                    : dismiss;
+                if (!scene.ShowStill(afterStill)) afterStill();
             };
             StoryEngine.Tail(dialogue).SetEndAction(finish);
             client.mainDialogue = dialogue;
@@ -574,6 +672,7 @@ namespace EleanorRomance
         private static string ResolveLine(string keyLine)
         {
             if (string.IsNullOrEmpty(keyLine)) return keyLine;
+            if (keyLine.StartsWith("切图　", StringComparison.Ordinal)) return keyLine;
             int pos = keyLine.IndexOf('　');
             return pos < 0 ? L.Get(keyLine) : keyLine.Substring(0, pos + 1) + L.Get(keyLine.Substring(pos + 1));
         }
@@ -585,11 +684,17 @@ namespace EleanorRomance
         {
             Dialogue root = null, tail = null;
             int index = 0;
+            string pendingCgKey = null;
             foreach (string line in lines)
             {
-                index++;
                 int pos = line.IndexOf('　');
                 string who = line.Substring(0, pos);
+                if (who == "切图")
+                {
+                    pendingCgKey = line.Substring(pos + 1).Trim();
+                    continue;
+                }
+                index++;
                 string name = who == "店主" ? L.Player
                     : who == "埃莉诺" ? L.Eleanor
                     : who == "莉迪亚" ? L.Get("er_name_lydia")
@@ -601,6 +706,17 @@ namespace EleanorRomance
                 Dialogue node = StoryEngine.Text(companion ? DialogUIManager.SEC : name, line.Substring(pos + 1));
                 if (companion) StoryPresentation.MarkCompanion(node, name);
                 PortraitExpression.Apply(node, $"er_cg_{id}_{section}_{index:D2}", name);
+                if (!string.IsNullOrEmpty(pendingCgKey))
+                {
+                    string swapKey = pendingCgKey;
+                    pendingCgKey = null;
+                    Action prevStart = node.startAction;
+                    node.SetStartAction(() =>
+                    {
+                        CgStageBackdrop.SwapCg(swapKey);
+                        prevStart?.Invoke();
+                    });
+                }
                 if (root == null) root = node; else tail.SetNextDialogue(node);
                 tail = node;
             }

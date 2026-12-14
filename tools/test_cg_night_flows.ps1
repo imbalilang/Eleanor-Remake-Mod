@@ -109,6 +109,40 @@ function FinishWindow([bool]$expectMonologueAfter = $false) {
     Assert (!(Hook ChapterVisits get_Talking)) 'WindowTalk stayed locked after reaching the final line.'
     Assert ($ui.isSecMonologuePlaying -eq $expectMonologueAfter) 'WindowTalk left unexpected isSecMonologuePlaying state after finishing.'
 }
+function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologueAfter = $false) {
+    $stageType = $modTypes.GetType('EleanorRomance.CgStageBackdrop')
+    $artDict = $modTypes.GetType('EleanorRomance.ChapterVisits').GetField('Art',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)
+    $expectedKey = $artDict[$id]
+    $historyList = $stageType.GetField('ShownCgHistory',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)
+    $startHistCount = [Math]::Max(0, $historyList.Count - 1)
+    Assert ($stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "$id did not launch CgStageBackdrop after still."
+    Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq $expectedKey) "$id showed wrong CG backdrop key."
+    Assert (Hook ChapterVisits get_Talking) "$id CgStageBackdrop did not hold Talking guard."
+    Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) "$id CgStageBackdrop left door/bedroll/map unlocked."
+    $ui = [DialogUIManager]::TestInstance
+    $steps = 0
+    while ($ui.currentDialog -and $ui.currentDialog.choices.Count -eq 0) {
+        $steps++; Assert ($steps -lt 30) "$id PostCg lead loop exceeded expected length."
+        $ui.ContinueConversation()
+    }
+    Assert ($ui.currentDialog -and $ui.currentDialog.choices.Count -eq 2) "$id PostCg did not reach 2 interactive choices."
+    $branchNode = $ui.currentDialog.choices[$choiceIndex].Item2
+    $ui.currentDialog = $branchNode
+    if ($branchNode.startAction) { $branchNode.startAction.Invoke() }
+    FinishWindow $expectMonologueAfter
+    Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
+    $expectedCg2 = @{
+        'maid_night_costume' = 'er_event_maid_costume_cg_2'
+        'maid_night_encore' = 'er_event_maid_encore_cg_2'
+        'dual_night_hotel' = 'er_event_harem_hotel_cg_2'
+        'rev_night_departure' = 'er_event_revolution_departure_cg_2'
+    }
+    if ($expectedCg2.ContainsKey($id)) {
+        $seen = @()
+        for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
+        Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id (choice $choiceIndex) did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+    }
+}
 function FinishClosingWalkIn {
     $ui = [DialogUIManager]::TestInstance
     $node = $ui.currentDialog
@@ -168,10 +202,15 @@ $bed.OnEndDayButtonClick();$bed.OnEndDayButtonClick();Assert ($counts.sleep -eq 
 Assert ([DialogUIManager]::TestInstance.currentDialog.title -ceq 'er_name_narrator') 'The stayover night must begin behind the closed shutter.'
 Reload;$bed.OnEndDayButtonClick();FinishWindow
 Assert ((Mark love_night_stay) -eq 65 -and (Mark love_night_supper) -eq -1 -and (Mark wake) -eq 66) 'Wrong wake checkpoint.'
-$bed.OnEndDayButtonClick();CrossNight;Choose;Assert ((Mark wake) -eq -1) 'Wake not consumed'
+$bed.OnEndDayButtonClick();CrossNight;Choose
+Assert ((Mark wake) -eq 66 -and !(Hook ChapterOpenShutterPatch Prefix)) 'Morning wake CG theatre did not guard shutter before PostCg.'
+FinishCgStage 'love_night_stay' 0
+Assert ((Mark wake) -eq -1) 'Wake not consumed'
 [ModHelper]::TestData=$morningSave;Reload;Assert (!(Hook ChapterOpenShutterPatch Prefix)) 'Reload missed morning picture';Choose
+Assert (!(Hook ChapterOpenShutterPatch Prefix)) 'Reload morning PostCg did not guard shutter.'
+FinishCgStage 'love_night_stay' 1
 Assert (Hook ChapterOpenShutterPatch Prefix) 'Morning opening blocked.'
-'PASS automatic proposal night, window reload, next-morning illustration and single native autosave.'
+'PASS automatic proposal night, window reload, next-morning illustration + CG stage theatre (both choices) and single native autosave.'
 foreach($failArt in @($false,$true)) {
     Fresh 51 OPEN;Maid;[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidV2State]::Act2Done=$true
     $shutter.EndAndClose()
@@ -256,10 +295,11 @@ foreach($late in @($false,$true)) {
     $shutter.EndAndClose();FinishClosingWalkIn
     if($late){$external=WalkIn 'other_mod';$external.sourceModId='another_mod';$q.Add($external)}
     Choose
+    FinishCgStage 'love_day_promenade' $(if($late){1}else{0})
     if($late){Assert ($counts.close -eq 0 -and $q.Contains($external)) 'Lost late guest.'}
     else{Assert ($counts.close -eq 1 -and $store.visitLeftTonight -eq 1 -and $counts.sleep -eq 0) 'Day off changed the night.'}
 }
-'PASS day off at voluntary closure, normal service bell, late special guest protected.'
+'PASS day off at voluntary closure + CG stage theatre (both choices), normal service bell, late special guest protected.'
 
 foreach($n in 0,1,2) {
     Fresh 70 OPEN;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67);$q=$store.storeClientManager.clientStack
@@ -451,10 +491,47 @@ foreach($id in $visits.Keys){
         if($id -eq 'love_night_book'){Reload;$bed.OnEndDayButtonClick();FinishWindow}
         Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',[Reflection.BindingFlags]'Instance,NonPublic').GetValue($chapter)) "Extra CG text for $id."
         Choose
+        if ($id -eq 'rev_ride') {
+            $stageTypeCheck = $modTypes.GetType('EleanorRomance.CgStageBackdrop')
+            Assert (!$stageTypeCheck.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'rev_ride (non-intimate outing) must not launch CgStageBackdrop.'
+        } else {
+            FinishCgStage $id 0
+        }
         Assert ((Mark $id) -eq $visits[$id] -and $store.visitLeftTonight -eq 0 -and $store.healthData.wentToAfterhoursLastNight) "Wrong scene or changed outing result for $id."
         $bed.OnEndDayButtonClick();CrossNight
 }
-'PASS 13 linear nights, exact authored captions even without art, one save after each.'
+'PASS all 13 linear nights + full CG stage theatre (choices & merge), exact authored captions even without art, one save after each.'
+
+# Verify choice branch 2 across all 4 routes AND mid-dialogue multi-CG swap directive (`切图　<cgKey>`).
+foreach ($b2Case in @(
+    @{ id='love_night_bathhouse'; day=67; route='love' },
+    @{ id='maid_night_costume'; day=58; route='maid' },
+    @{ id='dual_night_hotel'; day=72; route='dual' },
+    @{ id='rev_night_barracks'; day=74; route='rev' }
+)) {
+    Fresh $b2Case.day;$store.visitLeftTonight=0
+    switch ($b2Case.route) {
+        'love' { Love;[EleanorRomance.LoveState]::A3T3Done=$true }
+        'maid' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true }
+        'dual' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
+        'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
+    }
+    $bed.OnEndDayButtonClick();FinishWindow;Choose
+    FinishCgStage $b2Case.id 1
+    Assert ((Mark $b2Case.id) -eq $b2Case.day) "$($b2Case.id) branch 2 did not complete."
+}
+$stageType = $modTypes.GetType('EleanorRomance.CgStageBackdrop')
+$stageType.GetMethod('ResetHistory',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@())
+$swapLines = [string[]]@('埃莉诺　第一段','切图　er_event_maid_encore_cg','埃莉诺　切图后')
+$swapHead = Hook ChapterVisits DialogueFor @('maid_night_costume','post',$swapLines,$null)
+[void]$stageType.GetMethod('Show',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@('er_event_maid_costume_cg',$null))
+Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq 'er_event_maid_costume_cg') 'Initial CG backdrop key mismatch.'
+Assert ($null -ne $swapHead.nextDialogue -and $null -ne $swapHead.nextDialogue.startAction) 'Multi-CG directive did not bind startAction to next node.'
+$swapHead.nextDialogue.startAction.Invoke()
+Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq 'er_event_maid_encore_cg') 'Multi-CG SwapCg did not update CurrentCgKey.'
+$stageType.GetMethod('Hide',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@())
+Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'CgStageBackdrop.Hide did not clear Active.'
+'PASS 4-route choice branch 2 verification and mid-dialogue multi-CG swap (`切图`).'
 
 # Regression for harem dual_night_bath deadlock: verify full multi-line advance through native
 # ContinueConversation, door/bedroll/map blocking during talk & CG, and recovery on external abort.
@@ -475,34 +552,36 @@ Assert ($ui.isSecMonologuePlaying) 'ContinueConversation prefix did not restore 
 $ui.RemoveCurrentDialog()
 Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying) 'Aborted WindowTalk left Talking or monologue locked.'
 Assert ((Hook ChapterWindowDoorPatch Prefix) -and (Hook ChapterWindowBedrollPatch Prefix) -and (Hook ChapterWindowMapPatch Prefix)) 'Controls stayed locked after WindowTalk abort.'
-# Retry sleeping on the same night: dual_night_bath must play completely through all 10 lines, show CG, then sleep.
+# Retry sleeping on the same night: dual_night_bath must play completely through window, CG, PostCg theatre, then sleep.
 $bed.OnEndDayButtonClick()
 FinishWindow
 Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Door/bedroll/map stayed clickable while CG page was open.'
 Choose
+FinishCgStage 'dual_night_bath' 0
 Assert ((Mark dual_night_bath) -eq 68 -and (Mark night) -eq 68) 'dual_night_bath did not record completion.'
 $bed.OnEndDayButtonClick();CrossNight
-# Preserve an already-active native security monologue if WindowTalk starts/resets alongside it.
+# Preserve an already-active native security monologue if WindowTalk + StartCgStageTalk starts/resets alongside it.
 Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $ui.isSecMonologuePlaying=$true
 $bed.OnEndDayButtonClick()
 FinishWindow $true
 Choose
-Assert ($ui.isSecMonologuePlaying) 'WindowTalk cleared a pre-existing native security monologue.'
+FinishCgStage 'dual_night_bath' 1 $true
+Assert ($ui.isSecMonologuePlaying) 'WindowTalk/StartCgStageTalk cleared a pre-existing native security monologue.'
 $ui.isSecMonologuePlaying=$false
-# Leaving the store must clear any active WindowTalk state instead of leaking it outside.
+# Leaving the store mid-StartCgStageTalk must clear CgStageBackdrop and Talking cleanly.
 Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
-$bed.OnEndDayButtonClick()
-Assert (Hook ChapterVisits get_Talking) 'Expected active WindowTalk before leave-store cleanup check.'
+$bed.OnEndDayButtonClick();FinishWindow;Choose
+Assert ($stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'Expected active CgStageBackdrop before leave-store cleanup check.'
 Hook ChapterWindowLeaveStorePatch Prefix
-Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying) 'Leave-store cleanup did not clear WindowTalk state.'
+Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying -and !$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'Leave-store cleanup did not clear CgStageBackdrop/Talking state.'
 # Premature EndConversation on a non-final line must clear WindowTalk so player can retry and sleep.
 Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 Assert ((Hook ChapterVisits get_Talking) -and $null -ne $ui.currentDialog.nextDialogue) 'Expected non-final WindowTalk line before premature EndConversation.'
 $ui.EndConversation()
 Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying) 'Premature EndConversation left WindowTalk locked.'
-$bed.OnEndDayButtonClick();FinishWindow;Choose;$bed.OnEndDayButtonClick();CrossNight
+$bed.OnEndDayButtonClick();FinishWindow;Choose;FinishCgStage 'dual_night_bath' 0;$bed.OnEndDayButtonClick();CrossNight
 # Cross-mod sleep interception regression (Day 7 background prompt / post-closing bedtime mod):
 # If another mod's OnEndDayButtonClick Prefix runs after ours and returns false, sleepStarting must NOT
 # stay latched; the subsequent sleep attempt must still succeed.
@@ -516,11 +595,11 @@ Assert ($counts.sleep -eq 1) 'ChapterBedtimePatch latched sleepStarting after an
 $bed.OnEndDayButtonClick()
 Assert ($counts.sleep -eq 1) 'Duplicate sleep click during active blackscreen was not guarded.'
 CrossNight
-# Also verify cross-mod sleep interception chained right after an Eleanor bedtime CG.
+# Also verify cross-mod sleep interception chained right after an Eleanor bedtime CG + PostCg theatre.
 Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $script:otherBlocked = $true
 $script:otherModSleepPrefix = { if ($script:otherBlocked) { $script:otherBlocked = $false; return $false }; return $true }
-$bed.OnEndDayButtonClick();FinishWindow;Choose
+$bed.OnEndDayButtonClick();FinishWindow;Choose;FinishCgStage 'dual_night_bath' 0
 Assert ($counts.sleep -eq 0) 'External mod sleep cancellation after Eleanor bedtime CG should pause sleep once.'
 $bed.OnEndDayButtonClick()
 Assert ($counts.sleep -eq 1) 'Sleep stayed deadlocked after external mod cancelled post-CG sleep.'

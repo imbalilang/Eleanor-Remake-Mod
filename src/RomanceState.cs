@@ -621,7 +621,7 @@ namespace EleanorRomance
             Chapter = 0;
             PendingChapter = 0;
             Affection = 0;
-            NextVisitDay = earlyStart ? 12 : 23;
+            NextVisitDay = earlyStart ? 2 : 23;
             LastQueuedDay = -1;
             FairDeals = 0;
             Discounts = 0;

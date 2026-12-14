@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 # Offline checks against the supplied installed game assemblies. Game and mod DLLs are
 # rewritten only in memory; no game files or saves are modified.
 param(
@@ -609,7 +609,8 @@ foreach($manual in @($false,$true)){
         [EleanorRomance.RomanceState]::MotherState=1
         $c=[EleanorRomance.EleanorStory]::CreateClient($chapter)
         Assert ($c -ne $null -and $c.isBargainAvailable) "Chapter $chapter has no bargaining."
-        Assert ($c.acceptDealDialogue.plainText -eq 'er_line_trade_accept') "Chapter $chapter has a placeholder acceptance."
+        $expectedAccept = if ($chapter -eq 3) { 'er_ch3_trade_accept' } else { 'er_line_trade_accept' }
+        Assert ($c.acceptDealDialogue.plainText -eq $expectedAccept) "Chapter $chapter has a placeholder acceptance."
         $instance=Blank ([StoreClientInstance]);$instance.storeClient=$c
         $store.currentClientInstance=$instance
         $ui.currentDialog=$null
@@ -717,8 +718,120 @@ Reset-Run
 Assert (![EleanorRomance.StoryDirector]::ShouldSuppressOriginal) 'Uninitialized vanilla story was suppressed.'
 [EleanorRomance.RomanceState]::ResetForNewGame($true)
 Assert ([EleanorRomance.RomanceState]::StoryActive -and [EleanorRomance.MaidState]::FeatureVersion -eq 2 -and
-    [EleanorRomance.RomanceState]::NextVisitDay -eq 12) 'New early-start run used the wrong story format or opening date.'
+    [EleanorRomance.RomanceState]::NextVisitDay -eq 2) 'New early-start run used the wrong story format or opening date.'
 'PASS: pre-rewrite saves pause without writeback, current saves resume, and the fresh run uses the current format.'
+
+# Trial 2 pilot: live native BargainUIManager reactions on ch3 (er_story_ch3) + non-interference on ordinary NPCs.
+Reset-Run 3
+$ch3Client = [EleanorRomance.EleanorStory]::CreateClient(3)
+Assert ($ch3Client.acceptDealDialogue.plainText -ceq 'er_ch3_trade_accept') 'ch3 acceptDealDialogue did not use custom line.'
+$modAsm = [EleanorRomance.RomanceState].Assembly
+$pilotType = $modAsm.GetType('EleanorRomance.EleanorBargainPilot')
+$pilotEnabledField = $pilotType.GetField('Enabled',[Reflection.BindingFlags]'Static,NonPublic')
+$bargainUi = Blank ([BargainUIManager])
+$trackedField = [BargainUIManager].GetField('trackedClient',[Reflection.BindingFlags]'Instance,NonPublic,Public')
+$trackedField.SetValue($bargainUi, $ch3Client)
+$pilotEnabledField.SetValue($null, $false)
+$dDisabled = [Dialogue]::new().SetText('Eleanor','vanilla_disabled')
+$modAsm.GetType('EleanorRomance.BargainPilotGratefulPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,10,$dDisabled))
+Assert ($dDisabled.plainText -ceq 'vanilla_disabled') 'Disabled EleanorBargainPilot still overrode dialogue.'
+$pilotEnabledField.SetValue($null, $true)
+$dGratefulLo = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotGratefulPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,10,$dGratefulLo))
+Assert ($dGratefulLo.plainText -ceq 'er_ch3_bargain_markup_low') 'ch3 +10% markup did not override dialogue.'
+$dGratefulHi = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotGratefulPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,20,$dGratefulHi))
+Assert ($dGratefulHi.plainText -ceq 'er_ch3_bargain_markup_high') 'ch3 +20% markup did not override dialogue.'
+$dReluctLo = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotReluctantPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,10,$dReluctLo))
+Assert ($dReluctLo.plainText -ceq 'er_ch3_bargain_lowball_low') 'ch3 -10% lowball did not override dialogue.'
+$dReluctHi = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotReluctantPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,20,$dReluctHi))
+Assert ($dReluctHi.plainText -ceq 'er_ch3_bargain_lowball_high') 'ch3 -20% lowball did not override dialogue.'
+$dReject = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotRejectPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,$dReject))
+Assert ($dReject.plainText -ceq 'er_ch3_bargain_reject') 'ch3 reject did not override dialogue.'
+$dLeave = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotLeavePatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,$dLeave))
+Assert ($dLeave.plainText -ceq 'er_ch3_bargain_leave') 'ch3 leave did not override dialogue.'
+$dBlackmail = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotBlackmailPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,$dBlackmail))
+Assert ($dBlackmail.plainText -ceq 'er_ch3_bargain_blackmail') 'ch3 blackmail did not override dialogue.'
+$dThreaten = [Dialogue]::new().SetText('Eleanor','vanilla')
+$modAsm.GetType('EleanorRomance.BargainPilotThreatenPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,$dThreaten))
+Assert ($dThreaten.plainText -ceq 'er_ch3_bargain_threaten') 'ch3 threaten did not override dialogue.'
+$tagOut = @($dReluctHi,$null,$null)
+$hasExpr = [EleanorRomance.PortraitExpression].GetMethod('TryGetTag',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,$tagOut)
+Assert ($hasExpr -and $tagOut[1] -ceq 'angry') 'ch3 -20% lowball did not attach angry expression tag.'
+$otherNpc = [StoreClient]::new(); $otherNpc.identifier = 'vanilla_random_npc'
+$trackedField.SetValue($bargainUi, $otherNpc)
+$dOther = [Dialogue]::new().SetText('NPC','vanilla_keep')
+$modAsm.GetType('EleanorRomance.BargainPilotReluctantPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($bargainUi,20,$dOther))
+Assert ($dOther.plainText -ceq 'vanilla_keep') 'BargainPilot leaked onto a non-ch3 NPC.'
+
+# Full 6-pool rollout coverage: common/romance/maid/rev/lydia/sophia (including er_story_mother), BUY & SELL polarity,
+# plus non-interference on non-romance mod NPCs (uncle, thug, broker, shopkeeper customer).
+$gPatch = $modAsm.GetType('EleanorRomance.BargainPilotGratefulPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$rPatch = $modAsm.GetType('EleanorRomance.BargainPilotReluctantPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$jPatch = $modAsm.GetType('EleanorRomance.BargainPilotRejectPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$lPatch = $modAsm.GetType('EleanorRomance.BargainPilotLeavePatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$bPatch = $modAsm.GetType('EleanorRomance.BargainPilotBlackmailPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$tPatch = $modAsm.GetType('EleanorRomance.BargainPilotThreatenPatch').GetMethod('Postfix',[Reflection.BindingFlags]'Static,NonPublic')
+$poolCases = @(
+    @{ id='er_story_ch7'; name=[EleanorRomance.L]::Eleanor; pool='common'; expr=$true },
+    @{ id='er_story_love_1'; name=[EleanorRomance.L]::Eleanor; pool='romance'; expr=$true },
+    @{ id='er_story_dual_dv06'; name=[EleanorRomance.L]::Eleanor; pool='romance'; expr=$true },
+    @{ id='er_story_v2_v2_a2c1'; name=[EleanorRomance.L]::Eleanor; pool='maid'; expr=$true },
+    @{ id='er_story_revv2_v2_r2c1'; name=[EleanorRomance.L]::Eleanor; pool='rev'; expr=$true },
+    @{ id='er_story_dual_dv03'; name='er_name_lydia'; pool='lydia'; expr=$false },
+    @{ id='er_story_love_2'; name='er_name_sophia'; pool='sophia'; expr=$false },
+    @{ id='er_story_mother'; name='er_name_mother'; pool='sophia'; expr=$false }
+)
+foreach ($pc in $poolCases) {
+    foreach ($intent in @([StoreClient+ClientIntent]::SELL, [StoreClient+ClientIntent]::BUY)) {
+        $c = [StoreClient]::new()
+        $c.identifier = $pc.id
+        $c.displayName = $pc.name
+        $c.clientIntent = $intent
+        $trackedField.SetValue($bargainUi, $c)
+        $isSell = ($intent -eq [StoreClient+ClientIntent]::SELL)
+        $gLo = [Dialogue]::new().SetText($pc.name,'v'); $gPatch.Invoke($null,@($bargainUi,10,$gLo))
+        $gHi = [Dialogue]::new().SetText($pc.name,'v'); $gPatch.Invoke($null,@($bargainUi,20,$gHi))
+        $rLo = [Dialogue]::new().SetText($pc.name,'v'); $rPatch.Invoke($null,@($bargainUi,10,$rLo))
+        $rHi = [Dialogue]::new().SetText($pc.name,'v'); $rPatch.Invoke($null,@($bargainUi,20,$rHi))
+        $rej = [Dialogue]::new().SetText($pc.name,'v'); $jPatch.Invoke($null,@($bargainUi,$rej))
+        $lv  = [Dialogue]::new().SetText($pc.name,'v'); $lPatch.Invoke($null,@($bargainUi,$lv))
+        $bm  = [Dialogue]::new().SetText($pc.name,'v'); $bPatch.Invoke($null,@($bargainUi,$bm))
+        $th  = [Dialogue]::new().SetText($pc.name,'v'); $tPatch.Invoke($null,@($bargainUi,$th))
+        $p = $pc.pool
+        Assert ($gLo.plainText -ceq "er_bargain_${p}_$(if($isSell){'sell_up_lo'}else{'buy_dn_lo'})") "$($pc.id) $intent gLo mismatch: $($gLo.plainText)"
+        Assert ($gHi.plainText -ceq "er_bargain_${p}_$(if($isSell){'sell_up_hi'}else{'buy_dn_hi'})") "$($pc.id) $intent gHi mismatch: $($gHi.plainText)"
+        Assert ($rLo.plainText -ceq "er_bargain_${p}_$(if($isSell){'sell_dn_lo'}else{'buy_up_lo'})") "$($pc.id) $intent rLo mismatch: $($rLo.plainText)"
+        Assert ($rHi.plainText -ceq "er_bargain_${p}_$(if($isSell){'sell_dn_hi'}else{'buy_up_hi'})") "$($pc.id) $intent rHi mismatch: $($rHi.plainText)"
+        Assert ($rej.plainText -ceq "er_bargain_${p}_reject") "$($pc.id) reject mismatch"
+        Assert ($lv.plainText  -ceq "er_bargain_${p}_leave") "$($pc.id) leave mismatch"
+        Assert ($bm.plainText  -ceq "er_bargain_${p}_blackmail") "$($pc.id) blackmail mismatch"
+        Assert ($th.plainText  -ceq "er_bargain_${p}_threaten") "$($pc.id) threaten mismatch"
+        $tagCheck = @($rHi,$null,$null)
+        $gotExpr = [EleanorRomance.PortraitExpression].GetMethod('TryGetTag',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,$tagCheck)
+        Assert ($gotExpr -eq $pc.expr) "$($pc.id) expr attach mismatch ($gotExpr vs $($pc.expr))"
+    }
+}
+foreach ($skipNpc in @(
+    @{ id='er_story_ch4'; name='er_name_uncle' },
+    @{ id='er_story_threat'; name='er_name_thug' },
+    @{ id='er_story_d0_broker'; name='er_name_broker' },
+    @{ id='er_story_cg_maid_trade_shopkeeper'; name='er_name_customer' }
+)) {
+    $sc = [StoreClient]::new(); $sc.identifier = $skipNpc.id; $sc.displayName = $skipNpc.name; $sc.clientIntent = [StoreClient+ClientIntent]::BUY
+    $trackedField.SetValue($bargainUi, $sc)
+    $dk = [Dialogue]::new().SetText($skipNpc.name,'vanilla_keep')
+    $gPatch.Invoke($null,@($bargainUi,20,$dk))
+    $rPatch.Invoke($null,@($bargainUi,20,$dk))
+    $jPatch.Invoke($null,@($bargainUi,$dk))
+    Assert ($dk.plainText -ceq 'vanilla_keep') "BargainPilot leaked onto non-romance mod NPC $($skipNpc.id)."
+}
+'PASS: all 7 live BargainUIManager pools (ch3 + 6 BUY/SELL pools incl. er_story_mother) + non-interference on ordinary and non-romance mod NPCs.'
 
 # Native aid action supplies its price, affordability predicate and accounting.
 Reset-Run 6

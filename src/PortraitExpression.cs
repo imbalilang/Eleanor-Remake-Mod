@@ -30,6 +30,14 @@ namespace EleanorRomance
             Tags.Add(node, new Tag(expr, speaker));
         }
 
+        /// <summary>Attach an explicit expression tag directly (used by live trade/bargain reactions).</summary>
+        internal static void ApplyDirect(Dialogue node, string expression, string speaker)
+        {
+            if (node == null || string.IsNullOrEmpty(expression)) return;
+            Tags.Remove(node);
+            Tags.Add(node, new Tag(expression, speaker));
+        }
+
         /// <summary>Return the attached expression metadata for a dialogue node, if any.</summary>
         internal static bool TryGetTag(Dialogue node, out string expression, out string speaker)
         {

@@ -1599,48 +1599,39 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "打烊前的柜台角搁着块带灰矿石，木面上留着道浅灰印。",
-              "en": "Before closing, a dusty chunk of ore sits at the corner of the counter, leaving a faint gray mark on the wood."
+              "text": "柜台角搁着块没打磨过的原矿石，上面还沾着层灰。",
+              "en": "A rough, unpolished chunk of raw ore sits in the corner of the counter, still coated in a layer of dust."
             },
             {
               "speaker": "Lydia",
-              "text": "这块石头看着挺沉，我能碰一下吗？",
-              "en": "That stone looks heavy. Can I touch it?"
+              "text": "这块石头也是客人当的？我能碰一下吗？",
+              "en": "Was this rock pawned by a customer too? Can I touch it?"
             },
             {
               "speaker": "Player",
-              "text": "矿工女儿留下的。",
-              "en": "A miner's daughter left it."
+              "text": "一个矿工女儿留下的。",
+              "en": "A miner's daughter left it here."
             },
             {
               "speaker": "Player",
-              "text": "她爹在小行星带采的第一块矿。",
-              "en": "First chunk her dad pulled from the asteroid belt."
+              "text": "她爹在小行星带采的第一块矿，卖不上价，算个念想。",
+              "en": "The first ore her father mined in the asteroid belt. It won't fetch a price. It's a keepsake."
+            },
+            {
+              "speaker": "Player",
+              "text": "她去上层做工了，太沉带不动，又舍不得丢。",
+              "en": "She went up to the Upper Level to work. Too heavy to carry, and she couldn't bear to throw it away."
+            },
+            {
+              "speaker": "SEC",
+              "text": "寄放在这儿，说明她还想回来取。",
+              "expr": "serious",
+              "en": "She left it here because she means to come back for it."
             },
             {
               "speaker": "Lydia",
-              "text": "成色这么糙，拿到店里也卖不上价吧？",
-              "en": "Quality's that rough? It wouldn't fetch much in a shop, would it?"
-            },
-            {
-              "speaker": "Player",
-              "text": "卖不上价，但算个念想。",
-              "en": "Wouldn't. But it's a keepsake."
-            },
-            {
-              "speaker": "Player",
-              "text": "她去上层做工带不动。",
-              "en": "She's going to work on the Upper Level. Couldn't take it."
-            },
-            {
-              "speaker": "Player",
-              "text": "又舍不得丢。",
-              "en": "Couldn't throw it out either."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "她去了上面做工，那些人会把她当回事吗？",
-              "en": "She went up there to work. Will those people treat her like she matters?"
+              "text": "去上面做工……那些人会把她当回事吗？",
+              "en": "Up there working... do those people even take her seriously?"
             },
             {
               "speaker": "Player",
@@ -1664,13 +1655,13 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "别碰，人家的。",
-              "en": "Don't touch. It's someone else's."
+              "text": "人家的东西，别碰。",
+              "en": "It belongs to someone else. Don't touch."
             },
             {
               "speaker": "Lydia",
-              "text": "好，我就是凑近看看，不乱动人家的东西。",
-              "en": "Okay, I'm just looking closer. I won't mess with someone else's things."
+              "text": "好，我不动，我就凑近看看。",
+              "en": "Okay, I won't move it. I'll just lean in and look."
             }
           ],
           "cursor_revision": 2
@@ -1682,24 +1673,24 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "拿吧，沾灰。",
+              "text": "拿吧，上面有灰。",
               "en": "Go ahead. It's dusty."
             },
             {
               "speaker": "Lydia",
-              "text": "哇，看着不大，托在手里比我想的沉多了。",
-              "en": "Wow, it doesn't look big, but it's way heavier in my hand than I thought."
+              "text": "哇，看着不大，拿手里这么沉。",
+              "en": "Wow, it doesn't look big, but it's so heavy in the hand."
             },
             {
               "speaker": "SEC",
-              "text": "指腹上全蹭黑了，快拿帕子擦擦吧。",
-              "en": "Your fingertips are all black. Wipe them with a handkerchief.",
-              "expr": "soft"
+              "text": "看你指腹都蹭黑了，快拿帕子擦擦。",
+              "expr": "neutral",
+              "en": "Your fingertips are all smudged black. Hurry, wipe them with a handkerchief."
             },
             {
               "speaker": "Lydia",
-              "text": "先不擦，留着这点灰也没什么碍事的。",
-              "en": "Not yet. A little dust doesn't hurt anything."
+              "text": "先不擦。留着这点灰也挺好。",
+              "en": "Not yet. I kind of like keeping a bit of this dust."
             }
           ],
           "cursor_revision": 2
@@ -1711,18 +1702,18 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "（嚼）……这味道真够呛，你居然连吃了好几个礼拜？",
-              "en": "(Chewing) ...This taste is brutal. You actually ate this for weeks straight?"
-            },
-            {
-              "speaker": "SEC",
-              "text": "不止几个礼拜，当时手头紧只能买这个。",
-              "en": "More than weeks. Money was tight, so this was all I could buy."
+              "text": "咳……这什么怪味啊，又干又涩。",
+              "en": "Cough—what kind of taste is this? Dry and bitter."
             },
             {
               "speaker": "Lydia",
-              "text": "我咽得下去，今天肯定一口不剩全吃完。",
-              "en": "I can get it down. I'm finishing every last bite today."
+              "text": "埃莉诺，你居然吃了好几周这种东西……",
+              "en": "Eleanor, you actually ate this stuff for weeks..."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "不许笑！我买都买了，今天肯定把它吃完。",
+              "en": "Don't laugh! I bought it, so I'm finishing every bit today."
             }
           ]
         },
@@ -1733,34 +1724,35 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "不对呀，你收的钱比埃莉诺跟我提过的少了一截。",
-              "en": "Wait, you charged me a good bit less than Eleanor said."
+              "text": "哎，这价不对吧，你是不是给我少算了？",
+              "en": "Hey, this price isn't right. Did you charge me too little?"
             },
             {
               "speaker": "Player",
-              "text": "打烊价。",
-              "en": "Closing price."
+              "text": "快打烊了，随便卖。",
+              "en": "It's almost closing. I'm clearing it out."
             },
             {
               "speaker": "Lydia",
-              "text": "你少拿打烊糊弄我，下次来我专挑贵的拿。",
-              "en": "Don't fob me off with \"closing.\" Next time I'm picking the expensive stuff."
+              "text": "那我下次还赶这时候来，专挑贵的买。",
+              "en": "Then I'll come again right at closing time and buy only the expensive stuff."
             },
             {
               "speaker": "SEC",
-              "text": "吃个便宜果子还堵不住你的嘴，快点嚼完走人了。",
-              "en": "Even a cheap fruit can't shut you up. Hurry, finish chewing and let's go."
+              "text": "行了，果子也尝过了，该回去了吧。",
+              "expr": "neutral",
+              "en": "All right. You've had your taste of fruit. Time you headed back."
             },
             {
               "speaker": "Lydia",
-              "text": "才不是嫌贵贱，是只有在这扇窗前不用端架子，待着才自在嘛。",
-              "en": "It's not about the price—this is the only window where I don't have to put on airs. It's the only place I can relax."
+              "text": "我不想这么早回去。在这扇窗前不用端着，待着自在。",
+              "en": "I don't want to go back so early. Here in front of this window I don't have to put on airs. It's comfortable."
             },
             {
               "speaker": "SEC",
-              "text": "……少贫嘴，明天我还得来核货，你爱跟就跟着吧。",
-              "en": "…Knock off the smart mouth. I have to come back tomorrow to check stock. Tag along if you want.",
-              "expr": "soft"
+              "text": "……明天我还来核货。你要是不嫌闷，就跟着吧。",
+              "expr": "soft",
+              "en": "...I'll be back tomorrow to check the goods. If you don't find it boring, come along."
             }
           ]
         },
@@ -1771,19 +1763,19 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "咦，这果子怎么比埃莉诺说的还要贵一点？",
-              "en": "Huh, why is this fruit a little pricier than Eleanor said?"
+              "text": "哎？这价钱怎么比埃莉诺跟我说的贵啊？",
+              "en": "Huh? Why is this pricier than what Eleanor told me?"
             },
             {
               "speaker": "SEC",
-              "text": "谁让你穿得这么体面来买东西，不宰你宰谁。",
-              "en": "You came shopping dressed that nicely. Who else would he fleece?",
-              "expr": "smile"
+              "text": "谁让你穿得像只肥羊。",
+              "expr": "smile",
+              "en": "Who told you to dress like a walking wallet."
             },
             {
               "speaker": "Lydia",
-              "text": "行啊，那我下次换身旧衣服再来窗前买。",
-              "en": "Fine. Next time I'll come to the window in old clothes."
+              "text": "好啊，合着你们俩联手坑我！下次我换身旧衣服再来。",
+              "en": "So you two really are in it together to fleece me! Next time I'll change into old clothes first."
             }
           ]
         },
@@ -1794,18 +1786,18 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "怎么把柜台收起来了，连这么便宜的果子都不卖我？",
-              "en": "Why'd you close up the counter? You won't even sell me a fruit this cheap?"
-            },
-            {
-              "speaker": "SEC",
-              "text": "人家都要打烊落锁了，要试明天再来试。",
-              "en": "He's locking up for the night. If you want to try it, come back tomorrow."
+              "text": "哎呀，今天已经打烊收柜了吗？",
+              "en": "Oh? Are you closing up already today?"
             },
             {
               "speaker": "Lydia",
-              "text": "那我明天一早就过来，亲自挑一个尝尝。",
-              "en": "Then I'll come first thing tomorrow and pick one out myself."
+              "text": "那算了，我明天一早再来尝。",
+              "en": "Then never mind. I'll come back first thing tomorrow to give it a try."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "说好了啊，明天不许再收摊这么早。",
+              "en": "It's settled then. No closing up this early tomorrow."
             }
           ]
         },
@@ -1814,29 +1806,30 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "对了，埃莉诺刚来时天天吃的便宜吃食是哪个？",
-              "en": "Oh, right. What was the cheap food Eleanor ate every day when she first came?"
+              "text": "对了，埃莉诺刚来那阵子天天吃的便宜吃食，是哪个？",
+              "en": "By the way, what was that cheap stuff Eleanor ate every day when she first got here?"
             },
             {
               "speaker": "SEC",
-              "text": "你问那个干什么，那种干巴巴的果子你咽不下去。",
-              "en": "Why ask that? You'd never get that dry fruit down."
+              "text": "你问那个干什么？那种干巴巴的果子，你咽不下去的。",
+              "expr": "serious",
+              "en": "Why do you ask? That dried-out fruit — you wouldn't get it down."
             },
             {
               "speaker": "Lydia",
-              "text": "你能吃得下，我怎么就咽不下去了？",
-              "en": "If you could eat it, why couldn't I?"
+              "text": "你能咽下去，我就咽得下去。",
+              "en": "If you can get it down, so can I."
             },
             {
               "speaker": "Lydia",
-              "text": "给我拿一份最便宜的，我现在就站在窗前吃。",
-              "en": "Give me the cheapest one. I'll eat it right here at the window."
+              "text": "店主，给我拿一份最便宜的，我就站这儿吃。",
+              "en": "Shopkeeper, give me the cheapest one. I'll eat it standing right here."
             },
             {
               "speaker": "SEC",
-              "text": "随你，待会儿苦得皱眉头可别找我要水喝。",
-              "en": "Suit yourself. Just don't come begging me for water when it's so bitter you're scowling.",
-              "expr": "tsun"
+              "text": "随你。待会儿苦得皱眉头，可别找我要水喝。",
+              "expr": "neutral",
+              "en": "Suit yourself. When it's so bitter you're pulling a face, don't come asking me for water."
             }
           ]
         }

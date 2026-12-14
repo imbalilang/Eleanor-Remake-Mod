@@ -127,7 +127,7 @@ namespace EleanorRomance
 
         // The native GameOver patch runs before the panel is activated. Check at frame end
         // for all three display paths, so a missing, dismissed or replaced CG never counts.
-        private static void TrackCg(Image art, string key)
+        internal static void TrackCg(Image art, string key)
         {
             try
             {
@@ -152,7 +152,7 @@ namespace EleanorRomance
             catch (Exception ex) { ModEntry.LogError("CG album update failed: " + ex.Message); }
         }
 
-        private static Sprite GetCgSprite(string key)
+        internal static Sprite GetCgSprite(string key)
         {
             if (string.IsNullOrEmpty(key)) return null;
             Sprite sprite = PortraitCompat.GetLocalSprite(key);
@@ -303,7 +303,7 @@ namespace EleanorRomance
         /// probing used to pick a Chinese font for every locale and left
         /// missing-glyph boxes in English/Japanese/Korean.
         /// </summary>
-        private static TMP_FontAsset ResolvePageFont()
+        internal static TMP_FontAsset ResolvePageFont()
         {
             try
             {

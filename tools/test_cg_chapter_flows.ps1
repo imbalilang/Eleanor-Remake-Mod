@@ -28,7 +28,7 @@ $eligible = $cgAssembly.GetType('EleanorRomance.ChapterVisits').GetMethod('Eligi
 $due = $cgAssembly.GetType('EleanorRomance.ChapterFinales').GetMethod('Due',[Reflection.BindingFlags]'Static,NonPublic')
 foreach ($early in @($false,$true)) {
     [EleanorRomance.RomanceState]::ResetForNewGame($early)
-    $shift = if ($early) { 11 } else { 0 }
+    $shift = if ($early) { 21 } else { 0 }
     $days = @(54,55,56,57,58,60,61,63,65,69)
     [EleanorRomance.LoveState]::Start($days[0]-$shift)
     for ($i=0; $i -lt $days.Length; $i++) {
