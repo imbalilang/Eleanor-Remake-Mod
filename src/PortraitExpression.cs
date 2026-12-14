@@ -146,11 +146,9 @@ namespace EleanorRomance
             }
             switch (spriteName)
             {
-                // These two casual portraits already lost the earrings.
+                case "eleanor1":
                 case "eleanor2":
                 case "eleanor3":
-                    return "eleanor1_no_earrings";
-                case "eleanor1":
                 case "eleanor_scav":
                 case "eleanor_rev":
                     return spriteName;

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美术审阅台 · 埃莉诺剧情扩展 1.61</title>
+<style>
+:root{color-scheme:dark;--paper:#f6efe7;--dim:#c1becb;--line:#383845;--bg:#14141d;--box:#20212d;--amber:#fac487;--red:#ff9f8f;--green:#99d6bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+a{color:var(--amber);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button{border:none;background:transparent;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #85c9f9;outline-offset:2px}
+main,header{width:min(1480px,92%);margin:auto}
+header{display:flex;align-items:center;gap:15px;padding:32px 0 22px}
+header img{width:68px;height:68px;object-fit:cover;object-position:66% 30%;border-radius:50%;border:2px solid var(--amber)}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(25px,2.35vw,36px)/1.4 "STZhongsong","Songti SC",serif;letter-spacing:.07em}
+small,.meta{font-size:12px;color:var(--dim)}
+header small{letter-spacing:.075em;color:var(--amber)}
+.links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+.focus{display:grid;grid-template-columns:1.2fr 1fr 1fr;border:1px solid #514346;border-radius:12px;background:linear-gradient(115deg,#30212b,#232330);margin-bottom:24px}
+.focus>*{padding:14px 20px;align-content:center;text-align:left}
+.focus>*+*{border-left:1px solid #554650}
+.focus button:hover{background:#ffffff0b}
+.focus p{font-size:13px;color:#d7cdd1;margin-top:3px}
+.focus b{color:var(--amber);font-size:16px}
+.focus div b{color:var(--red)}
+nav,.filters,.row,.opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{gap:26px;border-bottom:1px solid var(--line)}
+nav button{color:var(--dim);padding:0 0 10px;border-bottom:3px solid transparent;font-size:16px}
+nav button[aria-selected=true]{border-color:var(--amber);color:var(--amber);font-weight:bold}
+.filters{margin:15px 0 18px}
+select,input,.pill,.opts button,.row button{background:#252633;border:1px solid #454652;padding:6px 12px;border-radius:7px;font-size:14px}
+input{width:min(290px,100%);margin-left:auto}
+.opts button[aria-pressed=true],.row button[aria-pressed=true],button.pill[aria-pressed=true]{color:#1d1721;background:var(--amber);border-color:var(--amber)}
+.pill:hover,.opts button:hover,.row button:hover{border-color:var(--amber)}
+#count{color:var(--dim);font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:19px;padding:0 0 40px}
+.tile{display:flex;flex-direction:column;overflow:hidden;text-align:left;background:var(--box);border:1px solid var(--line);border-radius:11px;transition:border-color .15s}
+.tile:hover{border-color:var(--amber)}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#303340}
+.thumb img{width:100%;height:100%;display:block;object-fit:contain}
+.thumb.portrait img{position:absolute;width:98%;height:auto;left:1%;bottom:0;image-rendering:pixelated}
+.thumb.icon img{image-rendering:pixelated;object-fit:contain;padding:11%}
+.thumb.cover img{padding:5px}
+.info{padding:12px 15px 15px;width:100%}
+.line{display:flex;align-items:center;gap:8px}
+.line h3{font-size:17px;font-weight:600;flex:1}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;white-space:nowrap;border-radius:5px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent)}
+.info p{font-size:13.5px;line-height:1.65;color:#d2cfd9;margin-top:6px}
+.meta{margin-top:3px;overflow-wrap:anywhere}
+code{font:12px/1.5 Consolas,monospace;color:#d3c8b8;overflow-wrap:anywhere}
+dialog{background:#1d1e29;color:var(--paper);border:1px solid #565461;border-radius:14px;padding:0;width:min(1080px,96vw);max-width:96vw;max-height:95dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#06060ce6}body:has(dialog[open]){overflow:hidden}
+.inner{padding:18px 24px 22px}
+h2{font-size:21px;font-weight:600}.row{justify-content:space-between;margin-bottom:12px}
+#explain{margin:12px 0;color:#eeebf1;line-height:1.8}
+#controls{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}.opts{gap:7px;margin:0}.opts button,.row button{font-size:13px;padding:4px 9px}
+.stage{position:relative;width:100%;max-width:min(960px,110vh);margin:auto;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#15151c}
+.stage>img{width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated}
+.cap,.go{position:absolute;bottom:3.7037%;font-family:"Microsoft YaHei",sans-serif}
+.cap{background:#0f0c17d4;left:2.5%;max-width:41.04%;padding:.8333cqw 1.25cqw;white-space:pre-line;font-size:1.5625cqw;line-height:1.28;color:white;overflow-wrap:anywhere}
+.cap.top{bottom:auto;top:3.7037%}
+.go{right:2.5%;width:12.9167%;height:8.148%;background:#f0bf62;border:.21cqw solid #372417;display:grid;place-items:center;color:#2b1d12;font-size:1.67cqw;font-weight:bold}
+.stand{background:#10111a;display:grid;place-items:center;padding:12px;gap:7px;font-size:17px;text-align:center;white-space:pre-line}
+.stand img{max-width:71.5%;image-rendering:pixelated}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair figure{margin:0;overflow:hidden;background:var(--back,#39373e);position:relative}
+.pair figure img{display:block;width:100%}#screen .pair{max-width:min(100%,136vh);margin:auto}.pair .sd img{image-rendering:pixelated}
+.pair figcaption{background:#13141c;color:var(--dim);font-size:13px;padding:5px 10px}
+.pair .face{aspect-ratio:1.18;overflow:hidden;position:relative}
+.pair .face img{position:absolute;width:320%;top:-59%;left:-104%}
+.pair .sd .face img{width:430%;top:-151%;left:-158%}
+.detail{max-height:52vh;max-width:100%;display:block;margin:0 auto;background:#31313d;image-rendering:pixelated}
+#foot{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+#foot code{flex:1;min-width:min(280px,100%)}
+.infoText{font-size:13px;color:#c8c5d0;margin-top:8px}
+.note{border-left:3px solid var(--red);padding-left:10px;color:#f6c1b1;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:800px){.focus{grid-template-columns:1fr}.focus>*{padding:9px 13px}.focus>*+*{border-left:none;border-top:1px solid #554650}header{padding:16px 0;flex-wrap:wrap;gap:9px}header img{width:48px;height:48px}.links{margin-left:0}nav{gap:16px}nav button{font-size:14px}input{margin:0;flex:1;min-width:160px}.inner{padding:12px}.pair{gap:5px}.filters{gap:7px}h2{font-size:18px}.opts{gap:5px}.opts button{font-size:12px}.stand img{max-width:71.5%}}
+</style>
+</head>
+<body>
+<header>
+<img src="../../Textures/Items/er_event_love_book_cg.png" alt="">
+<div><small>埃莉诺剧情扩展　/　1.61 发布基线　·　2026.12.12</small><h1>美术审阅台</h1></div>
+<div class="links"><a href="../approved-assets-2026-12-13/README.md">正式资源</a><a href="README.md">接管报告</a><a href="inventory.json">文件登记</a></div>
+</header>
+<main>
+<section class="focus">
+<div><b>16 场 · 工作区已修复 55 / 55</b><p>1.61 发布版命中 0 条，当前编译版已全部命中。</p></div>
+<button id="jumpFace"><b>常服切换 · 1.61 复查 ↗</b><p>这里保留 1.61 的对照。工作区的常服 2、3 已有独立差分。</p></button>
+<button id="jumpCg"><b>兔女郎 Play · 保留原图 ↗</b><p>已结束审阅，沿用 1.61 构图与左下字幕。</p></button>
+</section>
+<nav role="tablist" aria-label="资产类别"><button role="tab">事件与结局 · 36</button><button role="tab">立绘与表情 · 21 组</button><button role="tab">物品与封面 · 4</button></nav>
+<div class="filters">
+<select id="route" aria-label="路线"><option value="">全部路线</option><option value="E1">恋爱线</option><option value="E3">侍从线</option><option value="E4">后宫线</option><option value="E9">革命军线</option></select>
+<select id="action" aria-label="建议"></select>
+<button id="order" class="pill" aria-pressed="true">优先处理在前</button>
+<span id="count"></span><input type="search" placeholder="搜场景、文件名或问题" id="query" aria-label="在本类中搜索">
+</div>
+<div id="grid"></div>
+</main>
+<dialog id="modal" aria-labelledby="title">
+<div class="inner">
+<div class="row"><div class="line"><h2 id="title"></h2><span id="label"></span></div><div><button id="prev" aria-label="上一项">←</button> <button id="next" aria-label="下一项">→</button> <button id="close">关闭</button></div></div>
+<div id="controls"></div><div id="screen"></div>
+<p class="infoText" id="hint"></p><p id="explain"></p><p id="alert" class="note"></p><div id="foot"></div>
+</div>
+</dialog>
+<script src="catalog.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const tabs=[...document.querySelectorAll('[role=tab]')]
+const groups=[scenes,portraits,other]
+const rank=['修接入','候选替换','重构','补画','局修','优化','复核','保留','兼容']
+const routes={E1:'恋爱线',E3:'侍从线',E4:'后宫线',E9:'革命军线'}
+const expressions={neutral:'默认',soft:'温柔',serious:'严肃',sad:'悲伤',hurt:'受伤',angry:'生气',determined:'坚定',smile:'开怀',tsun:'傲娇'}
+const candidates={
+ rev_trade_sill:[['旧 v3 · 仅参考坐姿','../../CG/eleanor_revolution_sill_pixel_v3_preview_960x540.png']],
+ v2_r3c1:[['对照 · 门外','../../Textures/Items/er_ending_revolution_cg.png']],
+ maid_night_encore:[['对照 · 舞台','../../Textures/Items/er_event_maid_gala_cg.png']],
+ rev_night_departure:[['对照 · 柜台内景','../场景参考/场景参考1.png'],['对照 · 背心','../../Textures/Items/er_event_revolution_embrace_cg.png']],
+ dv13:[['对照 · 骰子','../../Textures/Items/er_event_harem_dice_cg.png']],
+ love_trade_kiss:[['对照 · 壁咚','../../Textures/Items/er_event_love_wall_cg.png']]
+}
+let tab=0,sorted=true,list=[],item,lang=-1,choice=0,expr='neutral',hd=false,zoom=false,bg=0
+const archived161=new Set(["er_event_love_heart_kiss_cg","er_event_maid_encore_cg","er_expr_eleanor1_no_earrings_sad","er_expr_eleanor1_no_earrings_soft","er_expr_eleanor1_sad","er_expr_eleanor1_soft","er_expr_eleanor_rev_sad","er_expr_eleanor_rev_soft","er_expr_eleanor_revolution_undersuit_hurt","er_expr_eleanor_revolution_undersuit_soft","er_expr_eleanor_scav_sad","er_expr_eleanor_scav_soft"])
+const path=(k,high=false)=>k==='preview'?'../../preview.png':(archived161.has(k)?'originals/':'../../')+(high?'PortraitsHD/':'Textures/Items/')+k+'.png'
+const tag=a=>`<span class="tag" style="--tone:${rank.indexOf(a)<4?'var(--red)':rank.indexOf(a)<6?'var(--amber)':a==='保留'?'var(--green)':'var(--dim)'}">${a}</span>`
+const cat=a=>a.route?'cg':a.family!==undefined?'portrait':a.k==='preview'?'cover':'icon'
+const variants=a=>!a.family?['neutral']:a.family.endsWith('undersuit')?['neutral','soft','serious','hurt','smile']:Object.keys(expressions)
+const alias=a=>['cp_portrait_eleanor2','cp_portrait_eleanor3'].includes(a.k)
+const keyFor=(a,ex)=>ex==='neutral'?a.k:'er_expr_'+a.family+'_'+ex
+const sub=a=>a.route?`${routes[a.route]}　${a.route} / ${String(a.n).padStart(2,'0')}　·　${a.kind==='ending'?'结局':a.kind==='chapter'?'独立章节':'主线'}　${a.id}`:cat(a)==='portrait'?`${alias(a)?'复用 ':''}${variants(a).length-1} 张差分　·　常规 / 高清`:a.k==='preview'?'768 × 768　·　preview.png':'64 × 64　·　'+a.k
+function selectTab(i){
+ tab=i
+ tabs.forEach((b,n)=>b.setAttribute('aria-selected',String(n===tab)))
+ $('query').value=''
+ $('route').value=''
+ $('route').hidden=i!==0
+ $('action').innerHTML='<option value="">全部建议</option>'+rank.filter(act=>groups[i].some(a=>a.action===act)).map(act=>`<option>${act}</option>`).join('')
+ refresh()
+}
+function refresh(){
+ const term=$('query').value.trim().toLowerCase()
+ list=groups[tab].filter(a=>(!$('route').value||a.route===$('route').value)&&(!$('action').value||a.action===$('action').value)&&(
+  [a.title,a.k,a.id,a.note,a.action,sub(a),...(a.caption||[]),...variants(a).map(e=>keyFor(a,e))].join(' ').toLowerCase().includes(term)))
+ if(sorted)list.sort((a,b)=>rank.indexOf(a.action)-rank.indexOf(b.action))
+ $('count').textContent=`${list.length} / ${groups[tab].length}`
+ $('grid').innerHTML=list.map((a,i)=>`<button class="tile" data-index="${i}"><div class="thumb ${cat(a)}"><img src="${path(a.k)}" alt="" loading="lazy"></div><div class="info"><div class="line"><h3>${a.title}</h3>${tag(a.action)}</div><div class="meta">${sub(a)}</div><p>${a.note}</p></div></button>`).join('')||'<p>本类暂无匹配项，请更换筛选条件。</p>'
+}
+function opts(labels,selected,onPick){
+ const group=document.createElement('div')
+ group.className='opts'
+ labels.forEach((s,i)=>{
+   const b=document.createElement('button')
+   b.textContent=s
+   b.setAttribute('aria-pressed',String(i===selected))
+   b.onclick=()=>{onPick(i);draw()}
+   group.append(b)
+ })
+ $('controls').append(group)
+}
+const link=(url,s)=>`<a href="${url}" target="_blank" rel="noopener">${s}</a>`
+function draw(){
+ const a=item
+ $('controls').replaceChildren()
+ $('hint').textContent=''
+ $('alert').hidden=true
+ $('title').textContent=a.title
+ $('label').innerHTML=tag(a.action)
+ $('explain').textContent=a.note
+ $('foot').innerHTML=`<code>${a.k}.png</code>`+link(path(a.k),'打开 1.61 原图')
+ const img=(file,alt)=>`<img src="${file}" alt="${alt}">`
+ if(a.route){
+   const files=[['实装',path(a.k)],...(candidates[a.id]||[])]
+   if(files.length>1)opts(files.map(p=>p[0]),choice,i=>choice=i)
+   opts(['裸图','中文','English','日文','韩文'],lang+1,i=>lang=i-1)
+   const [label,file]=files[choice]
+   const end=a.kind==='ending'
+   $('screen').innerHTML=lang<0?`<div class="stage">${img(file,label)}</div>`:end?
+    `<div class="stand">${img(file,label)}<span id="caption"></span></div>`:
+    `<div class="stage">${img(file,label)}<div class="cap ${a.top?'top':''}" id="caption"></div><div class="go">${['继续','Continue','続ける','계속'][lang]}</div></div>`
+   if(lang>=0)$('caption').textContent=a.caption[lang]
+   $('hint').textContent=`${label}　·　${sub(a)}`+(lang<0?'':end?'　·　结局图文分区示意':'　·　按代码锚点近似排版，实际字宽与换行以游戏为准')
+   if(choice)$('foot').innerHTML+=link(file,'打开对照图')
+   $('foot').innerHTML+=link('../../'+a.binding,'查看接入')
+   if(a.cues){
+    $('alert').hidden=false
+    $('alert').textContent=`本场有 ${a.cues} 条立绘表情提示，1.61 发布版离线测试命中 0 条，工作区编译版已全部命中。`
+   }
+ }else if(cat(a)==='portrait'){
+   const all=variants(a)
+   if(all.length>1)opts(all.map(e=>expressions[e]),all.indexOf(expr),i=>expr=all[i])
+   const compare=expr!=='neutral'
+   if(compare)opts(['常规对照','高清对照'],hd?1:0,i=>hd=!!i)
+   opts(['全像','面部'],zoom?1:0,i=>zoom=!!i)
+   opts(['灰底','白底','黑底'],bg,i=>bg=i)
+   const shot=(key,high,desc)=>`<figure class="${high?'hd':'sd'}" style="--back:${['#39373e','#fff','#000'][bg]}"><div class="${zoom?'face':''}">${img(path(key,high),desc)}</div><figcaption>${desc}</figcaption></figure>`
+   const b=keyFor(a,expr)
+   $('screen').innerHTML='<div class="pair">'+(compare?shot(a.k,hd,'底图 · neutral')+shot(b,hd,`${alias(a)?'复用':'同套'} · ${expr}`):shot(a.k,false,'常规 · 288 × 212')+shot(a.k,true,'高清 · 1470 × 1070'))+'</div>'
+   $('hint').textContent=compare?'对照键　'+b:'两档按各自画布居中，位置与大小未应用游戏锚点。'
+   $('foot').innerHTML+=link(path(a.k,true),'高清底图')
+   if(compare)$('foot').innerHTML+=link(path(b,hd),'打开差分源图')
+ }else{
+   $('screen').innerHTML=`<img class="detail" src="${path(a.k)}" alt="${a.title}" ${a.k==='preview'?'':'width="256"'}>`
+   if(a.k!=='preview'){
+     $('hint').innerHTML='占位缩览　'+`<img style="width:${a.k.includes('plaque')?16:32}px;vertical-align:middle;image-rendering:pixelated" src="${path(a.k)}" alt="">`+'　'+sub(a)
+     $('foot').innerHTML+=link('../../src/Items.cs','查看物品逻辑')
+   }
+ }
+}
+function openItem(a){
+ item=a;expr=alias(a)?(a.k.endsWith('3')?'sad':'serious'):a.action==='优化'?'soft':'neutral'
+ zoom=false;hd=false;bg=0;choice=0;lang=-1
+ draw()
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+function move(n){openItem(list[(list.indexOf(item)+n+list.length)%list.length])}
+tabs.forEach((b,i)=>b.onclick=()=>selectTab(i))
+$('route').onchange=$('action').onchange=$('query').oninput=refresh
+$('order').onclick=()=>{sorted=!sorted;$('order').setAttribute('aria-pressed',String(sorted));refresh()}
+$('grid').onclick=e=>{const button=e.target.closest('.tile');if(button)openItem(list[+button.dataset.index])}
+$('jumpFace').onclick=()=>{selectTab(1);openItem(portraits.find(a=>a.k==='cp_portrait_eleanor2'))}
+$('jumpCg').onclick=()=>{selectTab(0);openItem(scenes.find(a=>a.id==='maid_night_costume'))}
+$('close').onclick=()=>$('modal').close()
+$('prev').onclick=()=>move(-1)
+$('next').onclick=()=>move(1)
+$('modal').onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
+function openRequested(){
+ const requested=decodeURIComponent(location.hash.slice(1))
+ const initial=groups.findIndex(g=>g.some(a=>a.k===requested || a.id===requested))
+ if($('modal').open)$('modal').close()
+ selectTab(initial<0?0:initial)
+ if(initial>=0)openItem(list.find(a=>a.k===requested || a.id===requested))
+}
+window.addEventListener('hashchange',openRequested)
+openRequested()
+</script>
+</body>
+</html>

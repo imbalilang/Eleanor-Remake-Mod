@@ -6,6 +6,7 @@ namespace EleanorRomance
     {
         private static ModLog log;
         private static bool subscribed;
+        internal static bool Enabled => subscribed;
 
         public static ModManifest Manifest { get; private set; }
 
@@ -80,6 +81,7 @@ namespace EleanorRomance
             }
 
             DebugTools.Unregister();
+            EndingPageUI.RemoveAlbumMenu();
             EndingPageUI.HideRoutePage();
             StartingPerkRegistration.Unregister();
             ScavAssistance.Unregister();

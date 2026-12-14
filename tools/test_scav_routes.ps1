@@ -24,6 +24,20 @@ try {
     Assert (![AfterhourEvents]::IsActive($id) -and [RNG]::TestScavRollCount -eq 0 -and [ScavHelper]::GetMaxScavAttempts() -eq 5) 'Unfinished/friend routes received assistance.'
     [EleanorRomance.RomanceState]::ScavAssist=$true
     Assert ($def.canStart.Invoke() -and [ScavHelper]::GetMaxScavAttempts() -eq 5) 'An old unlocked save still received the silent permanent +2.'
+    [EleanorRomance.RomanceState]::Route=1
+    [EleanorRomance.RomanceState]::MotherState=1
+    [EleanorRomance.MaidState]::FeatureVersion=[EleanorRomance.MaidState]::V2Version
+    [EleanorRomance.MaidState]::EntryKind=3
+    [EleanorRomance.MaidState]::Contract=1
+    Assert (!$def.canStart.Invoke()) 'Attendant-route history still received assistance.'
+    [EleanorRomance.MaidState]::EntryKind=0
+    [EleanorRomance.MaidState]::Contract=0
+    [EleanorRomance.MaidState]::FeatureVersion=[EleanorRomance.MaidState]::V2Version
+    [EleanorRomance.RomanceState]::Route=3
+    Assert (!$def.canStart.Invoke()) 'Revolution route still received assistance.'
+    [EleanorRomance.RomanceState]::Route=0
+    [EleanorRomance.RomanceState]::MotherState=0
+    Assert ($def.canStart.Invoke()) 'Unlocked romance save lost assistance after route cleanup.'
     [EleanorRomance.RomanceState]::OldBlocked=$true
     Assert (!$def.canStart.Invoke()) 'Blocked story started a new assistance event.'
     [EleanorRomance.RomanceState]::OldBlocked=$false

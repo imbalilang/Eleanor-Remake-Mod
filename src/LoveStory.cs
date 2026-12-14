@@ -63,7 +63,6 @@ namespace EleanorRomance
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
             client.SetBudget(200);
-            client.SetVariety();
 
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>
@@ -131,7 +130,6 @@ namespace EleanorRomance
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
             client.SetBudget(150);
-            client.SetVariety();
 
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>
@@ -234,7 +232,6 @@ namespace EleanorRomance
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.clientBuyingTagList.Add("TREAT");
             client.SetBudget(150);
-            client.SetVariety();
 
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>
@@ -287,7 +284,6 @@ namespace EleanorRomance
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
             client.SetBudget(200);
-            client.SetVariety();
 
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>

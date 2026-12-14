@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-13",
+  "baseline": "1.61",
+  "source": "Art/review-pass-01-2026-12-13/variant",
+  "files": [
+    {
+      "file": "PortraitsHD/er_expr_eleanor1_no_earrings_sad.png",
+      "before": "6fb09b8d6327a9fe49fbe0cb14b7421bd3f7d68b7c0ce9ff1fd7467806a3eeef",
+      "sha256": "8693d2bc7ee962ffa7475e576ad5d6172bdd90d3bb38f4e5da62be315628ccb5",
+      "base": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "changeBounds": [
+        551,
+        284,
+        842,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor1_no_earrings_soft.png",
+      "before": "ba4ac8ce24ca5bd63d225d6600e1403d6e02874ce86593d84a8ba94b5b006f7c",
+      "sha256": "1f9afc21e7c99999acd77265aae56d32e4813c2a719c49e02a8234db44e2ad5c",
+      "base": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "changeBounds": [
+        551,
+        284,
+        842,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor1_sad.png",
+      "before": "2db09eea674aad07bb011e9b0a427cafd08cac1289da7e00fc3c24bd2e40a519",
+      "sha256": "0ca982b5ecca289bd0676600ea05de2c2ef3c810005f16c32fcc0a9adc1d8e8d",
+      "base": "cp_portrait_eleanor1",
+      "changeBounds": [
+        551,
+        284,
+        842,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor1_soft.png",
+      "before": "77d1ad061c06c135ed58554f1008f0c1bd3af658ccc8a5d917083c4bd68f03a5",
+      "sha256": "aee07ccb48d6171955099655caba35565a71f32d706b1d77ee52b665112bd183",
+      "base": "cp_portrait_eleanor1",
+      "changeBounds": [
+        551,
+        284,
+        842,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_angry.png",
+      "before": null,
+      "sha256": "4bc5c9c63b567681f35957ae7ab76b276a9a3d2ac2e76e5bd2a14a12ecb26d14",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_determined.png",
+      "before": null,
+      "sha256": "8af07dd2b5a9ce5402d0e10a30612af6ac2e40d7d873cfda765f1ca7851ed25e",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_sad.png",
+      "before": null,
+      "sha256": "c5cdc527feefb7744c014e8ecd99baa1efeee9da9b07d84dd561a7a5b30ce71e",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_serious.png",
+      "before": null,
+      "sha256": "036d590afab980ada94c256d868092ffa22e51b542ff8cf4223b5dcc78dc1e20",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_soft.png",
+      "before": null,
+      "sha256": "c16c8599227dacd33243fe7328049e9db081279f9abd2e79473284b2aef65983",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor2_tsun.png",
+      "before": null,
+      "sha256": "203533c1f96514029a8d17ddf34ba9d27f734d51161711877c9e1d24fa0d9bf5",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        560,
+        284,
+        851,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor3_sad.png",
+      "before": null,
+      "sha256": "7082440c0f2abec056aae7fdd4b90562f978081b4685ab9c01ad642e78f759d3",
+      "base": "cp_portrait_eleanor3",
+      "changeBounds": [
+        554,
+        284,
+        845,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor3_serious.png",
+      "before": null,
+      "sha256": "46762efedd90f4f90907951a687a4e029c0a5032c23fb6f6da771e6b48e2b8e1",
+      "base": "cp_portrait_eleanor3",
+      "changeBounds": [
+        554,
+        284,
+        845,
+        531
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_rev_sad.png",
+      "before": "cfd92192c5b234459ca6475b09bb164aaa67f033f502db0a105da077c5c68efb",
+      "sha256": "f9363d8f365b4fe8de0d9e78c402e2d5efa85387f79b724a854c42662f998b8e",
+      "base": "cp_portrait_eleanor_rev",
+      "changeBounds": [
+        531,
+        290,
+        822,
+        537
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_rev_soft.png",
+      "before": "2b0c2b3f3c228d4b7d044f0985b0de9164e48cdaabc8155896380c72695fcb55",
+      "sha256": "92a08a252d1d74e9f6e055f70b2fad181f7009accb1b93858dc0658cc8dc484c",
+      "base": "cp_portrait_eleanor_rev",
+      "changeBounds": [
+        531,
+        290,
+        822,
+        537
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_revolution_undersuit_hurt.png",
+      "before": "90510802b11890e603e1775c2b789873c69530d68e659bda2cfbe220cb502958",
+      "sha256": "3434f5a0100f6cfe9e7f4d3663779f82d54663c2cbc9f0bc71ad39f9318834c7",
+      "base": "er_portrait_eleanor_revolution_undersuit_female_beauty",
+      "changeBounds": [
+        516,
+        290,
+        807,
+        537
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_revolution_undersuit_soft.png",
+      "before": "7b864440de30614e89ee45b3215ef74635aa42a7324a132c2d1b159989c44c2b",
+      "sha256": "52f26f0f299c9de6673e79f93e9368e7b9cf0ed00cf7a34ceddee4760e44b866",
+      "base": "er_portrait_eleanor_revolution_undersuit_female_beauty",
+      "changeBounds": [
+        516,
+        290,
+        807,
+        537
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_scav_sad.png",
+      "before": "c6f3fd79d67b3523d9866aea0838da556dfb0bc4557a53a32540f357302b192e",
+      "sha256": "74e4d11abf7d59dfd78432739df0b2ae0ffa0f5ccb727574ca9bbf5b481d6557",
+      "base": "cp_portrait_eleanor_scav",
+      "changeBounds": [
+        504,
+        290,
+        795,
+        537
+      ]
+    },
+    {
+      "file": "PortraitsHD/er_expr_eleanor_scav_soft.png",
+      "before": "6a512607f099d6a23f92e4ce89436cd82c49cfe08eaa9d99ddec8b333a5daef3",
+      "sha256": "913def821270108e35e4e53db71ee36c19a42067e7af068a0cc94aacf41f5769",
+      "base": "cp_portrait_eleanor_scav",
+      "changeBounds": [
+        504,
+        290,
+        795,
+        537
+      ]
+    },
+    {
+      "file": "Textures/Items/er_event_love_heart_kiss_cg.png",
+      "before": "98bbc649d0d8ed2535e7c1f9a8849e266cedffcbeda4923a14a870e91ce41c04",
+      "sha256": "660a399151be615c2143fe5a35f82bf5e7a76935a310b35e5b7d4443af9f0b82",
+      "title": "红心 Kiss",
+      "changeBounds": [
+        741,
+        254,
+        756,
+        275
+      ]
+    },
+    {
+      "file": "Textures/Items/er_event_maid_encore_cg.png",
+      "before": "66b77c4ae7e2a240f24086e43dedfe0c790d4d87e860a60d0c427db3e417d757",
+      "sha256": "dcdc82536f13464f34dd43b5323f23589a6c7d70d3b31b47ae459202369b44b6",
+      "title": "黄金体验",
+      "changeBounds": [
+        508,
+        110,
+        598,
+        180
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor1_no_earrings_sad.png",
+      "before": "f41970d379dd4a2bc3f280ef822a7ecf418fa71025111a6b110459d67a82e69f",
+      "sha256": "2266c968249bece24e2fb4c32764cdd89dc0976c6ca957f935169401bc6beb29",
+      "base": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "changeBounds": [
+        117,
+        98,
+        159,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor1_no_earrings_soft.png",
+      "before": "8ac4d1437098df9a6137c0e50a4d930015ef8df51cfa415e0f64a531f9c72bdf",
+      "sha256": "2a7365c48adb68c3dfae423e9fdb787cfc7df7e4b2aeb2a66bc99a324b91cb3a",
+      "base": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "changeBounds": [
+        117,
+        98,
+        159,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor1_sad.png",
+      "before": "1240629dba7b5f12434acfe82fe9efb2b490e8c055d993136c49a48d37d72a6e",
+      "sha256": "a70302b3e969542d21b915ff84c1a41ffdd91c0711bbf123c77d2ab076200cd4",
+      "base": "cp_portrait_eleanor1",
+      "changeBounds": [
+        117,
+        98,
+        159,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor1_soft.png",
+      "before": "52073294b9822f722606593bfd4fcda509eb953a57ada922f907461e6d43092b",
+      "sha256": "ef972e44e794075829bd9d7af87f300a6c84f21fe1a992d4db081e038cb388f3",
+      "base": "cp_portrait_eleanor1",
+      "changeBounds": [
+        117,
+        98,
+        159,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_angry.png",
+      "before": null,
+      "sha256": "5d7e7665005d826345bf2330e802014626f1621f8ecfd6f20ffa9181b046211b",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_determined.png",
+      "before": null,
+      "sha256": "6401c3c4ecc23eef86fc4e1fa08cbd39f3e9bb38467967dc9d11ccbcd330cf33",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_sad.png",
+      "before": null,
+      "sha256": "83daf6fab2a2eed8ef19b6cf9e3c638f2e81c583080f7f3d92ee55d66f31a6e9",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_serious.png",
+      "before": null,
+      "sha256": "12754f9e96c47abf1dd57babd42af02600de0fef83603912d21256205255327e",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_soft.png",
+      "before": null,
+      "sha256": "6b7e2ef551d2762098d636f9e3532be836f4ae4351e92846a620db228fd5bc07",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor2_tsun.png",
+      "before": null,
+      "sha256": "97262a8d0edbfed8d8e18b504af39ed3bc0ea0b576ca1e0882d117bc2fe1eaec",
+      "base": "cp_portrait_eleanor2",
+      "changeBounds": [
+        119,
+        98,
+        161,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor3_sad.png",
+      "before": null,
+      "sha256": "6024816c6f4ea9756ace6934852ac150eebabdb3a7c924f1793fa375beb46650",
+      "base": "cp_portrait_eleanor3",
+      "changeBounds": [
+        118,
+        98,
+        160,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor3_serious.png",
+      "before": null,
+      "sha256": "1ee327992c2d7c8a40029cb13870213c75c4cbc9cfe8174644de4b18688c82bd",
+      "base": "cp_portrait_eleanor3",
+      "changeBounds": [
+        118,
+        98,
+        160,
+        134
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_rev_sad.png",
+      "before": "911dcb0cf1ae1e3cd90fe4818113892dcb9c34197b15b698cffb3c00d4e2ce6f",
+      "sha256": "f656605c6f9d8117bac92d19e15e9c63de382b3d85383bf45684932a9dc0e8a0",
+      "base": "cp_portrait_eleanor_rev",
+      "changeBounds": [
+        114,
+        99,
+        157,
+        135
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_rev_soft.png",
+      "before": "98b5b7f4797ea8a46c3764f5b2e85621e7cbf45b7836bb768f5c0fb859e1487a",
+      "sha256": "425cd3b5134656b27e6658c113903ceaf1954dd5a5e45f9b1f82e8febc45b03d",
+      "base": "cp_portrait_eleanor_rev",
+      "changeBounds": [
+        114,
+        99,
+        157,
+        135
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_revolution_undersuit_hurt.png",
+      "before": "b646575cb1fbddf94700413096f3d3432e229710d1248b2464de116cf26081f9",
+      "sha256": "c3c7ff50f168646f47bf732eaaef25f9179228ad6c2c389db2fb1a30cf0368e6",
+      "base": "er_portrait_eleanor_revolution_undersuit_female_beauty",
+      "changeBounds": [
+        112,
+        99,
+        154,
+        135
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_revolution_undersuit_soft.png",
+      "before": "aee5e7ac4b04eaaf30fc4ebbbe97daa0ef7a55d620f0114603a9bcc61e14987b",
+      "sha256": "72014cb1781770d106c90ecfc1511ea41568491c6cb494bc0502947e1f02ede1",
+      "base": "er_portrait_eleanor_revolution_undersuit_female_beauty",
+      "changeBounds": [
+        112,
+        99,
+        154,
+        135
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_scav_sad.png",
+      "before": "ee426ad5f8b833e1a6633dcb95b84b32f5069aab47a141c286b365527b007d4c",
+      "sha256": "8fbefa0cf36c8b297b4166ce06d5944ad4c178ed65f3db26e347613f15e8b52b",
+      "base": "cp_portrait_eleanor_scav",
+      "changeBounds": [
+        111,
+        99,
+        153,
+        135
+      ]
+    },
+    {
+      "file": "Textures/Items/er_expr_eleanor_scav_soft.png",
+      "before": "1bc81c103abb2e33ba8241ce56bcc0dd9b78b63f45cbeff327abf1c9efef1e13",
+      "sha256": "e26cf3eaf9c402bc0e0e94bffab3e8f3c3e4a2f2abbd48569d3c6389c719f7d5",
+      "base": "cp_portrait_eleanor_scav",
+      "changeBounds": [
+        111,
+        99,
+        153,
+        135
+      ]
+    }
+  ]
+}

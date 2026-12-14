@@ -6,11 +6,11 @@ namespace EleanorRomance
 {
     public static partial class EndingPageUI
     {
-        private static Button BuildStoryOverlay(Transform parent, Sprite cg, EndingPages.Page page)
+        private static Button BuildStoryOverlay(Transform parent, Sprite cg, EndingPages.Page page, out Image art)
         {
             // Size the image and its controls against the same game area, including when
             // the native letterbox manager reparents the root canvas to its UI camera.
-            Image art = NewImage(parent, "cg", Color.white);
+            art = NewImage(parent, "cg", Color.white);
             art.raycastTarget = false;
             art.sprite = cg;
             art.preserveAspect = true;

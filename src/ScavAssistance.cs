@@ -9,8 +9,13 @@ namespace EleanorRomance
 
         // The landfill assist belongs to the ordinary romance line. The dual
         // route keeps its own epilogue and must not offer Eleanor as the
-        // scavenging partner after she returns to Upper Level work in dr08.
+        // scavenging partner after she returns to Upper Level work in dr08. Any
+        // attendant-route history is excluded even though that route reuses
+        // Route 1/2 for its mother-safe branch; the revolution route is excluded
+        // explicitly while legacy Route 0 saves keep their unlocked event.
         public static bool Eligible => RomanceState.StoryActive && RomanceState.ScavAssist
+            && RomanceState.Route != 3
+            && !MaidState.HasHistory
             && !DualState.Flag("scav.transferred") && !DualState.Active;
 
         // Registration only stores definitions and deferred providers. It is safe

@@ -503,7 +503,6 @@ namespace EleanorRomance
                 client.SetBudget(300);
                 string tag = c.Id == "love_trade_kiss" ? "FOOD" : c.Id == "rev_trade_sill" ? "CONTRABAND" : c.Id == "dual_trade_brooch" ? "LUXURY_ITEM" : c.Id == "maid_trade_shopkeeper" ? "TOOL" : "HOUSEHOLD_GOOD";
                 client.clientBuyingTagList.Add(tag);
-                client.SetVariety();
             }
             bool sold = false;
             client.onItemSold += (item, price) => sold |= item != null && price > 0;
@@ -601,7 +600,7 @@ namespace EleanorRomance
                 bool companion = name == companionName;
                 Dialogue node = StoryEngine.Text(companion ? DialogUIManager.SEC : name, line.Substring(pos + 1));
                 if (companion) StoryPresentation.MarkCompanion(node, name);
-                PortraitExpression.Apply(node, $"er_cg_{id}_{section}_{index:02d}", name);
+                PortraitExpression.Apply(node, $"er_cg_{id}_{section}_{index:D2}", name);
                 if (root == null) root = node; else tail.SetNextDialogue(node);
                 tail = node;
             }

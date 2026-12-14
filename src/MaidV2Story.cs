@@ -193,20 +193,17 @@ namespace EleanorRomance
                 client.clientBuyingTagList.Add(TypeHelper.HIGHEND);
                 client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
                 client.SetBudget(400);
-                client.SetVariety();
             }
             else if (scene.Id == "v2_a2c1")
             {
                 client.clientBuyingTagList.Add("FOOD");
                 client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
                 client.SetBudget(240);
-                client.SetVariety();
             }
             else
             {
                 client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
                 client.SetBudget(220);
-                client.SetVariety();
             }
 
             Dialogue main = BuildFlow(scene, 0, new List<ResultTerminal>());

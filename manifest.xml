@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.59</ModVersion>
-  <Description>1.59 revises the common line, all four romance routes, CG chapters and post-ending dailies for space-station consistency: asteroid mining, rationing, the Upper Level Performance Center, passes, supervision and job titles now match the setting, harem/romance choices are labeled explicitly, and ending continuity lines were added. It also shows the Chapter 9 return gift on the counter before the choice and hands over that same item, releases nutrifruit seeds in the attendant research branch, self-heals DriveState=4 saves, and submits the mother-acquittal receipt at the correct route endings. All four languages updated (3,701 keys); 1.58 content remains. 1.59 整修公共线、恋爱线、后宫线、侍从线、革命军线文本及 CG 章节、结局后日常，统一空间站世界观与术语；后宫/恋爱选项说明明确，并补充结局衔接。第 9 章回礼会先显示在柜台，收下/付款直接持有同一件物品；修复侍从线营养果种子释放与 DriveState=4 旧存档自愈；母亲无罪回执在正确路线结局提交。四语言同步更新，键集 3,701；保留 1.58 内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.62</ModVersion>
+  <Description>1.62 adds Eleanor's Album. Press Esc in game to revisit CGs across four routes. The album starts recording when you install this update and is shared across local saves. Also includes updated artwork for two CGs and 18 portrait expressions. 1.62 新增埃莉诺相册。游戏中按 Esc 即可回看四条路线中已看过的 CG，共 36 张。从本次更新开始记录，本机所有存档共享收藏。另有两张 CG 和 18 组立绘表情更新。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

@@ -19,6 +19,7 @@ $display=[GraphUtils]::TestLastGift
 Assert ($display -and $display.identifier -ceq 'common_electronic' -and
     ![GeneralHelper]::IsItemOwned($display) -and
     [EleanorRomance.RomanceState]::ReturnGiftDisplayId -eq $display.GetUniqueID()) 'Return gift was not visible on the counter before the choice.'
+Assert (![ItemFeatureHelper]::IsSecondHand($display)) 'Return gift was incorrectly marked second-hand and could not be packed.'
 $accepted=Fix-Pick $c.mainDialogue 0
 Assert ([object]::ReferenceEquals($display,[GraphUtils]::TestLastGift) -and
     [GeneralHelper]::IsItemOwned($display) -and

@@ -1,12 +1,15 @@
-# 现行 CG 排期与实装总表（v1.56）
+# 现行 CG 排期与实装总表（v1.62）
 
-最后更新：2026-12-03  
+2026-12-13 · [正式资源变更](../Art/approved-assets-2026-12-13/README.md) · [1.61 美术接管报告](../Art/runtime-audit-1.61-2026-12-12/README.md) · [逐图审阅台](../Art/runtime-audit-1.61-2026-12-12/index.html)
+
 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> 本表记录当前 v1.56 **已全部实装的 4 条路线 × 9 格 = 36 张运行 CG**。全部 36 张运行纹理均已按 [CG_STYLE_CONTRACT.md](CG_STYLE_CONTRACT.md)（v5）与 [CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md) 统一导出为 **960×540 无损 PNG**（最近邻显示）。  
+> v1.62 已实装 **4 条路线 × 9 格，共 36 张 CG**。运行纹理均为 960×540 无损 PNG，最近邻显示。1.61 发布包中的 36 张 CG 与 1.56 登记一致。1.62 更新了 E3-08《黄金体验》和 E1-07《红心 Kiss》的局部，文件键和章节位置不变。
 > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
 ## 一、四路线实装总表（36 / 36 已实装）
+
+游戏内按 Esc 打开「埃莉诺相册」。相册按下表顺序分组，标题取自对应剧情。新增 CG 时同步更新 [相册条目](../src/CgAlbum.cs) 并运行 [相册检查](../tools/test_cg_album.ps1)。收藏以运行纹理键保存在 MOD 数据目录的 `cg_album.txt` 中，跨存档共享。若只重绘原图，请沿用原键以保留解锁记录。
 
 > 接入方式说明：**独立章节（24 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（12 场）**直接挂在各路线主线场景或独立结局页。
 

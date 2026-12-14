@@ -61,7 +61,7 @@ namespace EleanorRomance
                 PortraitCompat.Resolve(SpriteDict.GetRandomUpperFemaleSpriteName()),EleanorStory.FactionKind.Upper);
             c.clientIntent=StoreClient.ClientIntent.BUY;
             c.clientBuyingTagList.Add(TypeHelper.LUXURY_ITEM);c.clientBuyingTagList.Add(TypeHelper.ART);c.clientBuyingTagList.Add(TypeHelper.HIGHEND);
-            c.SetBudget(FirstBudget);c.SetVariety();c.willAcceptItem=IsFirstItem;
+            c.SetBudget(FirstBudget);c.willAcceptItem=IsFirstItem;
             c.mainDialogue=StoryEngine.Text(c.displayName,L.Get("er_dual_referral_intro"));
             StoryEngine.InterceptDismiss(c,()=>StoryEngine.Text(c.displayName,L.Get("er_dual_referral_close")),()=>{});
             c.CompleteClientCreation();return c;

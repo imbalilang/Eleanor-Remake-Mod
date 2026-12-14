@@ -1,6 +1,6 @@
 # 文档索引与权威性说明
 
-最后整理：2026-12-10（1.58 发布后）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
+最后整理：2026-12-13（[1.62 发布后](archive/releases/RELEASE_1.62.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
 
 > **线上工坊标题与简介由作者维护；工坊更新说明可由 Agent 随发布创建并提交。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是线上状态的权威副本；不要拿本地记录去推断线上现状。
 
@@ -15,8 +15,8 @@
 | 韩语 | `Localization/ko.csv`（直接维护，与简中/英/日 3,693 键对齐） | 无生成脚本 | — |
 | 路线/结局/节点（预览页） | [route_map.html](route_map.html) 的 `DATA`/`CHART`（仅作者要求时维护，可落后于实现） | [ROUTE_MAP_MAINTENANCE.md](ROUTE_MAP_MAINTENANCE.md) 日志 | — |
 | 规则与创作原则 | [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md)、[COLLABORATION_PROTOCOL.md](COLLABORATION_PROTOCOL.md)、仓库根 `CLAUDE.md` | 各设计文档引用 | — |
-| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.58） | — | — |
-| 运行美术资源 | `Textures/Items/`（154 张常规 PNG）+ `PortraitsHD/`（115 张 1470×1070 高清源图与 `index.csv`）+ [美术资源登记_1.56_2026-12-03.json](美术资源登记_1.56_2026-12-03.json) | `Art/` 母版与交付记录；打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `Textures/Items/` 与 `PortraitsHD/` 之外的图不进运行区 |
+| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.62） | — | — |
+| 运行美术资源 | `Textures/Items/`（120 张 PNG）+ `PortraitsHD/`（81 张高清源图与 `index.csv`）+ [当前正式美术变更](../Art/approved-assets-2026-12-13/README.md) + [1.61 发布基线](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | `Art/` 存母版与交付记录，打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `preview.png` 单列为发布封面，候选不进入运行区 |
 
 阅读材料：当前正文阅读底稿是 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)（由 `tools/render_current_reading.py` 从 `Content/` 生成，块级）；更早的旧阅读稿已归档到 [archive/script_docs/](archive/script_docs/)。
 
@@ -61,8 +61,8 @@
 | [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md) | 地点、站位、服装、投放类别与 brief 字段（强制约束） |
 | [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md) | 36 格候选扩张池（非当前排期，用于后续增量参考） |
 | [LONG_EVENT_CG_HOOKS.md](LONG_EVENT_CG_HOOKS.md) | 长对白事件的动作/交易断点与中场 CG 挂点 |
-| [美术资源登记_1.56_2026-12-03.json](美术资源登记_1.56_2026-12-03.json) | v1.56 运行美术登记（`Textures/Items/` 154 PNG + `PortraitsHD/` 115 PNG，含逐文件 SHA-256；1.21 旧登记已归档） |
-| `场景参考/`、`Art/game-scene-reference-2026-11-23/`、`skills/cg-prompt-routing/` | 空间站官方 960×540 场景参考图、接触表与可复用生图分流技能包 |
+| [1.61 接管报告](../Art/runtime-audit-1.61-2026-12-12/README.md) · [逐图审阅台](../Art/runtime-audit-1.61-2026-12-12/index.html) · [文件登记](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | 发布包校验、逐图建议、高清差分及表情调用复查。[1.56 登记](美术资源登记_1.56_2026-12-03.json)仅用于历史比较 |
+| [场景参考](../Art/场景参考/SCENE_STYLE_ANALYSIS.md)与[环境接触表](../Art/environment-reference-audit-2026-11-18/README.md) | 下层区空间、场景构图、画面来源与参考用途 |
 
 ### 4.2 像素 CG 合同、导出与质量门槛
 
@@ -89,8 +89,8 @@
 | [NEXUS_README.txt](NEXUS_README.txt) | Nexus 打包输入（当前已同步至 1.58；线上页面文案仍以作者手动同步为准） |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.59 版本脉络、生产方式与文档演变 |
 | `docs/archive/workshop/` | 旧工坊/Nexus 简介与更新说明历史记录（0.61–1.23；非权威） |
-| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34 与 1.59 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
-| `docs/archive/releases/` | 0.67–1.59 全部 93 份发布记录（变更与验证证据） |
+| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61 与 1.62 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
+| `docs/archive/releases/` | 0.67–1.62 全部 96 份发布记录（变更与验证证据） |
 | `dist/` | 本地最新打包与平台回执证据（不入库） |
 
 ## 6. 写作生产管线（本地工具）

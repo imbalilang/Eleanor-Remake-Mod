@@ -102,7 +102,6 @@ namespace EleanorRomance
                 foreach (string tag in Tags(trade.Type)) client.clientBuyingTagList.Add(tag);
                 int budget;
                 if (int.TryParse(trade.Budget, out budget) && budget > 0) client.SetBudget(budget);
-                client.SetVariety();
             }
 
             Dialogue main = BuildFlow(scene, 0, new List<ResultTerminal>());

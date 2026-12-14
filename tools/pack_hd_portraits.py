@@ -16,6 +16,8 @@ PORTRAIT_KEY = re.compile(r"(?:cp_portrait_|er_portrait_|er_expr_)[a-z0-9_]+")
 COLOR_METADATA = {"icc_profile", "gamma", "srgb", "chromaticity"}
 BASES = {
     "eleanor1": "cp_portrait_eleanor1",
+    "eleanor2": "cp_portrait_eleanor2",
+    "eleanor3": "cp_portrait_eleanor3",
     "eleanor1_no_earrings": "er_portrait_eleanor_casual_no_earrings_female_beauty",
     "eleanor_gala": "er_portrait_eleanor_gala_female_beauty",
     "eleanor_maid": "er_portrait_eleanor_maid_female_beauty",

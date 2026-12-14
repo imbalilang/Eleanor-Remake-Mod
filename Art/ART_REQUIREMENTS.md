@@ -1,8 +1,8 @@
 # 项目美术需求与提示词规范 v3
 
-更新：2026-12-03（适配 v1.56）。适用范围：角色画像（288×212 常规 + 1470×1070 高清）、表情差分、剧情 CG（960×540 像素规范）、物品图标。当前任务的具体要求优先于本规范；历史草案不能覆盖用户后来确认的造型。
+2026-12-13 更新工作区正式资源。范围包括常规与高清画像、表情差分、剧情 CG 和物品图标。当前任务的具体要求优先于本规范，历史草案不能覆盖用户后来确认的造型。
 
-> **v1.56 现状摘要**：运行目录现含 `Textures/Items/` 154 张 PNG（21 张基础立绘 + 94 张表情差分 + 36 张 960×540 CG + 3 张物品图标）与 `PortraitsHD/` 115 张 1470×1070 高清源图（打包时由 `tools/pack_hd_portraits.py` 自动裁切为 21 张完整底图 + 94 张无损表情差分）。1.46/1.53/1.56 已完成多轮表情面部校准与耳饰一致性修复；历史章节中的“待实施/1.03 未接入”记录已随本版更新。
+> [正式资源](approved-assets-2026-12-13/README.md)共 120 张常规目录 PNG 和 81 张高清源图。1.61 发布包的历史状态见[接管报告](runtime-audit-1.61-2026-12-12/README.md)和[逐文件登记](runtime-audit-1.61-2026-12-12/inventory.json)。
 
 ## 1. 已验证的制作基础
 
@@ -81,17 +81,19 @@ Lydia 新日常与约会的源包围盒略有不同，上表的 Ht/Cx 因此不�
 
 ## 5. 表情差分
 
-### 5.0 画像分级与高清双档（v1.56 实装状态）
+### 5.0 画像分级与高清双档（当前工作区）
 
-默认像（`neutral`）单独计数；**全部 21 张基础立绘 + 94 张表情差分**在 `Textures/Items/`（288×212 常规）与 `PortraitsHD/`（1470×1070 高清）成对维护：
+默认像（`neutral`）单独计数。21 张基础立绘和 60 张差分在 `Textures/Items/`（288×212 常规）与 `PortraitsHD/`（1470×1070 高清）成对维护。[1.58 精简](../docs/archive/releases/RELEASE_1.58.md)后按以下范围核对。
 
-| 级别 | 画像族 | 每套表情差分 |
+| 实装方式 | 画像族 | 每套表情差分 |
 |---|---|---|
-| L1（7 套） | `eleanor1`、`eleanor1_no_earrings`、`eleanor_scav`、`eleanor_gala`、`eleanor_maid`、`eleanor_rev`、`lydia_daily` | 10 张：`angry`、`sad`、`serious`、`determined`、`hurt`、`shy`、`smile`、`soft`、`tired`、`tsun`（共 70 张） |
-| L2（4 套） | `eleanor_revolution_undersuit`、`lydia_date`、`sophia`、`sophia_home` | 6 张：`serious`、`smile`、`hurt`、`shy`、`soft`、`tired`（共 24 张） |
-| 复用/L3 | `eleanor2`、`eleanor3` 复用 `eleanor1` 表情族（1.50 起）；其余单像服装（`eleanor_love_intimate`、`eleanor_revolution_date`、`eleanor_black_mesh_halter`、`lydia_white_mesh_halter`）与旧档回退像 | 0 张独立差分 |
+| 完整组（6 套） | `eleanor1`、`eleanor1_no_earrings`、`eleanor_scav`、`eleanor_gala`、`eleanor_maid`、`eleanor_rev` | 各 8 张，含 `angry`、`sad`、`serious`、`determined`、`hurt`、`smile`、`soft`、`tsun` |
+| 战术背心 | `eleanor_revolution_undersuit` | 4 张，含 `serious`、`smile`、`hurt`、`soft` |
+| 常服 2 | `eleanor2` | 6 张，含 `serious`、`soft`、`angry`、`sad`、`determined`、`tsun` |
+| 常服 3 | `eleanor3` | 2 张，含 `sad`、`serious` |
+| 单像 | 莉迪亚、索菲娅、白裙、约会皮衣、网纱及旧档兼容立绘使用默认像 | 0 张独立差分 |
 
-L2 的剧情标签 `angry`/`determined` 映射到 `serious`，`sad` 映射到 `hurt`，`tsun`/`flustered` 映射到 `shy`，`tease` 映射到 `smile`。打包时 `tools/pack_hd_portraits.py` 自动将 94 张 1470×1070 表情裁切为无损变化区域 patch 写入 `PortraitsHD/index.csv`。
+战术背心的 `angry` 和 `determined` 映射到 `serious`，`sad` 映射到 `hurt`。`tools/pack_hd_portraits.py` 将 60 张高清差分的变化区域和对应底图、位置写入发布包。
 
 ### 2026-11-16 审阅后的制作流程
 
@@ -99,7 +101,7 @@ L2 的剧情标签 `angry`/`determined` 映射到 `serious`，`sad` 映射到 `h
 
 按表情需要决定改动区域。轻微表情优先保留底图眼睛，通过嘴、眉与腮红表现情绪。需要改变眼睑开合时分别确认两只眼角，保护鼻子和下颌。B/detail 负责采样，`tools/export_registered_expression.py` 负责装配和检查。源图、底图、面部坐标、出图哈希与前后对照随批次保留。发束、轮廓和服装像素以运行底图为准。
 
-`eleanor2`、`eleanor3` 本身是常服的两个既有变化姿态；自 1.50 起它们运行时复用 `eleanor1` 的表情族，使第 3 章、警告章、艰难章与数据盘章均能正常切换表情。
+常服 2、3 切换表情时各用本套底图，未提供的情绪回到本套默认像。复查第 3 章、警告、艰难和数据盘场景时，注意肩臂、臂环和发尾。两档表情均须与对应底图保持一致的透明度和锚点。
 
 ### 5.1 基础像与改动范围
 
@@ -147,13 +149,13 @@ Lydia 中性像略收眼睑，表现见过世面的从容。smile、flustered �
 
 | 实现/检查 | 当前结果与说明 |
 | --- | --- |
-| 1.46/1.53/1.56 表情校准 | 已完成全量 94 组常规/高清表情的面部校准（眉形、眼睑、视线、嘴线、腮红与耳饰连续性），高清与常规从同一修订母图导出 |
-| `tools/pack_hd_portraits.py` | 校验 `PortraitsHD/` 1470×1070 RGBA 规格并无损生成 94 张表情差分 patch，还原逐字节校验 |
-| 下颌保护与 `check_expression_jaws.py` | 用于表情导出回归，核对下颌线与颈部不被面部层覆盖 |
-| `audit_art_assets.py` | 检查 `Textures/Items/` 清单、规格及透明轮廓；不替代人工视觉与实机显示验收 |
+| 1.46/1.53/1.56 表情校准 | 历史批次有 94 组常规与高清差分。1.61 发布包有 52 组，现有 60 组。历史问题见[逐图审阅台](runtime-audit-1.61-2026-12-12/index.html) |
+| `tools/pack_hd_portraits.py` | 校验 `PortraitsHD/` 1470×1070 RGBA 规格并无损生成 60 张表情差分 patch，还原逐字节校验 |
+| 下颌保护与 `check_expression_jaws.py` | 对历史批次检查下颌线与颈部，现行套装需另行核对边界 |
+| 资产登记与校验 | 现有文件用 [verify.py](approved-assets-2026-12-13/verify.py) 检查。1.61 用 [inventory.py](runtime-audit-1.61-2026-12-12/inventory.py) 查规格、底图关系和发布包。旧 `audit_art_assets.py` 按前缀分类，覆盖有限 |
 | 历史眼部审计 | 早期 2026-11-11 问题原因保留在[眼部审计记录](expression-eye-audit-2026-11-11/AUDIT.md)，供追溯 |
 
-旧288×211表情不能一律补一行后就算合格；须检查来源、风格和轮廓。旧批次的27张差分均为288×212且轮廓与各自中性像一致；这只说明规格和对应结构检查通过。Lydia 和索菲娅使用内置定稿立绘及对应表情族，定稿立绘缺失时分别回退到原游戏 `femaleUpper10` 与 `femaleUpper3`。自定义 `_vanilla` 仅用于旧档迁移。战术背心贴图缺失时回退到 `eleanor_rev` 立绘与对应表情族。
+旧288×211表情不能一律补一行后就算合格；须检查来源、风格和轮廓。旧批次的27张差分均为288×212且轮廓与各自中性像一致；这只说明规格和对应结构检查通过。Lydia 和索菲娅使用内置定稿立绘的默认像，定稿立绘缺失时分别回退到原游戏 `femaleUpper10` 与 `femaleUpper3`。自定义 `_vanilla` 仅用于旧档迁移。战术背心贴图缺失时回退到 `eleanor_rev` 立绘与对应表情族。
 
 2026-11-14 的通用表情批次见[历史接入记录](expression-expansion-2026-11-14/ART_DELIVERY.md)。新目标按本节分级执行。省略表情标签时保留当前表情，显式写 `neutral` 时回到该套画像的基础像。查找差分及其回退均失败时显示当前服装的默认像。
 
@@ -173,9 +175,9 @@ Lydia 中性像略收眼睑，表现见过世面的从容。smile、flustered �
 
 ## 7. CG 与物品分别交付
 
-CG 地点、窗口站位与投放约束见[CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)，人物与镜头参考见[非结局 CG 美术规范](SCENE_CG_STYLE.md)，现行 36 张已实装 CG 清单见[CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)。按供应商分流的提示词写法、中转接入、参数差异与生成后预检见[CG 提示词分流](../skills/cg-prompt-routing/SKILL.md)。
+CG 地点、窗口站位与投放约束见[CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)，人物与镜头参考见[非结局 CG 美术规范](SCENE_CG_STYLE.md)，现行 36 张已实装 CG 清单见[CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)。提示词写法与画面预检见[CG 提示词模板](../docs/CG_PROMPT_TEMPLATE.md)和[画风合同](../docs/CG_STYLE_CONTRACT.md)。旧分流工具包在本地 `dist/cg-prompt-routing-skill-2026-11-19.zip`。
 
-**现行 CG 运行规格（v5 合同）**：全部 36 张事件与结局 CG 均按[CG Style Contract v5](../docs/CG_STYLE_CONTRACT.md)在各供应商原生母图分辨率（OpenAI 1536×864 / Grok 1280×720 / 混元 1024×576）下验收，再按[运行图导出标准](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md)通过 `tools/export_cg_runtime_960.py` 单次 Lanczos 导出为 **960×540 无损 PNG**，游戏内采用最近邻过滤显示。旧版 1664×936 高清事件图与历史后宫结局图 `er_ending_harem_cg.png` 均已替换为 960×540 像素规范版本（后宫结局现用 `er_ending_harem_shop_cg.png`）。早期交付档案（[0.89 像素结局](route-endings-pixel-2026-11-11/ART_DELIVERY.md)、[11-18 高清校验](cg-display-2026-11-18/asset_validation.json)）保留追溯。
+**现行 CG 运行规格（v5 合同）**　1.61 的 36 张运行图均为 960×540 PNG。历史母图与局修记录见[接管报告](runtime-audit-1.61-2026-12-12/README.md)。新稿按[CG Style Contract v5](../docs/CG_STYLE_CONTRACT.md)在各供应商原生母图分辨率（OpenAI 1536×864 / Grok 1280×720 / 混元 1024×576）下验收，再按[运行图导出标准](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md)通过 `tools/export_cg_runtime_960.py` 单次 Lanczos 导出为 **960×540 无损 PNG**，游戏内采用最近邻过滤显示。旧版 1664×936 高清事件图与历史后宫结局图 `er_ending_harem_cg.png` 均已替换为 960×540 像素规范版本（后宫结局现用 `er_ending_harem_shop_cg.png`）。早期交付档案（[0.89 像素结局](route-endings-pixel-2026-11-11/ART_DELIVERY.md)、[11-18 高清校验](cg-display-2026-11-18/asset_validation.json)）保留追溯。
 
 物品先确认实际网格与显示比例，不能从 64×64 原图推断占位大小。现有手工镯为 2×1、吊坠 2×2、橱窗信物 1×1；分别有运行时裁切与 PPU 缩放。轮廓必须与实际占位、同框牙膏等实物尺度相符，避免蛇形占位或把手镯扩大成 4×2。图标不套用画像画布及排布参数。
 
@@ -195,7 +197,7 @@ CG 地点、窗口站位与投放约束见[CG 地点与投放规划](../docs/CG_
 
 “工作区已替换”“本地游戏已同步”“工坊已发布”分别记录。匹配本地旧文件哈希后的修复同步需备份并保留清单；运行中的精灵可能有缓存，重启后才进行实际显示验收。导出命令和内容键检查通过不等于已经在游戏中观察结果。
 
-复现与检查：
+1.61 发布基线的只读校验步骤见[接管报告](runtime-audit-1.61-2026-12-12/README.md)。以下为原作者管线及历史批次的复现命令。
 
 ```powershell
 python tools/verify_author_portrait_pipeline.py
@@ -206,6 +208,6 @@ python tools/audit_art_assets.py --output-dir Art/art-audit-current
 python tools/check_project.py
 ```
 
-两个表情导出器默认只写美术候选，已授权的工作区替换使用 `--install`。`export_expression_assets.py` 只处理 Eleanor，保护 Lydia 与后宫 CG；`export_lydia_expressions.py` 处理此次 Lydia 美化底图和10张表情，保护 Eleanor、原版 Lydia 和后宫 CG。
+两个表情导出器默认只写美术候选，已授权的工作区替换使用 `--install`。`export_expression_assets.py` 只处理 Eleanor，保护 Lydia 与后宫 CG；`export_lydia_expressions.py` 处理历史批次的 Lydia 美化底图和10张表情，保护 Eleanor、原版 Lydia 和后宫 CG。
 
-提示词模板见[PROMPT_TEMPLATES.md](PROMPT_TEMPLATES.md)，实际资产与验收分别见[Eleanor 交付记录](expressions-and-endings-2026-11-10/ART_DELIVERY.md)与[Lydia 交付记录](lydia-expressions-2026-11-10/ART_DELIVERY.md)。
+提示词模板见[PROMPT_TEMPLATES.md](PROMPT_TEMPLATES.md)，早期资产与验收分别见[Eleanor 交付记录](expressions-and-endings-2026-11-10/ART_DELIVERY.md)与[Lydia 交付记录](lydia-expressions-2026-11-10/ART_DELIVERY.md)。

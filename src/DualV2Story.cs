@@ -144,7 +144,6 @@ namespace EleanorRomance
             client.clientBuyingTagList.Add(TypeHelper.ART);
             client.clientBuyingTagList.Add(TypeHelper.HIGHEND);
             client.SetBudget(budget);
-            client.SetVariety();
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>
             {
@@ -191,7 +190,6 @@ namespace EleanorRomance
             client.clientIntent = StoreClient.ClientIntent.BUY;
             client.clientBuyingTagList.Add("FOOD");
             client.SetBudget(120);
-            client.SetVariety();
 
             var tracker = new StoryEngine.DealTracker();
             client.onItemBought += (item, paid) =>

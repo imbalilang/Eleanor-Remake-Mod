@@ -18,6 +18,7 @@ namespace EleanorRomance
         public static void OnGameLoadedEarly()
         {
             LoveA2Closing.Reset();
+            EndingPageUI.RemoveAlbumMenu();
             EndingPageUI.HideRoutePage();
             StoryPresentation.Clear();
             NarrationBox.Hide();
@@ -95,6 +96,7 @@ namespace EleanorRomance
         public static void OnNewGameStarted(string scenarioId)
         {
             LoveA2Closing.Reset();
+            EndingPageUI.RemoveAlbumMenu();
             EndingPageUI.HideRoutePage();
             StoryPresentation.Clear();
             NarrationBox.Hide();
@@ -368,9 +370,10 @@ namespace EleanorRomance
             // The harem ending page is its own completion signal.
             bool dualOwnsEnding = DualState.Writable && DualState.HasHistory && DualState.Active;
 
-            if (partnerEnding)
+            if (partnerEnding && !MaidState.HasHistory)
             {
-                // Unlock the native landfill event; this is no longer a permanent stat bonus.
+                // Unlock the native landfill event for the ordinary romance line only;
+                // the attendant route reuses Route 1/2 for its mother-safe branch.
                 bool firstUnlock = !RomanceState.ScavAssist;
                 RomanceState.ScavAssist = true;
                 if (firstUnlock && !dualOwnsEnding) Notify(L.Get("er_scav_event_unlocked"));

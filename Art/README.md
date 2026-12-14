@@ -1,6 +1,18 @@
-# 项目美术入口（v1.56）
+# 项目美术入口
 
-最后更新：2026-12-03
+**2026-12-13**　[正式资源清单](approved-assets-2026-12-13/README.md) · [38 个 PNG 与 SHA-256](approved-assets-2026-12-13/approved.json) · [核验脚本](approved-assets-2026-12-13/verify.py)
+
+《黄金体验》《红心 Kiss》和 18 组常规、高清差分已写入项目。三阶段橱窗奖励共用原铭牌。《兔女郎 Play》《坐在窗沿》《双人接吻》《皮衣 Play》《出发前夜》均保留 1.61 原图。
+
+历史对照　[试作 04 归档](review-pass-04-2026-12-13/README.md)
+
+历史对照　[试作 03 对比页](review-pass-03-2026-12-13/index.html) · [兔女郎坐姿调整](review-pass-03-2026-12-13/proof/revision.png) · [取舍与校验](review-pass-03-2026-12-13/README.md)　《皮衣 Play》《出发前夜》确定保留 1.61 原图。两轮重绘均已退出候选。
+
+历史对照　[试作 02 对比页](review-pass-02-2026-12-13/index.html) · [手部和画风对照](review-pass-02-2026-12-13/proof/revisions.png) · [取舍与校验](review-pass-02-2026-12-13/README.md)　《坐在窗沿》《双人接吻》保留原图，两处构图意图已记入[非结局 CG 规范](SCENE_CG_STYLE.md)。
+
+2026-12-12 · [1.61 发布基线审阅台](runtime-audit-1.61-2026-12-12/index.html) · [接管报告与返修顺序](runtime-audit-1.61-2026-12-12/README.md) · [1.61 文件登记](runtime-audit-1.61-2026-12-12/inventory.json)
+
+[2026-12-13 美术试作 01](review-pass-01-2026-12-13/index.html) · [改稿说明与对照图](review-pass-01-2026-12-13/README.md)　候选单独保存，1.61 运行基线保持不变。
 
 ## 现行规范与总表
 
@@ -9,19 +21,19 @@
 - [非结局 CG 美术规范](SCENE_CG_STYLE.md)：角色面部/身材一致性、光线、场景连续性与镜头约束。
 - [CG Style Contract v5](../docs/CG_STYLE_CONTRACT.md) 与 [CG 运行图导出标准](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md)：像素 CG 画风合同与 960×540 无损导出规格。
 - [CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md) 与 [现行 CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)：售卖亭空间硬约束与 4 路线 × 9 格 = 36 张已实装 CG 清单。
-- [v1.56 运行美术资源登记](../docs/美术资源登记_1.56_2026-12-03.json)：`Textures/Items/`（154 PNG）与 `PortraitsHD/`（115 PNG）逐文件尺寸与 SHA-256 清单。
+- [1.61 资源校验](runtime-audit-1.61-2026-12-12/inventory.py)与[对白表情检查](runtime-audit-1.61-2026-12-12/probe_cues.ps1)可复查发布包、高清差分、CG 绑定和 16 场对白。运行方法见接管报告。
 - [美术管线验证](美术管线验证.md)：生图模型与中转接入的验证过程、结论与更正。
 - [原作者算法原文](图片生成提示词.txt)与[完整验证记录](author-pipeline-validation-2026-11-10/README.md)：B/detail 已逐像素复现，含边界检查与项目对照。
 
-## 当前运行资产概览（v1.56）
+## 项目正式资源
 
-- **`Textures/Items/`（154 张 PNG）**：21 张基础立绘（288×212）+ 94 张表情差分（288×212）+ 36 张事件与结局 CG（统一 960×540 像素 PNG）+ 3 张物品图标（64×64）。
-- **`PortraitsHD/`（115 张 1470×1070 高清源图 + `index.csv`）**：21 张基础立绘 + 94 张表情差分；打包与部署时由 `tools/pack_hd_portraits.py` 自动将 94 张表情无损裁切为增量 patch，游戏内按「画像类型」（Auto / 低清晰度 / 高清晰度）实时切换。
-- **场景参考**：仓库根 `场景参考/`（5 张 960×540 原作场景参考）与 `Art/game-scene-reference-2026-11-23/`（含 1920×1080 参照与接触表）。
+- **`Textures/Items/` 共 120 张 PNG**，包括 21 张基础立绘和 60 张表情（288×212）、32 张事件和 4 张结局 CG（960×540）、3 张物品图标（64×64）。
+- **`PortraitsHD/` 共 81 张 1470×1070 高清源图**，包括 21 张基础立绘、60 张表情，另有 `index.csv`。打包时 `tools/pack_hd_portraits.py` 将表情无损裁为变化区域。游戏支持自动、低清晰度和高清晰度三种设置。
+- [发布封面](../preview.png)单列为 768×768。场景与构图另见 [Art/场景参考](场景参考/) 和 [环境参考与接触表](environment-reference-audit-2026-11-18/README.md)。
 
 ## 历史交付与定稿档案
 
-以下日期目录保存对应阶段的高清母图、对比图与交付记录，供后续重绘或微调追溯；运行期最终状态以 `Textures/Items/`、`PortraitsHD/` 与 [v1.56 美术资源登记](../docs/美术资源登记_1.56_2026-12-03.json) 为准。
+以下目录保存各阶段的母图、对比图与交付记录。[1.56 美术资源登记](../docs/美术资源登记_1.56_2026-12-03.json)用于版本比较。[1.58](../docs/archive/releases/RELEASE_1.58.md) 已精简表情，旧登记中的 94 张差分不能作为当前补图清单。
 
 - [Eleanor 表情与侍从 CG 早期交付](expressions-and-endings-2026-11-10/ART_DELIVERY.md) · [表情下巴覆盖修复](expression-chin-fix-2026-11-10/ART_DELIVERY.md) · [表情眼部核对](expression-eye-audit-2026-11-11/AUDIT.md) · [通用表情扩充](expression-expansion-2026-11-14/ART_DELIVERY.md)（后续已于 1.46/1.53/1.56 完成多轮高清与面部校准）
 - [Lydia 定稿与约会服](lydia-style-fusion-2026-11-10/README.md) · [Lydia 表情交付](lydia-expressions-2026-11-10/ART_DELIVERY.md)

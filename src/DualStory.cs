@@ -59,7 +59,6 @@ namespace EleanorRomance
             client.clientBuyingTagList.Add(TypeHelper.ART);
             client.clientBuyingTagList.Add(TypeHelper.HIGHEND);
             client.SetBudget(budget);
-            client.SetVariety();
             client.onItemBought += (item, paid) => { if (item != null) bought = true; };
             StoryEngine.InterceptDismiss(client,
                 () => StoryEngine.Text(L.Get("er_name_lydia"),

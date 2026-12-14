@@ -1,0 +1,13 @@
+1.61 第 9 章回礼电子元件恢复正常操作
+
+- 修复第 9 章埃莉诺赠送的电子元件带有“二手”标签、无法使用零件整理器或装入电子零件托盘的问题。
+- 回礼现在按普通电子元件处理，可以正常使用零件整理器、装入电子零件托盘并进行相关整理/拆解操作。
+- 柜台展示、收下／付 20／拒绝、读档恢复与防重复生成逻辑不变；剧情仍保留“从垃圾场捡来并擦干净”的描述。
+- 保留 1.60 的剧情交易取消多样限制、SkillTree 兼容与「埃莉诺的协助」拾荒路线收窄；不改路线、目标日、排期或结局。
+
+1.61 Chapter 9 return-gift component is usable again
+
+- Fixed the Chapter 9 electronic component being marked second-hand, which prevented the Parts Organizer from using it or packing it into an electronic parts tray.
+- The gift now behaves like a normal common electronic component and can be organized, packed and used by related tools.
+- The counter display, accept / pay 20 / refuse flow, reload recovery and duplicate protection are unchanged; the story still describes it as found in the dumping ground and cleaned.
+- The 1.60 seller variety removal, SkillTree compatibility and scavenging-assistance route restriction remain. Routes, target days, schedules and endings are unchanged.

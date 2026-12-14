@@ -412,7 +412,19 @@ foreach ($key in $legacyCasualKeys) {
 }
 Assert ((Hook PortraitExpression BaseKey @($earlyCasual)) -ceq 'eleanor1') 'Early casual lost its expression family.'
 Assert ((Hook PortraitExpression BaseKey @($plainCasual)) -ceq 'eleanor1_no_earrings') 'Later casual fell back to the early expression family.'
-'PASS both casual expression families, legacy saves, and another mod portrait.'
+foreach ($family in 'eleanor2','eleanor3') {
+    foreach ($key in $family, "cp_portrait_$family", "cp_portrait_${family}_female") {
+        Assert ((Hook PortraitExpression BaseKey @($key)) -ceq $family) "Wrong expression base for $key."
+    }
+}
+'PASS casual expression families, legacy saves, and another mod portrait.'
+
+# The generated CG cue keys use one-based, two-digit line numbers.
+$intro = [string[]]@('旁白　test','埃莉诺　test')
+$head = Hook ChapterVisits DialogueFor @('rev_night_departure','intro',$intro,$null)
+$tagArgs = @($head.nextDialogue,$null,$null)
+Assert ((Hook PortraitExpression TryGetTag $tagArgs) -and $tagArgs[1] -ceq 'soft') 'Missing er_cg_rev_night_departure_intro_02.'
+'PASS chapter expression cue on dialogue line 02.'
 
 $visits=@{
     'love_night_book'=54;'love_night_supper'=61;'love_night_bathhouse'=67;

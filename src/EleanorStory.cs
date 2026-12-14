@@ -138,7 +138,6 @@ namespace EleanorRomance
             StoreClient client = NewEleanorClient("ch1", "eleanor1", StoreClient.ClientIntent.BUY);
             client.clientBuyingTagList.Add("FOOD");
             client.SetBudget(300);
-            client.SetVariety();
 
             StoryEngine.DealTracker tracker = new StoryEngine.DealTracker();
             client.onItemBought = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: false);
@@ -179,7 +178,6 @@ namespace EleanorRomance
             StoreClient client = NewEleanorClient("ch2", "eleanor1", StoreClient.ClientIntent.BUY);
             client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
             client.SetBudget(220);
-            client.SetVariety();
 
             StoryEngine.DealTracker tracker = new StoryEngine.DealTracker();
             client.onItemBought = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: false);
@@ -718,7 +716,6 @@ namespace EleanorRomance
                     StoryDirector.LogError("Could not spawn the return gift display.");
                     return null;
                 }
-                ItemFeatureHelper.SetSecondHand(item);
                 GeneralHelper.SetItemOwned(item, own: false);
                 var shop = EmporiumEntry.Instance;
                 if (shop == null)
@@ -1492,7 +1489,6 @@ namespace EleanorRomance
             StoryEngine.DealTracker tracker = new StoryEngine.DealTracker();
             client.clientBuyingTagList.Add("TREAT");
             client.SetBudget(50);
-            client.SetVariety();
             client.onItemBought = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: false);
 
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C14_B001);
@@ -1579,7 +1575,6 @@ namespace EleanorRomance
             client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
             client.clientBuyingTagList.Add("FOOD");
             client.SetBudget(220);
-            client.SetVariety();
             bool protection = RomanceState.Route == 2 && RomanceState.ProtectionReady;
             Dialogue main = protection
                 ? StoryEngine.BuildSelected(StoryV06Content.B_C17_B101,
@@ -1765,7 +1760,6 @@ namespace EleanorRomance
                 int remaining=ModHelper.GetModDataInt(ModConstants.ModId,"er.core.coop.remaining",-1);
                 if(remaining>=0)buyer.OverrideBudget(remaining);
                 buyer.onItemBought+=(item,paid)=>ModHelper.SetModDataInt(ModConstants.ModId,"er.core.coop.remaining",buyer.GetBudget());
-                buyer.SetVariety();
                 buyer.mainDialogue = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_line_coop_buyer_intro"));
                 buyer.AddBasicDialog();
                 buyer.acceptDealDialogue = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_line_coop_buyer"));
@@ -1799,7 +1793,6 @@ namespace EleanorRomance
             client.clientBuyingTagList.Add(TypeHelper.ART);
             client.clientBuyingTagList.Add(TypeHelper.HIGHEND);
             client.SetBudget(500);
-            client.SetVariety();
 
             client.mainDialogue = StoryEngine.Build(StoryV06Content.B_C21_B001);
 

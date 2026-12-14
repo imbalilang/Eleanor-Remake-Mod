@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
@@ -48,8 +49,10 @@ namespace EleanorRomance
                     image.preserveAspect = true;
                 }
 
-                cgObject.GetComponent<Image>().sprite = sprite;
+                Image art = cgObject.GetComponent<Image>();
+                art.sprite = sprite;
                 cgObject.SetActive(true);
+                TrackCg(art, page.CgKey);
             }
             catch (Exception ex)
             {
@@ -120,7 +123,34 @@ namespace EleanorRomance
         internal static bool ShowChapterPage(string titleKey, string cgKey, string textKey, Action onContinue = null)
             => ShowStoryScene(titleKey, cgKey, textKey, onContinue);
 
-        internal static bool PageOpen => routeRoot != null;
+        internal static bool PageOpen => routeRoot != null || AlbumOpen;
+
+        // The native GameOver patch runs before the panel is activated. Check at frame end
+        // for all three display paths, so a missing, dismissed or replaced CG never counts.
+        private static void TrackCg(Image art, string key)
+        {
+            try
+            {
+                if (art != null && art.sprite != null)
+                    ModHelper.StartCoroutine(ModConstants.ModId, RecordRenderedCg(art, art.sprite, key));
+            }
+            catch (Exception ex) { ModEntry.LogError("CG album tracking failed: " + ex.Message); }
+        }
+
+        private static IEnumerator RecordRenderedCg(Image art, Sprite sprite, string key)
+        {
+            yield return new WaitForEndOfFrame();
+            try
+            {
+                if (art == null || sprite == null || art.sprite != sprite || !art.isActiveAndEnabled
+                    || art.canvas == null || !art.canvas.isActiveAndEnabled || art.canvasRenderer.cull
+                    || art.canvasRenderer.GetInheritedAlpha() <= 0f || art.color.a <= 0f) yield break;
+                Rect bounds = art.rectTransform.rect;
+                if (bounds.width > 0f && bounds.height > 0f)
+                    CgAlbum.Shared.Sync(key);
+            }
+            catch (Exception ex) { ModEntry.LogError("CG album update failed: " + ex.Message); }
+        }
 
         private static Sprite GetCgSprite(string key)
         {
@@ -129,7 +159,8 @@ namespace EleanorRomance
             if (sprite == null) return null;
 
             Texture2D texture = sprite.texture;
-            if (texture != null) texture.filterMode = FilterMode.Point;
+            if (texture == null) return null;
+            texture.filterMode = FilterMode.Point;
             return sprite;
         }
 
@@ -162,15 +193,17 @@ namespace EleanorRomance
                 if (kind == PageKind.StoryIllustration && cg != null)
                 {
                     scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-                    BindContinue(BuildStoryOverlay(root.transform, cg, page), root, onContinue);
+                    BindContinue(BuildStoryOverlay(root.transform, cg, page, out Image art), root, onContinue);
+                    TrackCg(art, page.CgKey);
                     return true;
                 }
 
                 // Missing illustrations retain the caption card and its normal continue action.
                 bool captionCard = kind != PageKind.Afterword;
+                Image image = null;
                 if (cg != null)
                 {
-                    Image image = NewImage(root.transform, "cg", Color.white);
+                    image = NewImage(root.transform, "cg", Color.white);
                     // Keep the whole 16:9 CG above the text, including hands
                     // and gestures near the counter at the bottom of the art.
                     RectTransform imageRect = image.rectTransform;
@@ -244,6 +277,7 @@ namespace EleanorRomance
                     L.Get(captionCard ? "er_story_cg_continue" : "er_ending_return_button"), font, 20, TextAlignmentOptions.Center,
                     new Color(0.10f, 0.08f, 0.04f));
                 Stretch(buttonText.rectTransform);
+                if (image != null) TrackCg(image, page.CgKey);
                 return true;
             }
             catch (Exception ex)
