@@ -1,16 +1,56 @@
 {
   "event": "maid_night_steps",
-  "slot": "CG03",
   "status": "作者确认归档，未实装",
-  "description": "067104_1 回眸扶门，白围裙黑丝，保留附件手势",
-  "sourceAttachment": "codex-clipboard-911118ac-d512-40cf-a23e-d2efd7427221.png",
-  "cropXYWH": [
-    3,
-    263,
-    1248,
-    702
-  ],
+  "shots": {
+    "CG01": {
+      "description": "特殊插画 2030 构图，V3 俯视抬掌",
+      "record": "Art/maid-steps-cg03-2026-12-17/shot-v3.json"
+    },
+    "CG02": {
+      "description": "卷帘门前抬臂，回选 V10 原图",
+      "record": "Art/maid-steps-cg02-2026-12-17/shot.json",
+      "export": "centered_fit, Lanczos, 960x540"
+    },
+    "CG03": {
+      "description": "067104_1 回眸扶门，白围裙黑丝，保留附件手势",
+      "sourceAttachment": "codex-clipboard-911118ac-d512-40cf-a23e-d2efd7427221.png",
+      "cropXYWH": [
+        3,
+        263,
+        1248,
+        702
+      ]
+    }
+  },
   "files": [
+    {
+      "file": "CG01-master.png",
+      "source": "Art/maid-steps-cg03-2026-12-17/master-v3.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "33250D049622F1BEA3B13A730533F98F43BA0BA0827B902C958AC272B209071E"
+    },
+    {
+      "file": "CG01-960.png",
+      "source": "Art/maid-steps-cg03-2026-12-17/runtime-v3.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "386261433CC8546981F75FD6A246113A449AC52922A513F80DA74034C6CF719E"
+    },
+    {
+      "file": "CG02-master.png",
+      "source": "Art/maid-steps-cg02-2026-12-16/er_event_maid_steps_cg_2_v10.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "3B48C4E3D8EED69BE5FCFC511EE169995518E6042545EE7EF0F81DEAE633C618"
+    },
+    {
+      "file": "CG02-960.png",
+      "source": "Art/archive/maid-night-steps-2026-12-17/CG02-master.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "F2A461E008864CD1F31974BA5C7610AB5B31C2E904E9DEB8FDACBC64514EF5CD"
+    },
     {
       "file": "CG03-master.png",
       "source": "Art/maid-steps-cg03-2026-12-17/067104-crop.png",
