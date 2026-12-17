@@ -30,6 +30,10 @@ Before any multi-step edit or review task, read `docs/COLLABORATION_PROTOCOL.md`
 
 ## Artwork requirements
 
+For portraits, expressions and all CGs, follow the [《少女当铺》 character design guide](Art/ART_REQUIREMENTS.md#人物画法). Preserve adult identities. Use the approved face and visible features in image prompts, omitting numeric ages, age ranges and apparent ages.
+
+For CG work, start with [the scene art standard](Art/SCENE_CG_STYLE.md) and [the shot record](docs/CG_PROMPT_TEMPLATE.md#逐镜记录). Read the [intimate scene requirements](Art/SCENE_CG_STYLE.md#亲密场景) for the author's framing references and prior costume and composition decisions. Check the selected draft against the [refinement workflow](docs/CG_STYLE_REFINEMENT_WORKFLOW.md) before delivery.
+
 For artwork generation, edits, expression variants or export, read `Art/ART_REQUIREMENTS.md` and the relevant templates in `Art/PROMPT_TEMPLATES.md`. Use the verified author B/detail pipeline for new portrait work; old BOX and fixed-palette notes are historical. Preserve any user-deferred artwork scope and distinguish candidates from runtime replacements.
 
 For any CG generation, placement or review, read `docs/CG_LOCATION_AND_PLACEMENT_PLAN.md`. Its location, staging and placement constraints are mandatory. Do not invent back rooms, beds, sofas or bathrooms in the kiosk; do not place private clothing, lying poses or kisses in ordinary daily shop visits. The currently shipped CG slate is `docs/CG_CURRENT_PLAN.md` (4 routes × 9 slots = 36 CGs, all exported at 960×540 under `docs/CG_STYLE_CONTRACT.md` v5 and `docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md`, synced with `CG规划.xlsx`); `docs/CG_CANDIDATES_BY_ROUTE.md` is a candidate/expansion pool, not the current schedule. Do not mix styles within one image.

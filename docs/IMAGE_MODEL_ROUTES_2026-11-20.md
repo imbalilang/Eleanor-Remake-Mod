@@ -1,5 +1,7 @@
 # OpenRouter 图像模型通路（2026-11-20）
 
+本文记录第三方接口参数。亲密 CG 按[现行起稿顺序](CG_STYLE_REFINEMENT_WORKFLOW.md#亲密镜头分阶段制作)先用内置 OpenAI ImageGen，本镜头起稿明确被拦截后才尝试 Grok。下文的模型排列和历史试验不决定调用顺序。
+
 ## 官方接口
 
 - 模型库（70 个生图模型）：`https://openrouter.ai/api/v1/images/models`

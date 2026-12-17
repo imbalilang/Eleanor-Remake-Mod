@@ -1,6 +1,6 @@
 # 文档索引与权威性说明
 
-最后整理：2026-12-13（[1.62 发布后](archive/releases/RELEASE_1.62.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
+最后整理：2026-12-16（[1.64 发布后](archive/releases/RELEASE_1.64.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
 
 > **线上工坊标题与简介由作者维护；工坊更新说明可由 Agent 随发布创建并提交。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是线上状态的权威副本；不要拿本地记录去推断线上现状。
 
@@ -15,7 +15,7 @@
 | 韩语 | `Localization/ko.csv`（直接维护，与简中/英/日 4,292 键对齐） | 无生成脚本 | — |
 | 路线/结局/节点（预览页） | [route_map.html](route_map.html) 的 `DATA`/`CHART`（仅作者要求时维护，可落后于实现） | [ROUTE_MAP_MAINTENANCE.md](ROUTE_MAP_MAINTENANCE.md) 日志 | — |
 | 规则与创作原则 | [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md)、[COLLABORATION_PROTOCOL.md](COLLABORATION_PROTOCOL.md)、仓库根 `CLAUDE.md` | 各设计文档引用 | — |
-| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.62） | — | — |
+| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.64） | — | — |
 | 运行美术资源 | `Textures/Items/`（120 张 PNG）+ `PortraitsHD/`（81 张高清源图与 `index.csv`）+ [当前正式美术变更](../Art/approved-assets-2026-12-13/README.md) + [1.61 发布基线](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | `Art/` 存母版与交付记录，打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `preview.png` 单列为发布封面，候选不进入运行区 |
 
 阅读材料：当前正文阅读底稿是 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)（由 `tools/render_current_reading.py` 从 `Content/` 生成，块级）；更早的旧阅读稿已归档到 [archive/script_docs/](archive/script_docs/)。
@@ -66,10 +66,12 @@
 
 ### 4.2 像素 CG 合同、导出与质量门槛
 
+2026-12-16 更新。新会话从[项目 CG 接手指引](../AGENTS.md)进入。亲密事件用[美术规范的亲密场景章节](../Art/SCENE_CG_STYLE.md#亲密场景)判断尺度、构图和保留项。各轮选稿与禁改细节写入[逐镜记录](CG_PROMPT_TEMPLATE.md#逐镜记录)。
+
 | 文档 | 用途 |
 |---|---|
 | [CG_STYLE_CONTRACT.md](CG_STYLE_CONTRACT.md) + [cg_style_contract.json](cg_style_contract.json) | CG Style Contract v5（各供应商母图分辨率、像素语法、内容锁与 QA 约定） |
-| [CG_STYLE_REFINEMENT_WORKFLOW.md](CG_STYLE_REFINEMENT_WORKFLOW.md) | 既有 CG 统一像素画风流程（洗画风 → 核脸 → 对齐环境 → 960×540 入库） |
+| [CG_STYLE_REFINEMENT_WORKFLOW.md](CG_STYLE_REFINEMENT_WORKFLOW.md) | 新镜头起稿、整图校准、核脸、对齐环境、游戏尺寸复验和分支相册检查 |
 | [CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md) + [CG_SIZE_CONFORMANCE_REGISTRY_2026-11-23.json](CG_SIZE_CONFORMANCE_REGISTRY_2026-11-23.json) | 960×540 运行图 Lanczos 导出标准与尺寸合规登记 |
 | [CG_PROMPT_TEMPLATE.md](CG_PROMPT_TEMPLATE.md)、[PROMPT_SPEC_V2_2026-11-20.md](PROMPT_SPEC_V2_2026-11-20.md)、[OFFICIAL_PROMPT_GUIDES_2026-11-20.md](OFFICIAL_PROMPT_GUIDES_2026-11-20.md) | 现行 v5 CG 提示词模板、Prompt Spec V2 与各模型官方文档摘要 |
 | [CG_PROMPT_ARCHIVE_POLICY.md](CG_PROMPT_ARCHIVE_POLICY.md) + `cg_prompt_archive/` | 已通过 CG 提示词留档规则与提示词档案 |
@@ -89,11 +91,13 @@
 | [NEXUS_README.txt](NEXUS_README.txt) | Nexus 打包输入（当前已同步至 1.58；线上页面文案仍以作者手动同步为准） |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.59 版本脉络、生产方式与文档演变 |
 | `docs/archive/workshop/` | 旧工坊/Nexus 简介与更新说明历史记录（0.61–1.23；非权威） |
-| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61 与 1.62 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
-| `docs/archive/releases/` | 0.67–1.62 全部 96 份发布记录（变更与验证证据） |
+| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61–1.64 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
+| `docs/archive/releases/` | 0.67–1.64 全部 98 份发布记录（变更与验证证据） |
 | `dist/` | 本地最新打包与平台回执证据（不入库） |
 
 ## 6. 写作生产管线（本地工具）
+
+[CG 整章双稿与离线复评](../tools/cg_writer/README.md) 使用本机 game-dialogue-pipeline。当前样例是侍从线第 58 晚《兔女郎Play》，默认只组装提示词。
 
 `tools/NovelWorkFlow_Eleanor/` 是曾用于生成候选正文的实验管线（不入库）。它未接入游戏构建；自 2026-11-17 起正式修订直接在 `Content/*.json` 与 `Content/CG章节/` 上完成。若调用该管线，仍须严格遵守 `CLAUDE.md` 的「Writer pipeline usage rules」（只加载三文件、默认只改 world book、修改 `writer_prompt_template.md` 需作者批准、`writer_system_prompt.md` 只读）。历史评估记录见 [archive/text/](archive/text/)。
 

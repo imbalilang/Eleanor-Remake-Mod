@@ -47,7 +47,7 @@ namespace EleanorRomance
             {"dual_night_fireworks", "er_event_harem_fireworks_cg"}, {"dual_night_hotel", "er_event_harem_hotel_cg"},
             {"maid_stage_soundcheck", "er_event_maid_soundcheck_cg"}, {"maid_trade_shopkeeper", "er_event_maid_shopkeeper_cg"},
             {"maid_night_steps", "er_event_maid_steps_cg"}, {"maid_trade_shutters", "er_event_maid_shutters_cg"},
-            {"maid_night_costume", "er_event_maid_costume_cg"}, {"maid_night_encore", "er_event_maid_encore_cg"},
+            {"maid_night_costume", "er_event_maid_costume_cg_2"}, {"maid_night_encore", "er_event_maid_encore_cg"},
             {"rev_trade_sill", "er_event_revolution_sill_cg"}, {"rev_ride", "er_event_revolution_ride_cg"},
             {"rev_trade_wrist", "er_event_revolution_wrist_cg"}, {"rev_night_departure", "er_event_revolution_departure_cg"},
             {"rev_night_jacket", "er_event_revolution_jacket_cg"}, {"rev_night_barracks", "er_event_revolution_barracks_cg"}
@@ -63,7 +63,7 @@ namespace EleanorRomance
             "dual_trade_brooch" => (ModConstants.EleanorBlackMeshPortrait, ModConstants.LydiaWhiteMeshPortrait),
             "dual_night_fireworks" => (PortraitCompat.GalaKey, PortraitCompat.LydiaDateBeautyKey),
             "maid_stage_soundcheck" => ("eleanor_scav", null),
-            "maid_trade_shopkeeper" => ("maleBM5", PortraitCompat.MaidKey),
+            "maid_trade_shopkeeper" => ("maleLower1", PortraitCompat.MaidKey),
             "maid_night_steps" or "maid_trade_shutters" or "maid_night_costume" => (PortraitCompat.MaidKey, null),
             "maid_night_encore" => (PortraitCompat.GalaKey, null),
             "rev_trade_sill" or "rev_trade_wrist" => ("eleanor_rev", null),
@@ -81,11 +81,10 @@ namespace EleanorRomance
             if (companion == PortraitCompat.MaidKey) return L.Eleanor;
             return null;
         }
-        private static bool Window(int first, int last) => Date >= first && Date <= last;
         private static bool Eligible(string id)
         {
             if (Get(id) >= 0) return false;
-            bool love = LoveState.Active && !DualState.Active && !MaidState.Active;
+            bool love = LoveState.Started && !DualState.Active && !MaidState.Active;
             bool dual = DualState.Active && !ChapterFinales.ShopFinished && !DualState.Flag("ending_card_shown");
             bool pair = dual && DualState.Confirmed && DualDirector.RouteStoryFinished;
             bool maid = MaidState.Active && MaidV2State.CoWork && !MaidV2State.Ended;
@@ -95,30 +94,39 @@ namespace EleanorRomance
             int dv13Day = DualState.SceneDay("dv13");
             switch (id)
             {
-                case "love_night_book": return love && LoveState.T1Done && Window(54,56);
-                case "love_trade_wall": return love && LoveState.A2T2Done && Window(59,62);
-                case "love_night_supper": return love && LoveState.Act1Done && Window(61,62);
-                case "love_day_promenade": return love && LoveState.A3T1Done && !LoveState.A3T2Done && Date == 62 && LoveState.NextVisitDay > Day;
+                // Route-phase gates only: delayed play must not lose a CG to an
+                // absolute calendar window. Dates remain as old-save fallbacks.
+                case "love_night_book": return love && LoveState.T1Done && !LoveState.Act1Done;
+                case "love_trade_wall": return love && LoveState.A2T2Done && !LoveState.Act3Done;
+                case "love_night_supper": return love && LoveState.Act2Done && !LoveState.A3T3Done;
+                case "love_day_promenade": return love && LoveState.A3T1Done && !LoveState.A3T2Done
+                    && (Day > LoveState.LastImportantDay || LoveState.NextVisitDay <= Day + 1);
                 case "love_night_stay": return love && LoveState.A3T3Done && LoveState.LastImportantDay == Day && !LoveState.Act3Done;
-                case "love_trade_kiss": return love && LoveState.A3T2Done && Window(64,68);
-                case "love_night_bathhouse": return love && LoveState.A3T3Done && Window(67,68);
-                case "dual_trade_dice": return dual && DualState.Done("dv01") && !DualState.Done("dv04") && Window(54,56);
-                case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 1 && Day <= dv13Day + 2 : Window(68,69));
-                case "dual_trade_brooch": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 && Day <= dv13Day + 5 : Window(70,72));
-                case "dual_night_fireworks": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 && Day <= dv13Day + 4 && (Day == dv13Day + 4 || Get("trade") != Day) : Window(70,71) && (Date == 71 || Get("trade") != Day));
-                case "dual_night_hotel": return pair && (dv13Day >= 0 ? Day == dv13Day + 5 : Date == 72);
-                case "maid_stage_soundcheck": return maid && MaidV2State.Act2Done && MaidState.Progress < 20 && Date >= 51;
-                case "maid_trade_shopkeeper": return maid && MaidState.Progress >= 18 && Window(48,50);
-                case "maid_night_steps": return maid && MaidV2State.Act2Done && Window(51,53) && Get("maid_stage_soundcheck") != Day;
-                case "maid_trade_shutters": return maid && MaidV2State.Residency && Date >= 56;
-                case "maid_night_costume": return maid && MaidState.Progress >= 26 && (MaidState.ProgressDay < 0 ? Window(58,60) : Day >= MaidState.ProgressDay + 1);
-                case "maid_night_encore": return maid && MaidV2State.GalaInvited && MaidState.Progress == 27 && (MaidState.ProgressDay < 0 ? Window(61,63) : Day >= MaidState.ProgressDay + 1);
-                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 283 && Window(55,57);
-                case "rev_ride": return station && RevolutionV2State.Progress >= 284 && Window(58,59);
-                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283 && Window(56,59);
-                case "rev_night_departure": return station && RevolutionV2State.Progress == 286 && Date >= 62;
-                case "rev_night_jacket": return rev && RomanceState.RevComplete && (revReunion >= 0 ? Day >= revReunion + 2 : Date == 73);
-                case "rev_night_barracks": return rev && RomanceState.RevComplete && (revReunion >= 0 ? Day >= revReunion + 3 : Date == 74);
+                case "love_trade_kiss": return love && LoveState.A3T2Done && !LoveState.Act3Done;
+                case "love_night_bathhouse": return love && LoveState.A3T3Done;
+                case "dual_trade_dice": return dual && DualState.Done("dv01") && !DualState.Done("dv04");
+                case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 1 : Date >= 68);
+                case "dual_trade_brooch": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 : Date >= 70);
+                case "dual_night_fireworks": return pair && (dv13Day >= 0
+                    ? Day >= dv13Day + 3 && (Day >= dv13Day + 4 || Get("trade") != Day)
+                    : Date >= 70 && (Date >= 71 || Get("trade") != Day));
+                case "dual_night_hotel": return pair && (dv13Day >= 0 ? Day >= dv13Day + 5 : Date >= 72);
+                case "maid_stage_soundcheck": return maid && MaidV2State.Act2Done;
+                case "maid_trade_shopkeeper": return maid && MaidState.Progress >= 18;
+                case "maid_night_steps": return maid && MaidV2State.Act2Done && Get("maid_stage_soundcheck") != Day;
+                case "maid_trade_shutters": return maid && MaidV2State.Residency;
+                case "maid_night_costume": return maid && MaidState.Progress >= 26
+                    && (MaidState.ProgressDay < 0 || Day >= MaidState.ProgressDay + 1);
+                case "maid_night_encore": return maid && MaidV2State.GalaInvited && MaidState.Progress == 27
+                    && (MaidState.ProgressDay < 0 || Day >= MaidState.ProgressDay + 1);
+                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 283;
+                case "rev_ride": return station && RevolutionV2State.Progress >= 284;
+                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283;
+                case "rev_night_departure": return station && RevolutionV2State.Progress == 286;
+                case "rev_night_jacket": return rev && RomanceState.RevComplete
+                    && (revReunion >= 0 ? Day >= revReunion + 2 : Date >= 73);
+                case "rev_night_barracks": return rev && RomanceState.RevComplete
+                    && (revReunion >= 0 ? Day >= revReunion + 3 : Date >= 74);
                 default: return false;
             }
         }
@@ -607,37 +615,43 @@ namespace EleanorRomance
             client.onItemBought += (item, price) => sold |= item != null && price > 0;
             StoryEngine.InterceptDismiss(client, () => TradeDialogue(sold ? "sold" : "unsold", ResolveLines(sold ? c.Sold : c.Unsold)), () =>
             {
-                Set(c.Id, Day); Set("trade", Day);
+                Set("trade", Day);
                 if (!sold)
                 {
                     StoryEngine.Dismiss(callNextWhenPossible: true);
                     return;
                 }
+                Set(c.Id, Day);
                 StoryEngine.ShowMidDialogueCg(
                     next => c.ShowStill(next),
-                    () => PostCgDialogue(c, companion, companionName),
+                    () => PostCgDialogue(c, companion, companionName, shopkeeper),
                     () => StoryEngine.Dismiss(callNextWhenPossible: true));
             }, autoDismiss: false);
             client.CompleteClientCreation();
             ModHelper.SetClientSource(client, ModConstants.ModId);
             return client;
         }
-        private static Dialogue PostCgDialogue(CgChapter c, string companion, string companionName)
+        private static Dialogue PostCgDialogue(CgChapter c, string companion, string companionName, bool promoteCompanion = false)
         {
             if (c?.PostCg == null || c.PostCg.Length == 0) return null;
-            Dialogue head = DialogueFor(c.Id, "post", ResolveLines(c.PostCg), companionName);
+            // The shopkeeper chapter's customer has already left by the CG; keep
+            // the post-CG beat on the companion as the visible window figure
+            // instead of leaving the customer's main-slot portrait on screen.
+            bool companionOnMain = promoteCompanion && !string.IsNullOrEmpty(companion);
+            string postCompanion = companionOnMain ? null : companionName;
+            Dialogue head = DialogueFor(c.Id, "post", ResolveLines(c.PostCg), postCompanion);
             if (head == null) return null;
             if (c.PostChoices != null && c.PostChoices.Length > 0)
             {
                 Dialogue merge = c.PostMerge != null && c.PostMerge.Length > 0
-                    ? DialogueFor(c.Id, "post_merge", ResolveLines(c.PostMerge), companionName)
+                    ? DialogueFor(c.Id, "post_merge", ResolveLines(c.PostMerge), postCompanion)
                     : null;
                 Dialogue prompt = StoryEngine.Tail(head);
                 for (int i = 0; i < c.PostChoices.Length; i++)
                 {
                     var opt = c.PostChoices[i];
                     Dialogue branch = opt.Reply != null && opt.Reply.Length > 0
-                        ? DialogueFor(c.Id, "post_c" + (i + 1), ResolveLines(opt.Reply), companionName)
+                        ? DialogueFor(c.Id, "post_c" + (i + 1), ResolveLines(opt.Reply), postCompanion)
                         : null;
                     if (branch != null && merge != null) StoryEngine.Tail(branch).SetNextDialogue(merge);
                     Dialogue next = branch ?? merge;
@@ -646,7 +660,16 @@ namespace EleanorRomance
                     prompt.AddChoice(DirectoryMaster.Item("yes"), label, "", reply, null, null);
                 }
             }
-            if (companion != null)
+            if (companionOnMain)
+            {
+                Action prevStart = head.startAction;
+                head.SetStartAction(() =>
+                {
+                    StoryPresentation.ShowWindow(companion);
+                    prevStart?.Invoke();
+                });
+            }
+            else if (companion != null)
             {
                 Action prevStart = head.startAction;
                 head.SetStartAction(() =>

@@ -20,21 +20,31 @@ Contract: `cg_pixel_contract_v5`
 
 OpenAI 16:9 currently defaults to **1536×864** when only `aspect_ratio=16:9` is sent; sending `size=1280x720` causes a fallback to 1672×941, so OpenAI must not send `size`.
 Grok 1K 16:9 is **1280×720**.
-All three map to 960×540 by exact uniform factors: OpenAI 5/8 (62.5%), Grok 3/4 (75%), Hunyuan 15/16 (93.75%). None can natively produce exact 960×540; runtime export is deterministic resampling.
+The three standard canvases map to 960×540 by exact uniform factors of 5/8, 3/4 and 15/16 respectively.
+
+## Built-in ImageGen
+
+The built-in tool has also returned **1672×941** and **1671×941**. These observed sizes have a separate, verified export path. Record the actual dimensions, retain the native master and use the final approved image for export, even if an earlier draft came from Grok.
+
+1. Inspect the native image and check the crop at 960×540. The full-frame illustration must fill the 16:9 viewport without stretching. Preserve intentional framing, ear tips, fingertips and the space for the game's caption.
+2. Apply one centered Lanczos fit directly from the approved opaque master. The equivalent Pillow operation is `ImageOps.fit(master.convert("RGB"), (960, 540), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))`. Save lossless PNG. Avoid intermediate resize passes, padding and forced aspect changes.
+3. Reopen the PNG, verify resolution, compare at 1× and 2× nearest and record both hashes. The 1671×941 source for 《莉迪亚邀请》 V5 reproduces [the shipped PNG](../Textures/Items/er_event_harem_bath_cg.png) pixel for pixel. The local approval record is `Art/lydia-invitation-cg-2026-11-25/APPROVED.json`.
+
+`tools/export_cg_runtime_960.py` selects `centered_fit` automatically for these two sizes. Its report records the original dimensions, geometry, scale and both file hashes. Use the opaque original directly.
 
 ## Rules
 
 - Approve and QC at the provider-specific native master: OpenAI **1536×864**, Grok **1280×720**, Hunyuan **1024×576**.
-- Export runtime with `tools/export_cg_runtime_960.py` (accepts both master sizes).
+- Use `tools/export_cg_runtime_960.py` for all five supported sizes. The three exact 16:9 sizes use `uniform_resize`.
 - Do not use generative re-grid or style pass for the runtime export.
-- Do not install a 960×540 file that was not produced from an approved provider-specific master.
+- Install only the reviewed 960×540 export of the approved master. Check the runtime asset key and compare the file hash against the approved export.
 - Existing 1664×936 CGs are frozen; do not mix them into this standard.
 - `release-files.json` must be updated after any runtime replacement.
 
 ## Tool
 
 ```powershell
-python tools/export_cg_runtime_960.py <master1536x864_1280x720_or_1024x576> <runtime960x540.png> --filter lanczos
+python tools/export_cg_runtime_960.py <native_master.png> <runtime960x540.png> --filter lanczos
 ```
 
-The tool accepts 1536×864 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan), validates output 960×540, records the exact scale factor, and prints SHA-256 for both files.
+The tool accepts 1536×864, 1672×941 and 1671×941 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan). Keep trial exports in the art working directory, separate from installed textures.

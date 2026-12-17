@@ -4,7 +4,7 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.62
+- MOD版本：1.65
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
 
 ## 1.62 埃莉诺相册与表情更新
@@ -868,7 +868,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.61） |
+| `manifest.xml` | MOD 清单与当前版本（1.65） |
 | `src/` | C# 源码（69 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |

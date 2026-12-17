@@ -1,0 +1,53 @@
+{
+  "id": "maid_night_costume",
+  "route": "maid",
+  "cast": "maid_cast.md",
+  "act": "maid_act4_after.md",
+  "brief": "侍从线第58晚，旧约早已结清。演艺中心相熟的服装师打趣借给埃莉诺一套黑绒兔女郎戏服，明早得还。她还穿着平日的侍从服，深夜拎着袋子来敲窗，想趁打烊后在当铺里穿给店主一个人看。窗口至图一之间省略进店、换装过程，戏服一直留在袋里直到两人独处。",
+  "frames": [
+    {
+      "key": "er_event_maid_costume_cg",
+      "name": "A6",
+      "path": "Art/maid-costume-pawnshop-v8-2026-12-15/runtime/01-A6.png",
+      "description": "卷帘已经关严。她换好无肩带黑绒兔装、黑丝和细高跟，交叠双腿坐在柜台沿。头发披散，黑绒兔耳一只歪着。"
+    },
+    {
+      "key": "er_event_maid_costume_cg_2",
+      "name": "B15",
+      "path": "Art/maid-costume-cg02-hair-v9-2026-12-15/runtime/02-B15.png",
+      "description": "同一柜台前，她背向店主站着，越过肩头回眸。两种选择之后黑绒兔耳发箍都还戴在头上。橘红长卷发垂到一侧，不戴耳饰。低背一体剪裁，背上没有带子、扣子或拉链，腰后一颗白绒兔尾。"
+    },
+    {
+      "key": "er_event_maid_costume_cg_3",
+      "name": "C1",
+      "path": "Art/maid-costume-pawnshop-v8-2026-12-15/runtime/03-C1.png",
+      "description": "俯视近景。她已在柜台前的铁地板上屈膝，一手撑地。白袖口、黑领结、黑丝和细高跟仍在。画面只到领结，脸和头部在画外。"
+    }
+  ],
+  "forbidden": [
+    "地毯",
+    "卧室",
+    "床头",
+    "红帘",
+    "转椅",
+    "背带",
+    "暗扣",
+    "酒廊",
+    "沙龙",
+    "耳坠"
+  ],
+  "review_terms": [
+    "里间",
+    "侧门",
+    "大衣",
+    "安娜",
+    "沙发",
+    "床",
+    "盘起",
+    "盘发",
+    "拉链",
+    "搭扣",
+    "帘子",
+    "耳环"
+  ]
+}

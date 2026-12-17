@@ -132,7 +132,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     FinishWindow $expectMonologueAfter
     Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
     $expectedCg2 = @{
-        'maid_night_costume' = 'er_event_maid_costume_cg_2'
+        'maid_night_costume' = 'er_event_maid_costume_cg'
         'maid_night_encore' = 'er_event_maid_encore_cg_2'
         'dual_night_hotel' = 'er_event_harem_hotel_cg_2'
         'rev_night_departure' = 'er_event_revolution_departure_cg_2'
@@ -141,6 +141,18 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
         $seen = @()
         for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
         Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id (choice $choiceIndex) did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+        if ($id -ceq 'maid_night_encore') {
+            $frames = @('er_event_maid_encore_cg','er_event_maid_encore_cg_2','er_event_maid_encore_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect encore CG sequence on branch $choiceIndex"
+            Write-Output "PASS $id choice $($choiceIndex + 1) displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'maid_night_costume') {
+            $frames = @('er_event_maid_costume_cg_2')
+            if ($choiceIndex -eq 0) { $frames += 'er_event_maid_costume_cg_3' }
+            $frames += 'er_event_maid_costume_cg'
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect costume CG sequence on branch $choiceIndex"
+            Write-Output "PASS $id choice $($choiceIndex + 1) displayed $($seen -join ' -> ')"
+        }
     }
 }
 function FinishClosingWalkIn {
@@ -336,18 +348,25 @@ $tradePortraits = @{
     love_trade_kiss = [EleanorRomance.ModConstants]::EleanorIntimatePortrait
     dual_trade_dice = [EleanorRomance.ModConstants]::EleanorPlainCasualPortrait
     dual_trade_brooch = [EleanorRomance.ModConstants]::EleanorBlackMeshPortrait
-    maid_trade_shopkeeper = 'maleBM5'
+    maid_trade_shopkeeper = 'maleLower1'
     maid_trade_shutters = [EleanorRomance.PortraitCompat]::MaidKey
     rev_trade_sill = 'eleanor_rev'
     rev_trade_wrist = 'eleanor_rev'
 }
 $companions = @{ dual_trade_dice = '莉迪亚'; dual_trade_brooch = '莉迪亚'; maid_trade_shopkeeper = '埃莉诺' }
-function AssertTradeDialogue($node, [string[]]$expected, [string]$id, [string]$part) {
+# After the customer leaves, the shopkeeper chapter promotes Eleanor from the
+# backup slot to the main window portrait for its post-CG conversation.
+$postLeadCompanions = @{ maid_trade_shopkeeper = '埃莉诺' }
+function AssertTradeDialogue($node, [string[]]$expected, [string]$id, [string]$part, [bool]$promotedCompanion = $false) {
     foreach ($spoken in $expected) {
         $speaker, $text = $spoken.Split('　',2)
         Assert ($node -and $node.plainText -ceq $text -and $node.choices.Count -eq 0) "Incorrect trade dialogue in $id ($part)."
         if ($speaker -ceq $companions[$id]) {
-            Assert ($node.title -ceq [DialogUIManager]::SEC) "Companion used the main speaking slot in $id ($part)."
+            if ($promotedCompanion) {
+                Assert ($node.title -ceq [EleanorRomance.L]::Eleanor) "Promoted companion did not use the main speaking slot in $id ($part)."
+            } else {
+                Assert ($node.title -ceq [DialogUIManager]::SEC) "Companion used the main speaking slot in $id ($part)."
+            }
         }
         $last = $node; $node = $node.nextDialogue
     }
@@ -388,7 +407,11 @@ foreach ($id in $tradePortraits.Keys) {
         $last = AssertTradeDialogue $ui.currentDialog $expected $id $field
         Assert (![EleanorRomance.EndingPageUI]::NightPage) "Premature picture in $id."
         $last.ExecuteEndAction()
-        Assert ((Mark $id) -eq 60 -and (Mark trade) -eq 60 -and [EleanorRomance.EndingPageUI]::NightPage -eq $paid) "Incorrect trade outcome for $id ($field)."
+        if ($paid) {
+            Assert ((Mark $id) -eq 60 -and (Mark trade) -eq 60 -and [EleanorRomance.EndingPageUI]::NightPage) "Correct trade outcome was not recorded for $id."
+        } else {
+            Assert ((Mark $id) -eq -1 -and (Mark trade) -eq 60 -and ![EleanorRomance.EndingPageUI]::NightPage) "Unsold trade consumed the CG slot for $id."
+        }
         if ($paid) {
             Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',$fieldFlags).GetValue($chapter)) "Incorrect caption for $id."
             $ui.currentDialog = $null
@@ -416,7 +439,10 @@ foreach ($id in $tradePortraits.Keys) {
                     foreach ($spoken in $optReply) {
                         $speaker, $text = $spoken.Split('　',2)
                         Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg branch $ci in $id."
-                        if ($speaker -ceq $companions[$id]) { Assert ($cur.title -ceq [DialogUIManager]::SEC) "Companion lost SEC slot in $id PostCg branch $ci." }
+                        if ($speaker -ceq $companions[$id]) {
+                            $expectedTitle = if ($postLeadCompanions.ContainsKey($id)) { [EleanorRomance.L]::Eleanor } else { [DialogUIManager]::SEC }
+                            Assert ($cur.title -ceq $expectedTitle) "Companion lost its speaking slot in $id PostCg branch $ci."
+                        }
                         $cur = $cur.nextDialogue
                     }
                     foreach ($spoken in $postMerge) {
@@ -428,7 +454,7 @@ foreach ($id in $tradePortraits.Keys) {
                 }
                 $lastPost.ExecuteEndAction()
             } else {
-                $lastPost = AssertTradeDialogue $ui.currentDialog $postLines $id 'PostCg'
+                $lastPost = AssertTradeDialogue $ui.currentDialog $postLines $id 'PostCg' $postLeadCompanions.ContainsKey($id)
                 $lastPost.ExecuteEndAction()
             }
         }
@@ -475,11 +501,48 @@ $visits=@{
 foreach($id in $visits.Keys){
     $chapter=Hook ChapterVisits Find @($id)
         Fresh $visits[$id];$store.visitLeftTonight=0;$store.healthData.wentToAfterhoursLastNight=$true
-        switch -Wildcard ($id) {
-            'love*' { Love;[EleanorRomance.LoveState]::T1Done=$true;[EleanorRomance.LoveState]::Act1Done=$true;[EleanorRomance.LoveState]::A3T3Done=$true }
-            'dual*' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
-            'maid*' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true }
-            'rev*'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=($visits[$id] -ge 73) }
+        switch ($id) {
+            'love_night_book' { Love;[EleanorRomance.LoveState]::T1Done=$true }
+            'love_night_supper' { Love;[EleanorRomance.LoveState]::Act2Done=$true }
+            'love_night_bathhouse' { Love;[EleanorRomance.LoveState]::A3T3Done=$true }
+            'dual_night_bath' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
+            'dual_night_fireworks' {
+                Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
+            }
+            'dual_night_hotel' {
+                Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',70)
+            }
+            'maid_night_steps' { Maid;[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidV2State]::Act2Done=$true }
+            'maid_night_costume' {
+                Maid;[EleanorRomance.MaidState]::Progress=26;[EleanorRomance.MaidState]::ProgressDay=57;[EleanorRomance.MaidV2State]::Act2Done=$true
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+            }
+            'maid_night_encore' {
+                Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidState]::ProgressDay=60;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_costume',58)
+            }
+            'rev_ride' {
+                [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
+                [EleanorRomance.RevolutionV2State]::Progress=284
+            }
+            'rev_night_departure' {
+                [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
+                [EleanorRomance.RevolutionV2State]::Progress=286
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_ride',58)
+            }
+            'rev_night_jacket' {
+                [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
+                [EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true
+            }
+            'rev_night_barracks' {
+                [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
+                [EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73)
+            }
         }
         $bed.OnEndDayButtonClick()
         $cue = [DialogUIManager]::TestInstance.currentDialog
@@ -506,14 +569,25 @@ foreach($id in $visits.Keys){
 foreach ($b2Case in @(
     @{ id='love_night_bathhouse'; day=67; route='love' },
     @{ id='maid_night_costume'; day=58; route='maid' },
+    @{ id='maid_night_encore'; day=61; route='encore' },
     @{ id='dual_night_hotel'; day=72; route='dual' },
     @{ id='rev_night_barracks'; day=74; route='rev' }
 )) {
     Fresh $b2Case.day;$store.visitLeftTonight=0
     switch ($b2Case.route) {
+        'encore' {
+            Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidState]::ProgressDay=60
+            [EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_costume',58)
+        }
         'love' { Love;[EleanorRomance.LoveState]::A3T3Done=$true }
-        'maid' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true }
-        'dual' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
+        'maid' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51) }
+        'dual' {
+            Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',70)
+        }
         'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
     }
     $bed.OnEndDayButtonClick();FinishWindow;Choose

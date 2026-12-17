@@ -1,0 +1,13 @@
+1.63 CG 章节顺序触发与侍从店长窗口修复
+
+- CG 章节改为按剧情阶段和顺序触发，不再受固定日期窗口限制。主线或路线推进较晚时，恋爱、侍从、后宫与革命军线的 CG 章节仍会依次出现，不会因为过了原定日期而被跳过。
+- 移除第 75 天的结局后 CG 截止限制；后宫线与革命军线较晚完成结局后，仍能依次触发后续的浴室、胸针、烟火、旅馆及夹克、营房 CG。
+- 侍从线《侍从店长》交易中的普通男客人改用通用下层区男性立绘，不再复用埃莉诺叔叔／黑市角色的立绘；成交并播放 CG 后，收尾对白把埃莉诺放在窗口主位，不再让男客人留在窗口。
+- 不修改剧情文本、本地化、路线、选项、结局或存档兼容；保留 1.62 的埃莉诺相册与立绘表情更新。
+
+1.63 Sequential CG chapters and Shopkeeper portrait fix
+
+- CG chapters now trigger by story phase and order instead of fixed calendar windows. When a route runs later than usual, its CG chapters across Romance, Attendant, Harem and Revolution still appear in sequence instead of being skipped.
+- Removed the day-75 post-ending CG cutoff, so Harem and Revolution keep their full bath, brooch, fireworks, hotel, jacket and barracks CG sequence after a late finale.
+- The ordinary male customer in the Attendant route's Shopkeeper trade now uses a generic Lower Level male portrait instead of the portrait shared with Eleanor's uncle and black-market characters. After the CG plays, the closing exchange places Eleanor in the main window slot instead of leaving the customer on screen.
+- Story text, localization, routes, choices, endings and save compatibility are unchanged; the 1.62 CG Album and portrait expression updates remain included.

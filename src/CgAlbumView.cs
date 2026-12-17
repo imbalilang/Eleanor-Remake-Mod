@@ -156,10 +156,20 @@ namespace EleanorRomance
 
             private void Card(Transform page, CgAlbum.Entry entry, int index)
             {
-                bool seen = progress.Seen(entry);
-                Sprite sprite = seen ? GetCgSprite(entry.Key) : null;
-                string title = !seen ? L.Get("er_album_locked") :
-                    sprite == null ? L.Get("er_album_missing") : L.Get(entry.Title);
+                var frames = progress.UnlockedFrames(entry);
+                bool seen = frames.Length > 0;
+                int photo = available.Count;
+                Sprite sprite = null;
+                string title = seen ? L.Get(entry.Title) : L.Get("er_album_locked");
+                foreach (string key in frames)
+                {
+                    Sprite next = GetCgSprite(key);
+                    if (next == null) continue;
+                    if (sprite == null) sprite = next;
+                    available.Add((next, title));
+                }
+                if (seen && sprite == null) title = L.Get("er_album_missing");
+                else if (seen && entry.Frames.Length > 1) title += "    " + frames.Length + " / " + entry.Frames.Length;
                 var card = Box(page, "slot_" + (index + 1), seen ? Rim : Panel,
                     528 + (index % 3) * 436, 108 + (index / 3) * 296, 408, 270);
                 var art = Box(card.transform, "thumbnail", sprite == null ? Panel : Color.white,
@@ -182,8 +192,6 @@ namespace EleanorRomance
                 }
                 art.sprite = sprite;
                 art.preserveAspect = true;
-                int photo = available.Count;
-                available.Add((sprite, title));
                 Click(card, () => ShowPhoto(photo));
             }
 

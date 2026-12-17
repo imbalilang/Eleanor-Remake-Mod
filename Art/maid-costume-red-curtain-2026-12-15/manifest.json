@@ -1,0 +1,47 @@
+{
+  "chapter": "maid_night_costume",
+  "stage": "runtime release assets",
+  "generator": "imagegen",
+  "export": "Uniform center fit to 960x540 PNG using Lanczos3",
+  "references": "prompts.md",
+  "variants": {
+    "01-A7": {
+      "file": "exec-cbee3558-7501-4c58-acca-b6b084ea5dce.png",
+      "master": {
+        "path": "masters/01-A7.png",
+        "width": 1672,
+        "height": 941,
+        "format": "png",
+        "opaque": true,
+        "sha256": "8930a20ebe0499e1f6eab3799fbf548133f34d2d6d87a25101659c0911719d18"
+      },
+      "preview": {
+        "path": "runtime/01-A7.png",
+        "width": 960,
+        "height": 540,
+        "format": "png",
+        "opaque": true,
+        "sha256": "44ef5115a714e8f5cef2ff0ceff3e62e99bf40c34db7bc559077fdb8e8a9af86"
+      }
+    },
+    "02-B17": {
+      "file": "exec-fd3d73b6-3850-4d67-a4c2-f3818f21fbce.png",
+      "master": {
+        "path": "masters/02-B17.png",
+        "width": 1670,
+        "height": 942,
+        "format": "png",
+        "opaque": true,
+        "sha256": "033e43d11beef3d755b643650597edaff1f085a99cbdb8037ac161d05a1f4c8b"
+      },
+      "preview": {
+        "path": "runtime/02-B17.png",
+        "width": 960,
+        "height": 540,
+        "format": "png",
+        "opaque": true,
+        "sha256": "c9dddd0cb4ae7f52ce2e09a145aaa23079f7946835012aa3e39a361ce9bf8331"
+      }
+    }
+  }
+}

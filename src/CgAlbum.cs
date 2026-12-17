@@ -10,7 +10,13 @@ namespace EleanorRomance
         internal sealed class Entry
         {
             internal readonly string Key, Title;
-            internal Entry(string key, string title) { Key = key; Title = title; }
+            internal readonly string[] Frames;
+            internal Entry(string key, string title, params string[] additionalFrames)
+            {
+                Key = key;
+                Title = title;
+                Frames = new[] { key }.Concat(additionalFrames).ToArray();
+            }
         }
 
         internal sealed class Route
@@ -20,8 +26,8 @@ namespace EleanorRomance
             internal Route(string title, params Entry[] photos) { Title = title; Photos = photos; }
         }
 
-        private static Entry Chapter(string id) =>
-            new Entry(ChapterVisits.Art[id], ChapterScripts.All.First(c => c.Id == id).Title);
+        private static Entry Chapter(string id, params string[] additionalFrames) =>
+            new Entry(ChapterVisits.Art[id], ChapterScripts.All.First(c => c.Id == id).Title, additionalFrames);
 
         internal static readonly Route[] Routes =
         {
@@ -29,14 +35,16 @@ namespace EleanorRomance
                 Chapter("love_night_book"),
                 new Entry("er_event_love_water_cut_cg", "er_story_cg_love_water_cut_title"),
                 Chapter("love_trade_wall"), Chapter("love_night_supper"), Chapter("love_day_promenade"),
-                Chapter("love_night_stay"), Chapter("love_trade_kiss"), Chapter("love_night_bathhouse"),
+                Chapter("love_trade_kiss"), Chapter("love_night_stay"), Chapter("love_night_bathhouse"),
                 new Entry("er_ending_love_wedding", "er_ending_love_title")),
             new Route("er_album_maid",
                 new Entry("er_event_maid_signature_cg", "er_cg_signature_title"),
-                Chapter("maid_stage_soundcheck"), Chapter("maid_trade_shopkeeper"), Chapter("maid_night_steps"),
-                Chapter("maid_trade_shutters"), Chapter("maid_night_costume"),
+                Chapter("maid_trade_shopkeeper"), Chapter("maid_stage_soundcheck"), Chapter("maid_night_steps"),
+                Chapter("maid_trade_shutters"),
+                // The original overhead shot keeps its saved key even though it now closes the scene.
+                Chapter("maid_night_costume", "er_event_maid_costume_cg_3", "er_event_maid_costume_cg"),
                 new Entry("er_event_maid_gala_cg", "er_story_cg_gala_title"),
-                Chapter("maid_night_encore"),
+                Chapter("maid_night_encore", "er_event_maid_encore_cg_2", "er_event_maid_encore_cg_3"),
                 new Entry("er_ending_maid_cg", "er_ending_maid_title")),
             new Route("er_album_dual",
                 Chapter("dual_trade_dice"),
@@ -47,7 +55,7 @@ namespace EleanorRomance
                 Chapter("dual_night_fireworks"), Chapter("dual_night_hotel"),
                 new Entry("er_ending_harem_shop_cg", "er_cg_shop_title")),
             new Route("er_album_rev",
-                Chapter("rev_trade_sill"), Chapter("rev_ride"), Chapter("rev_trade_wrist"),
+                Chapter("rev_trade_sill"), Chapter("rev_trade_wrist"), Chapter("rev_ride"),
                 new Entry("er_event_revolution_embrace_cg", "er_story_cg_revolution_embrace_title"),
                 Chapter("rev_night_departure"),
                 new Entry("er_ending_revolution_cg", "er_cg_reunion_title"),
@@ -72,7 +80,8 @@ namespace EleanorRomance
             this.write = write;
         }
 
-        internal bool Seen(Entry entry) => seen.Contains(entry.Key);
+        internal bool Seen(Entry entry) => entry.Frames.Any(seen.Contains);
+        internal string[] UnlockedFrames(Entry entry) => entry.Frames.Where(seen.Contains).ToArray();
         internal int Count(Route route) => route.Photos.Count(Seen);
         internal int CountAll => Routes.Sum(Count);
         internal Route FirstRoute => Routes.FirstOrDefault(r => Count(r) > 0) ?? Routes[0];
@@ -93,7 +102,7 @@ namespace EleanorRomance
                 catch (Exception ex) { ModEntry.LogError("CG album read failed: " + ex.Message); }
             }
 
-            if (!string.IsNullOrEmpty(shownKey) && Routes.Any(r => r.Photos.Any(p => p.Key == shownKey)))
+            if (!string.IsNullOrEmpty(shownKey) && Routes.Any(r => r.Photos.Any(p => p.Frames.Contains(shownKey))))
                 dirty |= seen.Add(shownKey);
             if (loaded && dirty)
             {

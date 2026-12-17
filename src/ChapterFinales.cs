@@ -14,8 +14,9 @@ namespace EleanorRomance
 
         private static int Due(int day, int gap)
         {
-            int deadline = StoryDirector.StoryDay(75);
-            return day < 0 ? Today : day >= deadline ? day + 1 : Math.Min(day + gap, deadline);
+            // Keep the full post-route CG run after a delayed route; clamping to
+            // the nominal day-75 calendar used to skip late bath/brooch/hotel art.
+            return day < 0 ? Today : day + gap;
         }
 
         internal static bool AtBedtime(Action resume)

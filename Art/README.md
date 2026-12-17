@@ -1,5 +1,13 @@
 # 项目美术入口
 
+**人物造型**　立绘、表情和 CG 统一按[《少女当铺》人物画法](ART_REQUIREMENTS.md#人物画法)核对五官和神态。绘图用角色定稿脸，省略具体年龄。
+
+**CG 开工先读**　[事件与结局的参考分工](SCENE_CG_STYLE.md#参考图分工) · [亲密场景与保留决定](SCENE_CG_STYLE.md#亲密场景) · [逐镜记录](../docs/CG_PROMPT_TEMPLATE.md#逐镜记录) · [起稿、画风校准与验收](../docs/CG_STYLE_REFINEMENT_WORKFLOW.md)
+
+2026-12-16 更新。亲密新镜头按[五图流程](SCENE_CG_STYLE.md#亲密-cg-五图起稿)起稿。从作者图库和《棕色尘埃2》主动选出一张主构图，用四张项目定稿校准人物、服装、场景与画风，选图后再安排整章文案。常规及亲密事件共用《一起醒来》的细像素画风。结局按原作 `CG参考1.png` 处理。查阅下方历史批次时，按当前章节和最新选稿区分保留原图与追加镜头。
+
+## 历史批次
+
 **2026-12-13**　[正式资源清单](approved-assets-2026-12-13/README.md) · [38 个 PNG 与 SHA-256](approved-assets-2026-12-13/approved.json) · [核验脚本](approved-assets-2026-12-13/verify.py)
 
 《黄金体验》《红心 Kiss》和 18 组常规、高清差分已写入项目。三阶段橱窗奖励共用原铭牌。《兔女郎 Play》《坐在窗沿》《双人接吻》《皮衣 Play》《出发前夜》均保留 1.61 原图。
@@ -20,7 +28,7 @@
 - [可复用提示词](PROMPT_TEMPLATES.md)：新画像、服装修改、表情、CG、物品与离线导出模板。
 - [非结局 CG 美术规范](SCENE_CG_STYLE.md)：角色面部/身材一致性、光线、场景连续性与镜头约束。
 - [CG Style Contract v5](../docs/CG_STYLE_CONTRACT.md) 与 [CG 运行图导出标准](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md)：像素 CG 画风合同与 960×540 无损导出规格。
-- [CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md) 与 [现行 CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)：售卖亭空间硬约束与 4 路线 × 9 格 = 36 张已实装 CG 清单。
+- [CG 地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md) 与 [现行 CG 排期与实装总表](../docs/CG_CURRENT_PLAN.md)涵盖售卖亭空间、四路线共 36 个章节格位及多图章节。
 - [1.61 资源校验](runtime-audit-1.61-2026-12-12/inventory.py)与[对白表情检查](runtime-audit-1.61-2026-12-12/probe_cues.ps1)可复查发布包、高清差分、CG 绑定和 16 场对白。运行方法见接管报告。
 - [美术管线验证](美术管线验证.md)：生图模型与中转接入的验证过程、结论与更正。
 - [原作者算法原文](图片生成提示词.txt)与[完整验证记录](author-pipeline-validation-2026-11-10/README.md)：B/detail 已逐像素复现，含边界检查与项目对照。

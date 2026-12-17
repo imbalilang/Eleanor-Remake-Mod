@@ -41,6 +41,9 @@ foreach ($route in $routes) {
 $plan=Get-Content (Join-Path $root 'docs/CG_CURRENT_PLAN.md') -Raw -Encoding utf8
 $expected=@([regex]::Matches($plan,'(?m)^\| \d+ \|.*?`(er_(?:event|ending)_\w+)\.png` \|') | ForEach-Object { $_.Groups[1].Value })
 Assert (($keys|Sort-Object -Unique).Count -eq 36 -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN'
+Assert ($keys[5] -ceq 'er_event_love_heart_kiss_cg' -and $keys[6] -ceq 'er_event_love_wakeup_cg') 'Love album order does not follow story progression.'
+Assert ($keys[10] -ceq 'er_event_maid_shopkeeper_cg' -and $keys[11] -ceq 'er_event_maid_soundcheck_cg') 'Maid album order does not follow story progression.'
+Assert ($keys[28] -ceq 'er_event_revolution_wrist_cg' -and $keys[29] -ceq 'er_event_revolution_ride_cg') 'Revolution album order does not follow story progression.'
 foreach ($key in $keys) {
     Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing CG $key"
 }
@@ -82,6 +85,51 @@ foreach ($key in $keys) { Assert (Sync-TestAlbum $retry $key) "Could not unlock 
 $complete=New-TestAlbum
 Assert ((Sync-TestAlbum $complete) -and $count.GetValue($complete) -eq 36) 'Album cannot reach 36/36'
 'PASS storage recovery, preservation of previous keys and 36/36 completion.'
+
+# A previously unlocked overhead illustration still belongs to this chapter.
+# Only the turn-around branch should add the back view, even across sessions.
+$opening='er_event_maid_costume_cg_2'
+$turn='er_event_maid_costume_cg_3'
+$overhead='er_event_maid_costume_cg'
+$costume=$entries[$keys.IndexOf($opening)]
+$frames=$albumType.GetMethod('UnlockedFrames',$instanceFlags)
+$order=@(Get-AlbumField $costume 'Frames')
+Assert (($order -join '|') -ceq "$opening|$turn|$overhead") 'Costume chapter order changed'
+foreach ($key in $order) {
+    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing costume illustration $key"
+}
+$store.text=$overhead
+$legacy=New-TestAlbum
+Assert (Sync-TestAlbum $legacy) 'Cannot load old costume unlock'
+Assert (($frames.Invoke($legacy,@($costume)) -join '|') -ceq $overhead) 'Legacy unlock lost its photo or revealed a new one'
+$store.text=''
+$skip=New-TestAlbum
+foreach ($key in $opening,$overhead) { Assert (Sync-TestAlbum $skip $key) 'Costume branch 2 failed to save' }
+$reload=New-TestAlbum
+Assert (Sync-TestAlbum $reload) 'Costume album reload failed'
+Assert (($frames.Invoke($reload,@($costume)) -join '|') -ceq "$opening|$overhead") 'Branch 2 revealed the turn or lost a shared photo'
+Assert (Sync-TestAlbum $reload $turn) 'Turn image failed to save'
+$full=New-TestAlbum
+Assert (Sync-TestAlbum $full) 'Full costume album reload failed'
+Assert (($frames.Invoke($full,@($costume)) -join '|') -ceq "$opening|$turn|$overhead") 'Order must follow script, not unlock time'
+Assert ($count.GetValue($full) -eq 1) 'Three costume frames should occupy one chapter slot'
+'PASS costume album legacy key, branch-specific unlocks, ordered replay and chapter count.'
+
+$first='er_event_maid_encore_cg'
+$encore=$entries[$keys.IndexOf($first)]
+$store.text=$first
+$legacy=New-TestAlbum
+Assert (Sync-TestAlbum $legacy) 'Cannot load old encore unlock'
+Assert (($frames.Invoke($legacy,@($encore)) -join '|') -ceq $first) 'Legacy encore revealed unseen frames'
+foreach ($key in $first,"${first}_2","${first}_3") {
+    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing encore illustration $key"
+    Assert (Sync-TestAlbum $legacy $key) "Cannot save encore frame $key"
+}
+$reload=New-TestAlbum
+Assert (Sync-TestAlbum $reload) 'Encore album reload failed'
+Assert (($frames.Invoke($reload,@($encore)) -join '|') -ceq "$first|${first}_2|${first}_3") 'Incorrect encore replay order'
+Assert ($count.GetValue($reload) -eq 1) 'Encore should occupy one chapter slot'
+'PASS encore album legacy key, ordered replay and chapter count.'
 
 # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
 $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'

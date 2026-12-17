@@ -3,9 +3,13 @@
 Status: active  
 Scope: all in-game CG assets  
 
-- Sole CG style master: Eleanor reclining 1280 × 720 style anchor (maintained in author's local art archive; verify runtime consistency against shipped 960 × 540 CGs in `Textures/Items/er_event_*.png`).
-- Supporting references: `场景参考/` and `Art/game-scene-reference-2026-11-23/` for locations; `PortraitsHD/` and `Textures/Items/` for character identity and costume.
-- Existing approved CGs: content references only; not style masters
+## Reference selection · 2026-12-16
+
+- **Event CGs, including intimate scenes**, use the single 1280×720 《一起醒来》 master at `Art/cg_style_master.png`. The [shipped scene](../Textures/Items/er_event_love_wakeup_cg.png) is its 960×540 rendering. Other approved scenes help check continuity.
+- **Intimate scenes** follow [亲密场景](../Art/SCENE_CG_STYLE.md#亲密场景). 《棕色尘埃2》 informs the intended level of attraction, framing and gesture. The project controls character design, costume, location and pixel rendering. Follow the author's direction for each scene.
+- **Ending pages** for E1, E3, E4 and E9 use the original game's `Art/场景参考/CG参考1.png` for cool violet shadows, broad value groups and localized warm light. Compare [《第二下》](../Textures/Items/er_ending_revolution_knock_cg.png). Runtime geometry is shared with events.
+- Select identity and costume from the relevant `PortraitsHD/` assets, current character sheets and approved costume designs. Select a matching location from `Art/场景参考/` and check [staging](CG_LOCATION_AND_PLACEMENT_PLAN.md).
+- The two source images above live in the local art archive. Verify them against `style_sources` in [the machine-readable contract](cg_style_contract.json). A fresh checkout can use the shipped scenes for visual checks while locating the originals.
 
 ## 1. Canonical geometry
 
@@ -24,6 +28,7 @@ Provider-specific master canvas (approval artifact):
 - Display reference: **1920 × 1080** (2× nearest display only).
 - Native master pixel grid: **1× at the provider-specific master**, not forced 2×2 or 4×4 blocks.
 - All CG layers (background, character, props) share the same provider-specific master grid.
+- Built-in ImageGen has also returned 1672×941 and 1671×941. Keep the actual master and follow the [documented centered export](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md#built-in-imagegen). Record the tool and actual dimensions at every stage, including Grok drafts refined in ImageGen.
 
 Rationale: OpenAI 16:9 defaults to 1536×864 and Grok 1K 16:9 is 1280×720. All scale to 960×540 with exact uniform factors: OpenAI 5/8, Grok 3/4, Hunyuan 15/16; no axis distortion. 960×540 is export-only; 1664×936 legacy CGs are frozen.
 
@@ -58,9 +63,11 @@ Scene type references:
 
 ## 3. Character grammar
 
-Use the corresponding portrait in `PortraitsHD/` (or author's local portrait masters) to establish identity, expression, and costume. Compare the rendering of the character against the sole CG style master.
+Use the [《少女当铺》 character design guide](../Art/ART_REQUIREMENTS.md#人物画法) for facial construction across the project. Match the character's own approved portrait and costume. Keep adult identities and omit specific ages, age ranges and apparent ages from art prompts. Distinguish facial design from the pixel rendering reference for each shot type.
 
-- Build on a clean low-resolution logical grid, then integer nearest-neighbor upscale
+For Eleanor, compare eye shape and spacing, cheek contour, midface length and jawline with the closest portrait angle. If the design drifts toward a longer, more angular face or heavy makeup, correct the face while preserving the approved pose, framing and proportions.
+
+- Draw on the native master grid. Reserve nearest-neighbor enlargement for display and inspection.
 - 3–5 hard cel-shading steps per material
 - Warm dark-brown/near-black outline, 1–2 logical px
 - Hair in broad ribbon-like locks with 1–2 wide highlight bands; no fine wispy strands
@@ -70,6 +77,8 @@ Use the corresponding portrait in `PortraitsHD/` (or author's local portrait mas
 - Do not copy the reference character's hair color, face, outfit or background into another character
 
 ## 4. Content lock
+
+For a new shot, settle the camera, anatomy and costume before style conversion. Lock the selected draft of that shot. For an existing shot, retain the intentional crop, off-screen action and omissions. Carry forward the author's corrections even if a later reference or an older script line conflicts with them. Record the conflict separately.
 
 Preserve from the source CG:
 
@@ -95,13 +104,17 @@ Not allowed:
 
 ## 5. Production recipe
 
-One production run uses:
+Start every new intimate shot with built-in OpenAI ImageGen. Only an explicit block on that draft triggers the [optional Grok fallback](CG_STYLE_REFINEMENT_WORKFLOW.md#亲密镜头分阶段制作). Refine selected Grok drafts in built-in ImageGen. A successful built-in draft can go straight to QA and export.
 
-- the single CG style master (1280 × 720 Eleanor reclining anchor)
-- a location reference (`场景参考/`) and the applicable character identity references (`PortraitsHD/`)
+Draft new intimate scenes with the [five-image template](CG_PROMPT_TEMPLATE.md#亲密镜头起稿). Select one composition from the author's collection or an active search of official Brown Dust 2 material. Use approved project references for images 2–5. Check the appeal of the framing, character fidelity and rendering separately. Once the shots are selected, [write the chapter around their sequence](../Art/SCENE_CG_STYLE.md#文案配合-cg) when scripting is in scope.
+
+For style conversion, use the selected content master and the following references and settings.
+
+- the style reference for the shot type above
+- a location reference (`Art/场景参考/`) and the applicable character identity references (`PortraitsHD/`)
 - one source CG for the event
 - one fixed prompt template
-- one fixed provider/model/size/quality/reference order
+- a fixed provider, model, size, quality and reference order **per stage**. Record the handoff between drafting and refinement.
 
 The prompt template is in `docs/CG_PROMPT_TEMPLATE.md`.
 
@@ -128,28 +141,30 @@ Hard checks:
 Soft checks:
 
 - location and character identity match their supporting references
-- outline weight, pixel steps, highlight clusters, and shading match the sole CG style master
+- outline weight, pixel steps, highlight clusters and shading match the selected event or ending reference
 - palette and shading-step consistency
 
-`tools/check_pixel_style.py` is supporting evidence only. Its five metrics are not a global pass gate and must not be used as the generation target.
+Use `python tools/check_pixel_style.py --compare-current <runtime.png>` on 960×540 exports. This mode reports the minimum, median and maximum for each metric across the [current event slate](CG_CURRENT_PLAN.md). Placement determines whether a scene is an ending. The story event 《门外（重逢）》 remains in the comparison despite its filename. Review any deviation visually against the same scene and the 《一起醒来》 runtime reference. A value inside the observed range cannot establish artistic quality.
+
+The default command retains the [archived v1 profile](archive/art/PIXEL_STYLE_PROFILE_2026-11-20.json) for historical comparisons. Its edge-density range excludes even the current 《一起醒来》 reference.
 
 ## 7. Acceptance order
 
-1. bind the sole CG style master and select the applicable location and identity references
-2. fix prompt template and model recipe
-3. run 3 content variations
-4. QA content + style
-5. only then produce the CG batch
-6. install only after explicit approval
+1. Select the shot type, references and previously approved details.
+2. Review content and anatomy, then [calibrate the whole image, face and environment](CG_STYLE_REFINEMENT_WORKFLOW.md).
+3. Review the result at native size, 960×540 and 2× nearest. Check anatomy, expression, costume, intentional omissions and branch continuity after every edit.
+4. Before **batch production with a new recipe**, verify repeatability across three different scenes. Reuse relevant existing tests. A single-shot task does not request three generations.
+5. Record evidence and approval. Install only the authorized assets. Publication is a separate decision.
 
 
 ## Hair Colour QA gate (2026-11-23)
 
-Every new Grok CG must run:
+For new Grok CGs depicting Eleanor or Sophia, run the copper-orange diagnostic:
 
 ```powershell
 python tools\check_hair_color.py --json <generated-image>
 ```
 
-Record the result in the CG report. Thresholds: PASS <=6 ΔE, WARN <=12 ΔE, FAIL >12 ΔE.
-A FAIL image is not approvable; re-generate with the fixed HAIR COLOR LOCK block. Do not post-hoc recolour.
+Record the result. PASS ≤6 ΔE, WARN >6 to 12 ΔE, FAIL >12 ΔE. Check that the sample actually selected the intended hair. A confirmed mismatch requires a corrected drawing with the approved hair reference. Avoid global recolouring.
+
+This tool detects copper-orange pixels. For Lydia, compare cool light brown hair, grouped highlights and amber eyes against her approved appearance. In group scenes check each character separately.

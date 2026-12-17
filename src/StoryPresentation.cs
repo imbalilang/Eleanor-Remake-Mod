@@ -133,10 +133,11 @@ namespace EleanorRomance
         }
 
         /// <summary>
-        /// Stages a window-only talk with no customer: the lead uses the main
-        /// customer slot so the native client bubble and portrait share the
-        /// same anchor; an optional companion keeps the first secondary slot
-        /// and its SEC bubble.
+        /// Stages a window talk on the main customer slot so the native client
+        /// bubble and portrait share the same anchor. It also repurposes an
+        /// active customer's main slot for authored follow-ups such as the
+        /// post-CG companion beat; an optional companion keeps the first
+        /// secondary slot and its SEC bubble.
         /// </summary>
         public static bool ShowWindow(string leadSprite, string companionSprite = "", string companionName = "")
         {

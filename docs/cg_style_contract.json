@@ -38,12 +38,16 @@
   "upscale": "2x_nearest",
   "style_sources": {
     "master": "Art/cg_style_master.png",
+    "master_sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e",
+    "event_runtime_reference": "Textures/Items/er_event_love_wakeup_cg.png",
+    "ending_master": "Art/场景参考/CG参考1.png",
+    "ending_master_sha256": "d745487f477d7f2e9f93008b6f12c76805b9c836ce83fa2cd19ef7a108396fe1",
+    "ending_runtime_reference": "Textures/Items/er_ending_revolution_knock_cg.png",
     "scene": [
       "Art/场景参考/场景参考1.png",
       "Art/场景参考/场景参考2.png",
       "Art/场景参考/场景参考3.png",
-      "Art/场景参考/场景参考4.png",
-      "Art/场景参考/CG参考1.png"
+      "Art/场景参考/场景参考4.png"
     ],
     "character": [
       "Art/原图参考/QQ图片20261119194822.png",
@@ -54,6 +58,68 @@
       "Art/原图参考/其他角色2.png"
     ]
   },
+  "character_design": {
+    "guidance": "Art/ART_REQUIREMENTS.md#人物画法",
+    "facial_style_reference": "少女当铺",
+    "facial_style": "Japanese shōjo manga",
+    "preserve_adult_identity": true,
+    "omit_from_image_prompts": ["numeric_age", "age_range", "apparent_age", "age_stereotypes"],
+    "eleanor_face_references": [
+      "Textures/Items/cp_portrait_eleanor1.png",
+      "Textures/Items/cp_portrait_eleanor_scav.png",
+      "Textures/Items/cp_portrait_eleanor_rev.png"
+    ],
+    "review": ["eye_shape_and_spacing", "midface_length", "cheek_curve", "jawline", "expression"]
+  },
+  "intimate_scenes": {
+    "guidance": "Art/SCENE_CG_STYLE.md#亲密场景",
+    "staging_reference": "棕色尘埃2",
+    "draft_template": "docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿",
+    "draft_routing": {
+      "scope": "per_shot",
+      "first": "codex_builtin_imagegen",
+      "accepted": "review_and_export",
+      "quality_issue": "revise_with_builtin_imagegen",
+      "fallback_only_on": "explicit_content_block_in_current_builtin_draft",
+      "fallback": {
+        "channel": "openrouter",
+        "model": "x-ai/grok-imagine-image-2.0",
+        "resolution": "1K",
+        "aspect_ratio": "16:9",
+        "quality": "medium",
+        "n": 1,
+        "retries": 0,
+        "refine_with": "codex_builtin_imagegen"
+      }
+    },
+    "refinement_template": "docs/CG_PROMPT_TEMPLATE.md#亲密镜头精修",
+    "refinement_reference_order": [
+      "selected_content_master",
+      "approved_identity_or_cast_reference",
+      "style_sources.master"
+    ],
+    "draft_reference_order": [
+      "single_composition_or_keyframe",
+      "approved_primary_identity",
+      "approved_proportions_and_costume_or_second_identity",
+      "approved_scene_cg_and_cast_continuity",
+      "style_sources.master"
+    ],
+    "image_1_sourcing": {
+      "use_author_selection_if_specified": true,
+      "otherwise_compare": ["author_reference_collections", "active_search_official_brown_dust_2_artwork"],
+      "record": ["source_file_or_url", "character_and_costume", "timecode_if_animated", "retain", "exclude", "difference_from_previous_shot"]
+    },
+    "dialogue": {
+      "guidance": "Art/SCENE_CG_STYLE.md#文案配合-cg",
+      "order": "select_shots_then_write_whole_chapter",
+      "art_only_preserves_script": true
+    },
+    "reference_use": ["scene_intensity", "visual_attraction", "framing", "gesture", "gaze"],
+    "intensity_decision": "author_per_scene",
+    "rendering": "style_sources.master",
+    "review": ["distinct_shot", "face_and_expression", "anatomy_and_contact", "costume_and_omissions", "branch_continuity", "runtime_readability"]
+  },
   "content_lock": [
     "composition",
     "camera",
@@ -62,7 +128,9 @@
     "pose",
     "clothing_silhouette",
     "key_props",
-    "scene_layout"
+    "scene_layout",
+    "intentional_omissions",
+    "author_corrections"
   ],
   "hard_gates": [
     "no_antialiasing",
@@ -86,10 +154,12 @@
     "numeric_metrics_role": "supporting_evidence_only"
   },
   "production_recipe": {
-    "style_mothers": "one_canonical_for_all_cg",
+    "style_mothers": "one_event_master_and_separate_ending_reference",
+    "workflow": "docs/CG_STYLE_REFINEMENT_WORKFLOW.md",
     "prompt_template": "docs/CG_PROMPT_TEMPLATE.md",
     "fixed_parameters": true,
-    "repeatability_test": "3_content_variations"
+    "repeatability_test": "3_content_variations",
+    "repeatability_scope": "before_batch_with_new_recipe"
   },
   "native_pixel_grid": "1x_provider_master",
   "palette_guidance": "64-192_typical_not_hard_cap",
@@ -122,6 +192,11 @@
     1080
   ],
   "geometry_rules": {
+    "builtin_imagegen": {
+      "observed_masters": [[1672, 941], [1671, 941]],
+      "runtime_export": "single_centered_lanczos_fit_960x540",
+      "standard_export_script_accepts_these_sizes": true
+    },
     "master_generation": {
       "openai": "1536x864",
       "grok": "1280x720",

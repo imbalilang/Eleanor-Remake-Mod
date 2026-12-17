@@ -1,5 +1,7 @@
 # Grok Large-CG Routing - 2026-11-21
 
+Historical restyle tests. For intimate CGs follow the [current drafting workflow](CG_STYLE_REFINEMENT_WORKFLOW.md#亲密镜头分阶段制作). Start with built-in OpenAI ImageGen. The older model sequence and automatic fallback recommendations below do not apply to intimate scenes.
+
 ## Rule
 
 For large-scale CG work rejected by OpenAI's safety system, use Grok Imagine Image 2.0 as the preferred generator, provided the job is a content-master restyle rather than text-only generation.

@@ -50,6 +50,50 @@ foreach ($early in @($false,$true)) {
     Assert ($due.Invoke($null,@([int](71-$shift),[int]4)) -eq 75-$shift) 'Fourth morning is mistimed.'
     Assert ($due.Invoke($null,@([int](67-$shift),[int]6)) -eq 73-$shift) 'Sixth evening is mistimed.'
 }
+# Delayed runs must keep story-phase CG chapters reachable; absolute date
+# windows used to drop maid #3/#4 and the post-dv13 harem CG run.
+[EleanorRomance.RomanceState]::ResetForNewGame($false)
+$cgStation.dayCounter = 60
+[EleanorRomance.RomanceState]::Route=1;[EleanorRomance.RomanceState]::MotherState=1
+[EleanorRomance.MaidState]::FeatureVersion=2;[EleanorRomance.MaidState]::EntryKind=3;[EleanorRomance.MaidState]::Contract=1
+[EleanorRomance.MaidV2State]::CoWork=$true;[EleanorRomance.MaidV2State]::Act2Done=$true
+[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidState]::ProgressDay=50
+Assert ($eligible.Invoke($null,@('maid_stage_soundcheck'))) 'Delayed Act 2 lost maid_stage_soundcheck.'
+Assert ($eligible.Invoke($null,@('maid_trade_shopkeeper'))) 'Delayed Act 2 lost maid_trade_shopkeeper.'
+Assert ($eligible.Invoke($null,@('maid_night_steps'))) 'Delayed Act 2 lost maid_night_steps.'
+
+[EleanorRomance.RomanceState]::ResetForNewGame($false)
+$cgStation.dayCounter = 67
+[EleanorRomance.RomanceState]::Route=1;[EleanorRomance.RomanceState]::MotherState=1
+[EleanorRomance.DualState]::Accept();[EleanorRomance.DualState]::Relation=2;[EleanorRomance.DualState]::Complete('dv13')
+$cgStation.dayCounter = 75
+Assert ($eligible.Invoke($null,@('dual_night_bath'))) 'Delayed harem route lost dual_night_bath.'
+Assert ($eligible.Invoke($null,@('dual_trade_brooch'))) 'Delayed harem route lost dual_trade_brooch.'
+Assert ($eligible.Invoke($null,@('dual_night_fireworks'))) 'Delayed harem route lost dual_night_fireworks.'
+Assert ($eligible.Invoke($null,@('dual_night_hotel'))) 'Delayed harem route lost dual_night_hotel.'
+
+[EleanorRomance.RomanceState]::ResetForNewGame($false)
+$cgStation.dayCounter = 80
+[EleanorRomance.RomanceState]::Route=1;[EleanorRomance.RomanceState]::MotherState=1
+[EleanorRomance.LoveState]::Start(54);[EleanorRomance.LoveState]::Act2Done=$true
+Assert ($eligible.Invoke($null,@('love_night_supper'))) 'Delayed romance route lost love_night_supper.'
+[EleanorRomance.LoveState]::A3T3Done=$true
+Assert ($eligible.Invoke($null,@('love_night_bathhouse'))) 'Delayed romance route lost love_night_bathhouse.'
+[EleanorRomance.LoveState]::Act3Done=$true
+Assert ($eligible.Invoke($null,@('love_night_bathhouse'))) 'Late wedding cut off the remaining love_night_bathhouse.'
+[EleanorRomance.LoveState]::Act3Done=$false;[EleanorRomance.LoveState]::A3T1Done=$true;[EleanorRomance.LoveState]::LastImportantDay=80;[EleanorRomance.LoveState]::NextVisitDay=81
+Assert ($eligible.Invoke($null,@('love_day_promenade'))) 'Delayed romance route lost the A3T1 day off.'
+
+[EleanorRomance.RomanceState]::ResetForNewGame($false)
+$cgStation.dayCounter = 80
+[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::RevVersion=2
+[EleanorRomance.RevolutionV2State]::Progress=286
+Assert ($eligible.Invoke($null,@('rev_trade_sill'))) 'Delayed revolution route lost rev_trade_sill.'
+Assert ($eligible.Invoke($null,@('rev_ride'))) 'Delayed revolution route lost rev_ride.'
+Assert ($eligible.Invoke($null,@('rev_trade_wrist'))) 'Delayed revolution route lost rev_trade_wrist.'
+Assert ($eligible.Invoke($null,@('rev_night_departure'))) 'Delayed revolution route lost rev_night_departure.'
+Assert ($due.Invoke($null,@([int]80,[int]6)) -eq 86) 'Late dual finale still clamps the post-route CG run.'
+Assert ($due.Invoke($null,@([int]80,[int]4)) -eq 84) 'Late revolution finale still clamps the post-route CG run.'
 # Inspect the actual Sofia transaction graph and its real no-sale wrap-up, up to the picture boundary.
 [EleanorRomance.RomanceState]::ResetForNewGame($false)
 $cgStation.dayCounter=57

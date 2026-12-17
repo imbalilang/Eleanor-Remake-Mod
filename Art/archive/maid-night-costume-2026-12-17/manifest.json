@@ -1,0 +1,48 @@
+{
+  "chapter": "maid_night_costume",
+  "status": "归档，未替换正式资源。接入前需处理原分支转身、横带与暗扣台词冲突。",
+  "files": [
+    {
+      "file": "CG01-master.png",
+      "shot": "无背带回眸",
+      "source": "Art/maid-costume-opening-2026-12-17/master.png",
+      "record": "Art/maid-costume-opening-2026-12-17/shot.json",
+      "sha256": "612C2A01BA5D64C3DAA8EC7E14FD251BF20ADC242E11638A59103EDADF539E5F"
+    },
+    {
+      "file": "CG01-960.png",
+      "shot": "无背带回眸",
+      "source": "Art/maid-costume-opening-2026-12-17/runtime.png",
+      "record": "Art/maid-costume-opening-2026-12-17/shot.json",
+      "sha256": "8D686C581FA33AD41A2F77ECDA61BE87C1E02273D85162B889CC4A499178AFFB"
+    },
+    {
+      "file": "CG02-master.png",
+      "shot": "V5 裸手校准",
+      "source": "Art/maid-costume-style-2026-12-17/cg02-v5.png",
+      "record": "Art/maid-costume-style-2026-12-17/cg02-v5.json",
+      "sha256": "BE5A47EFB3B8FBE28AE3986839A1545B39B545E634C1A2C82898EDEA63B3EF21"
+    },
+    {
+      "file": "CG02-960.png",
+      "shot": "V5 裸手校准",
+      "source": "Art/maid-costume-style-2026-12-17/cg02-v5-960.png",
+      "record": "Art/maid-costume-style-2026-12-17/cg02-v5.json",
+      "sha256": "69D4AD34050F4D9970B2EFF84763C3F92376A67D4994270A419764850252506B"
+    },
+    {
+      "file": "CG03-master.png",
+      "shot": "藏头俯视校准",
+      "source": "Art/maid-costume-style-2026-12-17/cg03.png",
+      "record": "Art/maid-costume-style-2026-12-17/shot.json",
+      "sha256": "A56E83ADD44E72541792DBF995C30400C1D373EC5D4D45817854940570A0CBD8"
+    },
+    {
+      "file": "CG03-960.png",
+      "shot": "藏头俯视校准",
+      "source": "Art/maid-costume-style-2026-12-17/cg03-960.png",
+      "record": "Art/maid-costume-style-2026-12-17/shot.json",
+      "sha256": "C8E35FBC0D87EAA1CD7CAB43A1B117C34C8BE348C48B8B200D915F5DA808D82C"
+    }
+  ]
+}

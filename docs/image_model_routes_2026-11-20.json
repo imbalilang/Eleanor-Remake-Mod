@@ -1,5 +1,6 @@
 {
   "date": "2026-11-20",
+  "intimate_cg_routing_override": "docs/cg_style_contract.json#/intimate_scenes/draft_routing",
   "channel": {
     "provider": "openai-compat",
     "channel": "openrouter",
@@ -194,7 +195,7 @@
     "Always specify the exact model ID; do not rely on the OpenRouter channel default.",
     "For Grok, use resolution + aspect_ratio; never send explicit pixel size.",
     "For 16:9 art use aspect_ratio 16:9 and resolution 2K where supported.",
-    "If a model explicitly rejects a content request, do not retry the same content on that model; switch to Tencent.",
+    "For intimate CGs, follow intimate_cg_routing_override. The legacy Tencent fallback applies only outside that workflow.",
     "Pass reference images through input_references as image_url data URLs or HTTP(S) URLs."
   ],
   "permissiveness_order": [

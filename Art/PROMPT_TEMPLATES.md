@@ -2,6 +2,8 @@
 
 配合[美术规范](ART_REQUIREMENTS.md)使用。先替换所有 `{{变量}}`，明确每张参考图的用途，再调用当前生图功能；不能把离线算法的公式混进绘画提示词，让生成器自行“压缩”。实际调用的完整提示词另存到任务目录。
 
+人物造型先读[《少女当铺》人物画法](ART_REQUIREMENTS.md#人物画法)。所有角色图、表情差分和 CG 用定稿脸及具体五官控制神态，保留成年身份。省略数字年龄、外表年龄与年龄段，复用历史提示词时重新选取有效的画面信息。
+
 ## A. 新画像母图
 
 ```text
@@ -10,9 +12,9 @@ Asset: one normal high-resolution character portrait master for Eleanor Story Ex
 Image 1: authoritative identity reference for {{character}} in {{style_branch}}.
 Image 2: costume reference ONLY; borrow {{garment_features}}, not its character, pose, weapons or background.
 Image 3: existing project portrait framing reference.
-Character: {{confirmed_identity_and_adult_age_appearance}}. Preserve {{hair_eyes_face_and_identifying_accessories}}.
+Character: {{character}}, the same adult woman as in image 1. Match the Japanese shōjo manga facial design of her approved portrait. Preserve {{eye_shape_and_spacing_cheek_curve_jawline_hair_and_accessories}}.
 Costume: {{confirmed_cut_material_colour_and_support_structure}}.
-Expression and pose: {{expression}}, upright relaxed front/three-quarter pose matching the portrait reference. Preserve recognizable mature proportions and natural anatomy.
+Expression and pose: {{expression}}, upright relaxed front/three-quarter pose matching the portrait reference. Preserve her established proportions and natural anatomy.
 Framing: complete top of head and both shoulders down to the natural waist. No hips, thighs or full body. A single centered character, with clean margins and actual transparent background.
 Medium: normal detailed game source illustration matching the identity reference's linework, face construction and shading. Preserve eyes, hair locks, fabric seams and coherent lighting. We will area-downsample it offline.
 Constraints: {{must_preserve}}. No simulated pixel grid, dither, mosaic or forced limited palette. No text, UI, logos, watermark, extra character or unrequested prop.
@@ -41,7 +43,7 @@ Use case: identity-preserve / expression-only edit.
 Image 1 is the exact neutral base for {{character_outfit_style_family}}.
 Change only eyebrows, eyelids, gaze nuance, mouth and the requested cheek blush.
 Expression ({{runtime_tag}}): {{specific_visible_expression}}.
-LOCK the facial identity, age, iris colours, head size, face shape and angle, hair, accessories, neck, body, costume, pose, lighting, scale and canvas position.
+LOCK the facial identity, eye spacing and corners, iris colours, cheek curve, jawline, head size and angle, hair, accessories, neck, body, costume, pose, lighting, scale and canvas position.
 The neutral and expression versions must look like the same drawing when toggled. Do not replace the face with another style of the same character.
 One character and one expression on actual transparent background; same visible upper-body framing. Normal source illustration for later offline sampling, no expression sheet, no text, no emoji, symbols, sweat drops or extra objects.
 ```
@@ -65,17 +67,20 @@ Lydia 的中性表情保留略收眼睑的稳重；smile、flustered 适度睁�
 
 ## D. 结局 CG
 
+四条路线的结局页使用原作 `Art/场景参考/CG参考1.png` 校准画风，可对照[《第二下》](../Textures/Items/er_ending_revolution_knock_cg.png)。正文中的事件图用下一节。
+
 ```text
 Use case: illustration-story / identity-preserving ending CG.
 Image 1: authoritative {{character_and_costume}} identity reference.
 Image 2: setting reference ONLY, for {{existing_game_location}}. Do not copy its UI or other character rendering.
+Image 3 supplies only the ending illustration's pixel rendering, value grouping and palette.
 Story facts: {{facts_from_current_ending_text}}.
 Depict one quiet concrete moment: {{action_that_pays_off_the_route}}.
 Composition: {{actual_target_aspect_ratio}}, fully painted scene edge to edge. Place the character at {{position}} and reserve {{quiet_text_area}} for the existing ending overlay without rendering lettering.
 Camera: {{viewpoint}}. Player appearance is {{confirmed_design_or_first_person_view}}.
-Character: faithful face, hairstyle, eyes, mature proportions and exact confirmed costume. {{emotion_and_natural_hand_action}}.
+Character: same adult identity and Japanese shōjo manga facial design as the approved portrait. Preserve her eye shape, cheek curve, hairstyle, body proportions and confirmed costume. {{emotion_and_natural_hand_action}}.
 Environment and lighting: {{game_setting_details_and_lighting}}.
-Style: normal polished game-source illustration consistent with the project character references, coherent linework and cel shading. No fake pixel grid or dither.
+Style: fine pixel contours, broad silhouettes, hard shadow planes, cool blue-violet depths and restrained warm light from an in-scene source. Keep faces and the route's key gesture readable at 960×540.
 Output: complete opaque full-colour scene, no UI, subtitles, logo or watermark. No unrequested wedding, palace, crowd or invented plot event.
 ```
 
@@ -83,20 +88,21 @@ CG 按整个目标画幅导出，不套画像的人物高度、透明轮廓和�
 
 ## D.1 非结局 CG
 
-先按[非结局 CG 美术规范](SCENE_CG_STYLE.md)和[地点投放](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)填写 brief。地点、家具、服装理由、营业状态、前后过渡和程序挂点记录在 brief。绘画提示只保留能转成画面的条件。
+先按[事件美术规范](SCENE_CG_STYLE.md)和[地点投放](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)填写[逐镜记录](../docs/CG_PROMPT_TEMPLATE.md#逐镜记录)。亲密新镜头直接使用[五图起稿模板](../docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿)，图 1 定动作与构图，图 2–5 用项目定稿。下方是通用模板。绘画提示只保留能转成画面的条件。
 
 ```text
 Asset: one 16:9 full-frame scene CG in the project's illustrated story style.
-Identity and costume reference: {{approved_character_master_for_each_character}}. Preserve {{eyes_face_hair_head_to_body_proportions_and_costume}}.
-Rendering reference: {{approved_style_reference}}. Match its drawn contours, grouped hair shapes, clean skin tones, layered cel shading and fabric construction.
+Identity and costume reference: {{approved_character_master_for_each_character}}. Keep each adult character's own Japanese shōjo manga facial design. Preserve {{eye_contour_and_spacing_cheek_curve_jawline_hair_proportions_and_costume}}.
+Match the rendering of Art/cg_style_master.png only. Use fine warm 1–2 px stepped outlines, grouped locks, short connected highlights, and 3–5 discrete cel tones per material. Draw the setting on the same grid.
 Setting reference: {{matching_station_location_reference}}. Show {{recognizable_architecture_and_established_furniture}}. Light the figure with {{source_and_direction_from_the_actual_scene}}.
 Moment: {{one_action_from_the_scene}}, expressing {{what_the_character_wants_or_feels_at_this_point}}. Give the scene one clear focal point: {{face_gesture_clothing_or_touch}}.
 Camera: {{distance_height_angle_and_crop}}. Place {{each_person_on_the_correct_side_of_window_or_in_the_approved_space}}. Show {{player_visible_parts_if_the_action_requires_them}}.
 Anatomy and contact: {{weight_bearing_limb_eye_line_hand_positions_and_contact_with_props}}. Arrange fabric and hair according to the pose. Use only the established clothing and props for this moment.
-Output: opaque full-colour CG, clean legible foreground, coherent station background, no text or UI. High-resolution master with the full intended composition.
+Preserve {{approved_details}}. Keep {{intentional_omissions_and_rejected_details}} out of the frame. Borrow only {{specific_angle_or_gesture}} from any external pose reference.
+Output: opaque full-colour CG, clean legible foreground, coherent station background, no text or UI. No airbrushed gradients, granular noise or blocky mosaic.
 ```
 
-同一场景的后续修改以已选的上一版为编辑底图，附上正确的角色母图。只改进入验收的问题，同时复核动作、脸、机位与光向。外部示意图只说明动作或构图。
+同一镜头的后续修改使用选定底图，附上正确的角色参考。只改进入验收的问题，复核动作、脸、服装、机位与光向。构图和人体通过后单独做[画风校准](../docs/CG_STYLE_REFINEMENT_WORKFLOW.md)。
 
 ## E. 物品图标
 
