@@ -1,0 +1,29 @@
+{
+  "event": "maid_night_steps",
+  "slot": "CG03",
+  "status": "作者确认归档，未实装",
+  "description": "067104_1 回眸扶门，白围裙黑丝，保留附件手势",
+  "sourceAttachment": "codex-clipboard-911118ac-d512-40cf-a23e-d2efd7427221.png",
+  "cropXYWH": [
+    3,
+    263,
+    1248,
+    702
+  ],
+  "files": [
+    {
+      "file": "CG03-master.png",
+      "source": "Art/maid-steps-cg03-2026-12-17/067104-crop.png",
+      "width": 1248,
+      "height": 702,
+      "sha256": "D81B85FFA405DF316274767319A653DF9E64C3DCB5F6EE556C151BDAFC05654B"
+    },
+    {
+      "file": "CG03-960.png",
+      "source": "Art/maid-steps-cg03-2026-12-17/067104-crop-960.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "33CCEB0026235A58AB3DE6E47097681A2BC13B364E9944048CEAC1114A469069"
+    }
+  ]
+}
