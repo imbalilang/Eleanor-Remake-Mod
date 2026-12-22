@@ -1,5 +1,17 @@
-# 《兔女郎 Play》整章主笔与复评
+# 《兔女郎 Play》/ 多 CG 亲密章主笔与复评
 
+> **推荐新入口（2026-12-17 定案 · `v5.4.1` / `v6.3` 极简一句话方向版）**：多 CG 亲密章请优先使用解耦双轨入口 [run_decoupled.py](run_decoupled.py)，**严禁把窗口戏（`v5.4.1`）与全屏剧场（`v6.3`）塞进同一请求**，也不要把 `**切图**` 语法、多余选项或道具清单塞给主笔：
+> - **连续递进型多图**（如 `chapters/maid_night_encore_decoupled.json`，Mode D）：主笔只看 1 句自然走位流一气呵成写纯线性 `**CG后**`，定稿后用技能包里的 `scripts/insert_cg_cuts.py` 纯插 `**切图**`；
+> - **高摩擦跳镜/展示型多图**（如 `chapters/maid_night_costume_decoupled.json`，Mode C）：主笔只看图 1 自由写高分母稿，后置将背面展示图与终局图**全部挂在纯线性共用段**（严禁加假差分选项或把 CG 放进分支选项导致玩家漏图鉴）。
+>
+> ```powershell
+> # 离线预览解耦后的系统/用户提示（0 费用）
+> python -B -X utf8 tools/cg_writer/run_decoupled.py --chapter maid_night_encore_decoupled --stage theatre --out dist/preview-encore
+> # 实跑双抽 + 冻结 P5 评分
+> python -B -X utf8 tools/cg_writer/run_decoupled.py --chapter maid_night_encore_decoupled --stage theatre --out dist/run-encore --send
+> ```
+
+以下为原整章历史对照入口（保留用于旧归档复评，不用于新章铺量）：
 这是项目内的 `game-dialogue-pipeline` 入口，当前配置对应侍从线第 58 晚。每个候选从睡前引子到最后一张画连续写完。两份候选使用相同的系统提示、用户提示与生成参数，单独建立请求，各写一整章。生成、评分均不修改正式资源。
 
 [双稿试读与评审](../../Art/maid-costume-u2-2026-12-15/README.md) · [章节配置](chapters/maid_night_costume.json) · [组装模板](prompts/chapter.md)

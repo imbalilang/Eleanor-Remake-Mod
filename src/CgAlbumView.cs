@@ -151,10 +151,10 @@ namespace EleanorRomance
                 var close = Box(page, "close", Panel, 112, 902, 322, 68);
                 Label(close.transform, L.Get("er_album_close"), font, 26, Paper);
                 Click(close, CloseAlbum);
-                for (int i = 0; i < route.Photos.Length; ++i) Card(page, route.Photos[i], i);
+                for (int i = 0; i < route.Photos.Length; ++i) Card(page, route.Photos[i], i, route.Photos.Length);
             }
 
-            private void Card(Transform page, CgAlbum.Entry entry, int index)
+            private void Card(Transform page, CgAlbum.Entry entry, int index, int routeCount)
             {
                 var frames = progress.UnlockedFrames(entry);
                 bool seen = frames.Length > 0;
@@ -170,23 +170,36 @@ namespace EleanorRomance
                 }
                 if (seen && sprite == null) title = L.Get("er_album_missing");
                 else if (seen && entry.Frames.Length > 1) title += "    " + frames.Length + " / " + entry.Frames.Length;
+                bool fourCol = routeCount > 9;
+                int cols = fourCol ? 4 : 3;
+                float cardW = fourCol ? 304f : 408f;
+                float cardH = 270f;
+                float stepX = fourCol ? 332f : 436f;
+                float stepY = 296f;
+                float artW = cardW - 8f;
+                float artH = fourCol ? 166f : 225f;
+                float footY = artH + 4f;
+                float footH = cardH - footY;
                 var card = Box(page, "slot_" + (index + 1), seen ? Rim : Panel,
-                    528 + (index % 3) * 436, 108 + (index / 3) * 296, 408, 270);
+                    528 + (index % cols) * stepX, 108 + (index / cols) * stepY, cardW, cardH);
                 var art = Box(card.transform, "thumbnail", sprite == null ? Panel : Color.white,
-                    4, 4, 400, 225, 408, 270);
-                var number = Box(card.transform, "number", Color.clear, 10, 229, 47, 41, 408, 270);
-                Label(number.transform, (index + 1).ToString("D2"), font, 21, seen ? Gold : Muted);
-                var text = Box(card.transform, "caption", Color.clear, 66, 229, 328, 41, 408, 270);
-                Label(text.transform, title, font, 23, seen ? Paper : Muted, TextAlignmentOptions.Left);
+                    4, 4, artW, artH, cardW, cardH);
+                var number = Box(card.transform, "number", Color.clear, 10, footY, 44, footH, cardW, cardH);
+                Label(number.transform, (index + 1).ToString("D2"), font, fourCol ? 19 : 21, seen ? Gold : Muted);
+                var text = Box(card.transform, "caption", Color.clear, 58, footY, cardW - 66, footH, cardW, cardH);
+                var caption = Label(text.transform, title, font, fourCol ? 20 : 23, seen ? Paper : Muted, TextAlignmentOptions.Left);
+                if (fourCol) caption.enableWordWrapping = true;
                 if (sprite == null)
                 {
                     if (!seen)
                     {
+                        float cx = artW * 0.5f;
+                        float cy = artH * 0.5f;
                         // Pixel lock drawn with UI rectangles so it needs no emoji glyph.
-                        Box(art.transform, "loop", Rim, 184, 85, 32, 27, 400, 225);
-                        Box(art.transform, "hole", Panel, 190, 91, 20, 21, 400, 225);
-                        Box(art.transform, "body", Rim, 178, 106, 44, 32, 400, 225);
-                        Box(art.transform, "key", Panel, 197, 115, 6, 14, 400, 225);
+                        Box(art.transform, "loop", Rim, cx - 16, cy - 27, 32, 27, artW, artH);
+                        Box(art.transform, "hole", Panel, cx - 10, cy - 21, 20, 21, artW, artH);
+                        Box(art.transform, "body", Rim, cx - 22, cy - 6, 44, 32, artW, artH);
+                        Box(art.transform, "key", Panel, cx - 3, cy + 3, 6, 14, artW, artH);
                     }
                     return;
                 }

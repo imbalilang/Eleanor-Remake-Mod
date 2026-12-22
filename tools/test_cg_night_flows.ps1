@@ -119,19 +119,10 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq $expectedKey) "$id showed wrong CG backdrop key."
     Assert (Hook ChapterVisits get_Talking) "$id CgStageBackdrop did not hold Talking guard."
     Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) "$id CgStageBackdrop left door/bedroll/map unlocked."
-    $ui = [DialogUIManager]::TestInstance
-    $steps = 0
-    while ($ui.currentDialog -and $ui.currentDialog.choices.Count -eq 0) {
-        $steps++; Assert ($steps -lt 30) "$id PostCg lead loop exceeded expected length."
-        $ui.ContinueConversation()
-    }
-    Assert ($ui.currentDialog -and $ui.currentDialog.choices.Count -eq 2) "$id PostCg did not reach 2 interactive choices."
-    $branchNode = $ui.currentDialog.choices[$choiceIndex].Item2
-    $ui.currentDialog = $branchNode
-    if ($branchNode.startAction) { $branchNode.startAction.Invoke() }
     FinishWindow $expectMonologueAfter
     Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
     $expectedCg2 = @{
+        'maid_night_steps' = 'er_event_maid_steps_cg_3'
         'maid_night_costume' = 'er_event_maid_costume_cg'
         'maid_night_encore' = 'er_event_maid_encore_cg_2'
         'dual_night_hotel' = 'er_event_harem_hotel_cg_2'
@@ -140,18 +131,21 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     if ($expectedCg2.ContainsKey($id)) {
         $seen = @()
         for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
-        Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id (choice $choiceIndex) did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+        Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+        if ($id -ceq 'maid_night_steps') {
+            $frames = @('er_event_maid_steps_cg_2','er_event_maid_steps_cg_3','er_event_maid_steps_cg_4')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect steps CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
         if ($id -ceq 'maid_night_encore') {
             $frames = @('er_event_maid_encore_cg','er_event_maid_encore_cg_2','er_event_maid_encore_cg_3')
-            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect encore CG sequence on branch $choiceIndex"
-            Write-Output "PASS $id choice $($choiceIndex + 1) displayed $($seen -join ' -> ')"
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect encore CG sequence"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
         if ($id -ceq 'maid_night_costume') {
-            $frames = @('er_event_maid_costume_cg_2')
-            if ($choiceIndex -eq 0) { $frames += 'er_event_maid_costume_cg_3' }
-            $frames += 'er_event_maid_costume_cg'
-            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect costume CG sequence on branch $choiceIndex"
-            Write-Output "PASS $id choice $($choiceIndex + 1) displayed $($seen -join ' -> ')"
+            $frames = @('er_event_maid_costume_cg_2','er_event_maid_costume_cg_3','er_event_maid_costume_cg')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect costume CG sequence"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
     }
 }
@@ -390,7 +384,9 @@ foreach ($id in $tradePortraits.Keys) {
         $ui = [DialogUIManager]::TestInstance; $ui.currentDialog = $null
         $fieldFlags = [Reflection.BindingFlags]'Instance,NonPublic'
         $field = if ($paid) { 'Sold' } else { 'Unsold' }
-        $expected = $chapter.GetType().GetField($field,$fieldFlags).GetValue($chapter)
+        $branchExpected = $chapter.GetType().GetField($field,$fieldFlags).GetValue($chapter)
+        $afterExpected = $chapter.GetType().GetField('AfterTrade',$fieldFlags).GetValue($chapter)
+        $expected = if ($afterExpected -and $afterExpected.Length -gt 0) { @($branchExpected) + @($afterExpected) } else { $branchExpected }
         $intro = $chapter.GetType().GetField('Intro',$fieldFlags).GetValue($chapter)
         $null = AssertTradeDialogue $client.mainDialogue $intro $id 'Intro'
         if ($paid) {
@@ -407,56 +403,50 @@ foreach ($id in $tradePortraits.Keys) {
         $last = AssertTradeDialogue $ui.currentDialog $expected $id $field
         Assert (![EleanorRomance.EndingPageUI]::NightPage) "Premature picture in $id."
         $last.ExecuteEndAction()
-        if ($paid) {
-            Assert ((Mark $id) -eq 60 -and (Mark trade) -eq 60 -and [EleanorRomance.EndingPageUI]::NightPage) "Correct trade outcome was not recorded for $id."
-        } else {
-            Assert ((Mark $id) -eq -1 -and (Mark trade) -eq 60 -and ![EleanorRomance.EndingPageUI]::NightPage) "Unsold trade consumed the CG slot for $id."
-        }
-        if ($paid) {
-            Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',$fieldFlags).GetValue($chapter)) "Incorrect caption for $id."
-            $ui.currentDialog = $null
-            Choose
-            $postLines = $chapter.GetType().GetField('PostCg',$fieldFlags).GetValue($chapter)
-            $postChoices = $chapter.GetType().GetField('PostChoices',$fieldFlags).GetValue($chapter)
-            $postMerge = $chapter.GetType().GetField('PostMerge',$fieldFlags).GetValue($chapter)
-            Assert ($null -ne $postLines -and $postLines.Length -gt 0) "Missing PostCg lines for $id."
-            Assert ($null -ne $ui.currentDialog) "PostCg dialogue did not start after closing CG in $id."
-            if ($postChoices -and $postChoices.Length -gt 0) {
-                $promptNode = $ui.currentDialog
-                foreach ($spoken in $postLines) {
-                    $speaker, $text = $spoken.Split('　',2)
-                    Assert ($promptNode -and $promptNode.plainText -ceq $text) "Incorrect PostCg lead in $id."
-                    if ($promptNode.nextDialogue) { $promptNode = $promptNode.nextDialogue }
-                }
-                Assert ($promptNode.choices.Count -eq $postChoices.Length) "Incorrect PostCg choice count in $id."
-                for ($ci = 0; $ci -lt $postChoices.Length; $ci++) {
-                    $opt = $postChoices[$ci]
-                    $optLabel = $opt.GetType().GetField('Label',$fieldFlags).GetValue($opt)
-                    $optReply = $opt.GetType().GetField('Reply',$fieldFlags).GetValue($opt)
-                    $replyNode = $promptNode.choices[$ci].Item2
-                    Assert ($replyNode.plainText -ceq $optLabel) "Incorrect PostCg choice label $ci in $id."
-                    $cur = $replyNode.nextDialogue
-                    foreach ($spoken in $optReply) {
-                        $speaker, $text = $spoken.Split('　',2)
-                        Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg branch $ci in $id."
-                        if ($speaker -ceq $companions[$id]) {
-                            $expectedTitle = if ($postLeadCompanions.ContainsKey($id)) { [EleanorRomance.L]::Eleanor } else { [DialogUIManager]::SEC }
-                            Assert ($cur.title -ceq $expectedTitle) "Companion lost its speaking slot in $id PostCg branch $ci."
-                        }
-                        $cur = $cur.nextDialogue
-                    }
-                    foreach ($spoken in $postMerge) {
-                        $speaker, $text = $spoken.Split('　',2)
-                        Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg merge in $id."
-                        $lastPost = $cur; $cur = $cur.nextDialogue
-                    }
-                    Assert (!$cur) "Extra PostCg lines in $id branch $ci."
-                }
-                $lastPost.ExecuteEndAction()
-            } else {
-                $lastPost = AssertTradeDialogue $ui.currentDialog $postLines $id 'PostCg' $postLeadCompanions.ContainsKey($id)
-                $lastPost.ExecuteEndAction()
+        Assert ((Mark $id) -eq 60 -and (Mark trade) -eq 60 -and [EleanorRomance.EndingPageUI]::NightPage) "Trade outcome (paid=$paid) did not show and record CG for $id."
+        Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',$fieldFlags).GetValue($chapter)) "Incorrect caption for $id (paid=$paid)."
+        $ui.currentDialog = $null
+        Choose
+        $postLines = $chapter.GetType().GetField('PostCg',$fieldFlags).GetValue($chapter)
+        $postChoices = $chapter.GetType().GetField('PostChoices',$fieldFlags).GetValue($chapter)
+        $postMerge = $chapter.GetType().GetField('PostMerge',$fieldFlags).GetValue($chapter)
+        Assert ($null -ne $postLines -and $postLines.Length -gt 0) "Missing PostCg lines for $id."
+        Assert ($null -ne $ui.currentDialog) "PostCg dialogue did not start after closing CG in $id (paid=$paid)."
+        if ($postChoices -and $postChoices.Length -gt 0) {
+            $promptNode = $ui.currentDialog
+            foreach ($spoken in $postLines) {
+                $speaker, $text = $spoken.Split('　',2)
+                Assert ($promptNode -and $promptNode.plainText -ceq $text) "Incorrect PostCg lead in $id."
+                if ($promptNode.nextDialogue) { $promptNode = $promptNode.nextDialogue }
             }
+            Assert ($promptNode.choices.Count -eq $postChoices.Length) "Incorrect PostCg choice count in $id."
+            for ($ci = 0; $ci -lt $postChoices.Length; $ci++) {
+                $opt = $postChoices[$ci]
+                $optLabel = $opt.GetType().GetField('Label',$fieldFlags).GetValue($opt)
+                $optReply = $opt.GetType().GetField('Reply',$fieldFlags).GetValue($opt)
+                $replyNode = $promptNode.choices[$ci].Item2
+                Assert ($replyNode.plainText -ceq $optLabel) "Incorrect PostCg choice label $ci in $id."
+                $cur = $replyNode.nextDialogue
+                foreach ($spoken in $optReply) {
+                    $speaker, $text = $spoken.Split('　',2)
+                    Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg branch $ci in $id."
+                    if ($speaker -ceq $companions[$id]) {
+                        $expectedTitle = if ($postLeadCompanions.ContainsKey($id)) { [EleanorRomance.L]::Eleanor } else { [DialogUIManager]::SEC }
+                        Assert ($cur.title -ceq $expectedTitle) "Companion lost its speaking slot in $id PostCg branch $ci."
+                    }
+                    $cur = $cur.nextDialogue
+                }
+                foreach ($spoken in $postMerge) {
+                    $speaker, $text = $spoken.Split('　',2)
+                    Assert ($cur -and $cur.plainText -ceq $text) "Incorrect PostCg merge in $id."
+                    $lastPost = $cur; $cur = $cur.nextDialogue
+                }
+                Assert (!$cur) "Extra PostCg lines in $id branch $ci."
+            }
+            $lastPost.ExecuteEndAction()
+        } else {
+            $lastPost = AssertTradeDialogue $ui.currentDialog $postLines $id 'PostCg' $postLeadCompanions.ContainsKey($id)
+            $lastPost.ExecuteEndAction()
         }
     }
 }
@@ -563,9 +553,9 @@ foreach($id in $visits.Keys){
         Assert ((Mark $id) -eq $visits[$id] -and $store.visitLeftTonight -eq 0 -and $store.healthData.wentToAfterhoursLastNight) "Wrong scene or changed outing result for $id."
         $bed.OnEndDayButtonClick();CrossNight
 }
-'PASS all 13 linear nights + full CG stage theatre (choices & merge), exact authored captions even without art, one save after each.'
+'PASS all 13 linear nights + pure-linear CG stage theatre (no branch-gated CGs), exact authored captions even without art, one save after each.'
 
-# Verify choice branch 2 across all 4 routes AND mid-dialogue multi-CG swap directive (`切图　<cgKey>`).
+# Verify 4-route pure-linear multi-CG playback and mid-dialogue `切图` directive.
 foreach ($b2Case in @(
     @{ id='love_night_bathhouse'; day=67; route='love' },
     @{ id='maid_night_costume'; day=58; route='maid' },
@@ -591,8 +581,8 @@ foreach ($b2Case in @(
         'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
     }
     $bed.OnEndDayButtonClick();FinishWindow;Choose
-    FinishCgStage $b2Case.id 1
-    Assert ((Mark $b2Case.id) -eq $b2Case.day) "$($b2Case.id) branch 2 did not complete."
+    FinishCgStage $b2Case.id 0
+    Assert ((Mark $b2Case.id) -eq $b2Case.day) "$($b2Case.id) linear theatre did not complete."
 }
 $stageType = $modTypes.GetType('EleanorRomance.CgStageBackdrop')
 $stageType.GetMethod('ResetHistory',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@())

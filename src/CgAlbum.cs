@@ -39,7 +39,9 @@ namespace EleanorRomance
                 new Entry("er_ending_love_wedding", "er_ending_love_title")),
             new Route("er_album_maid",
                 new Entry("er_event_maid_signature_cg", "er_cg_signature_title"),
-                Chapter("maid_trade_shopkeeper"), Chapter("maid_stage_soundcheck"), Chapter("maid_night_steps"),
+                new Entry("er_event_maid_steps_cg", "er_cg_apron_title"),
+                Chapter("maid_trade_shopkeeper"), Chapter("maid_stage_soundcheck"),
+                Chapter("maid_night_steps", "er_event_maid_steps_cg_3", "er_event_maid_steps_cg_4"),
                 Chapter("maid_trade_shutters"),
                 // The original overhead shot keeps its saved key even though it now closes the scene.
                 Chapter("maid_night_costume", "er_event_maid_costume_cg_3", "er_event_maid_costume_cg"),

@@ -92,6 +92,7 @@ def _add_cg_expressions(exprs, data, root):
             raise ValueError(f"Unknown CG chapter in expression cues: {scene_id}")
         lines = {
             "intro": chapter["intro"], "sold": chapter["sold"], "unsold": chapter["unsold"],
+            "after_trade": chapter["after_trade"],
             "bedtime": [chapter["bedtime"]] if chapter["bedtime"] else [],
             "post": chapter["post_cg"], "post_merge": chapter["post_merge"],
         }

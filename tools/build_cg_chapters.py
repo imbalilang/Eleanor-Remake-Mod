@@ -64,12 +64,10 @@ def parse_post_cg(scene, tail):
         if mark and mark[1] == '切图':
             cg_key = (mark[2] or '').strip()
             assert re.fullmatch(r'[a-z0-9_]+', cg_key), (scene, line)
+            assert mode != 'choice', (scene, '切图不允许放在分支选项内，必须放在共用段（CG后或合流）', line)
             directive = '切图　' + cg_key
             if mode == 'post':
                 post_cg.append(directive)
-            elif mode == 'choice':
-                assert cur_choice is not None, (scene, line)
-                cur_choice['reply'].append(directive)
             else:
                 post_merge.append(directive)
             continue
@@ -96,7 +94,7 @@ def parse_post_cg(scene, tail):
 def parse(scene, title, text):
     body, marker, tail = text.partition('**图上 · ')
     assert marker, scene
-    sections = {'intro': [], 'sold': [], 'unsold': []}
+    sections = {'intro': [], 'sold': [], 'unsold': [], 'after_trade': []}
     section = 'intro'
     bedtime = None
     for line in body.splitlines():
@@ -111,9 +109,11 @@ def parse(scene, title, text):
             bedtime = bedtime_line
             continue
         if mark:
-            assert '_trade_' in scene and mark[1] in ('成交', '未成交'), (scene, line)
-            section = 'sold' if mark[1] == '成交' else 'unsold'
+            assert '_trade_' in scene and mark[1] in ('成交', '未成交', '交易后'), (scene, line)
+            section = 'sold' if mark[1] == '成交' else 'unsold' if mark[1] == '未成交' else 'after_trade'
             line = mark[2] or ''
+            if not line:
+                continue
         who, space, speech = line.partition('　')
         assert space and who in ('埃莉诺', '店主', '莉迪亚', '索菲娅', '客人', '旁白'), (scene, line)
         assert 0 < len(speech) <= 32, (scene, speech)
@@ -237,6 +237,7 @@ def extract_localization(items):
             'intro': map_lines('intro', v['intro']),
             'sold': map_lines('sold', v['sold']),
             'unsold': map_lines('unsold', v['unsold']),
+            'after_trade': map_lines('after_trade', v['after_trade']),
             'post_cg': map_lines('post', v['post_cg']),
             'post_choices': post_choices_keyed,
             'post_merge': map_lines('post_merge', v['post_merge']),
@@ -272,6 +273,8 @@ def build():
                     ch_arr = 'null'
                 args.append(ch_arr)
                 args.append(arr(v['post_merge']) if v['post_merge'] else 'null')
+        if v['after_trade']:
+            args.append('afterTrade: ' + arr(v['after_trade']))
         body.extend([
             '            new CgChapter(' + quote(v['id']) + ', ' + quote(v['title']) + ',',
             '                ' + ',\n                '.join(arr(v[k]) for k in ('intro', 'sold', 'unsold')) + ',',

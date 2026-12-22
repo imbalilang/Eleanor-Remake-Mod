@@ -61,9 +61,10 @@
     "maid_night_steps": {
       "intro": {
         "2": "serious",
-        "5": "soft",
-        "7": "smile",
-        "11": "tsun"
+        "3": "soft",
+        "5": "tsun",
+        "8": "tsun",
+        "14": "soft"
       }
     },
     "maid_stage_soundcheck": {
@@ -75,21 +76,33 @@
     },
     "maid_trade_shopkeeper": {
       "intro": {
-        "2": "smile"
+        "2": "smile",
+        "7": "tsun"
       },
       "sold": {
-        "2": "neutral",
-        "4": "smile"
+        "2": "neutral"
+      },
+      "unsold": {
+        "2": "neutral"
+      },
+      "after_trade": {
+        "2": "smile"
       }
     },
     "maid_trade_shutters": {
       "intro": {
-        "3": "serious",
-        "6": "tsun"
+        "4": "serious",
+        "7": "tsun"
       },
       "sold": {
+        "1": "smile"
+      },
+      "unsold": {
+        "1": "serious"
+      },
+      "after_trade": {
         "2": "soft",
-        "5": "tsun"
+        "7": "tsun"
       }
     },
     "rev_final_second_knock": {
@@ -117,14 +130,15 @@
     "rev_trade_sill": {
       "intro": {
         "2": "serious",
-        "6": "tsun"
+        "5": "tsun"
       },
       "sold": {
         "2": "smile",
         "4": "tsun"
       },
       "unsold": {
-        "2": "soft"
+        "1": "serious",
+        "3": "soft"
       }
     },
     "rev_trade_wrist": {

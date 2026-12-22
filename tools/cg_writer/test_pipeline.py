@@ -139,6 +139,40 @@ class WriterTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             score.game_lines("旁白　" + "三"*33)
 
+    def test_decoupled_two_track_prompts_and_cut_injector(self):
+        import run_decoupled
+        import insert_cg_cuts
+
+        for name, track in [("maid_night_encore_decoupled", "continuous_mode_d"),
+                            ("maid_night_costume_decoupled", "showcase_mode_c")]:
+            cfg = run_decoupled.json.loads(run_decoupled.read(run_decoupled.HERE / "chapters" / (name + ".json")))
+            self.assertEqual(cfg["multi_cg_track"], track)
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(StringIO()):
+                sys_w, usr_w = run_decoupled.prepare_stage(Path(td), cfg, "window")
+                sys_t, usr_t = run_decoupled.prepare_stage(Path(td), cfg, "theatre")
+                # Window & theatre prompts must stay strictly decoupled (no mixed rules, no **切图** in writer)
+                self.assertIn("游戏窗口对白主笔指南", sys_w)
+                self.assertNotIn("全屏 CG 剧场主笔指南", sys_w)
+                self.assertIn("全屏 CG 剧场主笔指南", sys_t)
+                self.assertNotIn("窗口戏 · v5.4", sys_t)
+                self.assertNotIn("好感光谱", usr_t)
+                self.assertNotIn("er_event_", usr_t)
+
+        sample = "**CG后**\n埃莉诺　测试。\n**合流**\n旁白　吻上去。\n旁白　你把她翻身按进软床里。"
+        injected = insert_cg_cuts.apply_cuts(
+            sample,
+            after_rules=[("**合流**", "er_event_maid_encore_cg_2")],
+            before_rules=[("翻身按进软床里", "er_event_maid_encore_cg_3")],
+        )
+        self.assertIn("**合流**\n\n**切图**　er_event_maid_encore_cg_2", injected)
+        self.assertIn("**切图**　er_event_maid_encore_cg_3\n\n旁白　你把她翻身按进软床里。", injected)
+        with self.assertRaises(ValueError):
+            insert_cg_cuts.apply_cuts(
+                "**CG后**\n埃莉诺　测试。\n**选1**　转过去。\n埃莉诺　好吧。\n**合流**\n旁白　继续。",
+                after_rules=[("好吧。", "er_event_maid_costume_cg_3")],
+                before_rules=[],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,10 +4,10 @@
 
 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> v1.62 已实装 **4 条路线 × 9 格，共 36 张 CG**。运行纹理均为 960×540 无损 PNG，最近邻显示。1.61 发布包中的 36 张 CG 与 1.56 登记一致。1.62 更新了 E3-08《黄金体验》和《红心 Kiss》的局部，文件键不变。
+> 当前已实装 **4 条路线共 37 格 CG**（恋爱 9 / 侍从 10 / 后宫 9 / 革命军 9，含多图章共 43 张运行纹理）。运行纹理均为 960×540 无损 PNG，最近邻显示。
 > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
-## 一、四路线实装总表（36 / 36 已实装）
+## 一、四路线实装总表（37 / 37 已实装）
 
 游戏内按 Esc 打开「埃莉诺相册」。相册按下表顺序分组，标题取自对应剧情。新增 CG 时同步更新 [相册条目](../src/CgAlbum.cs) 并运行 [相册检查](../tools/test_cg_album.ps1)。收藏以运行纹理键保存在 MOD 数据目录的 `cg_album.txt` 中，跨存档共享。若只重绘原图，请沿用原键以保留解锁记录。
 
@@ -27,23 +27,26 @@
 | 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
 | 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
 
-### 2. 侍从线（E3《侍从柜台》 · 9 张）
+### 2. 侍从线（E3《侍从柜台》 · 10 格）
 
 | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
 |---:|---|---|---|---|
 | 1 | 用我自己的名字 | `v2_a0c2` | 内嵌主线（`MaidV2Story`） | `er_event_maid_signature_cg.png` |
-| 2 | 侍从店长 | `maid_trade_shopkeeper` | 独立章节（营业交易） | `er_event_maid_shopkeeper_cg.png` |
-| 3 | 第一场演出 | `maid_stage_soundcheck` | 独立章节（闭店客人入场） | `er_event_maid_soundcheck_cg.png` |
-| 4 | 主从 Play | `maid_night_steps` | 独立章节（夜间） | `er_event_maid_steps_cg.png` |
-| 5 | 打扫高处 | `maid_trade_shutters` | 独立章节（营业交易） | `er_event_maid_shutters_cg.png` |
-| 6 | 兔女郎 Play | `maid_night_costume` | 独立章节（夜间） | `er_event_maid_costume_cg_2.png` |
-| 7 | 上层舞会 | `v2_a4c3` | 内嵌主线（`MaidGalaClosing`） | `er_event_maid_gala_cg.png` |
-| 8 | 黄金体验 | `maid_night_encore` | 独立章节（夜间） | `er_event_maid_encore_cg.png` |
-| 9 | 侍从柜台 | `v2_a4c4` | 结局页 E3（`EndingPages`） | `er_ending_maid_cg.png` |
+| 2 | 改裙与围裙 | `v2_apron_prep` | 内嵌主线（`MaidV2Story`） | `er_event_maid_steps_cg.png` |
+| 3 | 侍从店长 | `maid_trade_shopkeeper` | 独立章节（营业交易） | `er_event_maid_shopkeeper_cg.png` |
+| 4 | 第一场演出 | `maid_stage_soundcheck` | 独立章节（闭店客人入场） | `er_event_maid_soundcheck_cg.png` |
+| 5 | 主从 Play | `maid_night_steps` | 独立章节（夜间） | `er_event_maid_steps_cg_2.png` |
+| 6 | 打扫高处 | `maid_trade_shutters` | 独立章节（营业交易） | `er_event_maid_shutters_cg.png` |
+| 7 | 兔女郎 Play | `maid_night_costume` | 独立章节（夜间） | `er_event_maid_costume_cg_2.png` |
+| 8 | 上层舞会 | `v2_a4c3` | 内嵌主线（`MaidGalaClosing`） | `er_event_maid_gala_cg.png` |
+| 9 | 黄金体验 | `maid_night_encore` | 独立章节（夜间） | `er_event_maid_encore_cg.png` |
+| 10 | 侍从柜台 | `v2_a4c4` | 结局页 E3（`EndingPages`） | `er_ending_maid_cg.png` |
 
-第 6 格[《兔女郎 Play》红帘版](../Art/maid-costume-red-curtain-2026-12-15/README.md)按剧情顺序收录三张。首图为上表的 `er_event_maid_costume_cg_2.png`。仅选“转过去”时切入 `er_event_maid_costume_cg_3.png`。两支在“那今晚就别让我站着了”处切回原版 `er_event_maid_costume_cg.png`。相册按已见画面分别解锁，一章仍占一格，旧收藏保留原图。
+第 2 格《改裙与围裙》沿用原版坐姿女仆装图 `er_event_maid_steps_cg.png`（保留原键，老存档解锁不丢）；第 5 格[《主从 Play》卷帘门三镜版](../Art/archive/maid-night-steps-2026-12-17/manifest.json)于 2026-12-17 接入三张正式资源，纯线性依次展示 `er_event_maid_steps_cg_2.png`（CG01）→ `er_event_maid_steps_cg_3.png`（CG02）→ `er_event_maid_steps_cg_4.png`（CG03）。相册在侍从线超过 9 格时自动采用 4×3 布局展示全部 10 格。
 
-第 8 格《黄金体验》于 2026-12-17 接入三张正式资源。两支共用[回眸原图](../Textures/Items/er_event_maid_encore_cg.png)，合流切到[俯身近景](../Textures/Items/er_event_maid_encore_cg_2.png)，亲吻后、礼服滑落的旁白前切到[斜俯视 V3](../Textures/Items/er_event_maid_encore_cg_3.png)。相册在同一格按观看顺序回放已解锁画面。保留现有正文，仰卧与后续趴伏之间的转身由画外动作交代。
+第 7 格[《兔女郎 Play》红帘三镜校准版](../Art/archive/maid-night-costume-2026-12-17/manifest.json)于 2026-12-17 接入全部三张校准终图（无背带露背回眸 `er_event_maid_costume_cg_2.png` → V5 裸手俯视前倾 `er_event_maid_costume_cg_3.png` → 藏头俯视蹲撑 `er_event_maid_costume_cg.png`），纯线性演出并已清除全部旧版暗扣/横带/地毯/床台词冲突（100% 解锁全部三张，老存档兼容保留）。
+
+第 9 格《黄金体验》于 2026-12-17 接入三张正式资源。纯线性演出，首图为[回眸原图](../Textures/Items/er_event_maid_encore_cg.png)，贴近后切到[俯身近景](../Textures/Items/er_event_maid_encore_cg_2.png)，亲吻后、翻身仰躺前切到[斜俯视 V3](../Textures/Items/er_event_maid_encore_cg_3.png)。相册在同一格按观看顺序回放已解锁画面。
 
 ### 3. 后宫线（E4《两位老板娘》 · 9 张）
 

@@ -1,0 +1,29 @@
+{
+  "id": "maid_night_costume",
+  "route": "maid",
+  "multi_cg_track": "showcase_mode_c",
+  "cast": "maid_cast_act4.md",
+  "window_brief": "侍从线第58晚《兔女郎Play》，旧约已结清。演艺中心服装师打趣塞给她一套无肩带黑绒兔女郎戏服、黑丝与高跟鞋，她深夜拎着布袋来敲营业窗，只想穿给主人一个人看。停在锁窗前，不写进屋换装。",
+  "theatre_brief": "【当前场景】\n侍从线第58晚《兔女郎Play》，暗红丝绒帷帘前（两人已是熟稔的主从/恋人，允许自然喊「主人」）。\n当前画面：橘红长卷发的埃莉诺穿无肩带光面黑绒兔女郎衣、白领黑领结、黑兔耳、黑丝与细高跟，单手扶着歪掉的兔耳脸红看着你。\n刚播完的配文：「耳朵歪了，主人。你离那么远，怎么替我扶？」\n请直接从锁定配文之后接写纯线性 `**CG后**`（不加选项、不写切图标记）。",
+  "frames": [
+    {
+      "key": "er_event_maid_costume_cg_2",
+      "slot": "opening",
+      "note": "开场图：暗红帘前正面扶兔耳"
+    },
+    {
+      "key": "er_event_maid_costume_cg_3",
+      "slot": "post_hoc_linear_turn",
+      "note": "展示型背面图：后置挂入纯线性 **CG后** 转身节点（无分支选项，100% 解锁全图鉴）"
+    },
+    {
+      "key": "er_event_maid_costume_cg",
+      "slot": "post_hoc_linear_climax",
+      "note": "终局俯视图：后置插入纯线性 **CG后** 失力俯身节点，只改直接冲突词，不补看图说话旁白"
+    }
+  ],
+  "forbidden": [
+    "沙龙",
+    "酒廊"
+  ]
+}

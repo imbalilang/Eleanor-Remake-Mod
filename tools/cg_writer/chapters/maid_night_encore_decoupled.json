@@ -1,0 +1,29 @@
+{
+  "id": "maid_night_encore",
+  "route": "maid",
+  "multi_cg_track": "continuous_mode_d",
+  "cast": "maid_cast_act4.md",
+  "window_brief": "侍从线第61晚《黄金体验》。舞会结束后，埃莉诺仍穿着深红镶金露肩长礼服来敲营业窗，说明天就要洗净收进箱子，今晚只想撇开宾客、回房间只唱给主人一个人听。停在双方约定锁窗前，不写进屋过场。",
+  "theatre_brief": "【当前场景】\n侍从线第61晚《黄金体验》，舞会后她穿着深红镶金露肩长礼服、戴金坠耳环，拉你回暖灯卧室的白床边（允许自然喊「主人」）。\n刚播完的配文：「这一句，主人坐这么近才听得清。」\n这一晚她一开始跪趴在白床上回头逗你；接着撑身俯近你眼前越贴越近、亲上来；最后翻身仰躺在凌乱白床单上，礼服系带松开滑落，在暖灯下喘匀气（金耳环一直戴着）。\n请顺着这个自然的身体推进，一气呵成写完纯线性 `**CG后**`（不加选项、不写切图标记）。",
+  "frames": [
+    {
+      "key": "er_event_maid_encore_cg",
+      "slot": "opening",
+      "note": "开场图：白床跪趴回眸"
+    },
+    {
+      "key": "er_event_maid_encore_cg_2",
+      "slot": "post_hoc_linear_close",
+      "note": "后置插入纯线性 **CG后** 贴近接吻处：俯身近景特写"
+    },
+    {
+      "key": "er_event_maid_encore_cg_3",
+      "slot": "post_hoc_linear_turn",
+      "note": "后置插入翻身仰躺句之前：仰躺礼服松散特写"
+    }
+  ],
+  "forbidden": [
+    "沙龙",
+    "酒廊"
+  ]
+}

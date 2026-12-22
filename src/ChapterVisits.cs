@@ -17,12 +17,13 @@ namespace EleanorRomance
     internal sealed class CgChapter
     {
         internal readonly string Id, Title, Caption, BedtimeCue;
-        internal readonly string[] Intro, Sold, Unsold, PostCg, PostMerge;
+        internal readonly string[] Intro, Sold, Unsold, AfterTrade, PostCg, PostMerge;
         internal readonly CgChoice[] PostChoices;
         internal CgChapter(string id, string title, string[] intro, string[] sold, string[] unsold, string caption,
-            string bedtimeCue = null, string[] postCg = null, CgChoice[] postChoices = null, string[] postMerge = null)
+            string bedtimeCue = null, string[] postCg = null, CgChoice[] postChoices = null, string[] postMerge = null,
+            string[] afterTrade = null)
         {
-            Id = id; Title = title; Intro = intro; Sold = sold; Unsold = unsold; Caption = caption; BedtimeCue = bedtimeCue;
+            Id = id; Title = title; Intro = intro; Sold = sold; Unsold = unsold; AfterTrade = afterTrade; Caption = caption; BedtimeCue = bedtimeCue;
             PostCg = postCg; PostChoices = postChoices; PostMerge = postMerge;
         }
         internal bool ShowStill(Action next) => EndingPageUI.ShowChapterPage(Title, ChapterVisits.Art[Id], Caption, next);
@@ -46,7 +47,7 @@ namespace EleanorRomance
             {"dual_night_bath", "er_event_harem_bath_cg"}, {"dual_trade_brooch", "er_event_harem_rivals_cg"},
             {"dual_night_fireworks", "er_event_harem_fireworks_cg"}, {"dual_night_hotel", "er_event_harem_hotel_cg"},
             {"maid_stage_soundcheck", "er_event_maid_soundcheck_cg"}, {"maid_trade_shopkeeper", "er_event_maid_shopkeeper_cg"},
-            {"maid_night_steps", "er_event_maid_steps_cg"}, {"maid_trade_shutters", "er_event_maid_shutters_cg"},
+            {"maid_night_steps", "er_event_maid_steps_cg_2"}, {"maid_trade_shutters", "er_event_maid_shutters_cg"},
             {"maid_night_costume", "er_event_maid_costume_cg_2"}, {"maid_night_encore", "er_event_maid_encore_cg"},
             {"rev_trade_sill", "er_event_revolution_sill_cg"}, {"rev_ride", "er_event_revolution_ride_cg"},
             {"rev_trade_wrist", "er_event_revolution_wrist_cg"}, {"rev_night_departure", "er_event_revolution_departure_cg"},
@@ -613,14 +614,20 @@ namespace EleanorRomance
             bool sold = false;
             client.onItemSold += (item, price) => sold |= item != null && price > 0;
             client.onItemBought += (item, price) => sold |= item != null && price > 0;
-            StoryEngine.InterceptDismiss(client, () => TradeDialogue(sold ? "sold" : "unsold", ResolveLines(sold ? c.Sold : c.Unsold)), () =>
+            StoryEngine.InterceptDismiss(client, () =>
+            {
+                var branch = TradeDialogue(sold ? "sold" : "unsold", ResolveLines(sold ? c.Sold : c.Unsold));
+                var shared = c.AfterTrade != null && c.AfterTrade.Length > 0
+                    ? DialogueFor(c.Id, "after_trade", ResolveLines(c.AfterTrade), companionName)
+                    : null;
+                if (branch != null && shared != null)
+                    StoryEngine.Tail(branch).SetNextDialogue(shared);
+                else if (shared != null && companion != null)
+                    shared.SetStartAction(() => StoryPresentation.ShowBackups(companion, backup1Name: companionName));
+                return branch ?? shared;
+            }, () =>
             {
                 Set("trade", Day);
-                if (!sold)
-                {
-                    StoryEngine.Dismiss(callNextWhenPossible: true);
-                    return;
-                }
                 Set(c.Id, Day);
                 StoryEngine.ShowMidDialogueCg(
                     next => c.ShowStill(next),

@@ -230,6 +230,7 @@ namespace EleanorRomance
                     EleanorStory.RecordDeal(tracker, noSaleIsVisit: true);
                 CompleteScene(scene);
             };
+            bool apronCg = scene.Id == "v2_apron_prep";
             StoryEngine.InterceptDismiss(client, () =>
             {
                 if (!gapVisit) return TradeOutcome(scene, tracker);
@@ -263,7 +264,21 @@ namespace EleanorRomance
                     });
                 }
                 return wrap;
-            }, finish);
+            }, () =>
+            {
+                finish();
+                if (!apronCg) return;
+                if (MaidState.Flag("v2.apron_cg_shown"))
+                {
+                    StoryEngine.Dismiss();
+                    return;
+                }
+                MaidState.Flag("v2.apron_cg_shown", true);
+                StoryEngine.ShowMidDialogueCg(
+                    next => EndingPageUI.ShowChapterPage("er_cg_apron_title", "er_event_maid_steps_cg", "er_cg_apron_text", next),
+                    null,
+                    () => StoryEngine.Dismiss());
+            }, autoDismiss: !apronCg);
             client.CompleteClientCreation();
             return client;
         }

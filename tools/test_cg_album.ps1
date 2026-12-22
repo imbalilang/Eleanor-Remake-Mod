@@ -26,10 +26,12 @@ $album=New-TestAlbum
 $keys=@()
 $titles=@()
 $entries=@()
+$expectedRouteCounts=@(9,10,9,9)
 Assert ($routes.Count -eq 4) 'Expected 4 routes'
-foreach ($route in $routes) {
+for ($ri=0; $ri -lt $routes.Count; $ri++) {
+    $route=$routes[$ri]
     $photos=Get-AlbumField $route 'Photos'
-    Assert ($photos.Count -eq 9) 'Each route needs 9 entries'
+    Assert ($photos.Count -eq $expectedRouteCounts[$ri]) "Route $ri expected $($expectedRouteCounts[$ri]) entries, got $($photos.Count)"
     $titles+=Get-AlbumField $route 'Title'
     foreach ($photo in $photos) {
         $keys+=Get-AlbumField $photo 'Key'
@@ -38,12 +40,13 @@ foreach ($route in $routes) {
         Assert (!$seen.Invoke($album,@($photo))) 'Unexpected early unlock'
     }
 }
+$totalSlots = $entries.Count
 $plan=Get-Content (Join-Path $root 'docs/CG_CURRENT_PLAN.md') -Raw -Encoding utf8
 $expected=@([regex]::Matches($plan,'(?m)^\| \d+ \|.*?`(er_(?:event|ending)_\w+)\.png` \|') | ForEach-Object { $_.Groups[1].Value })
-Assert (($keys|Sort-Object -Unique).Count -eq 36 -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN'
+Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN'
 Assert ($keys[5] -ceq 'er_event_love_heart_kiss_cg' -and $keys[6] -ceq 'er_event_love_wakeup_cg') 'Love album order does not follow story progression.'
-Assert ($keys[10] -ceq 'er_event_maid_shopkeeper_cg' -and $keys[11] -ceq 'er_event_maid_soundcheck_cg') 'Maid album order does not follow story progression.'
-Assert ($keys[28] -ceq 'er_event_revolution_wrist_cg' -and $keys[29] -ceq 'er_event_revolution_ride_cg') 'Revolution album order does not follow story progression.'
+Assert ($keys[10] -ceq 'er_event_maid_steps_cg' -and $keys[11] -ceq 'er_event_maid_shopkeeper_cg' -and $keys[12] -ceq 'er_event_maid_soundcheck_cg' -and $keys[13] -ceq 'er_event_maid_steps_cg_2') 'Maid album order does not follow story progression.'
+Assert ($keys[29] -ceq 'er_event_revolution_wrist_cg' -and $keys[30] -ceq 'er_event_revolution_ride_cg') 'Revolution album order does not follow story progression.'
 foreach ($key in $keys) {
     Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing CG $key"
 }
@@ -54,17 +57,17 @@ foreach ($lang in 'zh','en','ja','ko') {
     Import-Csv (Join-Path $root "Localization/$lang.csv") -Header 'key','text' -Encoding utf8 | ForEach-Object { $map[$_.key]=$_.text }
     foreach ($k in ($titles+$labels)) { Assert (![string]::IsNullOrWhiteSpace($map[$k])) "$lang missing $k" }
 }
-'PASS 4 routes x 9 CGs in the planned order, runtime files and four languages.'
+"PASS 4 routes (9/10/9/9 = $totalSlots CG slots) in the planned order, runtime files and four languages."
 
 Assert (Sync-TestAlbum $album) 'Fresh album did not open'
 Assert (Sync-TestAlbum $album 'er_fake_cg') 'Unrecognized key raised an error'
 Assert ($store.writes -eq 0 -and $count.GetValue($album) -eq 0) 'Browsing or missing art granted progress'
-foreach ($slot in 16,16,6,27,35,6) { Assert (Sync-TestAlbum $album $keys[$slot]) 'Record failed' }
+foreach ($slot in 16,16,6,28,36,6) { Assert (Sync-TestAlbum $album $keys[$slot]) 'Record failed' }
 Assert ($store.writes -eq 4 -and $count.GetValue($album) -eq 4) 'Repeated views were not idempotent'
 $reopened=New-TestAlbum
 Assert (Sync-TestAlbum $reopened) 'Album failed to reload'
-for ($i=0;$i -lt 36;$i++) {
-    Assert ($seen.Invoke($reopened,@($entries[$i])) -eq ($i -in 6,16,27,35)) "Wrong unlock at slot $i"
+for ($i=0;$i -lt $totalSlots;$i++) {
+    Assert ($seen.Invoke($reopened,@($entries[$i])) -eq ($i -in 6,16,28,36)) "Wrong unlock at slot $i"
 }
 Assert ($store.writes -eq 4) 'Review modified the album'
 'PASS empty album, exact unlocks, deduplication and cross-session reload.'
@@ -83,8 +86,8 @@ Assert (Sync-TestAlbum $retry) 'Save did not recover on next open'
 Assert ($store.writes -eq 5 -and $store.text.Contains('future_key')) 'Lost unknown entries'
 foreach ($key in $keys) { Assert (Sync-TestAlbum $retry $key) "Could not unlock $key" }
 $complete=New-TestAlbum
-Assert ((Sync-TestAlbum $complete) -and $count.GetValue($complete) -eq 36) 'Album cannot reach 36/36'
-'PASS storage recovery, preservation of previous keys and 36/36 completion.'
+Assert ((Sync-TestAlbum $complete) -and $count.GetValue($complete) -eq $totalSlots) "Album cannot reach $totalSlots/$totalSlots"
+"PASS storage recovery, preservation of previous keys and $totalSlots/$totalSlots completion."
 
 # A previously unlocked overhead illustration still belongs to this chapter.
 # Only the turn-around branch should add the back view, even across sessions.
@@ -130,6 +133,25 @@ Assert (Sync-TestAlbum $reload) 'Encore album reload failed'
 Assert (($frames.Invoke($reload,@($encore)) -join '|') -ceq "$first|${first}_2|${first}_3") 'Incorrect encore replay order'
 Assert ($count.GetValue($reload) -eq 1) 'Encore should occupy one chapter slot'
 'PASS encore album legacy key, ordered replay and chapter count.'
+
+$apronKey='er_event_maid_steps_cg'
+$apronEntry=$entries[$keys.IndexOf($apronKey)]
+$stepsKeys=@('er_event_maid_steps_cg_2','er_event_maid_steps_cg_3','er_event_maid_steps_cg_4')
+$stepsEntry=$entries[$keys.IndexOf($stepsKeys[0])]
+$store.text=$apronKey
+$legacyApron=New-TestAlbum
+Assert (Sync-TestAlbum $legacyApron) 'Cannot load old steps/apron unlock'
+Assert (($frames.Invoke($legacyApron,@($apronEntry)) -join '|') -ceq $apronKey) 'Legacy steps key did not migrate to apron daily slot'
+Assert (($frames.Invoke($legacyApron,@($stepsEntry)) -join '|') -ceq '') 'Legacy steps key unexpectedly unlocked new 3-frame steps CGs'
+foreach ($key in $stepsKeys) {
+    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing new steps illustration $key"
+    Assert (Sync-TestAlbum $legacyApron $key) "Cannot save steps frame $key"
+}
+$stepsReload=New-TestAlbum
+Assert (Sync-TestAlbum $stepsReload) 'Steps album reload failed'
+Assert (($frames.Invoke($stepsReload,@($stepsEntry)) -join '|') -ceq ($stepsKeys -join '|')) 'Incorrect steps 3-frame replay order'
+Assert ($count.GetValue($stepsReload) -eq 2) 'Apron daily + 3-frame steps should occupy two distinct album slots'
+'PASS maid_night_steps 3-frame sequence and legacy key preservation on v2_apron_prep.'
 
 # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
 $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'
