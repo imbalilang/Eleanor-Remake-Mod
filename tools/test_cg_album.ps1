@@ -153,6 +153,80 @@ Assert (($frames.Invoke($stepsReload,@($stepsEntry)) -join '|') -ceq ($stepsKeys
 Assert ($count.GetValue($stepsReload) -eq 2) 'Apron daily + 3-frame steps should occupy two distinct album slots'
 'PASS maid_night_steps 3-frame sequence and legacy key preservation on v2_apron_prep.'
 
+# Verify Love route multi-frame entries (supper 3-frame, wakeup 2-frame, bathhouse branch-specific 3-frame)
+foreach ($spec in @(
+    @{ name='love_night_supper'; keys=@('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3') },
+    @{ name='love_night_stay'; keys=@('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2') }
+)) {
+    $firstKey = $spec.keys[0]
+    $entry = $entries[$keys.IndexOf($firstKey)]
+    $store.text = $firstKey
+    $leg = New-TestAlbum
+    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
+    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $firstKey) "Legacy $($spec.name) leaked unseen frames"
+    foreach ($k in $spec.keys) {
+        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
+        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+    }
+    $rel = New-TestAlbum
+    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
+    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
+}
+$bathKeys = @('er_event_love_bathhouse_cg','er_event_love_bathhouse_cg_2','er_event_love_bathhouse_cg_3')
+$bathEntry = $entries[$keys.IndexOf($bathKeys[0])]
+foreach ($k in $bathKeys) { Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing bathhouse art $k" }
+$store.text = ''
+$b1 = New-TestAlbum
+foreach ($k in $bathKeys[0],$bathKeys[1]) { Assert (Sync-TestAlbum $b1 $k) "Bathhouse branch 1 failed to save $k" }
+$b1Rel = New-TestAlbum; Assert (Sync-TestAlbum $b1Rel)
+Assert (($frames.Invoke($b1Rel,@($bathEntry)) -join '|') -ceq "$($bathKeys[0])|$($bathKeys[1])") 'Bathhouse branch 1 leaked CG03'
+Assert (Sync-TestAlbum $b1Rel $bathKeys[2]) 'Bathhouse branch 2 failed to save CG03'
+$bFull = New-TestAlbum; Assert (Sync-TestAlbum $bFull)
+Assert (($frames.Invoke($bFull,@($bathEntry)) -join '|') -ceq ($bathKeys -join '|')) 'Bathhouse full replay order mismatch'
+'PASS love route multi-frame entries (supper 3-frame, wakeup 2-frame, bathhouse branch-specific unlocks).'
+
+# Verify Dual route multi-frame entries (bath 3-frame, fireworks 2-frame w/ legacy key, hotel 3-frame)
+foreach ($spec in @(
+    @{ name='dual_night_bath'; keys=@('er_event_harem_bath_cg','er_event_harem_bath_cg_2','er_event_harem_bath_cg_3'); legacy='er_event_harem_bath_cg' },
+    @{ name='dual_night_fireworks'; keys=@('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg'); legacy='er_event_harem_fireworks_cg' },
+    @{ name='dual_night_hotel'; keys=@('er_event_harem_hotel_cg','er_event_harem_hotel_cg_2','er_event_harem_hotel_cg_3'); legacy='er_event_harem_hotel_cg' }
+)) {
+    $entry = $entries[$keys.IndexOf($spec.keys[0])]
+    $store.text = $spec.legacy
+    $leg = New-TestAlbum
+    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
+    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $spec.legacy) "Legacy $($spec.name) leaked unseen frames"
+    foreach ($k in $spec.keys) {
+        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
+        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+    }
+    $rel = New-TestAlbum
+    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
+    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
+}
+'PASS dual route multi-frame entries (bath 3-frame, fireworks 2-frame legacy-preserving, hotel 3-frame).'
+
+# Verify Revolution route multi-frame entries (departure 3-frame, jacket 3-frame, barracks 3-frame)
+foreach ($spec in @(
+    @{ name='rev_night_departure'; keys=@('er_event_revolution_departure_cg','er_event_revolution_departure_cg_2','er_event_revolution_departure_cg_3'); legacy='er_event_revolution_departure_cg' },
+    @{ name='rev_night_jacket'; keys=@('er_event_revolution_jacket_cg','er_event_revolution_jacket_cg_2','er_event_revolution_jacket_cg_3'); legacy='er_event_revolution_jacket_cg' },
+    @{ name='rev_night_barracks'; keys=@('er_event_revolution_barracks_cg','er_event_revolution_barracks_cg_2','er_event_revolution_barracks_cg_3'); legacy='er_event_revolution_barracks_cg' }
+)) {
+    $entry = $entries[$keys.IndexOf($spec.keys[0])]
+    $store.text = $spec.legacy
+    $leg = New-TestAlbum
+    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
+    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $spec.legacy) "Legacy $($spec.name) leaked unseen frames"
+    foreach ($k in $spec.keys) {
+        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
+        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+    }
+    $rel = New-TestAlbum
+    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
+    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
+}
+'PASS revolution route multi-frame entries (departure 3-frame, jacket 3-frame, barracks 3-frame).'
+
 # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
 $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'
 foreach ($pair in @(@('ShowRoutePage',2),@('SetPage',1),@('GetCgSprite',0))) {

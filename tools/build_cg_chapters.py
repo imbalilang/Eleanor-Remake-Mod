@@ -64,10 +64,16 @@ def parse_post_cg(scene, tail):
         if mark and mark[1] == '切图':
             cg_key = (mark[2] or '').strip()
             assert re.fullmatch(r'[a-z0-9_]+', cg_key), (scene, line)
-            assert mode != 'choice', (scene, '切图不允许放在分支选项内，必须放在共用段（CG后或合流）', line)
+            # Only love_night_bathhouse is authorized by the author to test mutually exclusive branch CGs.
+            assert mode != 'choice' or scene == 'love_night_bathhouse', (
+                scene, '切图不允许放在分支选项内，必须放在共用段（CG后或合流）', line
+            )
             directive = '切图　' + cg_key
             if mode == 'post':
                 post_cg.append(directive)
+            elif mode == 'choice':
+                assert cur_choice is not None, (scene, line)
+                cur_choice['reply'].append(directive)
             else:
                 post_merge.append(directive)
             continue

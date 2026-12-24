@@ -12,17 +12,17 @@
         "2": "smile",
         "6": "tsun",
         "8": "angry",
-        "15": "tsun",
-        "19": "soft"
+        "10": "tsun",
+        "12": "soft"
       }
     },
     "dual_night_hotel": {
       "intro": {
         "2": "serious",
-        "10": "angry",
-        "14": "tsun",
-        "21": "determined",
-        "24": "tsun"
+        "7": "angry",
+        "9": "tsun",
+        "11": "determined",
+        "12": "tsun"
       }
     },
     "dual_trade_dice": {
@@ -33,21 +33,21 @@
     "love_night_stay": {
       "intro": {
         "3": "smile",
-        "6": "tsun",
-        "13": "soft",
-        "17": "tsun",
-        "19": "soft"
+        "5": "tsun",
+        "7": "soft",
+        "10": "tsun",
+        "11": "soft"
       }
     },
     "maid_night_costume": {
       "intro": {
         "2": "serious",
-        "5": "soft",
-        "7": "tsun",
-        "15": "angry",
-        "16": "tsun",
-        "21": "soft",
-        "26": "smile"
+        "4": "soft",
+        "5": "tsun",
+        "7": "angry",
+        "8": "tsun",
+        "10": "soft",
+        "12": "smile"
       }
     },
     "maid_night_encore": {

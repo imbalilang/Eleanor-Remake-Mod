@@ -27,6 +27,8 @@
 | 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
 | 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
 
+恋爱线亲密多镜已于 2026-12-24 接入正式 960 运行图：第 4 格[《埃莉诺的初拥》](../Art/archive/love-supper-2026-12-20/APPROVED.json)纯线性三镜（`er_event_love_supper_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《一起醒来》](../Art/archive/love-wakeup-2026-12-23/APPROVED.json)纯线性二镜定案（`er_event_love_wakeup_cg.png` → `_cg_2.png`）；第 8 格[《共浴》](../Art/archive/love-bathhouse-2026-12-20/APPROVED.json)按作者分支测试方案接入互斥双支（选留索菲娅切 `_cg_2.png`，选索菲娅离场切 `_cg_3.png`），相册按已解锁画面有序回放。
+
 ### 2. 侍从线（E3《侍从柜台》 · 10 格）
 
 | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
@@ -58,9 +60,11 @@
 | 4 | 点头 | `dv13` | 内嵌主线（`DualV2Story`） | `er_event_harem_nod_cg.png` |
 | 5 | 莉迪亚邀请 | `dual_night_bath` | 独立章节（夜间） | `er_event_harem_bath_cg.png` |
 | 6 | 争宠 | `dual_trade_brooch` | 独立章节（营业交易） | `er_event_harem_rivals_cg.png` |
-| 7 | 双人接吻 | `dual_night_fireworks` | 独立章节（夜间） | `er_event_harem_fireworks_cg.png` |
+| 7 | 双人接吻 | `dual_night_fireworks` | 独立章节（夜间） | `er_event_harem_fireworks_cg_2.png` |
 | 8 | 双人床上邀请 | `dual_night_hotel` | 独立章节（夜间） | `er_event_harem_hotel_cg.png` |
 | 9 | 两位老板娘 | `dual_final_shop` | 结局页 E4（`EndingPages` + `ChapterFinales`） | `er_ending_harem_shop_cg.png` |
+
+后宫线亲密多镜已于 2026-12-24 接入正式 960 运行图：第 5 格[《莉迪亚邀请》](../Art/archive/harem-bath-2026-12-20/APPROVED.json)纯线性三镜（`er_event_harem_bath_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《双人接吻》](../Art/archive/harem-fireworks-2026-12-23/APPROVED.json)纯线性二镜定案（新窗台双人近景 `er_event_harem_fireworks_cg_2.png` 排第 1 → 原烟花接吻特写 `er_event_harem_fireworks_cg.png` 排第 2，保留老存档解锁键）；第 8 格[《双人床上邀请》](../Art/archive/harem-hotel-2026-12-17/APPROVED.json)纯线性三镜（`er_event_harem_hotel_cg.png` → `_cg_2.png` 校准终图 → `_cg_3.png` 事后并肩余韵）。
 
 > 注：旧后宫结局图 `er_ending_harem_cg.png` 已由 `er_ending_harem_shop_cg.png` 取代，并于 2026-12-03 从运行纹理目录清理。
 
@@ -77,6 +81,8 @@
 | 7 | 皮衣 Play | `rev_night_jacket` | 独立章节（夜间，柜台后行军垫） | `er_event_revolution_jacket_cg.png` |
 | 8 | 按摩 Play | `rev_night_barracks` | 独立章节（夜间） | `er_event_revolution_barracks_cg.png` |
 | 9 | 第二下 | `rev_final_second_knock` | 结局页 E9（`EndingPages` + `ChapterFinales`） | `er_ending_revolution_knock_cg.png` |
+
+革命军线亲密多镜已于 2026-12-24 接入正式 960 运行图：第 5 格[《出发前夜》](../Art/archive/revolution-departure-2026-12-22/APPROVED.json)纯线性三镜（黑色战术服 V3 替换 `er_event_revolution_departure_cg.png` → 暗红床垫斜倚 `_cg_2.png` → 晨光背身披外套 `_cg_3.png`）；第 7 格[《皮衣 Play》](../Art/archive/revolution-jacket-2026-12-22/APPROVED.json)纯线性三镜（原图 `er_event_revolution_jacket_cg.png` → 夹克滑肩侧卧 `_cg_2.png` → 脱外套拉链拉底 `_cg_3.png`）；第 8 格[《按摩 Play》](../Art/archive/revolution-barracks-2026-12-20/APPROVED.json)统一为当铺橙色行军床垫纯线性三镜（橙垫俯卧回望 `er_event_revolution_barracks_cg.png` → 仰卧侧颜双腕交叠 `_cg_2.png` → 双臂撑垫俯身靠近 `_cg_3.png`）。
 
 ## 二、制作与校验规则
 

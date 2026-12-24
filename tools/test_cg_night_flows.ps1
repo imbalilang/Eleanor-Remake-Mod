@@ -85,7 +85,7 @@ function Love { [EleanorRomance.LoveState]::Start(54) }
 function Dual { [EleanorRomance.RomanceState]::Route=1;[EleanorRomance.RomanceState]::MotherState=1;[EleanorRomance.DualState]::Accept();[EleanorRomance.DualState]::Relation=2 }
 function Maid { [EleanorRomance.MaidState]::FeatureVersion=2;[EleanorRomance.MaidState]::EntryKind=3;[EleanorRomance.MaidState]::Contract=1;[EleanorRomance.MaidV2State]::CoWork=$true }
 function Mark([string]$id){ [ModHelper]::GetModDataInt('eleanor_romance',"er.cg.$id",-1) }
-function FinishWindow([bool]$expectMonologueAfter = $false) {
+function FinishWindow([bool]$expectMonologueAfter = $false, [int]$choiceIndex = -1) {
     Assert (Hook ChapterVisits get_Talking) 'Expected dialogue at the window.'
     $ui = [DialogUIManager]::TestInstance
     $node = $ui.currentDialog
@@ -94,8 +94,18 @@ function FinishWindow([bool]$expectMonologueAfter = $false) {
     $steps = 0
     while ($node) {
         $steps++
-        Assert ($steps -lt 50) 'Window dialogue loop exceeded expected length.'
-        Assert ($node.choices.Count -eq 0) 'Unexpected choice in the linear CG dialogue.'
+        Assert ($steps -lt 60) 'Window dialogue loop exceeded expected length.'
+        if ($node.choices.Count -gt 0) {
+            Assert ($choiceIndex -ge 0 -and $choiceIndex -lt $node.choices.Count) "Unexpected choice in linear CG dialogue (choices=$($node.choices.Count), choiceIndex=$choiceIndex)."
+            $picked = $node.choices[$choiceIndex]
+            if ($picked.Item3) { $picked.Item3.Invoke() }
+            $replyNode = $picked.Item2
+            Assert ($null -ne $replyNode) 'Choice reply node was null.'
+            $ui.currentDialog = $replyNode
+            if ($replyNode.startAction) { $replyNode.startAction.Invoke() }
+            $node = $replyNode
+            continue
+        }
         if (!$node.nextDialogue) {
             $ui.EndConversation()
             $node.ExecuteEndAction()
@@ -119,19 +129,42 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq $expectedKey) "$id showed wrong CG backdrop key."
     Assert (Hook ChapterVisits get_Talking) "$id CgStageBackdrop did not hold Talking guard."
     Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) "$id CgStageBackdrop left door/bedroll/map unlocked."
-    FinishWindow $expectMonologueAfter
+    $allowedChoice = if ($id -ceq 'love_night_bathhouse') { $choiceIndex } else { -1 }
+    FinishWindow $expectMonologueAfter $allowedChoice
     Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
     $expectedCg2 = @{
+        'love_night_supper' = 'er_event_love_supper_cg_2'
+        'love_night_stay' = 'er_event_love_wakeup_cg_2'
+        'love_night_bathhouse' = $(if ($choiceIndex -eq 0) { 'er_event_love_bathhouse_cg_2' } else { 'er_event_love_bathhouse_cg_3' })
         'maid_night_steps' = 'er_event_maid_steps_cg_3'
         'maid_night_costume' = 'er_event_maid_costume_cg'
         'maid_night_encore' = 'er_event_maid_encore_cg_2'
+        'dual_night_bath' = 'er_event_harem_bath_cg_2'
+        'dual_night_fireworks' = 'er_event_harem_fireworks_cg'
         'dual_night_hotel' = 'er_event_harem_hotel_cg_2'
         'rev_night_departure' = 'er_event_revolution_departure_cg_2'
+        'rev_night_jacket' = 'er_event_revolution_jacket_cg_2'
+        'rev_night_barracks' = 'er_event_revolution_barracks_cg_2'
     }
     if ($expectedCg2.ContainsKey($id)) {
         $seen = @()
         for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
         Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+        if ($id -ceq 'love_night_supper') {
+            $frames = @('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect supper CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'love_night_stay') {
+            $frames = @('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect stay CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'love_night_bathhouse') {
+            $frames = if ($choiceIndex -eq 0) { @('er_event_love_bathhouse_cg','er_event_love_bathhouse_cg_2') } else { @('er_event_love_bathhouse_cg','er_event_love_bathhouse_cg_3') }
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect bathhouse branch $choiceIndex CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id choice $choiceIndex displayed $($seen -join ' -> ')"
+        }
         if ($id -ceq 'maid_night_steps') {
             $frames = @('er_event_maid_steps_cg_2','er_event_maid_steps_cg_3','er_event_maid_steps_cg_4')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect steps CG sequence (seen: $($seen -join '|'))"
@@ -145,6 +178,36 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
         if ($id -ceq 'maid_night_costume') {
             $frames = @('er_event_maid_costume_cg_2','er_event_maid_costume_cg_3','er_event_maid_costume_cg')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect costume CG sequence"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'dual_night_bath') {
+            $frames = @('er_event_harem_bath_cg','er_event_harem_bath_cg_2','er_event_harem_bath_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect dual_night_bath CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'dual_night_fireworks') {
+            $frames = @('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect dual_night_fireworks CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'dual_night_hotel') {
+            $frames = @('er_event_harem_hotel_cg','er_event_harem_hotel_cg_2','er_event_harem_hotel_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect dual_night_hotel CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'rev_night_departure') {
+            $frames = @('er_event_revolution_departure_cg','er_event_revolution_departure_cg_2','er_event_revolution_departure_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect rev_night_departure CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'rev_night_jacket') {
+            $frames = @('er_event_revolution_jacket_cg','er_event_revolution_jacket_cg_2','er_event_revolution_jacket_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect rev_night_jacket CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'rev_night_barracks') {
+            $frames = @('er_event_revolution_barracks_cg','er_event_revolution_barracks_cg_2','er_event_revolution_barracks_cg_3')
+            Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect rev_night_barracks CG sequence (seen: $($seen -join '|'))"
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
     }
@@ -581,7 +644,8 @@ foreach ($b2Case in @(
         'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
     }
     $bed.OnEndDayButtonClick();FinishWindow;Choose
-    FinishCgStage $b2Case.id 0
+    $pick = if ($b2Case.id -ceq 'love_night_bathhouse') { 1 } else { 0 }
+    FinishCgStage $b2Case.id $pick
     Assert ((Mark $b2Case.id) -eq $b2Case.day) "$($b2Case.id) linear theatre did not complete."
 }
 $stageType = $modTypes.GetType('EleanorRomance.CgStageBackdrop')

@@ -45,7 +45,7 @@ namespace EleanorRomance
             {"love_night_stay", "er_event_love_wakeup_cg"}, {"love_trade_kiss", "er_event_love_heart_kiss_cg"},
             {"love_night_bathhouse", "er_event_love_bathhouse_cg"}, {"dual_trade_dice", "er_event_harem_dice_cg"},
             {"dual_night_bath", "er_event_harem_bath_cg"}, {"dual_trade_brooch", "er_event_harem_rivals_cg"},
-            {"dual_night_fireworks", "er_event_harem_fireworks_cg"}, {"dual_night_hotel", "er_event_harem_hotel_cg"},
+            {"dual_night_fireworks", "er_event_harem_fireworks_cg_2"}, {"dual_night_hotel", "er_event_harem_hotel_cg"},
             {"maid_stage_soundcheck", "er_event_maid_soundcheck_cg"}, {"maid_trade_shopkeeper", "er_event_maid_shopkeeper_cg"},
             {"maid_night_steps", "er_event_maid_steps_cg_2"}, {"maid_trade_shutters", "er_event_maid_shutters_cg"},
             {"maid_night_costume", "er_event_maid_costume_cg_2"}, {"maid_night_encore", "er_event_maid_encore_cg"},
