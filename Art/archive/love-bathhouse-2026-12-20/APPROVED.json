@@ -1,0 +1,124 @@
+{
+  "event": "love_bathhouse",
+  "chapter": "love_night_bathhouse",
+  "title": "共浴",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V2",
+      "description": "索菲娅留下。两人在池边俯身，埃莉诺递出热巾。与离场 CG03 互斥。",
+      "source": "Art/love-night-2026-12-17/bathhouse_cg02_stay_v2.png",
+      "prompt_file": "Art/archive/love-bathhouse-2026-12-20/CG02-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/love-night-2026-12-17/bathhouse_cg02_stay_v1.png",
+          "sha256": "1fd15a2f42c739ac9104b85fa5bd42c7e5da24ce2e5cc189da6ad75248461443"
+        },
+        {
+          "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+          "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art\\love-night-2026-12-17\\bathhouse_cg02_stay_v2.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "a4e0a00a4082d352b8df7486e1368d3d7fe84415a4d98b24d466c6aa042bb515",
+        "geometry": "centered_fit",
+        "output": "Art\\archive\\love-bathhouse-2026-12-20\\CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "709185d805ce712ae8961262bf9d8aa8106f50f79281124238a84cf87da887ae",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "artifacts": {
+        "CG02-960.png": "709185d805ce712ae8961262bf9d8aa8106f50f79281124238a84cf87da887ae",
+        "CG02-master.png": "a4e0a00a4082d352b8df7486e1368d3d7fe84415a4d98b24d466c6aa042bb515",
+        "CG02-prompt.txt": "5332b084db114489eb7b35305f58b20a65c7d02e46b4dbd62f3d8fe0252f73c3"
+      },
+      "record": "Art/love-night-2026-12-17/selection-v2.json"
+    },
+    "CG03": {
+      "version": "aligned",
+      "description": "索菲娅离场，埃莉诺单人。与留场 CG02 互斥。以 003802_2 换人，保留修正后的握巾手势、青灰池边与暖金水光。",
+      "prompt_file": "CG03-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/archive/love-bathhouse-2026-12-20/CG03-source.png",
+          "sha256": "bbed0a308ad984f24f076050ed7d3a9739e126a88f22b2c1bfd088e923fd8f93"
+        },
+        {
+          "path": "PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+          "sha256": "b6ca4fab5c5d7d6f231f7b41858d1fc450803e7729852d1bd8884adee9cceb62"
+        },
+        {
+          "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+          "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/love-bathhouse-2026-12-20/CG03-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "be001bd4a90eac4c6f454ed6d027b91e197bf3f61e438de1a992ff3b6382d3d2",
+        "output": "Art/archive/love-bathhouse-2026-12-20/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "6471c72063948239b53fabdbcc211d6d306c56890019ab1a17e02e79d7e4fe65",
+        "geometry": "centered_fit",
+        "filter": "lanczos"
+      }
+    }
+  },
+  "manifest": "Art/archive/love-bathhouse-2026-12-20/manifest.json",
+  "sequence": {
+    "sophia_stays": [
+      "CG01",
+      "CG02"
+    ],
+    "sophia_leaves": [
+      "CG01",
+      "CG03"
+    ]
+  },
+  "original_CG01": {
+    "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+    "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "event": "harem_bath",
+  "chapter": "dual_night_bath",
+  "title": "莉迪亚邀请",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V8",
+      "description": "067002_2 俯拍仰卧，V2 底图合成 V7 右手，保留原袖口及手臂长度。",
+      "record": "Art/harem-067002_2/bath-cg02/v8/shot.json",
+      "prompt_file": "Art/archive/harem-bath-2026-12-20/CG02-prompt.txt",
+      "channel": "V7 ImageGen hand composite on V2",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/harem-067002_2/bath-cg02/v2/CG02-master.png",
+          "sha256": "4443f05d0ac13e264cece5ab4138e49aaef65087450d6ceffbac0e9e38622d58"
+        },
+        {
+          "path": "Art/harem-067002_2/bath-cg02/v7/CG02-master.png",
+          "sha256": "079ec3ab3613f710c9490dd3d6cae2846d997b45ba2c7b0df4a076d15a538f35"
+        },
+        {
+          "path": "Art/harem-067002_2/bath-cg02/v6/hand-outpaint.png",
+          "sha256": "56aad51947b73f6a329a7ff6575e075c66a5aff9cdf0d83688ff68c50acb76eb"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/harem-bath-2026-12-20/CG02-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "00563d05e5cf848e12cb34c02a2fa4319d8dc81e8083521443f3416ff4d1ce97",
+        "geometry": "centered_fit",
+        "output": "Art/archive/harem-bath-2026-12-20/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "763539deb222082f3bb839cb81a401695fb484272aaf33289aeba7f6cb9e1ef9",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "V7右臂过长，回到V2。保留袖口与臂长。右手掌心向上，拇指在下方，其余四指向内，最上方为小指。原始方图分区告警与基准对照，掌指在原图出框部分按补全稿目检。"
+    },
+    "CG03": {
+      "version": "V07",
+      "description": "000706_2 俯身近景，V04 以《一起醒来》校准画风。",
+      "record": "Art/harem-000706_2/bath-cg03/cg-gate/0007.request.json",
+      "prompt_file": "Art/archive/harem-bath-2026-12-20/CG03-prompt.txt",
+      "channel": "OpenRouter",
+      "model_id": "x-ai/grok-imagine-image-2.0",
+      "quality": "medium",
+      "aspect_ratio": "16:9",
+      "size": [
+        1280,
+        720
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/harem-000706_2/bath-cg03/04.png",
+          "sha256": "64970d6cce8b78b55d43cd866192be5848ae9320a84603c150e73d0022a4ce74"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/harem-bath-2026-12-20/CG03-master.png",
+        "input_size": [
+          1280,
+          720
+        ],
+        "input_sha256": "9264220112d4f231133c484adfbbb4b538b6dc63f4e1f8f7ff8e16902adfc39b",
+        "geometry": "uniform_resize",
+        "output": "Art/archive/harem-bath-2026-12-20/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "a890c58ce488bfaf40638d7e9f3519fed9b5d91d6ccf4045066ed27f19ea2f38",
+        "provider": "grok",
+        "scale": 0.75,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认 V07。双臂伸出画面，保留 V04 构图及白兔装。"
+    }
+  }
+}

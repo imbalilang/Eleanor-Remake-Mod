@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <Compile Remove="dist/**" />
+    <Compile Remove="Art/**" />
     <Compile Remove=".claude/**" />
     <Compile Remove="tools/NovelWorkFlow_Eleanor/**" />
     <Compile Remove="tools/NovelWorkFlow_Eleanor_Test/**" />

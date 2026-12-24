@@ -1,0 +1,164 @@
+{
+  "event": "revolution_barracks",
+  "chapter": "rev_night_barracks",
+  "title": "按摩 Play",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG01": {
+      "version": "mattress-v2",
+      "description": "作者确认归档。保留俯卧回望，采用当铺橙色床垫 V2。",
+      "source": "Textures/Items/er_event_revolution_barracks_cg.png",
+      "script": "Art/eleanor-revolution-barracks-cg-2026-11-27/mattress-proof/mattress.py",
+      "export": {
+        "input": "Art/eleanor-revolution-barracks-cg-2026-11-27/mattress-proof/CG01-mattress-v2-960.png",
+        "input_sha256": "bc560b64ea6dc5f6bb38019d498053bc8e787a17ff32422aae369bbc1a977f99",
+        "geometry": "identity",
+        "output": "Art/archive/revolution-barracks-2026-12-20/CG01-mattress-v2-960.png",
+        "output_size": [960, 540],
+        "output_sha256": "bc560b64ea6dc5f6bb38019d498053bc8e787a17ff32422aae369bbc1a977f99"
+      }
+    },
+    "CG02": {
+      "version": "V13-close",
+      "description": "作者确认采用 V13 近景版。保留当铺橙色床垫、仰卧侧颜和头顶交叠的双腕，店主在画外。",
+      "prompt_file": "Art/archive/revolution-barracks-2026-12-20/CG02-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/archive/revolution-barracks-2026-12-20/CG02-source-V12.png",
+          "sha256": "91c813162cfd5e720d7e1eb3667a927e504942c73fe00339043f2dbb71cb44bf"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        },
+        {
+          "path": "Textures/Items/er_event_revolution_jacket_cg.png",
+          "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+        }
+      ],
+      "postprocess": {
+        "source_version": "V13",
+        "method": "Pillow / NumPy 微调眼睑和脸颊红晕，再裁切缩放。提示词与模型信息沿用 V13 原稿。",
+        "script": "Art/revolution-night-2026-12-17/barracks_cg02_2028/v13_close.py",
+        "script_sha256": "522854a9df4542987a0cc24adf6254f0073336ce097b54eb8f595d3dd5e099f2"
+      },
+      "export": {
+        "input": "Art/archive/revolution-barracks-2026-12-20/CG02-V13-face.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "988b3f8f9a45423674e20b5c6347aa9de3ac1db140653801f57f0d1d3b5a1336",
+        "geometry": "crop_resize",
+        "crop_box": [
+          0,
+          153,
+          1184,
+          819
+        ],
+        "output": "Art/archive/revolution-barracks-2026-12-20/CG02-V13-close-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "f8f56895e7a4cadcb9980621a0054cba96a1d9cbb3f10d7ce91affc9da96fbb7",
+        "provider": "local",
+        "scale": 0.8108108108108109,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "previous_export": {
+        "input": "Art/archive/revolution-barracks-2026-12-20/CG02-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "6fd7e177888dbad4e9150c0b8bc4591607d00c1d2f8ce2e339c0e2f1bc20458f",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-barracks-2026-12-20/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "30f6bb92c5e6c03f62003525d400867b320bc32feb8313600dc49bc1aa8d1c0e",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "composition_reference": {
+        "path": "D:\\Download\\涩图参考\\棕色尘埃2\\特殊插画\\bg_idcard_bg_specialillust_2028.png",
+        "sha256": "dacad4ceade16cdd526b30baa636932f11a6673dab3b76788e133d74e52ff32e",
+        "usage": "构图基准。V13 仅作出图后对照，未作为该轮输入。",
+        "check": "床侧略俯、单眼侧颜、头顶双腕轻叠、枕头承托与床垫前缘。保留 V12 回退稿。"
+      }
+    },
+    "CG03": {
+      "version": "V07",
+      "description": "2056 双臂支撑靠近，保留 V05 近景与表情。",
+      "record": "Art/revolution-2056/barracks-cg03/cg-gate/0007.request.json",
+      "prompt_file": "Art/archive/revolution-barracks-2026-12-20/CG03-prompt.txt",
+      "channel": "OpenRouter",
+      "model_id": "x-ai/grok-imagine-image-2.0",
+      "quality": "medium",
+      "aspect_ratio": "16:9",
+      "size": [
+        1280,
+        720
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/revolution-2056/barracks-cg03/05.png",
+          "sha256": "3892cf580ab16dc3b1307db0802afbc99d725a778aabe264136062e6b6024f52"
+        },
+        {
+          "path": "D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2056.png",
+          "sha256": "00ef2caa6db1c4bedc528c63c34254974db6ddea1af40e065ed7650b1eaae578"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_barracks_cg.png",
+          "sha256": "45d50052a25cea340c5903f8499f3ae4431ad90a3b6667e95c700ba33e68e9c7"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/archive/revolution-barracks-2026-12-20/CG02-960.png",
+          "sha256": "30f6bb92c5e6c03f62003525d400867b320bc32feb8313600dc49bc1aa8d1c0e"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-barracks-2026-12-20/CG03-master.png",
+        "input_size": [
+          1280,
+          720
+        ],
+        "input_sha256": "907086412db7d99b667539b3bd72fae3b20cfc555f6224e60262e9eeaab6d3b5",
+        "geometry": "uniform_resize",
+        "output": "Art/archive/revolution-barracks-2026-12-20/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "bca192037ce13520e5a356f2f7df2ea69a614f34c18b314ce1c50a9b5d48c348",
+        "provider": "grok",
+        "scale": 0.75,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认 V07。近手指尖裁切，远手拇指遮挡。"
+    }
+  }
+}

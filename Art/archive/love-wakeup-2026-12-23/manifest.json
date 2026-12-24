@@ -1,0 +1,83 @@
+{
+  "event": "love_wakeup",
+  "chapter": "love_night_stay",
+  "title": "一起醒来",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V15",
+      "source": "Art/love-night-2026-12-17/wakeup_cg02_061302/15.png",
+      "record": "Art/love-night-2026-12-17/wakeup_cg02_061302/cg-gate/0015.request.json",
+      "prompt_file": "Art/archive/love-wakeup-2026-12-23/CG02-prompt.txt",
+      "channel": "Grok V09 + OpenAI ImageGen head + local composite",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1280,
+        720
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/V09-head.png",
+          "sha256": "ffe33df6bbed61c8baed29176e46a26c97d4c886c051094f2b7dfe7106791f90"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/soft-no-earrings-head.png",
+          "sha256": "b41926dc232065f1dbe48d70d19f2aca8adb41b3d4dfdfa5c6e1b0ef5c2797ff"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/CG01-head-style.png",
+          "sha256": "cf800957f9a34e5880706717c9a612799f21619f79acb35a4b58ae6d3e7a13cf"
+        }
+      ],
+      "portrait_source": {
+        "path": "B:/Eleanor Story Expand/PortraitsHD/er_expr_eleanor1_no_earrings_soft.png",
+        "sha256": "1f9afc21e7c99999acd77265aae56d32e4813c2a719c49e02a8234db44e2ad5c"
+      },
+      "base": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/09.png",
+        "sha256": "19bfd80259d21cd75d148c888a56bccdebd6256bcc7efe7f7262b382a4394a62"
+      },
+      "export": {
+        "input": "Art/love-night-2026-12-17/wakeup_cg02_061302/15.png",
+        "input_size": [
+          1280,
+          720
+        ],
+        "input_sha256": "65f3ce06188df4480d2851b06191b6532951193260bc4bd423727a4b6423e0be",
+        "geometry": "uniform_resize",
+        "output": "Art/archive/love-wakeup-2026-12-23/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "c8cd01956aa6cf44bb566786b5666aa02a1aafa51590a54f8a0c055074f1ca95",
+        "provider": "grok",
+        "scale": 0.75,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": true
+      },
+      "review": "061302 晨光斜坐。V05 裁切后沿用 V09，按无耳坠温柔差分重绘整个头部，保留 V09 手势和背景。导出器依据底图尺寸识别为 Grok。",
+      "artifacts": {
+        "CG02-960.png": "c8cd01956aa6cf44bb566786b5666aa02a1aafa51590a54f8a0c055074f1ca95",
+        "CG02-head.png": "46290d03842252ae7382b0c15ede79f9e2eae25b2a6eede40d4d9ec614da48a7",
+        "CG02-HeadTransfer.cs": "cd79fe990b4575db11c4cc2d83d1cb6679c119660575dafd063a64d65ee96b43",
+        "CG02-master.png": "65f3ce06188df4480d2851b06191b6532951193260bc4bd423727a4b6423e0be",
+        "CG02-prompt.txt": "4ca6f396b010df2445a99ee5574a8243f278c9307ba3fe97726a2af0c01a71f4",
+        "CG02-request.json": "2061a6d67b62c49951d5828be608447693064aa5d5961433b9b0987c3fa4959b",
+        "CG02-review.json": "522e44f8cecd4c54974d4c7acf799e10af062b30667c7db4daf5af301074aa22"
+      }
+    }
+  },
+  "sequence": [
+    "CG01",
+    "CG02"
+  ],
+  "original_CG01": {
+    "path": "Textures/Items/er_event_love_wakeup_cg.png",
+    "sha256": "36e63d2666774df74fc95ad580df9c110e564d28eb1038a1e184c5d682452ba8"
+  },
+  "decision": "保留晨枕原图和晨光斜坐 V15，取消第三镜。"
+}

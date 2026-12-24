@@ -1,0 +1,178 @@
+{
+  "event": "love_supper",
+  "chapter": "love_night_supper",
+  "title": "埃莉诺的初拥",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V2",
+      "description": "张臂迎抱，象牙白内衣配淡紫花枝刺绣，白睡裙滑至腰间。",
+      "record": "Art/love-night-067401_2/supper-cg02/v2-ivory/shot.json",
+      "prompt_file": "CG02-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1248,
+        702
+      ],
+      "references": [
+        {
+          "path": "Art/love-night-067401_2/supper-cg02/source.png",
+          "sha256": "5ec921749c18618ec2520d17e571b899c40fd2622ad6b13a6cd62725c35669de",
+          "role": "CG02 V1 编辑底图"
+        }
+      ],
+      "source": "Art/archive/love-supper-2026-12-20/CG02-source.png",
+      "source_sha256": "454cec2b5c217eb45bc51965d5368966c2cbf4a4a30445fa4be8bb6ba79aa463",
+      "cropXYWH": [
+        3,
+        108,
+        1248,
+        702
+      ],
+      "profile": "Art/qa/contours/067401_2.json",
+      "profile_sha256": "a91fc6448e82a90aa30273aa36ef5d9b89f4f52a4f3f02e99d7df060e9517371",
+      "export": {
+        "input": "Art/archive/love-supper-2026-12-20/CG02-master.png",
+        "input_size": [
+          1248,
+          702
+        ],
+        "input_sha256": "2f1547781297dd85bf0e8cdb8e20db58fcbae19feb02595bb33c8974aefd882b",
+        "output": "Art/archive/love-supper-2026-12-20/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "43816bd1b4e658d3c1780cc961445b16fdffa0c34ea4ee7cc04706c8254ed14b",
+        "filter": "HighQualityBicubic"
+      }
+    },
+    "CG03": {
+      "version": "V4",
+      "description": "同款象牙白文胸与配套内裤，不保留白睡裙，沿用原构图、表情与动作。",
+      "record": "Art/love-night-2043/supper-cg03/v4-ivory/shot.json",
+      "prompt_file": "CG03-V4-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1248,
+        702
+      ],
+      "references": [
+        {
+          "path": "Art/archive/love-supper-2026-12-20/CG03-source.png",
+          "sha256": "4dd0083564fed972c4e250aafa0d4444b9572449289d740f7466c81ccc571250",
+          "role": "CG03 V2 已归档方形底图"
+        },
+        {
+          "path": "Art/archive/love-supper-2026-12-20/CG02-master.png",
+          "sha256": "2f1547781297dd85bf0e8cdb8e20db58fcbae19feb02595bb33c8974aefd882b",
+          "role": "CG02 V2 已归档内衣款式"
+        },
+        {
+          "path": "D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2043.png",
+          "sha256": "bdf7cc25b77ab4c25a00e862c175d5ee8b4ef10cd23f4c1965fd09b2a2af983b",
+          "role": "2043 侧卧构图及床面支撑"
+        }
+      ],
+      "source": "Art/archive/love-supper-2026-12-20/CG03-V4-source.png",
+      "source_sha256": "b6dcfb5b8a0935a2be307223ece2d2b6aa1f5a31a44ecedccaed70184014bc3c",
+      "cropXYWH": [
+        3,
+        276,
+        1248,
+        702
+      ],
+      "profile": "Art/qa/contours/2043.json",
+      "profile_sha256": "ca59b8c3cc95b34a863d271d1d9d986e221e1c180f6bf03fc2113c656c76cca8",
+      "export": {
+        "input": "Art/archive/love-supper-2026-12-20/CG03-V4-master.png",
+        "input_size": [
+          1248,
+          702
+        ],
+        "input_sha256": "a9ee517eb564dd711318fbb386f2090b68fff395132531adbb57b5ae458aae70",
+        "output": "Art/archive/love-supper-2026-12-20/CG03-V4-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "95deb64b3325497db89f9dea6cff76e6c9ba2ea9aa4b91535d8825c1a6c6570c",
+        "filter": "HighQualityBicubic"
+      }
+    }
+  },
+  "previous": {
+    "CG03-V2": {
+      "version": "V2",
+      "description": "2043 侧卧贴枕，半睁眼轻拢睡裙。保留短袖引起的小臂轮廓差异。",
+      "record": "Art/love-night-2043/supper-cg03/shot.json",
+      "prompt_file": "CG03-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1248,
+        702
+      ],
+      "references": [
+        {
+          "path": "D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2043.png",
+          "role": "2043 侧卧机位、轮廓及双手",
+          "sha256": "bdf7cc25b77ab4c25a00e862c175d5ee8b4ef10cd23f4c1965fd09b2a2af983b"
+        },
+        {
+          "path": "PortraitsHD/er_expr_eleanor1_no_earrings_soft.png",
+          "role": "正式立绘温柔表情",
+          "sha256": "1f9afc21e7c99999acd77265aae56d32e4813c2a719c49e02a8234db44e2ad5c"
+        },
+        {
+          "path": "PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+          "role": "恋爱线白睡裙立绘与体型",
+          "sha256": "b6ca4fab5c5d7d6f231f7b41858d1fc450803e7729852d1bd8884adee9cceb62"
+        },
+        {
+          "path": "Textures/Items/er_event_love_supper_cg.png",
+          "role": "初拥 CG01 衣装与床品",
+          "sha256": "a9bd9a1c244b4f9472d3f30f646fa1ceebc7d0428f6edcb2c16d2894f7c01a58"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "role": "一起醒来画风母图",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "source": "Art/archive/love-supper-2026-12-20/CG03-source.png",
+      "source_sha256": "4dd0083564fed972c4e250aafa0d4444b9572449289d740f7466c81ccc571250",
+      "cropXYWH": [
+        3,
+        276,
+        1248,
+        702
+      ],
+      "profile": "Art/qa/contours/2043.json",
+      "profile_sha256": "ca59b8c3cc95b34a863d271d1d9d986e221e1c180f6bf03fc2113c656c76cca8",
+      "export": {
+        "input": "Art/archive/love-supper-2026-12-20/CG03-master.png",
+        "input_size": [
+          1248,
+          702
+        ],
+        "input_sha256": "5dc3e6b662962e9a169f85559f69b40f7890b1acf6d15702b61c44f645219b77",
+        "output": "Art/archive/love-supper-2026-12-20/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "0560bc09d58c6c8e8f244988b9711cafdd076775fcdf66e03428e2b7f3694085",
+        "filter": "HighQualityBicubic"
+      }
+    }
+  }
+}

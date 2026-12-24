@@ -1,0 +1,100 @@
+{
+  "number": 15,
+  "lock": "9fab7be0497c1fbabbf7440538a0799ff4e7b59b5336ef08ee7909fe1a9d1696",
+  "spec": {
+    "base": "09.png",
+    "tasks": {
+      "style": "wakeup_head_local"
+    }
+  },
+  "packet": {
+    "template": 2,
+    "provider": "ImageGen",
+    "groups": [
+      "render"
+    ],
+    "images": {
+      "base": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/09.png",
+        "sha256": "19bfd80259d21cd75d148c888a56bccdebd6256bcc7efe7f7262b382a4394a62"
+      },
+      "identity": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/soft-no-earrings-head.png",
+        "sha256": "b41926dc232065f1dbe48d70d19f2aca8adb41b3d4dfdfa5c6e1b0ef5c2797ff"
+      },
+      "style": {
+        "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+        "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+      }
+    },
+    "args": {
+      "prompt": "Image 1: edit this current frame, preserve everything outside requested changes.\nImage 2: approved HD portrait, face and hair of the first adult character.\nImage 3: sole rendering master, colored stepped contours, grouped highlights and tonal clusters only.\nRedraw Image 1 as a square head portrait of the adult woman in Image 2. Reproduce her complete head as one unit from Image 2: exact soft expression, face shape, side part, sweeping bangs, temple braids, crown and face-framing locks. No earrings. Use the head angle of Image 1, its original crown height, chin position and neck, and preserve the exact hand in front of her cheek. Keep the hair at the bottom corners and the background fixed. Match the fine colored pixel art technique of Image 3 only, ignore its character and angle. No text.",
+      "referenced_image_paths": [
+        "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/V09-head.png",
+        "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/soft-no-earrings-head.png",
+        "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/CG01-head-style.png"
+      ]
+    },
+    "stage": "style",
+    "profile": {
+      "name": "061302",
+      "checksum": "d4b9c8ff55d2fbc00a6c87ec872f2f4734836834616827fe596121563330f714",
+      "pose": "7278bc7e803cc52ec38dfea389b12ab97db26497e95028f30f1c85e119c45399",
+      "roles": {
+        "hand": "strict",
+        "knee": "strict",
+        "support": "limited",
+        "torso": "limited",
+        "face": "limited"
+      }
+    },
+    "local_inputs": {
+      "base": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/V09-head.png",
+        "sha256": "ffe33df6bbed61c8baed29176e46a26c97d4c886c051094f2b7dfe7106791f90"
+      },
+      "identity": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/soft-no-earrings-head.png",
+        "sha256": "b41926dc232065f1dbe48d70d19f2aca8adb41b3d4dfdfa5c6e1b0ef5c2797ff"
+      },
+      "style": {
+        "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/CG01-head-style.png",
+        "sha256": "cf800957f9a34e5880706717c9a612799f21619f79acb35a4b58ae6d3e7a13cf"
+      }
+    },
+    "portrait_source": {
+      "path": "B:/Eleanor Story Expand/PortraitsHD/er_expr_eleanor1_no_earrings_soft.png",
+      "sha256": "1f9afc21e7c99999acd77265aae56d32e4813c2a719c49e02a8234db44e2ad5c"
+    },
+    "region": "wakeup_face",
+    "crop_profile": {
+      "name": "wakeup-v05-crop",
+      "checksum": "bebdedb207f60c4191582b20f3c9c6ffc1120c5fe3ec63f40bc71d77c09986b4",
+      "pose": "45284868f5632d1a510edd646115caa2c1bc0e76e7a84e7aa9007eb53f37ff21",
+      "roles": {
+        "hand": "strict",
+        "forearm": "strict",
+        "shoulder": "strict",
+        "knee": "strict",
+        "face": "strict"
+      }
+    }
+  },
+  "authorization": {
+    "event": "love_night_stay",
+    "slot": "CG02",
+    "number": 15,
+    "provider": "ImageGen",
+    "tasks": [
+      "style"
+    ],
+    "base": {
+      "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/09.png",
+      "sha256": "19bfd80259d21cd75d148c888a56bccdebd6256bcc7efe7f7262b382a4394a62"
+    },
+    "images_digest": "0fbb66cd3008fb4d40d1bfe4944128ec03c6d4c32d96b92c50dbda2f626127e1",
+    "explicit_wakeup_face": true,
+    "preset": "wakeup_head_local",
+    "instruction": "按已授权的头部局部裁切方式，用统一温柔差分整体替换V09头部。"
+  }
+}

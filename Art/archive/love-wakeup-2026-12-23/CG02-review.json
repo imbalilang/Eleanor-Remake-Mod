@@ -1,0 +1,19 @@
+{
+  "token": "4d7131020e43ac5bffba6211ced1faa4e146df33d9527639e0948d56ca9c0a43",
+  "decision": "pass",
+  "checks": {
+    "anatomy": "下颌接入原颈部，肩线及膝部与V09相同",
+    "clothing": "领圈花边、睡衣和裙摆均未修改",
+    "contacts": "原手指覆盖脸侧，嘴角与指尖保留细小间隙",
+    "face": "温柔差分整体头部，偏分刘海与侧编发和眉眼统一，无耳饰，腮红略明显",
+    "prior": "与V09同一解码器比对，头部蒙版外及手指保护区无像素差异",
+    "scene": "白床及晨光未重绘，头部周边窄带过渡",
+    "style": "发顶色块更集中，头发外缘比原有长发更清晰"
+  },
+  "raw": {
+    "path": "B:/Eleanor Story Expand/Art/love-night-2026-12-17/wakeup_cg02_061302/15-head.png",
+    "sha256": "46290d03842252ae7382b0c15ede79f9e2eae25b2a6eede40d4d9ec614da48a7"
+  },
+  "composition": "V15-HeadTransfer.cs",
+  "script_sha256": "cd79fe990b4575db11c4cc2d83d1cb6679c119660575dafd063a64d65ee96b43"
+}

@@ -1,0 +1,98 @@
+{
+  "image": "454cec2b5c217eb45bc51965d5368966c2cbf4a4a30445fa4be8bb6ba79aa463",
+  "framing": "center",
+  "registration": {
+    "scale": 1.0,
+    "dx": 3,
+    "dy": 1,
+    "cost": 1.882
+  },
+  "zones": {
+    "left_reach": {
+      "role": "strict",
+      "source_points": 1705,
+      "group": "reach",
+      "shift": [
+        -3,
+        -2
+      ],
+      "coverage": 0.999,
+      "raw": 0.024,
+      "residual": 0.019,
+      "state": "within"
+    },
+    "right_reach": {
+      "role": "strict",
+      "source_points": 1001,
+      "group": "reach",
+      "shift": [
+        -3,
+        -2
+      ],
+      "coverage": 0.984,
+      "raw": 0.017,
+      "residual": 0.017,
+      "state": "within"
+    },
+    "jaw": {
+      "role": "limited",
+      "source_points": 756,
+      "group": "head",
+      "shift": [
+        4,
+        0
+      ],
+      "coverage": 1.0,
+      "raw": 0.104,
+      "residual": 0.081,
+      "state": "within"
+    },
+    "neck": {
+      "role": "limited",
+      "source_points": 228,
+      "group": "head",
+      "shift": [
+        4,
+        0
+      ],
+      "coverage": 1.0,
+      "raw": 0.224,
+      "residual": 0.241,
+      "state": "within"
+    },
+    "body": {
+      "role": "limited",
+      "source_points": 947,
+      "group": "body",
+      "shift": [
+        10,
+        16
+      ],
+      "coverage": 1.0,
+      "raw": 0.176,
+      "residual": 0.078,
+      "state": "position"
+    },
+    "arms": {
+      "role": "limited",
+      "source_points": 1205,
+      "group": "arms",
+      "shift": [
+        -13,
+        0
+      ],
+      "coverage": 1.0,
+      "raw": 0.407,
+      "residual": 0.248,
+      "state": "position"
+    }
+  },
+  "strict_shape": [],
+  "strict_position": [],
+  "limited": [
+    "body",
+    "arms"
+  ],
+  "unmeasured": [],
+  "auto_accept": false
+}

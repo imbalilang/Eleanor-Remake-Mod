@@ -1,0 +1,97 @@
+{
+  "image": "0560bc09d58c6c8e8f244988b9711cafdd076775fcdf66e03428e2b7f3694085",
+  "framing": "center",
+  "registration": {
+    "scale": 1.01,
+    "dx": -2,
+    "dy": 1,
+    "cost": 2.924
+  },
+  "zones": {
+    "fist": {
+      "role": "strict",
+      "source_points": 686,
+      "group": "hands",
+      "shift": [
+        0,
+        0
+      ],
+      "coverage": 1.0,
+      "raw": 0.155,
+      "residual": 0.155,
+      "state": "within"
+    },
+    "pillow_hand": {
+      "role": "strict",
+      "source_points": 851,
+      "group": "hands",
+      "shift": [
+        0,
+        0
+      ],
+      "coverage": 1.0,
+      "raw": 0.043,
+      "residual": 0.043,
+      "state": "within"
+    },
+    "jaw": {
+      "role": "limited",
+      "source_points": 514,
+      "group": "head",
+      "shift": [
+        4,
+        1
+      ],
+      "coverage": 1.0,
+      "raw": 0.101,
+      "residual": 0.062,
+      "state": "within"
+    },
+    "shoulder": {
+      "role": "limited",
+      "source_points": 673,
+      "group": "body",
+      "shift": [
+        -5,
+        -14
+      ],
+      "coverage": 1.0,
+      "raw": 0.138,
+      "residual": 0.107,
+      "state": "within"
+    },
+    "hip": {
+      "role": "limited",
+      "source_points": 1275,
+      "group": "body",
+      "shift": [
+        -5,
+        -14
+      ],
+      "coverage": 1.0,
+      "raw": 0.16,
+      "residual": 0.125,
+      "state": "within"
+    },
+    "forearm": {
+      "role": "limited",
+      "source_points": 722,
+      "group": "arm",
+      "shift": [
+        -16,
+        16
+      ],
+      "coverage": 1.0,
+      "raw": 0.417,
+      "residual": 0.213,
+      "state": "position"
+    }
+  },
+  "strict_shape": [],
+  "strict_position": [],
+  "limited": [
+    "forearm"
+  ],
+  "unmeasured": [],
+  "auto_accept": false
+}

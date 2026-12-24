@@ -1,0 +1,103 @@
+{
+  "event": "harem_fireworks",
+  "chapter": "dual_night_fireworks",
+  "title": "双人接吻",
+  "status": "CG01 作者确认归档，未实装。CG02 沿用实装原图。",
+  "sequence": [
+    "CG01",
+    "CG02"
+  ],
+  "decision": "取消背拥方案，原接吻特写排第二，不再追加第三镜。",
+  "shots": {
+    "CG01": {
+      "version": "03-earrings-v3",
+      "description": "常服窗台双人近景。03 底图局部补底，使用原接吻特写的双菱形金水滴耳坠，远侧按面部遮挡。",
+      "source": "Art/harem-fireworks-2026-12-18/CG01-test02/03-earrings-v3.png",
+      "prompt_file": "Art/archive/harem-fireworks-2026-12-23/CG01-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/harem-fireworks-2026-12-18/CG01-test02/inputs/blocking.png",
+          "sha256": "101c18a79fb039ca67e1b7e638715e110f060150dee860cdf4bdcaf7bd15f0f9"
+        },
+        {
+          "path": "PortraitsHD/cp_portrait_eleanor1.png",
+          "sha256": "cf576b2ee1096a26156cca9fc0f83a4425aa0f9e3324db23b1cf6feae31768db"
+        },
+        {
+          "path": "PortraitsHD/er_portrait_lydia_date_female_beauty.png",
+          "sha256": "58f06fac90e16a3183d9d27dfd083ac69c2531f220be13821aa28db05355b141"
+        },
+        {
+          "path": "Art/revolution-ending-2026-11-11/references_local/native_pawnshop_composite_no_ui.png",
+          "sha256": "d8efdc0e225c2e32b5e716c05fd67c7bbd62076817b5bf5f078b7c0c36b25491"
+        },
+        {
+          "path": "Art/harem-fireworks-2026-12-18/CG01-test02/inputs/materials.png",
+          "sha256": "c43a5b93eeb587fbc30030e9b39625a7216dfea20fa95702e2a05d30b8d888cf"
+        }
+      ],
+      "export": {
+        "input": "Art\\harem-fireworks-2026-12-18\\CG01-test02\\03-earrings-v3.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "6f3ff9d6b0b8a82f1247f462dbb986b99042b09442a7db87fbc1a88ca83613a7",
+        "geometry": "centered_fit",
+        "output": "Art\\archive\\harem-fireworks-2026-12-23\\CG01-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "b931a74fa15d756fa2371346c7b19f3fcd260de89a1c748198def9ebbfec4048",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "artifacts": {
+        "CG01-960.png": "b931a74fa15d756fa2371346c7b19f3fcd260de89a1c748198def9ebbfec4048",
+        "CG01-earring-source.png": "184f85bba6b5ed81b420c46c5a1f57aa418e3d36d97e4454fd652ed328c3b751",
+        "CG01-master.png": "6f3ff9d6b0b8a82f1247f462dbb986b99042b09442a7db87fbc1a88ca83613a7",
+        "CG01-plan.json": "be0666b3913931cf39765f5d045b6346654f5849be98858227f0ef480d8f4fda",
+        "CG01-prompt.txt": "8d8d9368a9a0c2dcdb77fef3fac0a3e917a0311b6dbab048dce5ac9f18614b7b",
+        "CG01-retouch-prompt.txt": "4c2a97de5414b106783e1005df30e996f7f642f4e37f04293d878172e9e909a2"
+      },
+      "record": "Art/harem-fireworks-2026-12-18/CG01-test02/author-feedback.md",
+      "retouch_prompt_file": "Art/archive/harem-fireworks-2026-12-23/CG01-retouch-prompt.txt",
+      "retouch_inputs": [
+        {
+          "path": "Art/harem-fireworks-2026-12-18/CG01-test02/3.png",
+          "sha256": "84d3db64e21a6b8784d16c03f8b3d91809cff0ff933450f61ada1a4773316d1c"
+        },
+        {
+          "path": "Art/harem-fireworks-2026-12-18/CG01-test02/earring-source.png",
+          "sha256": "184f85bba6b5ed81b420c46c5a1f57aa418e3d36d97e4454fd652ed328c3b751"
+        }
+      ]
+    },
+    "CG02": {
+      "version": "original",
+      "description": "原有烟花接吻特写，保持嘴部留白，沿用原资源键。",
+      "record": "Art/eleanor-lydia-fireworks-kiss-cg-2026-11-25/APPROVED.json",
+      "prompt_file": "docs/cg_prompt_archive/2026-11-20/eleanor_lydia_fireworks_kiss_pixel_v4.txt",
+      "runtime": {
+        "path": "Textures/Items/er_event_harem_fireworks_cg.png",
+        "sha256": "ae5afc28cd9f61ea88ee22b89407d1901130c188cbf05ca19d68300894b28054"
+      },
+      "master": {
+        "path": "Art/eleanor-lydia-fireworks-kiss-cg-2026-11-25/eleanor_lydia_fireworks_kiss_pixel_v4_master.png",
+        "sha256": "a4eb1dfe629c0e9aa1db6a8a4198ab7089443f29173ac11463013e6a68ebd05b"
+      }
+    }
+  }
+}

@@ -62,7 +62,7 @@ namespace EleanorRomance
             "dual_final_shop" => ("eleanor1", ModConstants.LydiaPortraitBeauty),
             "dual_night_bath" => (ModConstants.LydiaPortraitBeauty, null),
             "dual_trade_brooch" => (ModConstants.EleanorBlackMeshPortrait, ModConstants.LydiaWhiteMeshPortrait),
-            "dual_night_fireworks" => (PortraitCompat.GalaKey, PortraitCompat.LydiaDateBeautyKey),
+            "dual_night_fireworks" => ("eleanor1", PortraitCompat.LydiaDateBeautyKey),
             "maid_stage_soundcheck" => ("eleanor_scav", null),
             "maid_trade_shopkeeper" => ("maleLower1", PortraitCompat.MaidKey),
             "maid_night_steps" or "maid_trade_shutters" or "maid_night_costume" => (PortraitCompat.MaidKey, null),

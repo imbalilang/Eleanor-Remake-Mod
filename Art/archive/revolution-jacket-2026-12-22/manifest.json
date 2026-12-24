@@ -1,0 +1,104 @@
+{
+  "event": "revolution_jacket",
+  "chapter": "rev_night_jacket",
+  "title": "皮衣 Play",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V04",
+      "record": "Art/revolution-2023/jacket-cg03/cg-gate/0004.request.json",
+      "prompt_file": "Art/archive/revolution-jacket-2026-12-22/CG02-prompt.txt",
+      "channel": "ImageGen",
+      "model_id": "not exposed",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/revolution-2023/jacket-cg03/01.png",
+          "sha256": "808fe50fa1e184a7894e41695e5911124c20d3eb51253e6f0eaea7342d1369a4"
+        },
+        {
+          "path": "D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2023.png",
+          "sha256": "9a8307c126f2f375088decd4dd0c9193d8eba0770255cdd1e1983b33e346c47e"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png",
+          "sha256": "7e9c04545bea35b8446ce5dac65be8222d36519b41f911a241c0f5734c305361"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+          "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-jacket-2026-12-22/CG02-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "f4981c9165ea13a36cd8aeaaae0b2cca5d896a4eb13a0a23a02dd7eeb4d5c1a4",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-jacket-2026-12-22/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "e8f48c8570076151eb673d2a3acad5202c7785264dbf9ba9dcb70a15640985f2",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认 V04。无袖内层，外套近肩滑落。原制作目录保留 CG03 编号，最终为 CG02。"
+    },
+    "CG03": {
+      "version": "V07",
+      "record": "Art/revolution-2054/jacket-cg03/cg-gate/0007.request.json",
+      "prompt_file": "Art/archive/revolution-jacket-2026-12-22/CG03-prompt.txt",
+      "channel": "ImageGen",
+      "model_id": "not exposed",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/revolution-2054/jacket-cg03/06.png",
+          "sha256": "3d19e0ef8dc4146617814863d8f13ceeb3bd4d17c17be37ca9e8ecb04e0d9b00"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-jacket-2026-12-22/CG03-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "6065e508dd93dc90b01e4a416976c20af3fffc98738278c6d3118295e1d8143b",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-jacket-2026-12-22/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "952ac7abbfd585b278e6b85f5ee969c6268132a6d53f3eaba62b8e3d870732e5",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "V07 以 V06 和《一起醒来》校准画风。保留 2054 斜撑姿势、肩部手势和裤腿中缝拉头，撑垫手部分画外。960 图皮革高光更分明，手臂阴影稍硬。按作者要求归档，未实装。"
+    }
+  }
+}

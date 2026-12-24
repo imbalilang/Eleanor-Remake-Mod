@@ -1,0 +1,161 @@
+{
+  "event": "harem_hotel",
+  "title": "双人床上邀请",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V7",
+      "description": "V7 以V4对齐CG01色调与赛璐璐分区，V6偏褐弃用。",
+      "prompt_file": "Art/archive/harem-hotel-2026-12-17/CG02-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1671,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/intimate-qc-2026-12-17/author-nine/hotel_02_v4.png",
+          "sha256": "002606F0FAF00C537EC3D0B9D2D0936A7AA6088F2211C970080A46C700EE98D4"
+        },
+        {
+          "path": "Textures/Items/er_event_harem_hotel_cg.png",
+          "sha256": "60A50246DFEB5B3BC6AB7F439CDCE1AECC92A72B1830CAB67285D5D84422584F"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "E37268B7D589B493DDDF7F90567A095A574FD975084FB93C380C63E538A81A8E"
+        }
+      ],
+      "export": {
+        "input": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_02_v7.png",
+        "input_size": [
+          1671,
+          941
+        ],
+        "input_sha256": "1911f9104ce06fc640120983d354473b7dd6a82c8d1596788e8c7eb619e28808",
+        "geometry": "centered_fit",
+        "output": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_02_v7_960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "4d9c79dc26189903459f8a68b211f6beb1217b7c3eb95ade3d30c53626b33c7f",
+        "provider": "openai",
+        "scale": 0.5745062836624776,
+        "filter": "bicubic",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "style": {
+        "measured": {
+          "file": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_02_v7_960.png",
+          "original_size": [
+            960,
+            540
+          ],
+          "hf_ratio": 0.063,
+          "flat_ratio": 0.121,
+          "palette_5bit": 2291,
+          "edge_density": 0.2193,
+          "smooth_fraction": 0.627
+        },
+        "outside_observed_range": []
+      }
+    },
+    "CG03": {
+      "version": "V6",
+      "description": "V6 以V5收窄下移肩线，保留头型与莉迪亚胸臂轮廓",
+      "prompt_file": "Art/archive/harem-hotel-2026-12-17/CG03-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/intimate-qc-2026-12-17/author-nine/hotel_03_v5.png",
+          "sha256": "0D64E2B07AFC8B7B8BE798A880C8FB655EF6E01813A4C52D7378BE1214DC31C2"
+        },
+        {
+          "path": "Textures/Items/er_event_harem_hotel_cg.png",
+          "sha256": "60A50246DFEB5B3BC6AB7F439CDCE1AECC92A72B1830CAB67285D5D84422584F"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "E37268B7D589B493DDDF7F90567A095A574FD975084FB93C380C63E538A81A8E"
+        }
+      ],
+      "export": {
+        "input": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_03_v6.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "e00a73b653179532486269a68f8678ac6cb32c21735b2aa719a313492269fa5d",
+        "geometry": "centered_fit",
+        "output": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_03_v6_960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "dd4f6863011383b22f535b1056a71a186067cafa9f025af811a6e2c6e5ab4df7",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "bicubic",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "style": {
+        "measured": {
+          "file": "Art\\intimate-qc-2026-12-17\\author-nine\\hotel_03_v6_960.png",
+          "original_size": [
+            960,
+            540
+          ],
+          "hf_ratio": 0.0679,
+          "flat_ratio": 0.067,
+          "palette_5bit": 2444,
+          "edge_density": 0.2322,
+          "smooth_fraction": 0.527
+        },
+        "outside_observed_range": []
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "CG02-master.png",
+      "source": "Art/intimate-qc-2026-12-17/author-nine/hotel_02_v7.png",
+      "width": 1671,
+      "height": 941,
+      "sha256": "1911F9104CE06FC640120983D354473B7DD6A82C8D1596788E8C7EB619E28808"
+    },
+    {
+      "file": "CG02-960.png",
+      "source": "Art/intimate-qc-2026-12-17/author-nine/hotel_02_v7_960.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "4D9C79DC26189903459F8A68B211F6BEB1217B7C3EB95ADE3D30C53626B33C7F"
+    },
+    {
+      "file": "CG03-master.png",
+      "source": "Art/intimate-qc-2026-12-17/author-nine/hotel_03_v6.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "E00A73B653179532486269A68F8678AC6CB32C21735B2AA719A313492269FA5D"
+    },
+    {
+      "file": "CG03-960.png",
+      "source": "Art/intimate-qc-2026-12-17/author-nine/hotel_03_v6_960.png",
+      "width": 960,
+      "height": 540,
+      "sha256": "DD4F6863011383B22F535B1056A71A186067CAFA9F025AF811A6E2C6E5AB4DF7"
+    }
+  ]
+}

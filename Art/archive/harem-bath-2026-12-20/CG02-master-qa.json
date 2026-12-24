@@ -1,0 +1,75 @@
+{
+  "image": "00563d05e5cf848e12cb34c02a2fa4319d8dc81e8083521443f3416ff4d1ce97",
+  "framing": "center",
+  "registration": {
+    "scale": 1.11,
+    "dx": -38,
+    "dy": 41,
+    "cost": 7.612
+  },
+  "zones": {
+    "elbow": {
+      "role": "strict",
+      "source_points": 800,
+      "group": "left",
+      "shift": [
+        -3,
+        -4
+      ],
+      "coverage": 1.0,
+      "raw": 0.376,
+      "residual": 0.355,
+      "state": "shape"
+    },
+    "arm": {
+      "role": "strict",
+      "source_points": 474,
+      "group": "right",
+      "shift": [
+        16,
+        2
+      ],
+      "coverage": 1.0,
+      "raw": 0.361,
+      "residual": 0.264,
+      "state": "position"
+    },
+    "thighs": {
+      "role": "limited",
+      "source_points": 1280,
+      "group": "legs",
+      "shift": [
+        3,
+        0
+      ],
+      "coverage": 0.974,
+      "raw": 0.408,
+      "residual": 0.391,
+      "state": "shape"
+    },
+    "jaw": {
+      "role": "limited",
+      "source_points": 298,
+      "group": "head",
+      "shift": [
+        -1,
+        -1
+      ],
+      "coverage": 1.0,
+      "raw": 0.047,
+      "residual": 0.047,
+      "state": "within"
+    }
+  },
+  "strict_shape": [
+    "elbow"
+  ],
+  "strict_position": [
+    "arm"
+  ],
+  "limited": [
+    "thighs"
+  ],
+  "unmeasured": [],
+  "auto_accept": false
+}

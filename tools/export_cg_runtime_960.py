@@ -28,6 +28,14 @@ def main():
     ap.add_argument('--filter', choices=sorted(FILTERS), default='lanczos')
     ap.add_argument('--provider', choices=['auto','openai','grok','hunyuan'], default='auto', help='Infer the provider from both canvas dimensions unless specified.')
     a=ap.parse_args()
+    if __package__:
+        from .cg_gate import verify_export
+    else:
+        from cg_gate import verify_export
+    try:
+        verify_export(a.input)
+    except (OSError, KeyError, ValueError) as exc:
+        ap.error(str(exc))
     outp = Path(a.output)
     if outp.exists() and outp.samefile(a.input):
         ap.error('keep the original master and use a separate output file')

@@ -1,0 +1,40 @@
+{
+  "assets": {
+    "empty_pawn": "Art/revolution-ending-2026-11-11/references_local/native_pawnshop_composite_no_ui.png",
+    "fireworks_pose": "Art/harem-fireworks-2026-12-18/CG01-test02/inputs/blocking.png",
+    "fireworks_style": "Art/harem-fireworks-2026-12-18/CG01-test02/inputs/materials.png",
+    "blocking": "Art/harem-fireworks-2026-12-18/fireworks_01_v6_960.png",
+    "eleanor_casual_gold": "PortraitsHD/cp_portrait_eleanor1.png",
+    "lydia_date": "PortraitsHD/er_portrait_lydia_date_female_beauty.png",
+    "pawn_front": "Textures/Items/er_event_harem_dice_cg.png",
+    "style": "Art/cg_style_master.png"
+  },
+  "shots": {
+    "dual_night_fireworks/CG01-isolated": {
+      "event": "dual_night_fireworks",
+      "shot": "CG01",
+      "count": 4,
+      "provider": "OpenAI ImageGen",
+      "isolated": true,
+      "layout": "Art/harem-fireworks-2026-12-18/CG01-test02/inputs/layout.json",
+      "composition": "沿用 V6 左后右前的贴肩托腮关系，前臂横放。仅两张正式立绘提供五官和服装，实装空窗提供环境，母图材质分区提供画法。首稿按原八项验收，形象、解剖、构图任一明确失败即淘汰，不补号。",
+      "roles": ["fireworks_pose","eleanor_casual_gold","lydia_date","empty_pawn","fireworks_style"],
+      "prompt": "Draw a single full-bleed 16:9 Japanese visual novel event illustration, no panels, text, HUD, or inset. A private, playful second before a kiss between two adult women at a pawnshop counter. Front close-up; both faces and shoulders fill the frame, warm blush and subtle smiles.\n1 is a position map only. Blue is Eleanor, leaning in from just behind Lydia on screen left, hair brushing Lydia's temple. Peach is Lydia in front on screen right. Keep the heads close, Eleanor slightly higher. Natural anatomy and colors from portraits, no blue skin. The dark bar is the counter.\n2 is Eleanor's exact face and costume. Preserve her portrait's open, softly curved eye shape, large visible sage irises, short cheeks, soft chin and small smile. Keep a near frontal face with just a slight tilt toward Lydia; convey affection with the pupils, not narrowed eyelids or elongated eyeliner. Copper waves, side bangs, visible dangling linked gold diamond earring, gold collar, dark mantle, purple double gold edged dress and gold armbands. Arms behind the counter.\n3 is Lydia's exact face and outfit. Amber eyes looking at us, gentle knowing smile, taupe hair, rose bow, pearl drops, embroidered sheer neckline, fitted rose dress with gold piping, center pearl, ivory wrap. Balanced frontal shoulders and naturally lifted symmetrical bodice volume. On screen right her loosely curled fingers support her cheek, elbow planted on the counter. Her other forearm rests across the counter with a relaxed, clearly articulated hand. Keep wrists separate.\n4 is the empty pawnshop. Zoom into the central serving hatch until only its narrow muted steel jambs, dim indoor staircase behind them and a strip of matte grey-green counter remain. No street or glowing frame.\n5 is a technique sampler only. Render the entire picture with very fine stepped pixel outlines, crisp clustered highlights on hair, compact cel shadow planes and delicate skin tones. No glossy airbrush, no copying clothing or layout of the samples."
+    },
+    "dual_night_fireworks/CG01": {
+      "event": "dual_night_fireworks",
+      "shot": "CG01",
+      "count": 4,
+      "provider": "OpenAI ImageGen",
+      "composition": "作者指定回到 V6，保留左后右前、贴肩托腮。舍弃街景、框体、手臂和脸。4018 直接换皮已否决。接 CG02 烟花接吻特写之前。",
+      "roles": [
+        "blocking",
+        "eleanor_casual_gold",
+        "lydia_date",
+        "pawn_front",
+        "style"
+      ],
+      "prompt": "Create one full bleed 16:9 landscape Japanese manga visual novel game CG, no lettering or UI. Draw a fresh scene with two adult women just before a romantic kiss, intimate conspiratorial smiles, close enough to whisper. \n1 is a blocking sketch ONLY: tight frontal close-up, Eleanor slightly higher leaning in from behind at screen left, cheek and shoulder almost touching Lydia, looking fondly toward her. Lydia front right looks out at us. Replace the entire background, faces, clothing details and arm geometry of 1.\n2 is the exact face and outfit for Eleanor. Soft short cheeks, gentle green eyes, diagonal fringe, copper waves, clearly visible long linked gold diamond drop earring, gold collar, dark mantle and purple double gold edged dress with gold arm bands.\n3 is the exact face and attire for Lydia. Match her honey eyes, soft cheeks, tiny closed knowing smile, ash beige bangs, pink rose and pearl drops. Keep her rose pink fitted gold-piped dress with single center pearl, embroidered sheer high neck and ivory wrap. Full naturally lifted rounded silhouette, frontal level shoulders, matched left and right volume either side of the central seam, lower bodice visible above counter. On screen right her cheek rests lightly on curled fingers, elbow planted on counter. Her other forearm lies horizontally along the counter, relaxed hand clearly visible in front of her, elbow bent. Eleanor's arms stay behind the counter. Distinct wrists, no fused limbs.\n4 is the actual location, seen from outside looking into the dim pawn shop. Reproduce its dark interior stair, cool worn violet steel jambs and matte grey-green counter, small overhead lamp, tight crop. No street, no glowing frame, no dice. Disregard people in 4.\n5 exclusively defines rendering: delicate fine pixel stepped colored outlines, compact cel shadow planes, small clusters of highlights in hair and eyes, soft warm blush, muted colors, tactile retro game illustration. No bedroom, no glossy airbrushing or filter."
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "event": "revolution_departure",
+  "chapter": "rev_night_departure",
+  "title": "出发前夜",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG01": {
+      "version": "suit-v3",
+      "description": "作者确认采用黑色战术服修正版。深灰缝线、银白领与星扣，保留身份牌。",
+      "source": "Textures/Items/er_event_revolution_departure_cg.png",
+      "script": "Art/qa/departure_suit.py",
+      "export": {
+        "input": "Art/qa/departure-CG01-suit-v3.png",
+        "input_sha256": "74fd15510502f84e05eb705770940d00a2417a6f4dcd7baebc2e9d88c0ca017f",
+        "geometry": "identity",
+        "output": "Art/archive/revolution-departure-2026-12-22/CG01-960.png",
+        "output_size": [960, 540],
+        "output_sha256": "74fd15510502f84e05eb705770940d00a2417a6f4dcd7baebc2e9d88c0ca017f"
+      }
+    },
+    "CG02": {
+      "version": "V20-AA-original-head",
+      "record": "Art/revolution-departure-repaint/departure-cg02/cg-gate/0020.request.json",
+      "prompt_file": "Art/archive/revolution-departure-2026-12-22/CG02-prompt.txt",
+      "channel": "ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/revolution-departure-repaint/departure-cg02/19.png",
+          "sha256": "501e637467083dab8fba00e3ca71b4e4753ea6973976e74abcac3f007b4c9698"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/PortraitsHD/er_expr_eleanor_revolution_undersuit_serious.png",
+          "sha256": "96615e5df50297853f2d97fdf810605ce9e968da10dc66fdf9dc220bacf90813"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-departure-2026-12-22/CG02-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "5a1bf211f9d53a63483137844c3a01311a9012b5d2b30b07f4134d29042e2a5c",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-departure-2026-12-22/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "85d4d662374551f61fe339a821bff7ef3566891420ae0182d487a83e845edad3",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "2022 只定斜倚姿态。按作者决定保留墙角和暗红床垫，沿用 V11 裁切取景。V18 校准脸部，V19 校准材质，V20 重新对齐人脸和画风。原始轮廓告警保留，作者认可 V20。最终保留抗锯齿前的脸和头发细节，身体与背景用抗锯齿版。选稿时先对照立绘和画风母图，区分人物偏差、材质问题和边缘采样问题。能局部处理的缺陷不触发整图重绘。",
+      "source": "Art/revolution-departure-repaint/departure-cg02/V20-AA-original-head.png",
+      "approved_preview": "Art/archive/revolution-departure-2026-12-22/CG02-approved-preview.png",
+      "artifacts": {
+        "CG02-960.png": "85d4d662374551f61fe339a821bff7ef3566891420ae0182d487a83e845edad3",
+        "CG02-approved-preview.png": "64b3468334db6dae7c3b2e3dc4ba4b0a4407c053f6c018ff13cae6529ddd97cd",
+        "CG02-EdgeAA.cs": "f11a5c27d9ddd7102273df4e97ea648a2329f7472a3379b9c7370533707e6b0d",
+        "CG02-master.png": "5a1bf211f9d53a63483137844c3a01311a9012b5d2b30b07f4134d29042e2a5c",
+        "CG02-prompt.txt": "57b4d632a5076c75643834dff9e637443c6a481f2df6a6bddf79d56441dddc2f",
+        "CG02-RestoreHead.cs": "937db522499325465fcc6db38b149b88d06ec509a58dc87d66b37cac70189c84"
+      }
+    },
+    "CG03": {
+      "version": "V09-seams",
+      "postprocess": "作者确认采用深灰腰线版，保留外侧轮廓光。原 V09 生成记录与导出信息留存。",
+      "script": "Art/qa/departure_polish.py",
+      "record": "Art/revolution-departure-repaint/departure-cg03/cg-gate/0009.request.json",
+      "prompt_file": "Art/archive/revolution-departure-2026-12-22/CG03-prompt.txt",
+      "channel": "ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "B:/Eleanor Story Expand/Art/revolution-night-2026-12-17/departure_v1_cg03.png",
+          "sha256": "29fe2abb2905e21a2d4be428a72d08056abbbbfc0252eeff7e3c26d2e21df596"
+        },
+        {
+          "path": "B:/Eleanor Story Expand/PortraitsHD/er_expr_eleanor_revolution_undersuit_soft.png",
+          "sha256": "52f26f0f299c9de6673e79f93e9368e7b9cf0ed00cf7a34ceddee4760e44b866"
+        }
+      ],
+      "export": {
+        "input": "Art/qa/departure-CG03-proof.png",
+        "input_sha256": "41754dc6cbf9f7abc44d6751b6035233a8a5e7ff3ee8557931dc7c4ec42f4dc9",
+        "geometry": "identity",
+        "output": "Art/archive/revolution-departure-2026-12-22/CG03-V09-seams-960.png",
+        "output_size": [960, 540],
+        "output_sha256": "41754dc6cbf9f7abc44d6751b6035233a8a5e7ff3ee8557931dc7c4ec42f4dc9"
+      },
+      "previous_export": {
+        "input": "Art/archive/revolution-departure-2026-12-22/CG03-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "fa8415f7c890d0762bae74f6af9232112c369dd7524a72200c803b716cf023cc",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-departure-2026-12-22/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "3dee01544a3d6e3a99d86402d7cffc51abf668b4363e6f2e6762f90de38e23ec",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者选定 003702_1 背身披外套原稿的 V09 修脸版。下巴仍部分被右肩遮挡，两袖和背部轮廓通过复核。1054 坐姿稿弃用。",
+      "source": "Art/revolution-departure-repaint/departure-cg03/09.png",
+      "artifacts": {
+        "CG03-V09-seams-960.png": "41754dc6cbf9f7abc44d6751b6035233a8a5e7ff3ee8557931dc7c4ec42f4dc9",
+        "CG03-960.png": "3dee01544a3d6e3a99d86402d7cffc51abf668b4363e6f2e6762f90de38e23ec",
+        "CG03-master.png": "fa8415f7c890d0762bae74f6af9232112c369dd7524a72200c803b716cf023cc",
+        "CG03-prompt.txt": "d17416cabcc282796e7e5ef869e08b7d8b0c970b25871ca4ed4cdf487eb5d243"
+      }
+    }
+  }
+}

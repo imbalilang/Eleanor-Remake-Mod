@@ -1,0 +1,179 @@
+{
+  "event": "love_bathhouse",
+  "chapter": "love_night_bathhouse",
+  "title": "共浴",
+  "status": "作者确认归档，未实装",
+  "shots": {
+    "CG02": {
+      "version": "V2",
+      "description": "索菲娅留下。两人在池边俯身，埃莉诺递出热巾。与离场 CG03 互斥。",
+      "source": "Art/love-night-2026-12-17/bathhouse_cg02_stay_v2.png",
+      "prompt_file": "Art/archive/love-bathhouse-2026-12-20/CG02-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/love-night-2026-12-17/bathhouse_cg02_stay_v1.png",
+          "sha256": "1fd15a2f42c739ac9104b85fa5bd42c7e5da24ce2e5cc189da6ad75248461443"
+        },
+        {
+          "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+          "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art\\love-night-2026-12-17\\bathhouse_cg02_stay_v2.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "a4e0a00a4082d352b8df7486e1368d3d7fe84415a4d98b24d466c6aa042bb515",
+        "geometry": "centered_fit",
+        "output": "Art\\archive\\love-bathhouse-2026-12-20\\CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "709185d805ce712ae8961262bf9d8aa8106f50f79281124238a84cf87da887ae",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "artifacts": {
+        "CG02-960.png": "709185d805ce712ae8961262bf9d8aa8106f50f79281124238a84cf87da887ae",
+        "CG02-master.png": "a4e0a00a4082d352b8df7486e1368d3d7fe84415a4d98b24d466c6aa042bb515",
+        "CG02-prompt.txt": "5332b084db114489eb7b35305f58b20a65c7d02e46b4dbd62f3d8fe0252f73c3"
+      },
+      "record": "Art/love-night-2026-12-17/selection-v2.json"
+    },
+    "CG03": {
+      "version": "aligned",
+      "description": "索菲娅离场，埃莉诺单人。与留场 CG02 互斥。以 003802_2 换人，保留修正后的握巾手势、青灰池边与暖金水光。",
+      "prompt_file": "Art/archive/love-bathhouse-2026-12-20/CG03-prompt.txt",
+      "channel": "OpenAI built-in ImageGen",
+      "model_id": "not exposed",
+      "quality": "default",
+      "aspect_ratio": "16:9",
+      "size": [
+        1672,
+        941
+      ],
+      "references": [
+        {
+          "path": "Art/archive/love-bathhouse-2026-12-20/CG03-source.png",
+          "sha256": "bbed0a308ad984f24f076050ed7d3a9739e126a88f22b2c1bfd088e923fd8f93"
+        },
+        {
+          "path": "PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+          "sha256": "b6ca4fab5c5d7d6f231f7b41858d1fc450803e7729852d1bd8884adee9cceb62"
+        },
+        {
+          "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+          "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+        },
+        {
+          "path": "Art/cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/love-bathhouse-2026-12-20/CG03-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "be001bd4a90eac4c6f454ed6d027b91e197bf3f61e438de1a992ff3b6382d3d2",
+        "output": "Art/archive/love-bathhouse-2026-12-20/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "6471c72063948239b53fabdbcc211d6d306c56890019ab1a17e02e79d7e4fe65",
+        "geometry": "centered_fit",
+        "filter": "lanczos"
+      },
+      "history": [
+        {
+          "event": "love_night_bathhouse CG03 离场",
+          "stage": "003802_2 原构图换人候选",
+          "refs": [
+            "I:\\Download\\涩图参考\\棕色尘埃2\\技能演出\\bg_idcard_bg_cutscene_003802_2.png",
+            "B:/Eleanor Story Expand/PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+            "B:/Eleanor Story Expand/PortraitsHD/er_portrait_eleanor_casual_no_earrings_female_beauty.png",
+            "B:/Eleanor Story Expand/Textures/Items/er_event_love_bathhouse_cg.png",
+            "B:/Eleanor Story Expand/Art/cg_style_master.png"
+          ],
+          "builtin": "input moderation_blocked",
+          "model": "x-ai/grok-imagine-image-2.0",
+          "prompt": "swap.txt",
+          "out": "CG03-swap.png",
+          "size": "1024x1024",
+          "cost": "未返回",
+          "review": "保留俯角、屈膝双足、石池，躯干更正，水位与毛巾遮挡有差异，未做像素校准。"
+        },
+        {
+          "event": "love_night_bathhouse CG03 离场候选",
+          "model": "ImageGen",
+          "refs": [
+            "B:/Eleanor Story Expand/Art/love-night-2026-12-17/bathhouse_cg03_003802_2/CG03-swap.png",
+            "B:/Eleanor Story Expand/PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+            "B:/Eleanor Story Expand/Textures/Items/er_event_love_bathhouse_cg.png",
+            "B:/Eleanor Story Expand/Art/cg_style_master.png"
+          ],
+          "prompt": "Edit IMAGE 1 directly into a tightly framed horizontal 16:9 Japanese visual novel CG, a serene evening in a lamplit indoor stone hot spring. This is a delicate outpaint and reframing of the original illustration. Preserve the original character artwork, color harmony and light.\nUse a closer crop of image 1, approximately rows 115 to 875 of the 1024px original, then extend ONLY the background on the left and right to achieve 16:9. She should fill almost 90% of frame HEIGHT, with a small margin above the crown and below the towel. Keep both feet intact at left. Preserve every aspect of the seated adult woman's pose, camera angle from above, lifted gaze, slight shy smile, side braid, copper waves cascading down to the right, natural folded arm, fingers gathering the top of her opaque white bath wrap, both bent knees and softly submerged ankles. Same white towel coverage and folds. No extra people or limbs.\nThe key is the original translucent honey-gold water of image 1 with soft irregular broken reflections tracing across her legs, warm peach midtones, barely visible stone tiles and diffuse underwater shadows. Preserve the luminous light scattering, fine wet highlights and soft gradients of the original. Avoid strong concentric outlines. Extend the quiet warm pool space toward the left. In a narrow strip at the top right behind her, incorporate just a few dark fitted stone coping blocks, a bit of dark wood decking and a small glowing square lantern as in image 3, seen from above, casting the warm light. Do not import the cool palette, people or camera angle from image 3. Image 2 only confirms Eleanor's delicate green eyes and facial identity. Image 4 is a subtle brushwork reference only for the fine warm brown linework and the small grouped glints in copper hair. Keep the smooth painterly shading and hair detail of image 1, no heavy pixelization or flat posterized color bands. Edge to edge, no text or UI.",
+          "output": "CG03-warm.png",
+          "review": "暖金近景，头顶留白很少，画风比母图柔滑，保留选稿。"
+        },
+        {
+          "event": "love_night_bathhouse CG03 离场候选",
+          "model": "ImageGen",
+          "refs": [
+            "B:/Eleanor Story Expand/Art/love-night-2026-12-17/bathhouse_cg03_003802_2/CG03-warm.png"
+          ],
+          "prompt": "Make a small localized anatomy correction in this exact illustration. Edit only the visible left hand of the adult woman and the tiny patch of white fabric in her grip, near x 59%, y 44%. Remove the erroneous white sleeve across her wrist. The bare forearm must connect seamlessly through a clearly visible bare wrist to the back of one delicate left hand. Her palm faces inward toward her body. She is lightly pinching the upper hem of her opaque white bath towel to hold it securely in place. Show the thumb pressing against the outside of a small gathered fold, the other fingers curled naturally around its top edge, fingertips partly hidden behind the fabric. Graceful staggered knuckles, believable short nails, a relaxed wrist following the existing forearm axis. Fabric runs BEHIND the hand, with a few short tension folds radiating down from the pinch. No fabric wrapped around the hand or wrist. Maintain the existing towel coverage. Match the original fine warm brown lines, natural hand scale, and delicate light. Keep everything else as close to pixel-identical as possible: same elbow and shoulder, face and expression, hair strands, feet, golden water light, stone edge, lantern, exact wide 16:9 composition. No crop, no text.",
+          "output": "CG03-warm-hand.png",
+          "review": "握巾手腕外露，拇指和食指捏起巾边，前臂略直，保留暖金色。"
+        },
+        {
+          "event": "love_night_bathhouse CG03 离场候选",
+          "model": "ImageGen",
+          "refs": [
+            "B:/Eleanor Story Expand/Art/love-night-2026-12-17/bathhouse_cg03_003802_2/CG03-warm-hand.png",
+            "B:/Eleanor Story Expand/PortraitsHD/er_portrait_eleanor_love_intimate_female_beauty.png",
+            "B:/Eleanor Story Expand/Textures/Items/er_event_love_bathhouse_cg.png",
+            "B:/Eleanor Story Expand/Art/cg_style_master.png"
+          ],
+          "prompt": "Edit image 1, a 16:9 visual novel scene. Refinish this exact frame to match the established game art. Keep all image 1 landmarks locked: overhead framing, the tilt and size of the head, upward gaze, gentle parted smile, shoulders, entire arm and hand gently pinching the white towel, towel coverage, bent knees, both feet, hair silhouette. One adult woman alone. Keep every finger of her visible hand exactly as drawn in image 1 with bare wrist, fabric pinched between thumb and index. No new pose or zoom. \nCharacter identity from image 2 ONLY: adjust the face subtly within the existing outline to match Eleanor's soft, short oval face, compact midface, delicate short chin, softly curved upper lashes and clear olive green eyes, matching side swept copper bangs with side braid. Keep her expression, no earrings or accessories.\nRendering from image 4 ONLY: recreate the fine hand-pixelled Japanese game illustration treatment, small-scale warm brown lines with very fine pixel steps, hair grouped into neat sculpted copper locks with bands of broken amber highlights, fewer individual hair strands. Soft matte peach skin with clean cel shadow shapes, delicate intermediate tones and a few reflected glints. Retain the soft warm glow. No coarse pixel filter, no hard black outlines. Do not borrow image 4's clothing, pose or room.\nEnvironment from image 3 ONLY: this is that indoor bath from above. Replace the tan boulders along the top with fitted dark charcoal stone coping, damp brown wooden decking, the existing amber paper lantern at top right and a folded towel nearby. No extra people. Deep muted jade-grey water in shadow at the upper left and along the stone edge, blending smoothly into a broad luminous pool of translucent warm golden lantern light across her legs and the center. Keep the warm peach skin visible through water, the delicate irregular golden refractions across her shins, ankles and feet, and the warm light on her face. Thin wisps of steam by the rim only. No dark gray coating on legs. No lettering, UI or borders.",
+          "output": "CG03-aligned.png",
+          "review": "握巾、屈膝与回眸保留，暗处青灰，暖金水光仍占主导，描线比母图平滑。"
+        }
+      ]
+    }
+  },
+  "sequence": {
+    "sophia_stays": [
+      "CG01",
+      "CG02"
+    ],
+    "sophia_leaves": [
+      "CG01",
+      "CG03"
+    ]
+  },
+  "original_CG01": {
+    "path": "Textures/Items/er_event_love_bathhouse_cg.png",
+    "sha256": "190023f874f8c17e6ae8562c63d623749f0b640a54abfa61bd79e60edc99ddcd"
+  }
+}
