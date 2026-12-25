@@ -295,21 +295,21 @@
       "choices": [
         {
           "id": "la2_c1_1",
-          "label_zh": "你自己定",
+          "label_zh": "你自己挑，先掂掂这只",
           "label_en": "You decide",
           "description_zh": "让她自己定。",
           "description_en": "Let her decide."
         },
         {
           "id": "la2_c1_2",
-          "label_zh": "替她算好",
+          "label_zh": "一大一小，刚好分两家",
           "label_en": "Do the math for her",
           "description_zh": "直接替她算好。",
           "description_en": "Work it out for her."
         },
         {
           "id": "la2_c1_3",
-          "label_zh": "先看钱袋",
+          "label_zh": "带够钱了吗，别拿超了",
           "label_en": "Check her purse first",
           "description_zh": "先看她带了多少。",
           "description_en": "Ask how much she brought."
@@ -584,21 +584,21 @@
       "choices": [
         {
           "id": "la2_c2_1",
-          "label_zh": "涨多了没人来",
+          "label_zh": "抬狠了以后没人来",
           "label_en": "Raise it too much and they won't come",
           "description_zh": "不跟风水价。",
           "description_en": "Don't follow the price hike."
         },
         {
           "id": "la2_c2_2",
-          "label_zh": "她们是邻居",
+          "label_zh": "两家挨着",
           "label_en": "They're neighbors",
           "description_zh": "因为她们是邻居。",
           "description_en": "Because they're neighbors."
         },
         {
           "id": "la2_c2_3",
-          "label_zh": "没必要说",
+          "label_zh": "没什么好讲",
           "label_en": "No need to explain",
           "description_zh": "不解释。",
           "description_en": "Don't explain."
@@ -923,21 +923,21 @@
       "choices": [
         {
           "id": "la2_c3_1",
-          "label_zh": "挺合适",
+          "label_zh": "挺合身",
           "label_en": "It suits her",
           "description_zh": "直接夸。",
           "description_en": "Just compliment her."
         },
         {
           "id": "la2_c3_2",
-          "label_zh": "你说了算",
+          "label_zh": "你定",
           "label_en": "Up to you",
           "description_zh": "把评价推回给她。",
           "description_en": "Turn the judgment back to her."
         },
         {
           "id": "la2_c3_3",
-          "label_zh": "跟你像",
+          "label_zh": "像你",
           "label_en": "She looks like you",
           "description_zh": "说她像埃莉诺。",
           "description_en": "Say she looks like Eleanor."

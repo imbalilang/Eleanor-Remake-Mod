@@ -19,6 +19,13 @@ namespace EleanorRomance
             return DualText.BuildBackup(name, ids);
         }
 
+        private static Dialogue BuildForChoice(string companion, params string[] ids)
+        {
+            if (string.IsNullOrEmpty(companion)) return DualText.BuildForChoice(ids);
+            string name = companion == LydiaKey ? LydiaName : L.Eleanor;
+            return DualText.BuildBackupForChoice(name, ids);
+        }
+
         private static void PrepareClosingRewrite(string scene)
         {
             string revision = "closing.revision." + scene;
@@ -100,7 +107,7 @@ namespace EleanorRomance
             int choiceNumber, string rootBlock, string commonBlock, int mainline,
             string[] branchBlocks, string presentationBlock = null, Action flags = null)
         {
-            Dialogue root = Build(companion, rootBlock);
+            Dialogue root = BuildForChoice(companion, rootBlock);
             Dialogue common = string.IsNullOrEmpty(commonBlock) ? null : Build(companion, commonBlock);
             Dialogue[] branches = new Dialogue[branchBlocks.Length];
             for (int i = 0; i < branchBlocks.Length; i++)
@@ -115,7 +122,7 @@ namespace EleanorRomance
                 Dialogue target = opt == mainline ? common : branches[branchIndex++];
                 choices[opt - 1] = DualText.Choice(prefix + opt, target);
             }
-            DualText.Choices(root, "er_dual_prompt", choices);
+            DualText.Choices(root, choices);
             Finish(client, root, scene, flags);
             return Ready(client, root, presentationBlock);
         }
@@ -124,8 +131,8 @@ namespace EleanorRomance
         {
             StoreClient client = Lydia("dual_dv01");
             var tracker = ConfigureLydiaLuxuryBuy(client, 500);
-            Dialogue root = Build("Eleanor", "dv01_b001");
-            DualText.Choices(root, "er_dual_prompt",
+            Dialogue root = BuildForChoice("Eleanor", "dv01_b001");
+            DualText.Choices(root,
                 DualText.Choice("dv01_c1_1", Build("Eleanor", "dv01_b004", "dv01_shop")),
                 DualText.Choice("dv01_c1_2", Build("Eleanor", "dv01_b002", "dv01_shop")),
                 DualText.Choice("dv01_c1_3", Build("Eleanor", "dv01_b003", "dv01_b004", "dv01_shop")));
@@ -173,10 +180,10 @@ namespace EleanorRomance
         private static StoreClient CreateDv02()
         {
             StoreClient client = Lydia("dual_dv02");
-            Dialogue root = Build("Eleanor", "dv02_b001");
+            Dialogue root = BuildForChoice("Eleanor", "dv02_b001");
             Dialogue hidden = Build("Eleanor", "dv02_b002");
             Dialogue common = Build("Eleanor", "dv02_b003");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv02_c2_1", common),
                 DualText.Choice("dv02_c2_2", hidden,
                     () => DualState.Flag("dv02.c2_hidden", true)));
@@ -197,10 +204,10 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue root = Build("Eleanor", "dv03_b001");
+            Dialogue root = BuildForChoice("Eleanor", "dv03_b001");
             Dialogue branch = Build("Eleanor", "dv03_b002", "dv03_snack");
             Dialogue common = Build("Eleanor", "dv03_b003", "dv03_snack");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv03_c3_1", common),
                 DualText.Choice("dv03_c3_2", branch));
             StoryEngine.InterceptDismiss(client, () => TradeReaction(tracker), () =>
@@ -249,11 +256,11 @@ namespace EleanorRomance
             {
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: true);
             };
-            Dialogue root = Build(null, "dv08_b001");
+            Dialogue root = BuildForChoice(null, "dv08_b001");
             Dialogue common = Build(null, "dv08_b004");
             Dialogue b2 = Build(null, "dv08_b002", "dv08_b004");
             Dialogue b3 = Build(null, "dv08_b003", "dv08_b004");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv08_c1_1", common),
                 DualText.Choice("dv08_c1_2", b2),
                 DualText.Choice("dv08_c1_3", b3));
@@ -287,11 +294,11 @@ namespace EleanorRomance
         private static StoreClient CreateDv10()
         {
             StoreClient client = LydiaDate("dual_dv10");
-            Dialogue root = Build(null, "dv10_b001");
+            Dialogue root = BuildForChoice(null, "dv10_b001");
             Dialogue branch = Build(null, "dv10_b002", "dv10_b004");
             Dialogue branch3 = Build(null, "dv10_b003", "dv10_b004");
             Dialogue common = Build(null, "dv10_b004");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv10_c3_1", common),
                 DualText.Choice("dv10_c3_2", branch),
                 DualText.Choice("dv10_c3_3", branch3));
@@ -303,11 +310,11 @@ namespace EleanorRomance
         {
             StoreClient client = Lydia("dual_dv11");
             var tracker = ConfigureLydiaLuxuryBuy(client, 500);
-            Dialogue root = Build(null, "dv11_b001");
+            Dialogue root = BuildForChoice(null, "dv11_b001");
             Dialogue common = Build(null, "dv11_b004", "dv11_shop");
             Dialogue b2 = Build(null, "dv11_b002", "dv11_b004", "dv11_shop");
             Dialogue b3 = Build(null, "dv11_b003", "dv11_b004", "dv11_shop");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv11_c4_1", common),
                 DualText.Choice("dv11_c4_2", b2),
                 DualText.Choice("dv11_c4_3", b3));
@@ -329,11 +336,11 @@ namespace EleanorRomance
         private static StoreClient CreateDv13()
         {
             StoreClient client = Eleanor("dual_dv13");
-            Dialogue root = Build("Lydia", "dv13_b001");
+            Dialogue root = BuildForChoice("Lydia", "dv13_b001");
             Dialogue branch = Build("Lydia", "dv13_b002", "dv13_b004");
             Dialogue branch3 = Build("Lydia", "dv13_b003", "dv13_b004");
             Dialogue common = Build("Lydia", "dv13_b004");
-            DualText.Choices(root, "er_dual_prompt",
+            DualText.Choices(root,
                 DualText.Choice("dv13_c2_1", branch),
                 DualText.Choice("dv13_c2_2", branch3),
                 DualText.Choice("dv13_c2_3", common));

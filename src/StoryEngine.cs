@@ -319,11 +319,9 @@ namespace EleanorRomance
             return reply;
         }
 
-        public static void AddChoices(Dialogue head, string prompt, params Choice[] choices)
+        public static void AddChoices(Dialogue head, params Choice[] choices)
         {
-            Dialogue tail = Tail(head);
-            Dialogue node = tail.NextDialogue().SetText(L.Player, prompt);
-            AddChoicesOn(node, choices);
+            AddChoicesOn(Tail(head), choices);
         }
 
         public static void AddChoicesOn(Dialogue node, params Choice[] choices)

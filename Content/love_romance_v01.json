@@ -233,14 +233,14 @@
       "choices": [
         {
           "id": "la1_c1_1",
-          "label_zh": "先把毛病说清",
+          "label_zh": "这只盖子会渗水，换旁边那只",
           "label_en": "Name the flaws first",
           "description_zh": "先告诉她哪些货有毛病。",
           "description_en": "Tell her what is wrong with the goods first."
         },
         {
           "id": "la1_c1_2",
-          "label_zh": "让她自己挑",
+          "label_zh": "你扣上试试，自己挑",
           "label_en": "Let her pick",
           "description_zh": "不主动说，让她自己看。",
           "description_en": "Say nothing and let her look."
@@ -510,21 +510,21 @@
       "choices": [
         {
           "id": "la1_c2_1",
-          "label_zh": "选埃莉诺，说实话",
+          "label_zh": "埃莉诺",
           "label_en": "Choose Eleanor honestly",
           "description_zh": "直接选她，并把心里话说清楚。",
           "description_en": "Choose her and speak plainly from the heart."
         },
         {
           "id": "la1_c2_2",
-          "label_zh": "反问她",
+          "label_zh": "换你呢？",
           "label_en": "Ask her back",
           "description_zh": "把问题推回去。",
           "description_en": "Turn the question back."
         },
         {
           "id": "la1_c2_3",
-          "label_zh": "钱花得完",
+          "label_zh": "钱总花得完",
           "label_en": "Money runs out",
           "description_zh": "不承认有花不完的钱。",
           "description_en": "Do not accept the premise."

@@ -486,50 +486,50 @@
       "choices": [
         {
           "id": "d01_c1_1",
-          "label_zh": "把表推给她看",
-          "label_en": "Push the watch toward her",
+          "label_zh": "[把铜表推给她看]",
+          "label_en": "Push the brass watch toward her.",
           "description_zh": "让她拿起来看。",
           "description_en": "Let her pick it up."
         },
         {
           "id": "d01_c1_2",
-          "label_zh": "说这表不卖",
-          "label_en": "Say it's not for sale",
+          "label_zh": "这表不卖",
+          "label_en": "This watch isn't for sale.",
           "description_zh": "不卖，但让她看。",
           "description_en": "Not for sale, but let her look."
         },
         {
           "id": "d01_c1_3",
-          "label_zh": "收回柜台里",
-          "label_en": "Put it back under the counter",
+          "label_zh": "[把表收回抽屉里]",
+          "label_en": "Put the watch back in the drawer.",
           "description_zh": "把表收回抽屉。",
           "description_en": "Put the watch back in the drawer."
         },
         {
           "id": "d01_c2_1",
-          "label_zh": "让她列完",
-          "label_en": "Let her finish the list",
+          "label_zh": "[随她继续写完]",
+          "label_en": "Let her finish writing.",
           "description_zh": "让她把清单写完。",
           "description_en": "Let her finish writing the list."
         },
         {
           "id": "d01_c2_2",
-          "label_zh": "说别送东西",
-          "label_en": "Tell her not to send anything",
+          "label_zh": "别往她那儿送",
+          "label_en": "Don't send it to her place.",
           "description_zh": "拦下这份安排。",
           "description_en": "Stop the arrangement."
         },
         {
           "id": "d01_c2_3",
-          "label_zh": "把本子拿过来",
-          "label_en": "Take the notebook",
+          "label_zh": "[把小本子拿过来]",
+          "label_en": "Take the little notebook.",
           "description_zh": "把本子拿过来看。",
           "description_en": "Take the notebook and read it."
         },
         {
           "id": "d01_c3_1",
-          "label_zh": "把第二把凳子递出去",
-          "label_en": "Pass out the second stool",
+          "label_zh": "[把第二把凳子递出去]",
+          "label_en": "Pass out the second stool.",
           "description_zh": "留她们往后一起常来窗前坐（进入后宫线）。",
           "description_en": "Invite them both to sit by the window regularly (enter the Harem Route)."
         },
@@ -1357,22 +1357,22 @@
       "choices": [
         {
           "id": "dv01_c1_1",
-          "label_zh": "把故事讲完",
-          "label_en": "Finish the story",
+          "label_zh": "他原本就没打算赎",
+          "label_en": "He never meant to redeem it.",
           "description_zh": "顺着莉迪亚的好奇，把怀表主人的事讲完。",
           "description_en": "Follow Lydia's curiosity and finish the story of the watch's owner."
         },
         {
           "id": "dv01_c1_2",
-          "label_zh": "把表收回去",
-          "label_en": "Put the watch away",
+          "label_zh": "先干活吧",
+          "label_en": "Let's get to work.",
           "description_zh": "不把别人的旧事当故事讲。",
           "description_en": "Don't tell someone else's old story."
         },
         {
           "id": "dv01_c1_3",
-          "label_zh": "让她自己问",
-          "label_en": "Let her ask",
+          "label_zh": "你问",
+          "label_en": "You ask.",
           "description_zh": "让莉迪亚自己开口问押表的事。",
           "description_en": "Let Lydia ask about the pledged watch herself."
         }
@@ -1573,15 +1573,15 @@
       "choices": [
         {
           "id": "dv02_c2_1",
-          "label_zh": "照实说",
-          "label_en": "Tell the truth",
+          "label_zh": "孩子病好了，用不上了",
+          "label_en": "The child recovered. It's not needed anymore.",
           "description_zh": "告诉她血袋后来怎么了。",
           "description_en": "Tell her what happened to the blood bag."
         },
         {
           "id": "dv02_c2_2",
-          "label_zh": "先不说",
-          "label_en": "Say nothing yet",
+          "label_zh": "先不说了，你忙你的去",
+          "label_en": "Leave it for now. Go do your business.",
           "description_zh": "把结局留在柜台这边。",
           "description_en": "Leave the ending on this side of the counter."
         }
@@ -1837,15 +1837,15 @@
       "choices": [
         {
           "id": "dv03_c3_1",
-          "label_zh": "让她拿起来",
-          "label_en": "Let her pick it up",
+          "label_zh": "拿吧，上面有灰",
+          "label_en": "Go ahead. It's dusty.",
           "description_zh": "让她亲手掂一掂那块矿石。",
           "description_en": "Let her feel the ore for herself."
         },
         {
           "id": "dv03_c3_2",
-          "label_zh": "叫她别碰",
-          "label_en": "Tell her not to touch it",
+          "label_zh": "人家的东西，别碰",
+          "label_en": "It belongs to someone else. Don't touch.",
           "description_zh": "不碰别人留下的押品。",
           "description_en": "Don't touch collateral someone else left."
         }
@@ -2019,22 +2019,22 @@
       "choices": [
         {
           "id": "dv04_c1_1",
-          "label_zh": "装作不认识",
-          "label_en": "Play dumb",
+          "label_zh": "什么戴镯子的女人，没见过",
+          "label_en": "A woman with a bracelet? Never seen her.",
           "description_zh": "不承认两个姑娘来过。",
           "description_en": "Don't admit the two girls were here."
         },
         {
           "id": "dv04_c1_2",
-          "label_zh": "让他放下走人",
-          "label_en": "Make him drop it and go",
+          "label_zh": "东西放下，马上走人",
+          "label_en": "Put it down and get out. Now.",
           "description_zh": "把矿石要回来，把人请出去。",
           "description_en": "Get the ore back. Show him out."
         },
         {
           "id": "dv04_c1_3",
-          "label_zh": "问谁让他来",
-          "label_en": "Ask who sent him",
+          "label_zh": "上个月想买镯子的是谁？",
+          "label_en": "Who wanted to buy the bracelet last month?",
           "description_zh": "先问出背后是谁。",
           "description_en": "Find out who's behind it first."
         }
@@ -2415,15 +2415,15 @@
       "choices": [
         {
           "id": "dv06_c2_1",
-          "label_zh": "隔窗护住她们",
-          "label_en": "Protect them through the window",
+          "label_zh": "贴着窗台站稳",
+          "label_en": "Hold steady by the windowsill.",
           "description_zh": "伸手挡住打手。",
           "description_en": "Reach out to block the attacker."
         },
         {
           "id": "dv06_c2_2",
-          "label_zh": "让她们从巷子另一头走",
-          "label_en": "Send them down the other end of the alley",
+          "label_zh": "往后巷退",
+          "label_en": "Fall back to the back alley.",
           "description_zh": "先让她们离开。",
           "description_en": "Get them out first."
         }
@@ -2866,22 +2866,22 @@
       "choices": [
         {
           "id": "dv08_c1_1",
-          "label_zh": "等她说完",
-          "label_en": "Let her finish",
+          "label_zh": "[沉默听她说完]",
+          "label_en": "Stay silent and hear her out.",
           "description_zh": "不打断她。",
           "description_en": "Don't interrupt her."
         },
         {
           "id": "dv08_c1_2",
-          "label_zh": "叫她名字",
-          "label_en": "Say her name",
+          "label_zh": "埃莉诺",
+          "label_en": "Eleanor.",
           "description_zh": "只叫她的名字。",
           "description_en": "Just her name."
         },
         {
           "id": "dv08_c1_3",
-          "label_zh": "放下手里的活",
-          "label_en": "Put down your work",
+          "label_zh": "[放下手里的活看向她]",
+          "label_en": "Put down your work and look at her.",
           "description_zh": "停下手上的事听她说完。",
           "description_en": "Stop and hear her out."
         }
@@ -3062,22 +3062,22 @@
       "choices": [
         {
           "id": "dv09_c2_1",
-          "label_zh": "直说人不卖",
-          "label_en": "Say plainly: not for sale",
+          "label_zh": "我不卖",
+          "label_en": "I'm not for sale.",
           "description_zh": "先把界线说清楚。",
           "description_en": "Draw the line first."
         },
         {
           "id": "dv09_c2_2",
-          "label_zh": "问她什么意思",
-          "label_en": "Ask what she means",
+          "label_zh": "说清楚",
+          "label_en": "Explain.",
           "description_zh": "让她把话说明白。",
           "description_en": "Make her spell it out."
         },
         {
           "id": "dv09_c2_3",
-          "label_zh": "让她坐下说",
-          "label_en": "Have her sit and talk",
+          "label_zh": "先坐",
+          "label_en": "Sit first.",
           "description_zh": "让她坐下来再谈。",
           "description_en": "Get her to sit down first."
         }
@@ -3237,22 +3237,22 @@
       "choices": [
         {
           "id": "dv10_c3_1",
-          "label_zh": "说好看",
-          "label_en": "Say it looks good",
+          "label_zh": "确实好看",
+          "label_en": "It does look nice.",
           "description_zh": "直接回答她。",
           "description_en": "Answer her directly."
         },
         {
           "id": "dv10_c3_2",
-          "label_zh": "只点了下头",
-          "label_en": "Just nod",
+          "label_zh": "[点一下头]",
+          "label_en": "Nod once.",
           "description_zh": "点一下头。",
           "description_en": "Nod once."
         },
         {
           "id": "dv10_c3_3",
-          "label_zh": "提醒她有人在看",
-          "label_en": "Remind her people are watching",
+          "label_zh": "旁边有人在看",
+          "label_en": "People are watching.",
           "description_zh": "让她小声一点。",
           "description_en": "Ask her to keep her voice down."
         }
@@ -3466,22 +3466,22 @@
       "choices": [
         {
           "id": "dv11_c4_1",
-          "label_zh": "直说那天的事",
-          "label_en": "Tell her straight about that day",
+          "label_zh": "你来开价的前一天，她来过",
+          "label_en": "The day before you came to make your offer, she came by.",
           "description_zh": "把埃莉诺先告白的事说出来。",
           "description_en": "Say that Eleanor confessed first."
         },
         {
           "id": "dv11_c4_2",
-          "label_zh": "先让她坐下",
-          "label_en": "Have her sit down first",
+          "label_zh": "你先坐下",
+          "label_en": "Sit down first.",
           "description_zh": "先让她坐稳。",
           "description_en": "Let her get steady first."
         },
         {
           "id": "dv11_c4_3",
-          "label_zh": "问她怎么想的",
-          "label_en": "Ask what she thinks",
+          "label_zh": "那天来之前，你想过她吗？",
+          "label_en": "Before you came that day, did you think about her?",
           "description_zh": "先问她怎么想。",
           "description_en": "Ask what she thinks first."
         }
@@ -3657,22 +3657,22 @@
       "choices": [
         {
           "id": "dv12_c1_1",
-          "label_zh": "直说也喜欢她",
-          "label_en": "Say you like her too",
+          "label_zh": "我也喜欢你",
+          "label_en": "I like you too.",
           "description_zh": "把喜欢说出口，不替埃莉诺决定。",
           "description_en": "Say it out loud. Don't decide for Eleanor."
         },
         {
           "id": "dv12_c1_2",
-          "label_zh": "问她真想放弃吗",
-          "label_en": "Ask if she really wants to give up",
+          "label_zh": "你真甘心退出吗？",
+          "label_en": "Are you really willing to bow out?",
           "description_zh": "让她把是否退出想清楚。",
           "description_en": "Make her think through whether she really wants to give up."
         },
         {
           "id": "dv12_c1_3",
-          "label_zh": "先让她擦脸",
-          "label_en": "Have her wipe her face first",
+          "label_zh": "[递纸巾，让她擦擦泪]",
+          "label_en": "Hand her a tissue to wipe her tears.",
           "description_zh": "先安慰她。",
           "description_en": "Comfort her first."
         }
@@ -3858,22 +3858,22 @@
       "choices": [
         {
           "id": "dv13_c2_1",
-          "label_zh": "探身吻埃莉诺",
-          "label_en": "Lean through the window to kiss Eleanor",
+          "label_zh": "[探身吻埃莉诺]",
+          "label_en": "Lean in to kiss Eleanor.",
           "description_zh": "",
           "description_en": ""
         },
         {
           "id": "dv13_c2_2",
-          "label_zh": "探身吻莉迪亚",
-          "label_en": "Lean through the window to kiss Lydia",
+          "label_zh": "[探身吻莉迪亚]",
+          "label_en": "Lean in to kiss Lydia.",
           "description_zh": "",
           "description_en": ""
         },
         {
           "id": "dv13_c2_3",
-          "label_zh": "隔窗伸手揽住她们",
-          "label_en": "Reach through the window and put your arms around them",
+          "label_zh": "[隔窗伸手揽住她们]",
+          "label_en": "Reach through the window and put your arms around them.",
           "description_zh": "",
           "description_en": ""
         }

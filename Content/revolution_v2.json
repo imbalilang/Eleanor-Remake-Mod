@@ -24,29 +24,28 @@
           "options": [
             {
               "id": "C1_o1",
-              "label": "按单子收货",
+              "label": "包解开，先看货",
               "mainline": true,
-              "label_en": "Buy goods per the list"
+              "label_en": "Open the bag. Let me see the goods first."
             },
             {
               "id": "C1_o2",
-              "label": "问队伍缺什么",
+              "label": "队里现在缺什么？",
               "mainline": false,
-              "label_en": "Ask what the squad needs",
+              "label_en": "What's the unit short on?",
               "block": "v2_r1c1_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "让她坐一会儿",
+              "label": "窗边有椅子，坐会儿",
               "mainline": false,
-              "label_en": "Tell her to sit a while",
+              "label_en": "There's a chair by the window. Sit for a while.",
               "block": "v2_r1c1_c1_o3",
               "merge": true
             }
           ],
-          "prompt": "她把队伍的单子和一包货一起放上柜台",
-          "prompt_en": "She sets the squad's list and a bundle of goods on the counter"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -368,29 +367,28 @@
           "options": [
             {
               "id": "C2_o1",
-              "label": "按单子结算",
+              "label": "照单给你结",
               "mainline": false,
-              "label_en": "Settle by the list",
+              "label_en": "I'll settle it by the list.",
               "block": "v2_r1c2_c2_o1",
               "merge": true
             },
             {
               "id": "C2_o2",
-              "label": "让她自己挑",
+              "label": "[把药和绷带摆出来让她挑]",
               "mainline": true,
-              "label_en": "Let her pick"
+              "label_en": "Lay out the medicine and bandages for her to choose."
             },
             {
               "id": "C2_o3",
-              "label": "问她下次何时来",
+              "label": "下半截什么时候拿？",
               "mainline": false,
-              "label_en": "Ask when she'll be back",
+              "label_en": "When will you get the second half?",
               "block": "v2_r1c2_c2_o3",
               "merge": true
             }
           ],
-          "prompt": "她把单子推过来，等着拿货",
-          "prompt_en": "She slides the list over and waits for the goods"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -818,23 +816,23 @@
           "options": [
             {
               "id": "C1_o1",
-              "label": "让她坐",
+              "label": "窗下椅子空着，坐吧",
               "mainline": true,
-              "label_en": "Let her sit"
+              "label_en": "The chair by the window's free. Sit."
             },
             {
               "id": "C1_o2",
-              "label": "问她怎么了",
+              "label": "队里出事了？",
               "mainline": false,
-              "label_en": "Ask what's wrong",
+              "label_en": "Trouble in the unit?",
               "block": "v2_r2c2_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "做自己的事",
+              "label": "随你，我先理货",
               "mainline": false,
-              "label_en": "Get on with your work",
+              "label_en": "Suit yourself. I'll sort stock.",
               "block": "v2_r2c2_c1_o3",
               "merge": true
             }
@@ -1026,25 +1024,25 @@
           "options": [
             {
               "id": "C2_o1",
-              "label": "问那个人",
+              "label": "第七行是那个人？",
               "mainline": false,
-              "label_en": "Ask about that person",
+              "label_en": "Line seven is him?",
               "block": "v2_r2c3_c2_o1",
               "merge": true
             },
             {
               "id": "C2_o2",
-              "label": "问她要什么",
+              "label": "今天要什么？",
               "mainline": false,
-              "label_en": "Ask what she wants",
+              "label_en": "What do you need today?",
               "block": "v2_r2c3_c2_o2",
               "merge": true
             },
             {
               "id": "C2_o3",
-              "label": "不逼她说",
+              "label": "[递半杯热水，不逼她说]",
               "mainline": true,
-              "label_en": "Don't push her"
+              "label_en": "Hand her half a cup of hot water. Don't push her."
             }
           ],
           "attach_to_previous": true
@@ -1292,31 +1290,30 @@
           "options": [
             {
               "id": "C1_o1",
-              "label": "拉椅子",
+              "label": "[把椅子推到她手边]",
               "mainline": false,
-              "label_en": "Pull out a chair",
+              "label_en": "Push the chair over to her.",
               "block": "v2_r3c1_c1_o1",
               "merge": true
             },
             {
               "id": "C1_o2",
-              "label": "倒水",
+              "label": "[倒杯温水推过去]",
               "mainline": false,
-              "label_en": "Pour water",
+              "label_en": "Pour a cup of warm water and slide it over.",
               "block": "v2_r3c1_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "接过外套",
+              "label": "[接过她胳膊上的外套]",
               "mainline": true,
-              "label_en": "Take the coat",
+              "label_en": "Take the coat off her arm.",
               "block": "v2_r3c1_c1_o3",
               "merge": true
             }
           ],
-          "prompt": "她站在窗外，外套搭在胳膊上，一直没坐",
-          "prompt_en": "She stands outside the window, coat over her arm, still not sitting."
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -1937,30 +1934,29 @@
           "options": [
             {
               "id": "C1_o1",
-              "label": "问她的情况",
+              "label": "她人怎么样？",
               "mainline": true,
-              "label_en": "Ask how she's doing",
+              "label_en": "How is she?",
               "block": "v2_r4c2_c1_o1"
             },
             {
               "id": "C1_o2",
-              "label": "继续谈货",
+              "label": "先把货拿出来看看",
               "mainline": false,
-              "label_en": "Keep talking trade",
+              "label_en": "Let's see the goods first.",
               "block": "v2_r4c2_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "说她会回来",
+              "label": "她会带人回来的",
               "mainline": false,
-              "label_en": "Say she'll be back",
+              "label_en": "She'll bring them back.",
               "block": "v2_r4c2_c1_o3",
               "merge": true
             }
           ],
-          "prompt": "战士说完，弯腰去提地上的包",
-          "prompt_en": "Done talking, the fighter bends to pick up the bag"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -2457,29 +2453,28 @@
           "options": [
             {
               "id": "C2_o1",
-              "label": "让她留下",
+              "label": "不耽误，再待会儿",
               "mainline": true,
-              "label_en": "Ask her to stay"
+              "label_en": "You're not. Stay a while."
             },
             {
               "id": "C2_o2",
-              "label": "说门一直留着",
+              "label": "你走这十来天，椅子没收",
               "mainline": false,
-              "label_en": "Say the door was always open.",
+              "label_en": "In the ten days you were gone, I never put the chair away.",
               "block": "v2_r4c4_c2_o2",
               "merge": true
             },
             {
               "id": "C2_o3",
-              "label": "问她伤要不要紧",
+              "label": "胳膊上的伤没事？",
               "mainline": false,
-              "label_en": "Ask if her wounds are serious.",
+              "label_en": "Your arm okay?",
               "block": "v2_r4c4_c2_o3",
               "merge": true
             }
           ],
-          "prompt": "她站在门外，手还扶着椅背，没往里走",
-          "prompt_en": "She stands outside, hand still on the chair back, not stepping in."
+          "attach_to_previous": true
         },
         {
           "type": "lines",

@@ -124,11 +124,6 @@ namespace EleanorRomance
             StoryEngine.InterceptDismiss(client, wrap, () => Advance(expected, next, flags));
         }
 
-        private static string Prompt(string key)
-        {
-            return L.Get(key);
-        }
-
         // ------------------------------------------------------------------
         // 1. Food
         // ------------------------------------------------------------------
@@ -146,7 +141,7 @@ namespace EleanorRomance
             Dialogue askMother = StoryEngine.Build(StoryV06Content.B_C01_N002);
             Dialogue goods = StoryEngine.BuildSelected(StoryV06Content.B_C01_N003, index => index != 3);
             StoryEngine.Tail(askMother).SetNextDialogue(goods);
-            StoryEngine.AddChoices(root, L.Get("er_op55_c01_prompt"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_op55_c01_opt1"), "", askMother, null),
                 new StoryEngine.Choice(L.Get("er_op55_c01_opt2"), "", goods, null));
             client.mainDialogue = root;
@@ -240,7 +235,7 @@ namespace EleanorRomance
                 Dialogue shared = StoryEngine.Build(StoryV06Content.B_C03_N005);
                 StoryEngine.Tail(keepScale).SetNextDialogue(shared);
                 StoryEngine.Tail(quotePrice).SetNextDialogue(shared);
-                StoryEngine.AddChoices(dialogue, L.Get("er_op55_c03_prompt"),
+                StoryEngine.AddChoicesOn(StoryEngine.Tail(dialogue),
                     new StoryEngine.Choice(L.Get("er_op55_c03_opt1"), "", keepScale, null),
                     new StoryEngine.Choice(L.Get("er_op55_c03_opt2"), "", quotePrice, null));
                 return Head(dialogue);
@@ -384,7 +379,7 @@ namespace EleanorRomance
                 StoryEngine.Dismiss();
             });
 
-            StoryEngine.AddChoices(root, Prompt("er_prompt_uncle"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_op55_c04_opt1"), L.Get("er_choice_accept_crate_desc"),
                     keepBox, AcceptCrate, () => offered && !withdrawn),
                 new StoryEngine.Choice(L.Get("er_op55_c04_opt2"), L.Get("er_choice_accept_inspect_desc"),
@@ -456,7 +451,7 @@ namespace EleanorRomance
         private static StoreClient CreateWarningChapter()
         {
             StoreClient client = NewEleanorClient("ch5w", "eleanor2", StoreClient.ClientIntent.DIALOGUE);
-            Dialogue root = StoryEngine.Text(L.Player, L.Get("er_line_warning_prompt"));
+            Dialogue root = StoryEngine.Text(L.Eleanor, L.Get("er_line_warning_prompt"));
             root.startAction += () =>
             {
                 if (RomanceState.UncleAccepted && !EmporiumEntry.Instance.HaveItem(UncleCrateId, ownedOnly: true))
@@ -594,7 +589,7 @@ namespace EleanorRomance
                 Advance(6, 7);
                 StoryEngine.Dismiss();
             });
-            StoryEngine.AddChoices(root, L.Get("er_op55_c05_prompt"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_op55_c05_opt1"), "", aidNode, null),
                 new StoryEngine.Choice(L.Get("er_op55_c05_opt2"), "", explain, null),
                 new StoryEngine.Choice(L.Get("er_op55_c05_opt3"), "", noFood,
@@ -810,11 +805,13 @@ namespace EleanorRomance
             else
             {
                 GameItem giftDisplay = null;
-                Dialogue menu = StoryEngine.Text(L.Player, L.Get("er_op55a2_c08_prompt"));
-                // The component is on the counter while the player decides.
-                Dialogue last = StoryEngine.Tail(root);
-                last.startAction += () => giftDisplay = EnsureReturnGiftDisplay();
-                last.SetNextDialogue(menu);
+                // The component is placed on the counter just before the final
+                // line that hosts the choices, so failed retries do not respawn it.
+                Dialogue menu = StoryEngine.Tail(root);
+                Dialogue displayNode = root;
+                while (displayNode.nextDialogue != null && displayNode.nextDialogue != menu)
+                    displayNode = displayNode.nextDialogue;
+                displayNode.startAction += () => giftDisplay = EnsureReturnGiftDisplay();
                 Dialogue retry = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_return_gift_retry"));
                 retry.SetNextDialogue(menu);
                 void AddGiftOption(string labelKey, string descKey, Dialogue success, bool paid)
@@ -1219,7 +1216,7 @@ namespace EleanorRomance
                 Dialogue menu = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_prelude_c1_no_buy"));
                 Dialogue asked = StoryEngine.Build(StoryV06Content.B_C09_N103);
                 Dialogue refused = StoryEngine.Build(StoryV06Content.B_C09_N104);
-                StoryEngine.AddChoices(menu, L.Get("er_prelude_c1_prompt"),
+                StoryEngine.AddChoicesOn(menu,
                     new StoryEngine.Choice(L.Get("er_prelude_c1_opt2"), "", asked, null),
                     new StoryEngine.Choice(L.Get("er_prelude_c1_opt3"), "", refused, null));
                 return menu;
@@ -1286,7 +1283,7 @@ namespace EleanorRomance
             });
             client.dismissable = false;
 
-            StoryEngine.AddChoices(root, L.Get("er_prelude_c2_prompt"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_prelude_c2_opt1"), "", told, null),
                 new StoryEngine.Choice(L.Get("er_prelude_c2_opt2"), "", onlyCame, null),
                 new StoryEngine.Choice(L.Get("er_prelude_c2_opt3"), "", askKnown, null));
@@ -1379,7 +1376,7 @@ namespace EleanorRomance
             Dialogue missing = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_prelude_bracelet_missing"));
             missing.SetEndAction(() => FinishPrelude(11, 12, MarkPreludeBraceletUnavailable));
             Dialogue giftReply = null;
-            StoryEngine.AddChoices(root, L.Get("er_prelude_c4_prompt"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_prelude_c4_opt1"), "", wait, () =>
                 {
                     RomanceState.DPreludeBuybackMode = 1;
@@ -1436,7 +1433,7 @@ namespace EleanorRomance
             Dialogue ask = StoryEngine.Build(StoryV06Content.B_C12_B002);
             StoryEngine.Tail(ask).SetNextDialogue(StoryEngine.Build(StoryV06Content.B_C12_B003));
             Dialogue keep = StoryEngine.Build(StoryV06Content.B_C12_B003);
-            StoryEngine.AddChoices(root, Prompt("er_prompt_drive_custody"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_choice_drive_keep"),
                     L.Get("er_choice_drive_keep_desc"), keep, null),
                 new StoryEngine.Choice(L.Get("er_choice_drive_ask"),
@@ -1466,7 +1463,7 @@ namespace EleanorRomance
             // player still carries the warning to Eleanor in the next visit.
             Dialogue throwOut = StoryEngine.Build(StoryV06Content.B_C13_B002);
             Dialogue refuse = StoryEngine.Build(StoryV06Content.B_C13_B003);
-            StoryEngine.AddChoices(root, Prompt("er_prompt_threat_common"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_choice_threat_refuse"),
                     L.Get("er_choice_threat_refuse_desc"), refuse, null),
                 new StoryEngine.Choice(L.Get("er_choice_threat_throw"),
@@ -1513,7 +1510,7 @@ namespace EleanorRomance
             Dialogue askAfter = StoryEngine.Build(StoryV06Content.B_C14_B006);
             StoryEngine.Tail(askAfter).SetNextDialogue(StoryEngine.Build(StoryV06Content.B_C14_B007));
             Dialogue sitAfter = StoryEngine.Build(StoryV06Content.B_C14_B007);
-            StoryEngine.AddChoices(aftermath, Prompt("er_prompt_post_care"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(aftermath),
                 new StoryEngine.Choice(L.Get("er_choice_post_sit"),
                     L.Get("er_choice_post_sit_desc"), sitAfter, null),
                 new StoryEngine.Choice(L.Get("er_choice_post_ask"),
@@ -1553,7 +1550,7 @@ namespace EleanorRomance
                     Advance(15, 18);
                 });
 
-            StoryEngine.AddChoices(root, Prompt("er_prompt_drive_direction"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                 new StoryEngine.Choice(L.Get("er_choice_drive_return"), L.Get("er_choice_drive_return_desc"),
                     returnDrive, null),
                 new StoryEngine.Choice(L.Get("er_choice_drive_protect"), L.Get("er_choice_drive_protect_desc"),
@@ -1690,7 +1687,7 @@ namespace EleanorRomance
                     StoryEngine.Dismiss();
                 });
 
-                StoryEngine.AddChoices(root, Prompt("er_prompt_confession"),
+                StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                     new StoryEngine.Choice(L.Get("er_choice_confess_yes"), L.Get("er_choice_confess_yes_desc"),
                         accept, null),
                     new StoryEngine.Choice(L.Get("er_choice_confess_friends"), L.Get("er_choice_confess_friends_desc"),
@@ -1878,8 +1875,7 @@ namespace EleanorRomance
 
         private static void AddLocketChoices(Dialogue head, Dialogue accept, Dialogue refuse)
         {
-            var menu = StoryEngine.Text(L.Player, L.Get("er_prompt_locket"));
-            StoryEngine.Tail(head).SetNextDialogue(menu);
+            var menu = StoryEngine.Tail(head);
 
             string take = L.Get("er_choice_take_locket");
             var response = StoryEngine.PlayerReply(take, accept);
@@ -2021,7 +2017,7 @@ namespace EleanorRomance
 
                 Dialogue root = StoryEngine.Text(L.Get("er_name_archivist"), L.Get("er_old_prompt_1"));
                 root.SetNextDialogue(StoryEngine.Text(L.Get("er_name_archivist"), L.Get("er_old_prompt_2")));
-                StoryEngine.AddChoices(root, L.Get("er_old_prompt_choice_prompt"),
+                StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                     new StoryEngine.Choice(L.Get("er_old_prompt_reset"), L.Get("er_old_prompt_reset_desc"), reset, null),
                     new StoryEngine.Choice(L.Get("er_old_prompt_keep"), L.Get("er_old_prompt_keep_desc"), keep, null));
 
@@ -2072,7 +2068,7 @@ namespace EleanorRomance
 
                 Dialogue root = StoryEngine.Text(L.Get("er_name_archivist"), L.Get("er_route_reset_1"));
                 root.SetNextDialogue(StoryEngine.Text(L.Get("er_name_archivist"), L.Get("er_route_reset_2")));
-                StoryEngine.AddChoices(root, L.Get("er_route_reset_choice_prompt"),
+                StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
                     new StoryEngine.Choice(L.Get("er_route_reset_now"), L.Get("er_route_reset_now_desc"), reset, null),
                     new StoryEngine.Choice(L.Get("er_route_reset_later"), L.Get("er_route_reset_later_desc"), later, null),
                     new StoryEngine.Choice(L.Get("er_route_reset_keep"), L.Get("er_route_reset_keep_desc"), keep, null));

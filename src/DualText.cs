@@ -7,14 +7,28 @@ namespace EleanorRomance
     /// <summary>Builds dual-route dialogue from the generated DualContent table.</summary>
     public static class DualText
     {
-        public static Dialogue Build(params string[] ids) => BuildBackup(null, ids);
+        public static Dialogue Build(params string[] ids) => BuildBackup(null, false, ids);
+
+        public static Dialogue BuildForChoice(params string[] ids) => BuildBackup(null, true, ids);
 
         /// <summary>Builds SEC lines with the displayed name of the visible backup.</summary>
-        public static Dialogue BuildBackup(string companionName, params string[] ids)
+        public static Dialogue BuildBackup(string companionName, params string[] ids) =>
+            BuildBackup(companionName, false, ids);
+
+        /// <summary>
+        /// Builds SEC lines and keeps the final line of the last block on reload
+        /// so choices attached directly to that line still have their host bubble.
+        /// </summary>
+        public static Dialogue BuildBackupForChoice(string companionName, params string[] ids) =>
+            BuildBackup(companionName, true, ids);
+
+        private static Dialogue BuildBackup(string companionName, bool repeatLastLine, params string[] ids)
         {
             Dialogue head = null, tail = null;
-            foreach (string id in ids)
+            for (int bi = 0; bi < ids.Length; bi++)
             {
+                string id = ids[bi];
+                bool isLastBlock = bi == ids.Length - 1;
                 DualContent.Line[] lines = DualContent.Get(id);
                 if (lines == null)
                 {
@@ -30,7 +44,7 @@ namespace EleanorRomance
                     foreach (string paragraph in StoryEngine.SplitParagraphs(L.Get(line.Key)))
                     {
                         int next=++position;
-                        if(next<=cursor)continue;
+                        if(next<=cursor && !(repeatLastLine && isLastBlock && line.Key == lines[lines.Length - 1].Key))continue;
                         Dialogue node = StoryEngine.Text(speaker, paragraph);
                         string exprSpeaker = speaker;
                         if (line.Speaker == "SEC")
@@ -124,9 +138,9 @@ namespace EleanorRomance
             return new StoryEngine.Choice(label, L.Get(descriptionKey), next, action, enabled);
         }
 
-        public static void Choices(Dialogue head, string promptKey, params StoryEngine.Choice[] choices)
+        public static void Choices(Dialogue head, params StoryEngine.Choice[] choices)
         {
-            StoryEngine.AddChoices(head, L.Get(promptKey), choices);
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(head), choices);
         }
     }
 }

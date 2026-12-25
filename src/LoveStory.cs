@@ -70,13 +70,13 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build("la1_s1_pre");
+            Dialogue pre = LoveText.BuildForChoice("la1_s1_pre");
             Dialogue postMain = LoveText.Build("la1_s1_post_main");
             Dialogue common = LoveText.Build("la1_s1_common");
             Dialogue alt = LoveText.Build("la1_s1_c1_2");
             StoryEngine.Tail(postMain).SetNextDialogue(common);
             StoryEngine.Tail(alt).SetNextDialogue(common);
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_c1"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la1_c1_1", postMain),
                 Choice("la1_c1_2", alt));
 
@@ -99,7 +99,7 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build("la1_s2_pre");
+            Dialogue pre = LoveText.BuildForChoice("la1_s2_pre");
             pre.SetStartAction(StoryPresentation.Clear);
             Dialogue postMain = LoveText.Build("la1_s2_post_main");
             Dialogue common = LoveText.Build("la1_s2_common");
@@ -113,7 +113,7 @@ namespace EleanorRomance
             StoryEngine.Tail(alt3).SetNextDialogue(common);
             StoryEngine.Tail(common).SetNextDialogue(research);
             StoryEngine.Tail(research).SetNextDialogue(handoff);
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_c2"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la1_c2_1", postMain),
                 Choice("la1_c2_2", alt2),
                 Choice("la1_c2_3", alt3));
@@ -137,12 +137,12 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build("la2_s1_pre");
+            Dialogue pre = LoveText.BuildForChoice("la2_s1_pre");
             pre.SetStartAction(StoryPresentation.Clear);
             Dialogue postMain = LoveText.Build("la2_s1_post_main");
             Dialogue alt2 = LoveText.Build("la2_s1_c1_2");
             Dialogue alt3 = LoveText.Build("la2_s1_c1_3");
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_a2_c1"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la2_c1_1", postMain),
                 Choice("la2_c1_2", alt2),
                 Choice("la2_c1_3", alt3));
@@ -206,7 +206,7 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build("la2_s3_pre");
+            Dialogue pre = LoveText.BuildForChoice("la2_s3_pre");
             Dialogue postMain = LoveText.Build("la2_s3_post_main");
             Dialogue common = LoveText.Build("la2_s3_common");
             Dialogue alt2 = LoveText.Build("la2_s3_c3_2");
@@ -214,7 +214,7 @@ namespace EleanorRomance
             StoryEngine.Tail(postMain).SetNextDialogue(common);
             StoryEngine.Tail(alt2).SetNextDialogue(common);
             StoryEngine.Tail(alt3).SetNextDialogue(common);
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_a2_c3"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la2_c3_1", postMain),
                 Choice("la2_c3_2", alt2),
                 Choice("la2_c3_3", alt3));
@@ -259,7 +259,7 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build(RomanceState.Route == 1
+            Dialogue pre = LoveText.BuildForChoice(RomanceState.Route == 1
                 ? "la3_s2_pre_e1" : "la3_s2_pre");
             pre.SetStartAction(StoryPresentation.Clear);
             Dialogue post = LoveText.Build("la3_s2_post");
@@ -267,7 +267,7 @@ namespace EleanorRomance
             Dialogue alt3 = LoveText.Build("la3_s2_c1_3");
             StoryEngine.Tail(alt2).SetNextDialogue(post);
             StoryEngine.Tail(alt3).SetNextDialogue(post);
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_a3_c1"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la3_c1_1", post),
                 Choice("la3_c1_2", alt2),
                 Choice("la3_c1_3", alt3));
@@ -291,7 +291,7 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue pre = LoveText.Build("la3_s3_pre");
+            Dialogue pre = LoveText.BuildForChoice("la3_s3_pre");
             Dialogue postMain = LoveText.Build("la3_s3_post_main");
             Dialogue common = LoveText.Build("la3_s3_common");
             Dialogue alt2 = LoveText.Build("la3_s3_c2_2");
@@ -300,7 +300,7 @@ namespace EleanorRomance
             StoryEngine.Tail(postMain).SetNextDialogue(common);
             StoryEngine.Tail(alt3).SetNextDialogue(common);
             StoryEngine.Tail(alt2).SetNextDialogue(smallHandoff);
-            StoryEngine.AddChoices(pre, L.Get("er_love_prompt_a3_c2"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(pre),
                 Choice("la3_c2_1", postMain, () => LoveState.A3SmallWedding = false),
                 Choice("la3_c2_2", alt2, () => LoveState.A3SmallWedding = true),
                 Choice("la3_c2_3", alt3, () => LoveState.A3SmallWedding = false));

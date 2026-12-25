@@ -48,7 +48,7 @@ namespace EleanorRomance
         {
             if(Number("order.state")!=0){StoryEngine.Tail(head).SetNextDialogue(continuation);return;}
             StoryEngine.Tail(head).SetNextDialogue(Say("order_offer"));
-            StoryEngine.AddChoices(head,L.Get("er_biz_order_prompt"),
+            StoryEngine.AddChoicesOn(StoryEngine.Tail(head),
                 new StoryEngine.Choice(L.Get("er_biz_order_accept"),L.Get("er_biz_order_terms"),continuation,()=>AcceptOrder()),
                 new StoryEngine.Choice(L.Get("er_biz_order_decline"),L.Get("er_maid_choice_no_cost"),continuation,DeclineOrder));
         }

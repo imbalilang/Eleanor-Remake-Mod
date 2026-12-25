@@ -366,8 +366,14 @@ namespace EleanorRomance
             if (seg.Type != "choice") return BuildFlow(scene, index + 1, terminals);
 
             if (scene.Id == "v2_a0c1" && seg.Choice.Id == "C1" && MaidV2State.GapChoice != 0)
-                return MaidV2State.GapChoice == 1 ? BuildFlow(scene, index + 1, terminals)
+            {
+                Dialogue after = MaidV2State.GapChoice == 1 ? BuildFlow(scene, index + 1, terminals)
                     : MaidV2Text.Build("v2_a0c1_c1_o2");
+                if (seg.BlockId == null) return after;
+                Dialogue pre = MaidV2Text.Build(ResolveBlockId(seg.BlockId));
+                if (after != null) StoryEngine.Tail(pre).SetNextDialogue(after);
+                return pre;
+            }
 
             Dialogue continuation = BuildFlow(scene, index + 1, terminals);
             Dialogue choiceHead = seg.BlockId == null

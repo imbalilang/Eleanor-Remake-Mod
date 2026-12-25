@@ -607,21 +607,21 @@
       "choices": [
         {
           "id": "la3_c1_1",
-          "label_zh": "直接求婚",
+          "label_zh": "嫁给我",
           "label_en": "Propose directly",
           "description_zh": "不多绕弯，直接开口。",
           "description_en": "No speeches—just ask her."
         },
         {
           "id": "la3_c1_2",
-          "label_zh": "先把心里话说透",
+          "label_zh": "从你第一次来买缺口杯子就记着了",
           "label_en": "Tell her how you feel first",
           "description_zh": "把这段日子藏着的话讲明白，再向她求婚。",
           "description_en": "Put what you've kept inside into words before proposing."
         },
         {
           "id": "la3_c1_3",
-          "label_zh": "让她先挑货",
+          "label_zh": "你先挑",
           "label_en": "Let her pick first",
           "description_zh": "先逗她挑货，再开口。",
           "description_en": "Tease her into picking first, then ask."
@@ -949,21 +949,21 @@
       "choices": [
         {
           "id": "la3_c2_1",
-          "label_zh": "过道那几户",
+          "label_zh": "请过道尽头那几户",
           "label_en": "The corridor households",
           "description_zh": "请过道尽头那几户。",
           "description_en": "Invite the households at the end of the corridor."
         },
         {
           "id": "la3_c2_2",
-          "label_zh": "就你们几个",
+          "label_zh": "就请咱们自己人",
           "label_en": "Just you few",
           "description_zh": "只请家人和莉迪亚。",
           "description_en": "Invite only family and Lydia."
         },
         {
           "id": "la3_c2_3",
-          "label_zh": "你们定",
+          "label_zh": "名单你们定就好",
           "label_en": "You decide",
           "description_zh": "让她们决定。",
           "description_en": "Let them decide."

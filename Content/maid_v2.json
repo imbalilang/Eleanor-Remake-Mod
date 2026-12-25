@@ -20,25 +20,24 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "她还差一截侦探费",
           "mainline": 1,
           "options": [
             {
               "id": "C1_o1",
-              "label": "差多少我补",
+              "label": "先估货，差多少我补",
               "mainline": true,
-              "label_en": "I'll cover the rest"
+              "label_en": "Price the goods first. I'll cover the shortfall."
             },
             {
               "id": "C1_o2",
-              "label": "按货收，不多管",
+              "label": "只按实价收，不多管",
               "mainline": false,
               "block": "v2_a0c1_c1_o2",
               "result": "未垫款，回共同线，不安排共事来访",
-              "label_en": "Just buy the goods, nothing more"
+              "label_en": "Actual rate only. No extra."
             }
           ],
-          "prompt_en": "She's still short on the detective's fee"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -282,25 +281,24 @@
         {
           "type": "choice",
           "id": "C2",
-          "prompt": "她提出到店里干活",
           "mainline": 1,
           "options": [
             {
               "id": "C2_o1",
-              "label": "点头答应",
+              "label": "[点头答应]",
               "mainline": true,
-              "label_en": "Agree"
+              "label_en": "Nod and agree."
             },
             {
               "id": "C2_o2",
-              "label": "婉拒",
+              "label": "店里不缺人",
               "mainline": false,
               "block": "v2_a0c2_c2_o2",
               "result": "婉拒共事，回共同线；已垫款项仍用于调查",
-              "label_en": "Decline"
+              "label_en": "I'm not short-handed."
             }
           ],
-          "prompt_en": "She offers to work at the shop"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -823,33 +821,32 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "你打算怎么走这一步",
           "mainline": 2,
           "options": [
             {
               "id": "C1_o1",
-              "label": "交盘换人",
+              "label": "[交盘换人]",
               "mainline": false,
               "block": "v2_a1c3_c1_o1",
               "result": "交盘换人：研究归还，母亲获释，流放下层",
-              "label_en": "Trade the drive for her"
+              "label_en": "Trade the disk for her."
             },
             {
               "id": "C1_o2",
-              "label": "申请保护",
+              "label": "[申请保护]",
               "mainline": true,
-              "label_en": "Request protection"
+              "label_en": "Request protection."
             },
             {
               "id": "C1_o3",
-              "label": "立即公开",
+              "label": "[立即公开]",
               "mainline": false,
               "block": "v2_a1c3_c1_o3",
               "result": "立即公开：母亲死亡，进入革命军线",
-              "label_en": "Go public now"
+              "label_en": "Go public now."
             }
           ],
-          "prompt_en": "Eleanor's plan to save her mother"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -1595,34 +1592,33 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "这件外套，她说对了吗？",
           "mainline": 2,
           "options": [
             {
               "id": "C1_o1",
-              "label": "说讲得好",
+              "label": "讲得好",
               "mainline": false,
               "block": "v2_a2c1_c1_o1",
               "merge": true,
-              "label_en": "Say she pitched it well"
+              "label_en": "Well told."
             },
             {
               "id": "C1_o2",
-              "label": "指出一处",
+              "label": "第三道是那个儿子补的",
               "mainline": false,
-              "label_en": "Point out one thing",
+              "label_en": "The son patched the third one.",
               "block": "v2_a2c1_c1_o2"
             },
             {
               "id": "C1_o3",
-              "label": "只点了头",
+              "label": "[点一下头]",
               "mainline": false,
               "block": "v2_a2c1_c1_o3",
               "merge": true,
-              "label_en": "Just nod"
+              "label_en": "Just nod."
             }
           ],
-          "prompt_en": "Did she get the coat's story right?"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -1950,34 +1946,33 @@
         {
           "type": "choice",
           "id": "C2",
-          "prompt": "你打算怎么回她",
           "mainline": 2,
           "options": [
             {
               "id": "C2_o1",
-              "label": "认真回应她",
+              "label": "我也是",
               "mainline": false,
               "block": "v2_a2c2_c2_o1",
               "merge": true,
-              "label_en": "Answer her seriously"
+              "label_en": "Same here."
             },
             {
               "id": "C2_o2",
-              "label": "两样都给",
+              "label": "两样都给你",
               "mainline": false,
-              "label_en": "Give her both",
+              "label_en": "You can have both.",
               "block": "v2_a2c2_c2_o2"
             },
             {
               "id": "C2_o3",
-              "label": "叫她名字",
+              "label": "埃莉诺",
               "mainline": false,
               "block": "v2_a2c2_c2_o3",
               "merge": true,
-              "label_en": "Say her name"
+              "label_en": "Eleanor."
             }
           ],
-          "prompt_en": "How to respond to the confession"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -2358,35 +2353,34 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "王尔德笑着打趣你和埃莉诺的关系",
-          "prompt_en": "Wilde teases you about your relationship with Eleanor",
           "mainline": 1,
           "options": [
             {
               "id": "C1_o1",
-              "label": "认下，说这笔账我愿意出",
-              "label_en": "Own it—say you're willing to pay",
+              "label": "只要路子干净，钱我出",
+              "label_en": "As long as the channels are clean, I'll pay.",
               "mainline": true,
               "block": "v2_wilde_intro_c1_o1",
               "merge": true
             },
             {
               "id": "C1_o2",
-              "label": "只说她是店里管账的",
-              "label_en": "Just say she keeps the shop's books",
+              "label": "她只是替店里管账，报个价",
+              "label_en": "She just keeps the shop's books. Give me a price.",
               "mainline": false,
               "block": "v2_wilde_intro_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "反问他冲多少好处来的",
-              "label_en": "Ask what cut he's really after",
+              "label": "你是闻着信用点的味儿来的吧",
+              "label_en": "You smelled the credits, didn't you.",
               "mainline": false,
               "block": "v2_wilde_intro_c1_o3",
               "merge": true
             }
-          ]
+          ],
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -2697,33 +2691,32 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "对她想试唱的回应",
           "mainline": 2,
           "options": [
             {
               "id": "C1_o1",
-              "label": "说去试试",
+              "label": "去试",
               "mainline": false,
               "block": "v2_a3c1_c1_o1",
               "merge": true,
-              "label_en": "Say go try it"
+              "label_en": "Go try."
             },
             {
               "id": "C1_o2",
-              "label": "把王尔德的凭条推过去",
+              "label": "[把王尔德的凭条推过去]",
               "mainline": true,
-              "label_en": "Slide Wilde's slips across"
+              "label_en": "Slide Wilde's slips across."
             },
             {
               "id": "C1_o3",
-              "label": "先让她准备",
+              "label": "歌练稳，别的我办",
               "mainline": false,
               "block": "v2_a3c1_c1_o3",
               "merge": true,
-              "label_en": "Let her prepare first"
+              "label_en": "Get the song steady. I'll handle the rest."
             }
           ],
-          "prompt_en": "Respond to her wanting to audition"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -3058,35 +3051,34 @@
         {
           "type": "choice",
           "id": "C2",
-          "prompt": "第一次唱砸后的回应",
           "mainline": 1,
           "options": [
             {
               "id": "C2_o1",
-              "label": "不看她的手，安抚她",
+              "label": "不看手，你能撑到谢幕已经很稳了",
               "mainline": true,
-              "label_en": "Don't look at her hands. Comfort her.",
+              "label_en": "No hands. You held on to curtain call. That's steady.",
               "block": "v2_a3c2_c2_o1",
               "merge": true
             },
             {
               "id": "C2_o2",
-              "label": "问她学到什么",
+              "label": "今晚学到什么了？",
               "mainline": false,
               "block": "v2_a3c2_c2_o2",
               "merge": true,
-              "label_en": "Ask what she learned"
+              "label_en": "So what did you learn tonight?"
             },
             {
               "id": "C2_o3",
-              "label": "提一首稳的歌",
+              "label": "下次换首稳一点的歌",
               "mainline": false,
               "block": "v2_a3c2_c2_o3",
               "merge": true,
-              "label_en": "Suggest a steadier song"
+              "label_en": "Pick a steadier song next time."
             }
           ],
-          "prompt_en": "Response after her first failed performance"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -3512,35 +3504,34 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "他顺口问你认不认识埃莉诺",
-          "prompt_en": "He casually asks if you know Eleanor",
           "mainline": 1,
           "options": [
             {
               "id": "C1_o1",
-              "label": "只认名字，不认家世",
-              "label_en": "Know her name, not her pedigree",
+              "label": "她唱得怎么样？",
+              "label_en": "How did she sing?",
               "mainline": true,
               "block": "v2_salon_buzz_c1_o1",
               "merge": true
             },
             {
               "id": "C1_o2",
-              "label": "说她一直稳得住",
-              "label_en": "Say she always keeps her footing",
+              "label": "我认识她",
+              "label_en": "I know her.",
               "mainline": false,
               "block": "v2_salon_buzz_c1_o2",
               "merge": true
             },
             {
               "id": "C1_o3",
-              "label": "只谈货，不打听人",
-              "label_en": "Stick to goods, not people",
+              "label": "先看货吧",
+              "label_en": "Let's see the goods first.",
               "mainline": false,
               "block": "v2_salon_buzz_c1_o3",
               "merge": true
             }
-          ]
+          ],
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -3739,33 +3730,32 @@
         {
           "type": "choice",
           "id": "C1",
-          "prompt": "她拒绝拿母亲旧案作宣传",
           "mainline": 1,
           "options": [
             {
               "id": "C1_o1",
-              "label": "说她划得对",
+              "label": "划得对，歌本来就够听",
               "mainline": true,
-              "label_en": "Say she drew the line right"
+              "label_en": "You were right to cross it out. The singing alone was enough."
             },
             {
               "id": "C1_o2",
-              "label": "问她后不后悔",
+              "label": "现在后悔了？",
               "mainline": false,
               "block": "v2_a4c1_c1_o2",
               "merge": true,
-              "label_en": "Ask if she regrets it"
+              "label_en": "Regretting it now?"
             },
             {
               "id": "C1_o3",
-              "label": "让她先坐下",
+              "label": "窗外有凳子，先坐着",
               "mainline": false,
               "block": "v2_a4c1_c1_o3",
               "merge": true,
-              "label_en": "Have her sit down first"
+              "label_en": "There's a stool outside the window. Sit for a bit."
             }
           ],
-          "prompt_en": "She refused to use her mother's old case for publicity"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -4041,33 +4031,32 @@
         {
           "type": "choice",
           "id": "C2",
-          "prompt": "她结清旧约、提出新约",
           "mainline": 3,
           "options": [
             {
               "id": "C2_o1",
-              "label": "照她说的算",
+              "label": "照你说的算",
               "mainline": false,
               "block": "v2_a4c2_c2_o1",
               "merge": true,
-              "label_en": "Do it her way"
+              "label_en": "Your call."
             },
             {
               "id": "C2_o2",
-              "label": "问哪两晚请假",
+              "label": "哪两晚请假？",
               "mainline": false,
               "block": "v2_a4c2_c2_o2",
               "merge": true,
-              "label_en": "Ask which two nights she's off"
+              "label_en": "Which two nights off?"
             },
             {
               "id": "C2_o3",
-              "label": "替她结掉旧约",
+              "label": "旧约结清了，新页你写",
               "mainline": true,
-              "label_en": "Settle the old contract for her"
+              "label_en": "The old contract's settled. You write the new page."
             }
           ],
-          "prompt_en": "She settles the old contract and proposes a new one"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -4318,33 +4307,32 @@
         {
           "type": "choice",
           "id": "C3",
-          "prompt": "她邀请店主去上层晚会",
           "mainline": 1,
           "options": [
             {
               "id": "C3_o1",
-              "label": "说我去",
+              "label": "好，我跟你去",
               "mainline": true,
-              "label_en": "Say you'll go"
+              "label_en": "All right. I'll go with you."
             },
             {
               "id": "C3_o2",
-              "label": "问为什么是我",
+              "label": "为什么是我？",
               "mainline": false,
               "block": "v2_a4c3_c3_o2",
               "merge": true,
-              "label_en": "Ask why you"
+              "label_en": "Why me?"
             },
             {
               "id": "C3_o3",
-              "label": "说只冲她去",
+              "label": "上面酒会我懒得沾边，只冲你去",
               "mainline": false,
               "block": "v2_a4c3_c3_o3",
               "merge": true,
-              "label_en": "Say you're going only for her"
+              "label_en": "I don't bother with Upper Level galas. I'm going only for you."
             }
           ],
-          "prompt_en": "She invites the shopkeeper to the Upper Level gala"
+          "attach_to_previous": true
         },
         {
           "type": "lines",
