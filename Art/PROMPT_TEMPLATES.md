@@ -88,7 +88,7 @@ CG 按整个目标画幅导出，不套画像的人物高度、透明轮廓和�
 
 ## D.1 非结局 CG
 
-先按[事件美术规范](SCENE_CG_STYLE.md)和[地点投放](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)填写[逐镜记录](../docs/CG_PROMPT_TEMPLATE.md#逐镜记录)。亲密新镜头直接使用[五图起稿模板](../docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿)，图 1 定动作与构图，图 2–5 用项目定稿。下方是通用模板。绘画提示只保留能转成画面的条件。
+先按[事件美术规范](SCENE_CG_STYLE.md)和[地点投放](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)填写[逐镜记录](../docs/CG_PROMPT_TEMPLATE.md#逐镜记录)。亲密新镜头直接使用[一体化双模型模板](../docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿)，图 1 定动作与构图，图 2 定脸发，图 3 定全身服装，图 4 可选光影。下方通用模板仅用于其他任务。绘画提示只保留能转成画面的条件。
 
 ```text
 Asset: one 16:9 full-frame scene CG in the project's illustrated story style.

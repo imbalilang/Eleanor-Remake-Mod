@@ -11,7 +11,7 @@
 
 ## 按槽位查图
 
-《共浴》CG02 与 CG03 互斥。索菲娅留下走 CG02，离开走 CG03。003802 两张属于同组的两种机位备选。《一起醒来》和《双人接吻》各保留两镜。《双人接吻》撤下背拥方案，原接吻特写排第二。4018 不回用。
+《共浴》CG02 与 CG03 互斥。索菲娅留下走 CG02，离开走 CG03。003802 两张属于同组的两种机位备选。《一起醒来》保留两镜；《双人接吻》撤下背拥方案，原接吻特写排第二，2026-12-25 以 4005 补齐吻后暗廊第三镜并入库实装。4018 不回用。
 
 |路线与事件|镜头定位|A 优先|B 备选|历史与否决|
 |---|---|---|---|---|
@@ -37,6 +37,7 @@
 |后宫 · 莉迪亚邀请 CG03|[已归档·000706_2 俯身近景 V07](archive/harem-bath-2026-12-20/CG03-960.png)|—|[000708](file:///D:/Download/涩图参考/棕色尘埃2/技能演出/bg_idcard_bg_cutscene_000708.png)、[061302](file:///D:/Download/涩图参考/棕色尘埃2/技能演出/bg_idcard_bg_cutscene_061302.png)、[2044__01](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2044__01.png)|否决 [2006](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2006.png)|
 |后宫 · 双人接吻 CG01 <br>`dual_night_fireworks`|[已归档·常服窗台耳坠 V3](archive/harem-fireworks-2026-12-23/CG01-960.png)|—|[4005](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4005.png)|否决 [4018](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4018.png)|
 |后宫 · 双人接吻 CG02|[原图·烟花接吻特写](../Textures/Items/er_event_harem_fireworks_cg.png)|—|[4048](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4048.png)|—|
+|后宫 · 双人接吻 CG03|[已归档并实装·4005 吻后暗廊 v2.1 Call4](archive/harem-fireworks-2026-12-23/CG03-960.png)|—|—|历史 [4005](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4005.png)|
 |后宫 · 双人床上邀请 CG01 <br>`dual_night_hotel`|原图·黑白兔装俯视|—|[4001](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4001.png)|—|
 |后宫 · 双人床上邀请 CG02|归档·双人邀近|—|[4005](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4005.png)|—|
 |后宫 · 双人床上邀请 CG03|归档·双人枕边|—|[4048](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4048.png)|—|
@@ -188,7 +189,7 @@
 |[2062](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_2062.png)|D 不选|器械下仰拍|—|高 / 难|失去器械无法承重|
 |[4000](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4000.png)|C 局部|侧坐转椅|皮衣Play CG01|高 / 横|只看屈腿前后关系，不引入座椅|
 |[4001](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4001.png)|B 备选|双人并肩俯望，烟火勾边|双人床上邀请 CG01|中 / 扩|只备查双脸高度，换床帐与兔装|
-|[4005](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4005.png)|B 备选|双人向镜头靠拢，一前一后|双人床上邀请 CG02、双人接吻 CG01|中 / 扩|去器械，需校验手位，无法支持背拥|
+|[4005](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4005.png)|H 历史|双人向镜头靠拢，一前一后|双人接吻 CG03（已归档实装）、双人床上邀请 CG02|中 / 扩|双人接吻 CG03 已按空间站下层暗廊完成 v2.1 Call 4 归档与实装|
 |[4015](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4015.png)|D 不选|三人并排|—|高 / 难|删人后视线关系瓦解|
 |[4017](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4017.png)|C 局部|俯身扶杆|出发前夜 CG02|高 / 截|只看握持，不能用横杆代柜台|
 |[4018](file:///D:/Download/涩图参考/棕色尘埃2/特殊插画/bg_idcard_bg_specialillust_4018.png)|X 否决|双人靠桌托腮|双人接吻 CG01、已撤下的背拥方案|高 / 难|体型比例与角色冲突，已否决直接移植，且无背拥接触|

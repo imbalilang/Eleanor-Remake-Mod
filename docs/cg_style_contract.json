@@ -33,6 +33,15 @@
       "scale": 0.9375,
       "filter": "lanczos",
       "format": "png_lossless"
+    },
+    "seedream": {
+      "size": [
+        960,
+        540
+      ],
+      "scale": 0.625,
+      "filter": "lanczos",
+      "format": "png_lossless"
     }
   },
   "upscale": "2x_nearest",
@@ -63,62 +72,100 @@
     "facial_style_reference": "少女当铺",
     "facial_style": "Japanese shōjo manga",
     "preserve_adult_identity": true,
-    "omit_from_image_prompts": ["numeric_age", "age_range", "apparent_age", "age_stereotypes"],
+    "omit_from_image_prompts": [
+      "numeric_age",
+      "age_range",
+      "apparent_age",
+      "age_stereotypes"
+    ],
     "eleanor_face_references": [
       "Textures/Items/cp_portrait_eleanor1.png",
       "Textures/Items/cp_portrait_eleanor_scav.png",
       "Textures/Items/cp_portrait_eleanor_rev.png"
     ],
-    "review": ["eye_shape_and_spacing", "midface_length", "cheek_curve", "jawline", "expression"]
+    "review": [
+      "eye_shape_and_spacing",
+      "midface_length",
+      "cheek_curve",
+      "jawline",
+      "expression"
+    ]
   },
   "intimate_scenes": {
     "guidance": "Art/SCENE_CG_STYLE.md#亲密场景",
     "staging_reference": "棕色尘埃2",
     "draft_template": "docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿",
     "draft_routing": {
-      "scope": "per_shot",
-      "first": "codex_builtin_imagegen",
-      "accepted": "review_and_export",
-      "quality_issue": "revise_with_builtin_imagegen",
-      "fallback_only_on": "explicit_content_block_in_current_builtin_draft",
-      "fallback": {
-        "channel": "openrouter",
-        "model": "x-ai/grok-imagine-image-2.0",
-        "resolution": "1K",
-        "aspect_ratio": "16:9",
-        "quality": "medium",
-        "n": 1,
-        "retries": 0,
-        "refine_with": "codex_builtin_imagegen"
-      }
+      "version": "v2.9.2",
+      "entry": "tools/cg_gate.py",
+      "channel": "openrouter",
+      "parallel": true,
+      "models_from": "skills/game-art-pipeline/packs/eleanor_story_expand.json#provider_policy",
+      "retries": 0,
+      "n": 1,
+      "words": [
+        80,
+        130
+      ],
+      "aspect_ratio": "16:9",
+      "intimate_min_face_ratio": 0.13,
+      "intimate_target_face_ratio": 0.14,
+      "dual_fullbody_min_face_ratio": 0.095,
+      "max_requests_per_campaign": 6,
+      "modes": ["new", "redesign", "calibration"]
     },
     "refinement_template": "docs/CG_PROMPT_TEMPLATE.md#亲密镜头精修",
     "refinement_reference_order": [
       "selected_content_master",
-      "approved_identity_or_cast_reference",
       "style_sources.master"
     ],
     "draft_reference_order": [
-      "single_composition_or_keyframe",
-      "approved_primary_identity",
-      "approved_proportions_and_costume_or_second_identity",
-      "approved_scene_cg_and_cast_continuity",
-      "style_sources.master"
+      "pre_cropped_pose_and_camera",
+      "approved_face_hair_style",
+      "full_body_outfit",
+      "optional_face_free_lighting_swatch"
     ],
     "image_1_sourcing": {
       "use_author_selection_if_specified": true,
-      "otherwise_compare": ["author_reference_collections", "active_search_official_brown_dust_2_artwork"],
-      "record": ["source_file_or_url", "character_and_costume", "timecode_if_animated", "retain", "exclude", "difference_from_previous_shot"]
+      "otherwise_compare": [
+        "author_reference_collections",
+        "active_search_official_brown_dust_2_artwork"
+      ],
+      "record": [
+        "source_file_or_url",
+        "character_and_costume",
+        "timecode_if_animated",
+        "retain",
+        "exclude",
+        "difference_from_previous_shot"
+      ]
     },
     "dialogue": {
       "guidance": "Art/SCENE_CG_STYLE.md#文案配合-cg",
       "order": "select_shots_then_write_whole_chapter",
       "art_only_preserves_script": true
     },
-    "reference_use": ["scene_intensity", "visual_attraction", "framing", "gesture", "gaze"],
+    "reference_use": [
+      "scene_intensity",
+      "visual_attraction",
+      "framing",
+      "gesture",
+      "gaze"
+    ],
     "intensity_decision": "author_per_scene",
     "rendering": "style_sources.master",
-    "review": ["distinct_shot", "face_and_expression", "anatomy_and_contact", "costume_and_omissions", "branch_continuity", "runtime_readability"]
+    "review": [
+      "distinct_shot",
+      "face_and_expression",
+      "anatomy_and_contact",
+      "costume_and_omissions",
+      "branch_continuity",
+      "runtime_readability"
+    ],
+    "optional_calls": {
+      "style": "grok_1k_once",
+      "repair": "openai_square_sfw_tile_once"
+    }
   },
   "content_lock": [
     "composition",
@@ -151,7 +198,14 @@
     ],
     "content_first": true,
     "uncertain_is_not_pass": true,
-    "numeric_metrics_role": "supporting_evidence_only"
+    "numeric_metrics_role": "required_for_intimate_cg_with_independent_visual_review",
+    "pixel_style_required": 5,
+    "h0_min": 8,
+    "reviews": [
+      "producer",
+      "critic"
+    ],
+    "checks_per_review": 13
   },
   "production_recipe": {
     "style_mothers": "one_event_master_and_separate_ending_reference",
@@ -165,10 +219,10 @@
   "palette_guidance": "64-192_typical_not_hard_cap",
   "line_width_native_px": [
     1,
-    2
+    1.5
   ],
   "geometry_rationale": "OpenAI 16:9 defaults to 1536x864 when only aspect_ratio=16:9 is sent. Grok 1K 16:9 is 1280x720. Hunyuan 1K 16:9 via OpenRouter is 1024x576. All export to 960x540 by exact uniform factors: OpenAI 5/8, Grok 3/4, Hunyuan 15/16. 960x540 is export-only; 1664x936 legacy is frozen.",
-  "detail_level": "fine_1x_pixel_art_1-2px_lines",
+  "detail_level": "fine_1x_pixel_art_1-1.5px_lines",
   "grain_policy": "no_granular_noise_no_stippling_sparse_dithering_only",
   "master_canvas": {
     "openai": [
@@ -182,6 +236,10 @@
     "hunyuan": [
       1024,
       576
+    ],
+    "seedream": [
+      1536,
+      864
     ]
   },
   "runtime_scale": 0.75,
@@ -193,20 +251,31 @@
   ],
   "geometry_rules": {
     "builtin_imagegen": {
-      "observed_masters": [[1672, 941], [1671, 941]],
+      "observed_masters": [
+        [
+          1672,
+          941
+        ],
+        [
+          1671,
+          941
+        ]
+      ],
       "runtime_export": "single_centered_lanczos_fit_960x540",
       "standard_export_script_accepts_these_sizes": true
     },
     "master_generation": {
       "openai": "1536x864",
       "grok": "1280x720",
-      "hunyuan": "1024x576"
+      "hunyuan": "1024x576",
+      "seedream": "1536x864"
     },
     "runtime_export": "960x540",
     "resample_factor": {
       "openai": 0.625,
       "grok": 0.75,
-      "hunyuan": 0.9375
+      "hunyuan": 0.9375,
+      "seedream": 0.625
     },
     "resample_filter": "lanczos",
     "runtime_format": "png_lossless",
@@ -228,11 +297,16 @@
     "tencent_hy_image_v3_5_preview": [
       1024,
       576
+    ],
+    "seedream_5_5": [
+      1536,
+      864
     ]
   },
   "runtime_scale_by_provider": {
     "openai": 0.625,
     "grok": 0.75,
-    "hunyuan": 0.9375
+    "hunyuan": 0.9375,
+    "seedream": 0.625
   }
 }

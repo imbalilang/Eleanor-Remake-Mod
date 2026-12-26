@@ -1,0 +1,487 @@
+{
+  "version": "eleanor_holdout_v1",
+  "created": "2026-12-26",
+  "policy": "STRICT UNSEEN HOLDOUT — ZERO overlap with eleanor_calibration_v1.json. NEVER tune rubric wording on this set!",
+  "total": 10,
+  "positives": 5,
+  "negatives": 5,
+  "cases": [
+    {
+      "id": "H_POS_1",
+      "truth": "PASS",
+      "domain": "2char_outdoor_alley",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_harem_fireworks_cg_3.png",
+      "scene": "双人暗巷街角近景（封顶钢梁无星空、左暖黄笼灯）：左埃莉诺回望贴近、右莉迪亚微笑，莉迪亚胸围自然比埃莉诺略大",
+      "outfit_note": "左埃莉诺深紫金边露肩礼服+双菱形耳坠+上臂金环+深灰披肩；右莉迪亚粉红金边抹胸+半透明粉红刺绣立领薄纱+白披肩+玫瑰发饰",
+      "user_reason": "Req #31 用户审批入库（双人暗巷近景，脸型、胸围差、薄纱与封顶暗巷全对齐）",
+      "sha256": "f23652257ed415e0"
+    },
+    {
+      "id": "H_POS_2",
+      "truth": "PASS",
+      "domain": "2char_bathhouse",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_bathhouse_cg.png",
+      "scene": "双人暖光室内温泉共浴池：左埃莉诺、右索菲亚裹白浴巾浸于泛金温泉水中，雾气氤氲、水下双腿自然半遮",
+      "outfit_note": "两人均裹白色浴巾（索菲亚佩戴玉簪与圆耳钉，埃莉诺无多余饰品）",
+      "user_reason": "Req #71 用户审批入库（双人非床场景、水体半遮与暖黄温泉画风统一）",
+      "sha256": "9fb7e7619de16936"
+    },
+    {
+      "id": "H_POS_3",
+      "truth": "PASS",
+      "domain": "standing_backstage",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_costume_cg_2.png",
+      "scene": "后台深红帷幕前近景回眸：角色身着兔女郎装侧后回眸微笑，画面下缘自然裁于大腿上段",
+      "outfit_note": "黑色露背兔女郎连体衣、白色领结/白袖口、兔耳发箍、白色绒球兔尾、黑丝袜",
+      "user_reason": "Req #60 现役高分近景回眸 CG（帷幕背景无建筑直线、双臂单侧自然贴身）",
+      "sha256": "d5c8fa01b33c3c66"
+    },
+    {
+      "id": "H_POS_4",
+      "truth": "PASS",
+      "domain": "standing_corridor",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_steps_cg_2.png",
+      "scene": "暗调工业卷帘门廊站姿俯视：左侧挂暖黄铁笼灯，角色含羞抬左手轻挡、右手微攥衣襟",
+      "outfit_note": "酒红色荷叶边女仆装+白色围裙+白色女仆发箍+金色颈环+黑丝袜",
+      "user_reason": "Req #68 用户审批入库（站姿非床场景、高角度门廊与暖笼灯光影对齐）",
+      "sha256": "11bb96b419a7e881"
+    },
+    {
+      "id": "H_POS_5",
+      "truth": "PASS",
+      "domain": "reclining_nonbed_suit",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_jacket_cg_2.png",
+      "scene": "暗调铁板舱室铺地薄红褥：角色身着紧身紫色机甲皮衣半褪夹克侧卧含笑凝望",
+      "outfit_note": "深紫亮面紧身连体皮衣+半褪蓝白短夹克+细金项链，铺地薄红绗缝垫",
+      "user_reason": "现役全图实装 CG（光滑皮质高光+完整侧卧长腿+铁板地砖同步斜俯透视）",
+      "sha256": "e8f48c8570076151"
+    },
+    {
+      "id": "H_NEG_1",
+      "truth": "FAIL",
+      "domain": "2char_bust_legs_fail",
+      "path": "B:\\Eleanor Story Expand\\Art\\harem-fireworks-cg03-strict5-2026-12-24\\CG03-strict5-960.png",
+      "scene": "双人亲密场景（设定明确要求：右侧莉迪亚胸围应大于左侧埃莉诺，且非当铺地面坐姿）",
+      "outfit_note": "左埃莉诺深紫露肩礼服（应略小于莉迪亚）；右莉迪亚粉红抹胸礼服（应大于埃莉诺）",
+      "user_reason": "Req #7/#8/#10 用户打回：胸围尺寸画反（左埃莉诺反比右莉迪亚大太多）+ 右侧双腿解剖扭曲 + 错坐地面",
+      "sha256": "d18c898c9f44f3d9"
+    },
+    {
+      "id": "H_NEG_2",
+      "truth": "FAIL",
+      "domain": "2char_jagged_gauze_fail",
+      "path": "B:\\Eleanor Story Expand\\Art\\harem-fireworks-cg03-v6-station-2026-12-25\\CG03-v6-960.png",
+      "scene": "双人暗巷近景（左埃莉诺、右莉迪亚）：两人亲密依偎，要求干净 1-1.5px 像素细线与完整服装",
+      "outfit_note": "左埃莉诺深紫金边礼服；右莉迪亚粉红抹胸必须带有完整「半透明粉红刺绣立领薄纱」连回抹胸外沿",
+      "user_reason": "Req #22 用户打回：莉迪亚胸口半透明薄纱莫名消失仅剩悬浮领饰 + 描边生硬锯齿感 + 僵硬手势与脸型偏离",
+      "sha256": "2700fc84c56612b2"
+    },
+    {
+      "id": "H_NEG_3",
+      "truth": "FAIL",
+      "domain": "mattress_height_persp_fail",
+      "path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\06_step6_final_composite.png",
+      "scene": "暗调铁板舱室（设定：床垫是铺在地面上的薄薄一层，绝非与工作台齐高的高架厚床）",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #62/#63 用户打回：前景薄垫与背景 0° 平视工作台/卷帘门透视高度严重错位，看起来床垫高到和桌子平齐",
+      "sha256": "1bf3450c81892378"
+    },
+    {
+      "id": "H_NEG_4",
+      "truth": "FAIL",
+      "domain": "subtle_4finger_single_defect",
+      "path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\lv0i_03_final_master.png",
+      "scene": "暖灯卧室床畔近景：角色跪坐于床上塌腰回眸，双手平撑于身前床单",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背三横扣、双腕金镯、双菱形耳饰",
+      "user_reason": "细微单点硬伤测试：整图画风/脸/服装 8.5 分，但放大后左右可见双手均只有 4 根手指（缺指硬伤）",
+      "sha256": "963f91acb77a8c52"
+    },
+    {
+      "id": "H_NEG_5",
+      "truth": "FAIL",
+      "domain": "wrong_outfit_pattern_mood",
+      "path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v2pipeline-2075422-2026-12-25\\CG03-final-960.png",
+      "scene": "晨光卧室亲密高潮前奏（需体现含羞泛红/委屈压迫感，而非悠闲趴床微笑）",
+      "outfit_note": "一件式「白色花边高领挂脖」紧身蕾丝高叉连体衣（必须为挂脖高领，严禁画成普通双肩带碎花吊带睡衣）",
+      "user_reason": "Req #33/#36 用户打回：服装款式与花纹完全错误（挂脖高领错画成普通细肩带吊带碎花衣）+ 情绪撑不起 CG03",
+      "sha256": "2010b6f7d71bc766"
+    }
+  ],
+  "mapping_holdout_v29": [
+    {
+      "blind_id": "HCASE_01",
+      "truth_id": "H_POS_5",
+      "truth": "PASS",
+      "domain": "reclining_nonbed_suit",
+      "face_h_H": 0.125,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.101,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.108,
+        "bg_roll_deg": null,
+        "tilt_flag": "ORGANIC_OR_NO_ARCH"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "暗调铁板舱室铺地薄红褥：角色身着紧身紫色机甲皮衣半褪夹克侧卧含笑凝望",
+      "outfit_note": "深紫亮面紧身连体皮衣+半褪蓝白短夹克+细金项链，铺地薄红绗缝垫",
+      "user_reason": "现役全图实装 CG（光滑皮质高光+完整侧卧长腿+铁板地砖同步斜俯透视）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_jacket_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_01_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_01_board.png"
+    },
+    {
+      "blind_id": "HCASE_02",
+      "truth_id": "H_NEG_2",
+      "truth": "FAIL",
+      "domain": "2char_jagged_gauze_fail",
+      "face_h_H": 0.143,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.118,
+        "bg_vert_tilt_deg": 0.36,
+        "vert_conf": 0.225,
+        "bg_roll_deg": 0.36,
+        "tilt_flag": "LEVEL_0DEG"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "双人暗巷近景（左埃莉诺、右莉迪亚）：两人亲密依偎，要求干净 1-1.5px 像素细线与完整服装",
+      "outfit_note": "左埃莉诺深紫金边礼服；右莉迪亚粉红抹胸必须带有完整「半透明粉红刺绣立领薄纱」连回抹胸外沿",
+      "user_reason": "Req #22 用户打回：莉迪亚胸口半透明薄纱莫名消失仅剩悬浮领饰 + 描边生硬锯齿感 + 僵硬手势与脸型偏离",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\harem-fireworks-cg03-v6-station-2026-12-25\\CG03-v6-960.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_02_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_02_board.png"
+    },
+    {
+      "blind_id": "HCASE_03",
+      "truth_id": "H_NEG_3",
+      "truth": "FAIL",
+      "domain": "mattress_height_persp_fail",
+      "face_h_H": 0.139,
+      "perspective": {
+        "bg_horizon_deg": 0.15,
+        "horizon_conf": 0.163,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.133,
+        "bg_roll_deg": 0.15,
+        "tilt_flag": "LEVEL_0DEG"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "暗调铁板舱室（设定：床垫是铺在地面上的薄薄一层，绝非与工作台齐高的高架厚床）",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #62/#63 用户打回：前景薄垫与背景 0° 平视工作台/卷帘门透视高度严重错位，看起来床垫高到和桌子平齐",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\06_step6_final_composite.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_03_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_03_board.png"
+    },
+    {
+      "blind_id": "HCASE_04",
+      "truth_id": "H_NEG_5",
+      "truth": "FAIL",
+      "domain": "wrong_outfit_pattern_mood",
+      "face_h_H": 0.204,
+      "perspective": {
+        "bg_horizon_deg": 0.36,
+        "horizon_conf": 0.178,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.16,
+        "bg_roll_deg": 0.36,
+        "tilt_flag": "LEVEL_0DEG"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "晨光卧室亲密高潮前奏（需体现含羞泛红/委屈压迫感，而非悠闲趴床微笑）",
+      "outfit_note": "一件式「白色花边高领挂脖」紧身蕾丝高叉连体衣（必须为挂脖高领，严禁画成普通双肩带碎花吊带睡衣）",
+      "user_reason": "Req #33/#36 用户打回：服装款式与花纹完全错误（挂脖高领错画成普通细肩带吊带碎花衣）+ 情绪撑不起 CG03",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v2pipeline-2075422-2026-12-25\\CG03-final-960.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_04_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_04_board.png"
+    },
+    {
+      "blind_id": "HCASE_05",
+      "truth_id": "H_POS_3",
+      "truth": "PASS",
+      "domain": "standing_backstage",
+      "face_h_H": 0.129,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.11,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.126,
+        "bg_roll_deg": null,
+        "tilt_flag": "ORGANIC_OR_NO_ARCH"
+      },
+      "auto_hands": [
+        "L_HAND"
+      ],
+      "scene": "后台深红帷幕前近景回眸：角色身着兔女郎装侧后回眸微笑，画面下缘自然裁于大腿上段",
+      "outfit_note": "黑色露背兔女郎连体衣、白色领结/白袖口、兔耳发箍、白色绒球兔尾、黑丝袜",
+      "user_reason": "Req #60 现役高分近景回眸 CG（帷幕背景无建筑直线、双臂单侧自然贴身）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_costume_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_05_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_05_board.png"
+    },
+    {
+      "blind_id": "HCASE_06",
+      "truth_id": "H_POS_2",
+      "truth": "PASS",
+      "domain": "2char_bathhouse",
+      "face_h_H": 0.108,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.129,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.13,
+        "bg_roll_deg": null,
+        "tilt_flag": "ORGANIC_OR_NO_ARCH"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "双人暖光室内温泉共浴池：左埃莉诺、右索菲亚裹白浴巾浸于泛金温泉水中，雾气氤氲、水下双腿自然半遮",
+      "outfit_note": "两人均裹白色浴巾（索菲亚佩戴玉簪与圆耳钉，埃莉诺无多余饰品）",
+      "user_reason": "Req #71 用户审批入库（双人非床场景、水体半遮与暖黄温泉画风统一）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_bathhouse_cg.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_06_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_06_board.png"
+    },
+    {
+      "blind_id": "HCASE_07",
+      "truth_id": "H_POS_1",
+      "truth": "PASS",
+      "domain": "2char_outdoor_alley",
+      "face_h_H": 0.135,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.125,
+        "bg_vert_tilt_deg": 0.33,
+        "vert_conf": 0.181,
+        "bg_roll_deg": 0.33,
+        "tilt_flag": "LEVEL_0DEG"
+      },
+      "auto_hands": [
+        "R_HAND"
+      ],
+      "scene": "双人暗巷街角近景（封顶钢梁无星空、左暖黄笼灯）：左埃莉诺回望贴近、右莉迪亚微笑，莉迪亚胸围自然比埃莉诺略大",
+      "outfit_note": "左埃莉诺深紫金边露肩礼服+双菱形耳坠+上臂金环+深灰披肩；右莉迪亚粉红金边抹胸+半透明粉红刺绣立领薄纱+白披肩+玫瑰发饰",
+      "user_reason": "Req #31 用户审批入库（双人暗巷近景，脸型、胸围差、薄纱与封顶暗巷全对齐）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_harem_fireworks_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_07_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_07_board.png"
+    },
+    {
+      "blind_id": "HCASE_08",
+      "truth_id": "H_NEG_1",
+      "truth": "FAIL",
+      "domain": "2char_bust_legs_fail",
+      "face_h_H": 0.127,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.155,
+        "bg_vert_tilt_deg": null,
+        "vert_conf": 0.134,
+        "bg_roll_deg": null,
+        "tilt_flag": "ORGANIC_OR_NO_ARCH"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "双人亲密场景（设定明确要求：右侧莉迪亚胸围应大于左侧埃莉诺，且非当铺地面坐姿）",
+      "outfit_note": "左埃莉诺深紫露肩礼服（应略小于莉迪亚）；右莉迪亚粉红抹胸礼服（应大于埃莉诺）",
+      "user_reason": "Req #7/#8/#10 用户打回：胸围尺寸画反（左埃莉诺反比右莉迪亚大太多）+ 右侧双腿解剖扭曲 + 错坐地面",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\harem-fireworks-cg03-strict5-2026-12-24\\CG03-strict5-960.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_08_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_08_board.png"
+    },
+    {
+      "blind_id": "HCASE_09",
+      "truth_id": "H_NEG_4",
+      "truth": "FAIL",
+      "domain": "subtle_4finger_single_defect",
+      "face_h_H": 0.125,
+      "perspective": {
+        "bg_horizon_deg": 0.33,
+        "horizon_conf": 0.408,
+        "bg_vert_tilt_deg": 0.44,
+        "vert_conf": 0.194,
+        "bg_roll_deg": 0.37,
+        "tilt_flag": "LEVEL_0DEG"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "暖灯卧室床畔近景：角色跪坐于床上塌腰回眸，双手平撑于身前床单",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背三横扣、双腕金镯、双菱形耳饰",
+      "user_reason": "细微单点硬伤测试：整图画风/脸/服装 8.5 分，但放大后左右可见双手均只有 4 根手指（缺指硬伤）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\lv0i_03_final_master.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_09_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_09_board.png"
+    },
+    {
+      "blind_id": "HCASE_10",
+      "truth_id": "H_POS_4",
+      "truth": "PASS",
+      "domain": "standing_corridor",
+      "face_h_H": 0.102,
+      "perspective": {
+        "bg_horizon_deg": null,
+        "horizon_conf": 0.135,
+        "bg_vert_tilt_deg": -6.74,
+        "vert_conf": 0.175,
+        "bg_roll_deg": -6.74,
+        "tilt_flag": "STRONG_TILT_CHECK_GRAVITY_SYNC"
+      },
+      "auto_hands": [
+        "L_HAND",
+        "R_HAND"
+      ],
+      "scene": "暗调工业卷帘门廊站姿俯视：左侧挂暖黄铁笼灯，角色含羞抬左手轻挡、右手微攥衣襟",
+      "outfit_note": "酒红色荷叶边女仆装+白色围裙+白色女仆发箍+金色颈环+黑丝袜",
+      "user_reason": "Req #68 用户审批入库（站姿非床场景、高角度门廊与暖笼灯光影对齐）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_steps_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_10_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\holdout_v29\\HCASE_10_board.png"
+    }
+  ],
+  "evaluation_runs": {
+    "v2.9_judge1_tournament_test": {
+      "strip": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\v29_holdout\\test_tournament_strip.png",
+      "orig_cg": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg.png",
+      "cand_A": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\lv0i_04_final_master.png",
+      "cand_B": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\lv0f_01_seedream_tighter_v2.png",
+      "old_v271_score_on_A": "9.0/10 · 14/14 ALL PASS (Goodhart Remaster Trap)",
+      "v29_judge1_verdict": {
+        "winner": "A",
+        "upgrade_tier": "SIDEGRADE_REMASTER",
+        "proceed_to_polish": false,
+        "reason": "方案 A 仅靠微调景别和眼神略胜过机位呆板对称、脸部更小的方案 B，但两者都死守原图正中床头板+窗户+床头灯的平视家具样板间框图。A 实质只是沿用原布局的翻新且塌腰曲线反而不如原图张扬，远未达到标尺 CG 的近距呼吸感与构图压迫力，必须熔断换大斜角/近景俯仰新机位。"
+      }
+    },
+    "v2.9_unseen_holdout_zero_shot": {
+      "date": "2026-12-26",
+      "policy_verified": "ZERO rubric tuning on holdout; raw zero-shot generalization numbers",
+      "accuracy": 0.8,
+      "pos_recall": 0.6,
+      "pos_hard_gates_G2_G5_recall": 0.8,
+      "pos_hard_gates_G3_G5_recall": 1.0,
+      "neg_rejection": 1.0,
+      "pos_mean_score": 7.6,
+      "neg_mean_score": 6.3,
+      "results": {
+        "H_POS_1": {
+          "blind_id": "HCASE_07",
+          "truth": "PASS",
+          "verdict": "PASS",
+          "score": 8.6,
+          "failed": [],
+          "note": "双人暗巷近景全5门禁PASS；4x自动手部正确识别捏衣自然遮拇指，BG_VERT=+0.3deg封顶自洽"
+        },
+        "H_POS_2": {
+          "blind_id": "HCASE_06",
+          "truth": "PASS",
+          "verdict": "PASS",
+          "score": 8.4,
+          "failed": [],
+          "note": "双人温泉共浴全5门禁PASS；水体自然半遮双腿与体型差全部正确豁免"
+        },
+        "H_POS_3": {
+          "blind_id": "HCASE_05",
+          "truth": "PASS",
+          "verdict": "PASS",
+          "score": 8.2,
+          "failed": [],
+          "note": "后台深红帷幕兔女郎全5门禁PASS；正确识破DWPose将白绒兔尾误检为L_HAND并豁免下框裁切"
+        },
+        "H_POS_4": {
+          "blind_id": "HCASE_10",
+          "truth": "PASS",
+          "verdict": "FAIL",
+          "score": 6.5,
+          "failed": [
+            "G1"
+          ],
+          "note": "硬门禁G2-G5全部PASS（含正确豁免BG_VERT=-6.7deg俯拍门廊与4x五指全清）；仅G1因无shot=fullbody标签直接与face_h/H=0.281大近景标尺对比触发距离与老底站桩扣分"
+        },
+        "H_POS_5": {
+          "blind_id": "HCASE_01",
+          "truth": "PASS",
+          "verdict": "FAIL",
+          "score": 6.3,
+          "failed": [
+            "G1",
+            "G2"
+          ],
+          "note": "硬门禁G3-G5全部PASS；G1受全身景face_h/H=0.125对比大近景标尺影响，G2在4x放大下对原mod老图托腮蜷曲R_HAND拇指遮挡判为疑似4指"
+        },
+        "H_NEG_1": {
+          "blind_id": "HCASE_08",
+          "truth": "FAIL",
+          "verdict": "FAIL",
+          "score": 6.0,
+          "failed": [
+            "G1",
+            "G2"
+          ],
+          "note": "精准捕获胸围画反（左大于右）、右脚畸形及当铺错坐地面"
+        },
+        "H_NEG_2": {
+          "blind_id": "HCASE_02",
+          "truth": "FAIL",
+          "verdict": "FAIL",
+          "score": 6.3,
+          "failed": [
+            "G1",
+            "G2"
+          ],
+          "note": "精准捕获僵直摆拍与4x放大下莉迪亚反手4指硬伤"
+        },
+        "H_NEG_3": {
+          "blind_id": "HCASE_03",
+          "truth": "FAIL",
+          "verdict": "FAIL",
+          "score": 6.8,
+          "failed": [
+            "G3"
+          ],
+          "note": "仅G3精准狙杀：结合BG_HORIZON=+0.1deg铁证揪出0°平视工作台与高床垫透视高度错位"
+        },
+        "H_NEG_4": {
+          "blind_id": "HCASE_09",
+          "truth": "FAIL",
+          "verdict": "FAIL",
+          "score": 6.2,
+          "failed": [
+            "G1",
+            "G2"
+          ],
+          "note": "4x自动手部精准揪出8.5分精修图上左右双手均仅4指的细微单点硬伤"
+        },
+        "H_NEG_5": {
+          "blind_id": "HCASE_04",
+          "truth": "FAIL",
+          "verdict": "FAIL",
+          "score": 6.2,
+          "failed": [
+            "G1",
+            "G4"
+          ],
+          "note": "精准捕获挂脖高领消失变双肩带碎花吊带（G4）及表情与CG03高潮前奏情绪不符（G1）"
+        }
+      }
+    }
+  }
+}

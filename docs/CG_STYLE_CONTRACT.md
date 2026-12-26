@@ -18,23 +18,24 @@ Provider-specific master canvas (approval artifact):
 | Provider | Native master | Export to 960×540 |
 |---|---:|---:|
 | OpenAI `openai/gpt-image-2.6-flare` | **1536 × 864** | **62.5%** (5/8) |
+| Seedream 5.5 `bytedance-seed/seedream-5-5` | **1536 × 864** | **62.5%** (5/8) |
 | Grok `x-ai/grok-imagine-image-2.0` | **1280 × 720** | **75%** (3/4) |
 | Hunyuan `tencent/hy-image-v3.5-preview` | **1024 × 576** | **93.75%** (15/16) |
 
-- OpenAI calls must use `aspect_ratio=16:9` only; do **not** send a `size` parameter. `1536×864` is the supported/default 16:9 output.
+- Full-frame OpenAI calls must use `aspect_ratio=16:9` only; do **not** send a `size` parameter. `1536×864` is the supported/default 16:9 output.
 - Grok calls use 1K 16:9; explicit `size=1280x720` is supported.
 - Hunyuan calls use 1K 16:9; current OpenRouter route returns 1024×576. Do not request 1280×720 or 4K for Hunyuan: they fall back to 1024×576 / 2048×1152.
 - Runtime export: **960 × 540**, default **Lanczos**, output **lossless PNG**.
 - Display reference: **1920 × 1080** (2× nearest display only).
 - Native master pixel grid: **1× at the provider-specific master**, not forced 2×2 or 4×4 blocks.
 - All CG layers (background, character, props) share the same provider-specific master grid.
-- Built-in ImageGen has also returned 1672×941 and 1671×941. Keep the actual master and follow the [documented centered export](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md#built-in-imagegen). Record the tool and actual dimensions at every stage, including Grok drafts refined in ImageGen.
+- Built-in ImageGen has also returned 1672×941 and 1671×941. Keep the actual master and follow the [documented centered export](CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md#built-in-imagegen). This applies to historical masters.
 
 Rationale: OpenAI 16:9 defaults to 1536×864 and Grok 1K 16:9 is 1280×720. All scale to 960×540 with exact uniform factors: OpenAI 5/8, Grok 3/4, Hunyuan 15/16; no axis distortion. 960×540 is export-only; 1664×936 legacy CGs are frozen.
 
 ## 1a. Detail and grain
 
-- The official scene language is **fine 1× pixel detail**, with 1–2 px structural lines.
+- The official scene language is **fine 1× pixel detail**, with 1–1.5 px structural lines.
 - 2× is display magnification only; do not force 2×2 or 4×4 blocks as a drawing style.
 - No granular noise, stippling or per-pixel random color variation.
 - Large color fields must stay clean and readable at the native provider-specific master; 960×540 is only the runtime export.
@@ -50,7 +51,7 @@ Location references: `场景参考/*` and `Art/game-scene-reference-2026-11-23/*
 - Patched gray-green metal, oxidized mauve, steel blue, worn concrete, exposed conduits
 - Practical light only: fluorescent strips, CRT screens, work lamps, neon signs, doorway light
 - Foreground occlusion / open midground staging area / structured background
-- 1–2 px structural lines; sparse dithering only
+- 1–1.5 px structural lines; sparse dithering only
 - 64–192 colors is a typical guidance range, not a hard cap; complex interiors may exceed it
 - No anti-aliasing, no smooth gradients, no photographic texture, no bloom
 
@@ -69,7 +70,7 @@ For Eleanor, compare eye shape and spacing, cheek contour, midface length and ja
 
 - Draw on the native master grid. Reserve nearest-neighbor enlargement for display and inspection.
 - 3–5 hard cel-shading steps per material
-- Warm dark-brown/near-black outline, 1–2 logical px
+- Warm dark-brown/near-black outline, 1–1.5 logical px
 - Hair in broad ribbon-like locks with 1–2 wide highlight bands; no fine wispy strands
 - Large clear eyes with dark upper-lash blocks, layered iris and square/round catchlights
 - Readable accessories at 1× logical size
@@ -104,19 +105,9 @@ Not allowed:
 
 ## 5. Production recipe
 
-Start every new intimate shot with built-in OpenAI ImageGen. Only an explicit block on that draft triggers the [optional Grok fallback](CG_STYLE_REFINEMENT_WORKFLOW.md#亲密镜头分阶段制作). Refine selected Grok drafts in built-in ImageGen. A successful built-in draft can go straight to QA and export.
+Use the [v2.9.2 gate](CG_GATE.md) and [integrated prompt](CG_PROMPT_TEMPLATE.md#亲密镜头起稿). Lock one pre-cropped 16:9 pose, project identity, full outfit and optional lighting swatch. Both routes share identity, outfit and direction. Each may use a different pose. Use OpenAI and Grok 1K for standard shots, Seedream 5.5 and Grok 1K for the alternate route. Preserve approved omissions and [chapter continuity](../Art/SCENE_CG_STYLE.md#文案配合-cg).
 
-Draft new intimate scenes with the [five-image template](CG_PROMPT_TEMPLATE.md#亲密镜头起稿). Select one composition from the author's collection or an active search of official Brown Dust 2 material. Use approved project references for images 2–5. Check the appeal of the framing, character fidelity and rendering separately. Once the shots are selected, [write the chapter around their sequence](../Art/SCENE_CG_STYLE.md#文案配合-cg) when scripting is in scope.
-
-For style conversion, use the selected content master and the following references and settings.
-
-- the style reference for the shot type above
-- a location reference (`Art/场景参考/`) and the applicable character identity references (`PortraitsHD/`)
-- one source CG for the event
-- one fixed prompt template
-- a fixed provider, model, size, quality and reference order **per stage**. Record the handoff between drafting and refinement.
-
-The prompt template is in `docs/CG_PROMPT_TEMPLATE.md`.
+A winning draft can pass directly to final review. Optional corrections are limited to one Grok 1K style pass using the winner and the style master, and one isolated 1:1 OpenAI hand or shoulder tile. Revisit framing for structural issues. Require clean pose comparison, all five pixel metrics, H0 at least 8/10 and two independent reviews with all applicable checks passing and each score at least 7.8 before export.
 
 ## 6. QA
 
@@ -134,7 +125,7 @@ Hard checks:
 - no checkerboard dithering
 - no photographic texture or real lens blur
 - no granular noise or stippling
-- line width and pixel block consistent with the provider-specific native master (1–2 px structural lines); 960×540 is the runtime export
+- line width and pixel block consistent with the provider-specific native master (1–1.5 px structural lines); 960×540 is the runtime export
 - content lock intact (composition, characters, pose, outfit, props)
 - enclosed-sky / no-open-horizon rule intact
 
@@ -151,7 +142,7 @@ The default command retains the [archived v1 profile](archive/art/PIXEL_STYLE_PR
 ## 7. Acceptance order
 
 1. Select the shot type, references and previously approved details.
-2. Review content and anatomy, then [calibrate the whole image, face and environment](CG_STYLE_REFINEMENT_WORKFLOW.md).
+2. Review content and anatomy, then [review the face, environment and rendering](CG_STYLE_REFINEMENT_WORKFLOW.md).
 3. Review the result at native size, 960×540 and 2× nearest. Check anatomy, expression, costume, intentional omissions and branch continuity after every edit.
 4. Before **batch production with a new recipe**, verify repeatability across three different scenes. Reuse relevant existing tests. A single-shot task does not request three generations.
 5. Record evidence and approval. Install only the authorized assets. Publication is a separate decision.
@@ -159,7 +150,7 @@ The default command retains the [archived v1 profile](archive/art/PIXEL_STYLE_PR
 
 ## Hair Colour QA gate (2026-11-23)
 
-For new Grok CGs depicting Eleanor or Sophia, run the copper-orange diagnostic:
+For new CGs depicting Eleanor or Sophia, run the copper-orange diagnostic:
 
 ```powershell
 python tools\check_hair_color.py --json <generated-image>

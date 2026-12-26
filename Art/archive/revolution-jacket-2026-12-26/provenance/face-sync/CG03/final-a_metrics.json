@@ -1,0 +1,213 @@
+{
+  "pipeline_version": "v2.6",
+  "candidate": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG03/cg-gate/a.png",
+  "candidate_size": [
+    960,
+    540
+  ],
+  "tag": "final-a",
+  "shot_type": "wide",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG03\\cg-gate\\qa\\final-a-960.png",
+  "intimacy_scale": {
+    "eleanor": {
+      "face_h_over_img_h": 0.1283,
+      "eye_span_over_img_h": 0.0959,
+      "shot_type": "wide"
+    }
+  },
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "eye_span": 51.96,
+        "face_h": 68.29,
+        "face_h_over_img_h": 0.1265,
+        "eye_span_over_img_h": 0.0962,
+        "shoulder_width": 185.46,
+        "shoulder_mid": [
+          656.0,
+          216.1
+        ],
+        "shoulder_angle_deg": -168.91,
+        "nose_to_shmid_ratio": 0.4165,
+        "nose_axial_neck_ratio": 0.3967,
+        "nose_lateral_offset_ratio": 0.1268,
+        "chin_to_shmid_ratio": 0.1797,
+        "chin_axial_neck_ratio": 0.1792,
+        "chin_to_shmid_over_faceh": 0.4881,
+        "chin_axial_over_faceh": 0.4866,
+        "L_upper_arm_deg": 84.0,
+        "L_upper_arm_len": 154.3,
+        "L_forearm_deg": 86.1,
+        "L_forearm_len": 118.0,
+        "R_upper_arm_deg": 127.1,
+        "R_upper_arm_len": 174.5,
+        "R_forearm_deg": -88.3,
+        "R_forearm_len": 123.2,
+        "L_hand": {
+          "palm_cross": -0.196,
+          "sign": -1,
+          "thumb_pinky_cross": -0.156,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": 0.229,
+          "sign": 1,
+          "thumb_pinky_cross": -0.107,
+          "thumb_sign": -1
+        },
+        "R_thigh_len": 128.7,
+        "R_thigh_deg": -176.8,
+        "R_calf_len": 267.3,
+        "R_calf_deg": -167.7,
+        "R_knee_inner_deg": 170.8,
+        "lower_kpts_present": [
+          11,
+          12,
+          14,
+          16
+        ],
+        "lower_body_bbox_norm": [
+          0.0,
+          0.508,
+          0.716,
+          0.937
+        ]
+      },
+      "cand_metrics": {
+        "eye_span": 51.77,
+        "face_h": 69.29,
+        "face_h_over_img_h": 0.1283,
+        "eye_span_over_img_h": 0.0959,
+        "shoulder_width": 184.35,
+        "shoulder_mid": [
+          656.6,
+          212.6
+        ],
+        "shoulder_angle_deg": -167.71,
+        "nose_to_shmid_ratio": 0.4229,
+        "nose_axial_neck_ratio": 0.3953,
+        "nose_lateral_offset_ratio": 0.1505,
+        "chin_to_shmid_ratio": 0.1882,
+        "chin_axial_neck_ratio": 0.1882,
+        "chin_to_shmid_over_faceh": 0.5007,
+        "chin_axial_over_faceh": 0.5006,
+        "L_upper_arm_deg": 84.6,
+        "L_upper_arm_len": 152.3,
+        "L_forearm_deg": 85.7,
+        "L_forearm_len": 119.8,
+        "R_upper_arm_deg": 126.5,
+        "R_upper_arm_len": 179.8,
+        "R_forearm_deg": -88.3,
+        "R_forearm_len": 123.1,
+        "R_hand": {
+          "palm_cross": 0.269,
+          "sign": 1,
+          "thumb_pinky_cross": -0.1,
+          "thumb_sign": -1
+        },
+        "R_thigh_len": 129.1,
+        "R_thigh_deg": -178.4,
+        "R_calf_len": 269.0,
+        "R_calf_deg": -168.1,
+        "R_knee_inner_deg": 169.7,
+        "lower_kpts_present": [
+          11,
+          12,
+          14,
+          16
+        ],
+        "lower_body_bbox_norm": [
+          0.0,
+          0.512,
+          0.714,
+          0.93
+        ]
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": -0.0022,
+          "dy": -0.0072,
+          "mag": 0.0075
+        },
+        "chin_axial_neck_ratio": {
+          "fig1": 0.1792,
+          "cand": 0.1882,
+          "delta": 0.009
+        },
+        "chin_axial_over_faceh": {
+          "fig1": 0.4866,
+          "cand": 0.5006,
+          "delta": 0.014
+        },
+        "head_lateral_offset_delta": 0.0237,
+        "shoulder_angle_delta_deg": 1.2,
+        "shoulder_width_ratio": 0.994,
+        "L_upper_arm_deg_delta": 0.6,
+        "R_upper_arm_deg_delta": 0.6,
+        "L_forearm_deg_delta": 0.4,
+        "R_forearm_deg_delta": 0.0
+      },
+      "alerts": [],
+      "uncertain": [],
+      "status": "CLEAN"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0,
+      "dy_norm": 0.0,
+      "shift_mag_norm": 0.0,
+      "zero_shift_edge_corr": 0.9371,
+      "peak_edge_corr": 0.9371
+    }
+  },
+  "mechanical_alerts": [],
+  "mechanical_uncertain": [],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0626,
+      "flat_ratio": 0.071,
+      "palette_5bit": 2707.0,
+      "edge_density": 0.1911,
+      "smooth_fraction": 0.56
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0623 / 0.1071\n  flat_ratio: 0.037 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0738 / 0.1643 / 0.2997\n  smooth_fraction: 0.391 / 0.617 / 0.777\nB:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG03\\cg-gate\\qa\\final-a-960.png\n  hf_ratio: 0.0626\n  flat_ratio: 0.071\n  palette_5bit: 2707\n  edge_density: 0.1911\n  smooth_fraction: 0.56"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG03\\cg-gate\\qa\\final-a-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 179769,
+    "coverage": 0.34678,
+    "median_rgb": [
+      162,
+      72,
+      43
+    ],
+    "median_hex": "#A2482B",
+    "mean_rgb": [
+      172,
+      85,
+      58
+    ],
+    "mean_hex": "#AC553A",
+    "delta_e_base": 18.36,
+    "delta_e_highlight": 33.11,
+    "delta_e_reference": 23.31,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 1.53,
+    "sat_delta": 6.5,
+    "val_delta": -16.47,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  },
+  "sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5"
+}

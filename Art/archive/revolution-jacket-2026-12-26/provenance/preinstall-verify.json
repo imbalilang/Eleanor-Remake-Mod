@@ -1,0 +1,41 @@
+{
+  "CG01": {
+    "pipeline": "v2.6",
+    "candidate": "a",
+    "image": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG01/cg-gate/a.png",
+      "sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c"
+    },
+    "reviewers": [
+      "codex producer",
+      "faces_13"
+    ],
+    "provider": "openai"
+  },
+  "CG02": {
+    "pipeline": "v2.6",
+    "candidate": "a",
+    "image": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/a.png",
+      "sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb"
+    },
+    "reviewers": [
+      "codex producer",
+      "jacket_mat_02"
+    ],
+    "provider": "openai"
+  },
+  "CG03": {
+    "pipeline": "v2.6",
+    "candidate": "a",
+    "image": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG03/cg-gate/a.png",
+      "sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5"
+    },
+    "reviewers": [
+      "codex producer",
+      "faces_13"
+    ],
+    "provider": "openai"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "target": "Textures/Items/er_event_revolution_departure_cg_2.png",
+  "blind_critic_verdict": "APPROVE 13/13 ALL PASS (9.0/10, cold-start v2.6)",
+  "approved_date": "2026-12-26",
+  "runtime_file": "CG02-revolution_departure_cg_2-final-960.png",
+  "backup_original": "replaced_originals/er_event_revolution_departure_cg_2_orig.png",
+  "master_file": "CG02-revolution_departure_cg_2-final-1280.png",
+  "intimacy_face_h_over_H": 0.141,
+  "chapter": "rev_night_departure",
+  "pipeline_version": "v2.6",
+  "pixel_style_all_5_in_range": true,
+  "hair_hue_delta_deg": 2.63
+}

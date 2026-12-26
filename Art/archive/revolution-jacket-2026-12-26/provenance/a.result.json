@@ -1,0 +1,50 @@
+{
+  "request": "214cb7358f5fd27dd740672778bbe5e7543652c4e8034aabc7b199843ad1ca70",
+  "model": "imagegen",
+  "channel": "codex_builtin_imagegen",
+  "options": {
+    "prompt": "Create a clean empty background plate for an illustrated game. Edit Image 1 in place. Remove the entire figure, hair and clothing, revealing uninterrupted bedding underneath. Keep the exact diagonal mattress footprint and floor perspective of Image 1. Reupholster this mat with the identical sleeping bag from Images 2 and 3, seen sideways. Muted burnt sienna cotton with expressive angular cloth folds. A single row of broad soft rectangular baffles. Each seam crosses the SHORT width, running diagonally from upper right toward lower left, perpendicular to the long edge. Only transverse seams. Dark rust thin rolled piping, narrow sidewall, one sage green webbing loop with a silver buckle. Fine pixel edges, flat cel shadows. Full bleed 16:9.",
+    "referenced_image_paths": [
+      "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg_2.png",
+      "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+      "B:/Eleanor Story Expand/Art/eleanor-revolution-jacket-cg-2026-11-27/eleanor_revolution_jacket_pixel_v8_master.png"
+    ],
+    "transparent_background": false
+  },
+  "status": "output",
+  "size": [
+    1672,
+    941
+  ],
+  "raw": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/mat.png",
+    "sha256": "bcaa965c6477358037439ce838c7e30ca861b951be2ab317012c8a8fcbb1ae59"
+  },
+  "layers": {
+    "foreground": {
+      "path": "B:/Eleanor Story Expand/Art/archive/revolution-jacket-2026-12-22/CG02-master.png",
+      "sha256": "f4981c9165ea13a36cd8aeaaae0b2cca5d896a4eb13a0a23a02dd7eeb4d5c1a4"
+    },
+    "shared_imagegen_plate": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/mat.png",
+      "sha256": "bcaa965c6477358037439ce838c7e30ca861b951be2ab317012c8a8fcbb1ae59"
+    },
+    "mask": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/matte.txt",
+      "sha256": "0a5f256b0ed9bd1c3f6ecfbcf5a23fe3107d9fa36f20e03dd55b2e00a6bbbd22"
+    },
+    "renderer": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/Layers.cs",
+      "sha256": "bc89d68a7c2310e2979d31ceb27db80ddc6fcc146c78e350ef4fa23f98335cc5"
+    },
+    "plate_request": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/draft.request.json",
+      "sha256": "694c68f91da151b4c8074b4af9cfef363c12980f848291eee6ba8c3d693f31b9"
+    }
+  },
+  "model_calls": 1,
+  "image": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/a.png",
+    "sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb"
+  }
+}

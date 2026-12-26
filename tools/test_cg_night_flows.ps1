@@ -156,7 +156,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
         if ($id -ceq 'love_night_stay') {
-            $frames = @('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2')
+            $frames = @('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2','er_event_love_wakeup_cg_3')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect stay CG sequence (seen: $($seen -join '|'))"
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
@@ -186,7 +186,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
         if ($id -ceq 'dual_night_fireworks') {
-            $frames = @('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg')
+            $frames = @('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg','er_event_harem_fireworks_cg_3')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect dual_night_fireworks CG sequence (seen: $($seen -join '|'))"
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }

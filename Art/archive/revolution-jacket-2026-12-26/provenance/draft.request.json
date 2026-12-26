@@ -1,0 +1,35 @@
+{
+  "step": "draft",
+  "lock": "46214d446a269fd226bd6a43ba427517d6cc05f8a1b57ffb1465767eb53fabf0",
+  "jobs": {
+    "a": "imagegen"
+  },
+  "refs": [
+    {
+      "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg_2.png",
+      "sha256": "e8f48c8570076151eb673d2a3acad5202c7785264dbf9ba9dcb70a15640985f2"
+    },
+    {
+      "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+      "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+    },
+    {
+      "path": "B:/Eleanor Story Expand/Art/eleanor-revolution-jacket-cg-2026-11-27/eleanor_revolution_jacket_pixel_v8_master.png",
+      "sha256": "a28dbf219fa63c15fea41e888e2b2eedd7101baf10219bf05a93888dcf6bbcd4"
+    }
+  ],
+  "prompt": "Create a clean empty background plate for an illustrated game. Edit Image 1 in place. Remove the entire figure, hair and clothing, revealing uninterrupted bedding underneath. Keep the exact diagonal mattress footprint and floor perspective of Image 1. Reupholster this mat with the identical sleeping bag from Images 2 and 3, seen sideways. Muted burnt sienna cotton with expressive angular cloth folds. A single row of broad soft rectangular baffles. Each seam crosses the SHORT width, running diagonally from upper right toward lower left, perpendicular to the long edge. Only transverse seams. Dark rust thin rolled piping, narrow sidewall, one sage green webbing loop with a silver buckle. Fine pixel edges, flat cel shadows. Full bleed 16:9.",
+  "aspect": "16:9",
+  "channel": "codex_builtin_imagegen",
+  "options": {
+    "a": {
+      "prompt": "Create a clean empty background plate for an illustrated game. Edit Image 1 in place. Remove the entire figure, hair and clothing, revealing uninterrupted bedding underneath. Keep the exact diagonal mattress footprint and floor perspective of Image 1. Reupholster this mat with the identical sleeping bag from Images 2 and 3, seen sideways. Muted burnt sienna cotton with expressive angular cloth folds. A single row of broad soft rectangular baffles. Each seam crosses the SHORT width, running diagonally from upper right toward lower left, perpendicular to the long edge. Only transverse seams. Dark rust thin rolled piping, narrow sidewall, one sage green webbing loop with a silver buckle. Fine pixel edges, flat cel shadows. Full bleed 16:9.",
+      "referenced_image_paths": [
+        "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg_2.png",
+        "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+        "B:/Eleanor Story Expand/Art/eleanor-revolution-jacket-cg-2026-11-27/eleanor_revolution_jacket_pixel_v8_master.png"
+      ],
+      "transparent_background": false
+    }
+  }
+}

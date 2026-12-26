@@ -1,10 +1,10 @@
-# 现行 CG 排期与实装总表（v1.62）
+# 现行 CG 排期与实装总表（v1.65）
 
 2026-12-13 · [正式资源变更](../Art/approved-assets-2026-12-13/README.md) · [1.61 美术接管报告](../Art/runtime-audit-1.61-2026-12-12/README.md) · [逐图审阅台](../Art/runtime-audit-1.61-2026-12-12/index.html)
 
 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> 当前已实装 **4 条路线共 37 格 CG**（恋爱 9 / 侍从 10 / 后宫 9 / 革命军 9，含多图章共 43 张运行纹理）。运行纹理均为 960×540 无损 PNG，最近邻显示。
+> 当前已实装 **4 条路线共 37 格 CG**（恋爱 9 / 侍从 10 / 后宫 9 / 革命军 9，含 12 场亲密多图章共 61 张运行纹理）。运行纹理均为 960×540 无损 PNG，最近邻显示。
 > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
 ## 一、四路线实装总表（37 / 37 已实装）
@@ -27,7 +27,7 @@
 | 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
 | 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
 
-恋爱线亲密多镜已于 2026-12-24 接入正式 960 运行图：第 4 格[《埃莉诺的初拥》](../Art/archive/love-supper-2026-12-20/APPROVED.json)纯线性三镜（`er_event_love_supper_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《一起醒来》](../Art/archive/love-wakeup-2026-12-23/APPROVED.json)纯线性二镜定案（`er_event_love_wakeup_cg.png` → `_cg_2.png`）；第 8 格[《共浴》](../Art/archive/love-bathhouse-2026-12-20/APPROVED.json)按作者分支测试方案接入互斥双支（选留索菲娅切 `_cg_2.png`，选索菲娅离场切 `_cg_3.png`），相册按已解锁画面有序回放。
+恋爱线亲密多镜已接入全部 9 张正式 960 运行图：第 4 格[《埃莉诺的初拥》](../Art/archive/love-supper-2026-12-20/APPROVED.json)纯线性三镜（`er_event_love_supper_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《一起醒来》](../Art/archive/love-wakeup-2026-12-25/APPROVED.json)纯线性三镜（`er_event_love_wakeup_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 8 格[《共浴》](../Art/archive/love-bathhouse-2026-12-26/APPROVED.json)按作者分支测试方案接入互斥双支（首图 `er_event_love_bathhouse_cg.png` 已于 2026-12-26 画风对齐；选留索菲娅切 `_cg_2.png`，选索菲娅离场切 `_cg_3.png`），相册按已解锁画面有序回放。
 
 ### 2. 侍从线（E3《侍从柜台》 · 10 格）
 
@@ -64,7 +64,7 @@
 | 8 | 双人床上邀请 | `dual_night_hotel` | 独立章节（夜间） | `er_event_harem_hotel_cg.png` |
 | 9 | 两位老板娘 | `dual_final_shop` | 结局页 E4（`EndingPages` + `ChapterFinales`） | `er_ending_harem_shop_cg.png` |
 
-后宫线亲密多镜已于 2026-12-24 接入正式 960 运行图：第 5 格[《莉迪亚邀请》](../Art/archive/harem-bath-2026-12-20/APPROVED.json)纯线性三镜（`er_event_harem_bath_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《双人接吻》](../Art/archive/harem-fireworks-2026-12-23/APPROVED.json)纯线性二镜定案（新窗台双人近景 `er_event_harem_fireworks_cg_2.png` 排第 1 → 原烟花接吻特写 `er_event_harem_fireworks_cg.png` 排第 2，保留老存档解锁键）；第 8 格[《双人床上邀请》](../Art/archive/harem-hotel-2026-12-17/APPROVED.json)纯线性三镜（`er_event_harem_hotel_cg.png` → `_cg_2.png` 校准终图 → `_cg_3.png` 事后并肩余韵）。
+后宫线亲密多镜已于 2026-12-24 接入正式 960 运行图（2026-12-25 补齐《双人接吻》第三镜）：第 5 格[《莉迪亚邀请》](../Art/archive/harem-bath-2026-12-20/APPROVED.json)纯线性三镜（`er_event_harem_bath_cg.png` → `_cg_2.png` → `_cg_3.png`）；第 7 格[《双人接吻》](../Art/archive/harem-fireworks-2026-12-23/APPROVED.json)纯线性三镜（新窗台双人近景 `er_event_harem_fireworks_cg_2.png` 排第 1 → 原烟花接吻特写 `er_event_harem_fireworks_cg.png` 排第 2，保留老存档解锁键 → 吻后空间站暗廊近景 `er_event_harem_fireworks_cg_3.png` 排第 3）；第 8 格[《双人床上邀请》](../Art/archive/harem-hotel-2026-12-17/APPROVED.json)纯线性三镜（`er_event_harem_hotel_cg.png` → `_cg_2.png` 校准终图 → `_cg_3.png` 事后并肩余韵）。
 
 > 注：旧后宫结局图 `er_ending_harem_cg.png` 已由 `er_ending_harem_shop_cg.png` 取代，并于 2026-12-03 从运行纹理目录清理。
 

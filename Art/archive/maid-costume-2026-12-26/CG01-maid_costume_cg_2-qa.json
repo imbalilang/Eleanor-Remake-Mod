@@ -1,0 +1,158 @@
+{
+  "pipeline_version": "v2.5",
+  "candidate": "B:\\Eleanor Story Expand\\Art\\maid-costume-v25-v2-2026-12-25\\cg2_v3_iris_seedream.png",
+  "candidate_size": [
+    1536,
+    864
+  ],
+  "tag": "cg2_v3",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\maid-costume-v25-v2-2026-12-25\\qa_final_v2\\cg2_v3-960.png",
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 270,
+      "cand_rot_deg": 270,
+      "fig1_metrics": {
+        "eye_span": 86.96,
+        "face_h": 114.53,
+        "shoulder_width": 254.95,
+        "shoulder_mid": [
+          643.9,
+          390.1
+        ],
+        "shoulder_angle_deg": -178.62,
+        "nose_to_shmid_ratio": 0.6089,
+        "nose_axial_neck_ratio": 0.5857,
+        "nose_lateral_offset_ratio": 0.1666,
+        "chin_to_shmid_ratio": 0.3044,
+        "chin_axial_neck_ratio": 0.3024,
+        "chin_to_shmid_over_faceh": 0.6777,
+        "chin_axial_over_faceh": 0.6732,
+        "L_upper_arm_deg": 95.7,
+        "L_upper_arm_len": 240.1,
+        "R_upper_arm_deg": 50.3,
+        "R_upper_arm_len": 314.7,
+        "R_forearm_deg": 20.2,
+        "R_forearm_len": 137.8,
+        "R_hand": {
+          "palm_cross": 0.656,
+          "sign": 1,
+          "thumb_pinky_cross": 0.566,
+          "thumb_sign": 1
+        }
+      },
+      "cand_metrics": {
+        "eye_span": 80.73,
+        "face_h": 106.47,
+        "shoulder_width": 242.65,
+        "shoulder_mid": [
+          645.8,
+          384.5
+        ],
+        "shoulder_angle_deg": 177.96,
+        "nose_to_shmid_ratio": 0.5691,
+        "nose_axial_neck_ratio": 0.5639,
+        "nose_lateral_offset_ratio": 0.0767,
+        "chin_to_shmid_ratio": 0.3237,
+        "chin_axial_neck_ratio": 0.3186,
+        "chin_to_shmid_over_faceh": 0.7377,
+        "chin_axial_over_faceh": 0.7262,
+        "R_upper_arm_deg": 50.5,
+        "R_upper_arm_len": 315.0,
+        "R_forearm_deg": 22.8,
+        "R_forearm_len": 130.3,
+        "L_hand": {
+          "palm_cross": 0.219,
+          "sign": 1,
+          "thumb_pinky_cross": 0.125,
+          "thumb_sign": 1
+        },
+        "R_hand": {
+          "palm_cross": 0.666,
+          "sign": 1,
+          "thumb_pinky_cross": 0.508,
+          "thumb_sign": 1
+        }
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": 0.0112,
+          "dy": 0.01,
+          "mag": 0.0151
+        },
+        "chin_axial_neck_ratio": {
+          "fig1": 0.3024,
+          "cand": 0.3186,
+          "delta": 0.0162
+        },
+        "chin_axial_over_faceh": {
+          "fig1": 0.6732,
+          "cand": 0.7262,
+          "delta": 0.053
+        },
+        "head_lateral_offset_delta": 0.0899,
+        "shoulder_angle_delta_deg": 3.4,
+        "shoulder_width_ratio": 0.952,
+        "R_upper_arm_deg_delta": 0.2,
+        "R_forearm_deg_delta": 2.6
+      },
+      "alerts": [],
+      "uncertain": [],
+      "status": "CLEAN"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": -0.0063,
+      "dy_norm": -0.0063,
+      "shift_mag_norm": 0.0088,
+      "zero_shift_edge_corr": 0.7649,
+      "peak_edge_corr": 0.9368
+    }
+  },
+  "mechanical_alerts": [],
+  "mechanical_uncertain": [],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0305,
+      "flat_ratio": 0.048,
+      "palette_5bit": 1640.0,
+      "edge_density": 0.0738,
+      "smooth_fraction": 0.777
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0625 / 0.1071\n  flat_ratio: 0.026 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0703 / 0.1647 / 0.2997\n  smooth_fraction: 0.38 / 0.617 / 0.854\nB:\\Eleanor Story Expand\\Art\\maid-costume-v25-v2-2026-12-25\\qa_final_v2\\cg2_v3-960.png\n  hf_ratio: 0.0305\n  flat_ratio: 0.048\n  palette_5bit: 1640\n  edge_density: 0.0738\n  smooth_fraction: 0.777"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\maid-costume-v25-v2-2026-12-25\\qa_final_v2\\cg2_v3-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 70310,
+    "coverage": 0.13563,
+    "median_rgb": [
+      232,
+      119,
+      68
+    ],
+    "median_hex": "#E87744",
+    "mean_rgb": [
+      216,
+      122,
+      83
+    ],
+    "mean_hex": "#D87A53",
+    "delta_e_base": 19.13,
+    "delta_e_highlight": 23.46,
+    "delta_e_reference": 19.04,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 2.28,
+    "sat_delta": 4.25,
+    "val_delta": 10.98,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  }
+}

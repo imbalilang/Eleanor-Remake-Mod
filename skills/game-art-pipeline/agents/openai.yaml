@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏美术制作与验收"
+  short_description: "v2.9.2 逐人预检、匿名择稿、人物与连续性双审、离线回归"
+  default_prompt: "使用 $game-art-pipeline 复核这组游戏美术，找出首次偏移的步骤并建议下一步。"

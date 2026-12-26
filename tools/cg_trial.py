@@ -1,4 +1,4 @@
-"""Prepare an ImageGen batch and score saved drafts after visual review."""
+"""Historical window benchmark only. Use tools/cg_gate.py for v2.9.2 production."""
 import argparse
 import hashlib
 import json

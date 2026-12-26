@@ -1,0 +1,137 @@
+{
+  "pipeline_version": "v2.5",
+  "candidate": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v25-v2-2026-12-25\\03_step3_seedream_rhand.png",
+  "candidate_size": [
+    1536,
+    864
+  ],
+  "tag": "v2_step3_final",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v25-v2-2026-12-25\\qa\\v2_step3_final-960.png",
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 90,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "missing_shoulder": [
+          "L_shoulder",
+          "R_shoulder"
+        ],
+        "L_forearm_deg": 15.6,
+        "L_forearm_len": 129.4,
+        "L_hand": {
+          "palm_cross": 0.063,
+          "sign": 1,
+          "thumb_pinky_cross": -0.17,
+          "thumb_sign": -1
+        }
+      },
+      "cand_metrics": {
+        "eye_span": 106.56,
+        "face_h": 131.91,
+        "shoulder_width": 341.69,
+        "shoulder_mid": [
+          728.8,
+          295.7
+        ],
+        "shoulder_angle_deg": 167.8,
+        "nose_to_shmid_ratio": 0.3306,
+        "nose_axial_neck_ratio": 0.3189,
+        "nose_lateral_offset_ratio": 0.0872,
+        "chin_to_shmid_ratio": 0.0721,
+        "chin_axial_neck_ratio": 0.0423,
+        "chin_to_shmid_over_faceh": 0.1869,
+        "chin_axial_over_faceh": 0.1095,
+        "L_upper_arm_deg": 61.4,
+        "L_upper_arm_len": 181.3,
+        "L_forearm_deg": 41.7,
+        "L_forearm_len": 134.3,
+        "R_upper_arm_deg": 102.3,
+        "R_upper_arm_len": 200.6,
+        "R_forearm_deg": 125.7,
+        "R_forearm_len": 163.6,
+        "L_hand": {
+          "palm_cross": -0.754,
+          "sign": -1,
+          "thumb_pinky_cross": -0.929,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": 0.696,
+          "sign": 1,
+          "thumb_pinky_cross": 0.903,
+          "thumb_sign": 1
+        }
+      },
+      "deltas": {
+        "L_forearm_deg_delta": 26.1
+      },
+      "alerts": [
+        "ARM_ANGLE_DRIFT (L_forearm_deg): drifted 26.1 deg vs Fig 1 (>22 deg)"
+      ],
+      "uncertain": [
+        "FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder', 'R_shoulder'] (verify on X-ray/Anaglyph board!)"
+      ],
+      "status": "ALERT"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0875,
+      "dy_norm": -0.0813,
+      "shift_mag_norm": 0.1194,
+      "zero_shift_edge_corr": 0.0256,
+      "peak_edge_corr": 0.0989
+    }
+  },
+  "mechanical_alerts": [
+    "[eleanor] ARM_ANGLE_DRIFT (L_forearm_deg): drifted 26.1 deg vs Fig 1 (>22 deg)",
+    "[eleanor] EDGE_PATCH_SHIFT: ROI shifted (+8.8%, -8.1%) vs ref"
+  ],
+  "mechanical_uncertain": [
+    "[eleanor] FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder', 'R_shoulder'] (verify on X-ray/Anaglyph board!)"
+  ],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0524,
+      "flat_ratio": 0.047,
+      "palette_5bit": 1704.0,
+      "edge_density": 0.1805,
+      "smooth_fraction": 0.515
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0625 / 0.1071\n  flat_ratio: 0.026 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0703 / 0.1647 / 0.2997\n  smooth_fraction: 0.38 / 0.617 / 0.854\nB:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v25-v2-2026-12-25\\qa\\v2_step3_final-960.png\n  hf_ratio: 0.0524\n  flat_ratio: 0.047\n  palette_5bit: 1704\n  edge_density: 0.1805\n  smooth_fraction: 0.515"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg03-v25-v2-2026-12-25\\qa\\v2_step3_final-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 79736,
+    "coverage": 0.15381,
+    "median_rgb": [
+      198,
+      103,
+      54
+    ],
+    "median_hex": "#C66736",
+    "mean_rgb": [
+      187,
+      105,
+      68
+    ],
+    "mean_hex": "#BB6944",
+    "delta_e_base": 16.95,
+    "delta_e_highlight": 24.96,
+    "delta_e_reference": 20.56,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 2.63,
+    "sat_delta": 5.96,
+    "val_delta": -2.35,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  }
+}

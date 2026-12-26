@@ -1,688 +1,519 @@
-"""Daily CG production. Preview is free. Dispatch reserves one call before sending."""
+"""Project CG gate v2.9.2. Only dispatch contacts paid providers."""
 import argparse
-import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-import sys
-if __package__:
-    from .cg_recipe import compile_lines, TASKS
-else:
-    from cg_recipe import compile_lines, TASKS
+import re
+import shutil
+import sqlite3
 import subprocess
+import sys
+import tempfile
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[1]
-LABEL = {
-    'base': 'edit this current frame, preserve everything outside requested changes',
-    'pose': 'original composition, silhouette, contact points and perspective only',
-    'identity': 'approved HD portrait, face and hair of the first adult character',
-    'second': 'approved HD portrait, face and hair of the second adult character',
-    'outfit': 'body proportions, clothing and accessories only',
-    'scene': 'location, light and continuity only',
-    'style': 'sole rendering master, colored stepped contours, grouped highlights and tonal clusters only',
+if __package__:
+    from . import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
+    from .cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, asset, image, digest, read, write, require
+else:
+    import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
+    from cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, asset, image, digest, read, write, require
+
+ROUTER = Path.home()/'.agents/skills/openrouter-image-gen/scripts/openrouter_image.mjs'
+DRAFTS = ('a', 'b')
+STEPS = ('draft', 'style', 'repair')
+CANDIDATES = (*DRAFTS, 'style', 'repair')
+OPTIONS = {
+    OPENAI: {'quality': 'high'},
+    GROK: {'resolution': '1K', 'quality': 'medium'},
+    SEED: {'resolution': '1.5K'},
 }
-GROUP = dict(draft='draft', identity='character', outfit='character',
-             scene='render', expand='expand', style='render', pose='repair', detail='repair')
-LEDGER = 'cg-gate'
-
-
-def require(ok, why):
-    if not ok:
-        raise ValueError(why)
-
-
-def read(path):
-    return json.loads(path.read_text(encoding='utf-8-sig'))
-
-
-def write(path, obj):
-    # Exclusive creation also prevents two dispatchers reserving the same number.
-    with path.open('x', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
-
-
-def digest(obj):
-    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
-
-
-def asset(path):
-    p = (ROOT / path).resolve(strict=True)
-    with Image.open(p) as im:
-        im.verify()
-    return dict(path=p.as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-
-
-def snapshot(folder):
-    s = read(folder / 'shot.json')
-    dual = s.get('dual', False)
-    require(type(dual) is bool and len(s['refs']) == 5, 'Expected five locked references')
-    roles = ('pose', 'identity', 'second' if dual else 'outfit', 'scene', 'style')
-    refs = dict(zip(roles, map(asset, s['refs'])))
-    require(len({r['sha256'] for r in refs.values()}) == 5, 'Duplicate references')
-    for role, ref in refs.items():
-        path = Path(ref['path'])
-        if role != 'pose':
-            require(path.is_relative_to(ROOT), 'Project asset required: '+role)
-        if role in ('identity', 'second'):
-            require(path.is_relative_to(ROOT/'PortraitsHD'), 'HD portrait required: '+role)
-    require(Path(refs['style']['path']) == ROOT/'Art/cg_style_master.png', 'Wrong style master')
-    if 'composition_reference' in s:
-        require(refs['pose']['sha256'] == s['composition_reference']['sha256'], 'Original changed')
-    used = s.get('used', {})
-    calls = s.get('calls', 0)
-    limit = s.get('limit', 8)
-    require(all(type(n) is int and n >= 0 for n in [calls, limit, *used.values()])
-            and set(used) <= set(GROUP.values()) and calls <= limit
-            and calls <= sum(used.values()) and all(n <= calls for n in used.values())
-            and s.get('remaining', limit-calls) == limit-calls, 'Reconcile prior calls by stage')
-    return dict(event=s['event'], slot=s['slot'], refs=refs, used=used, calls=calls, limit=limit)
 
 
 def lock(folder):
-    state = snapshot(folder)
-    directory = folder/LEDGER
-    directory.mkdir(exist_ok=True)
-    write(directory/'lock.json', state)
+    folder = folder.resolve(strict=True)
+    dest = folder/LEDGER
+    require(not dest.exists(), 'Existing ledger, cannot relock')
+    require(not folder.is_relative_to(ROOT/'Textures'), 'Use a separate work directory')
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        stage = Path(tmp)/'inputs'
+        stage.mkdir()
+        state = recipe.prepare_inputs(folder, stage)
+        if state['mode']=='calibration':
+            state.update(route='builtin_calibration', models=['imagegen'])
+        measured = []
+        for name in (DRAFTS if state['pose_b'] else ('a',)):
+            route = recipe.branch(state,name)
+            recipe.preflight(route, route['refs'], route['prompt'])
+            params = ['stage0-check','--refs',route['refs'][0]['path'],'--shot-type',route['shot_type'],
+                      '--people',len(state['spec']['cast'])]
+            if state['mode']=='redesign':
+                params.extend(['--orig-cg',state['original']['path']])
+            if state['spec'].get('tilt_reason','').strip():
+                params.append('--allow-tilt')
+            recipe.run_script('build_tournament_strip.py', *params)
+            metrics, = qa.board(route, route['refs'][0], stage, 'pose' if name=='a' else 'pose_b', initial=True)
+            qa.check_metrics(route, read(Path(metrics['path'])), initial=True)
+            measured.append(metrics)
+        state['measurement'] = measured[0]
+        state['measurements'] = measured
+        for ref in [*state['refs'][1:], *measured]:
+            if Path(ref['path']).parent == stage:
+                ref['path'] = (dest/Path(ref['path']).name).as_posix()
+        write(stage/'lock.json', state)
+        stage.rename(dest)
     return state
 
 
-def checked(folder):
+def checked(folder, *, historical=False):
     state = read(folder/LEDGER/'lock.json')
-    require(snapshot(folder) == state, 'Locked files, roles or opening balance changed')
+    require(state.get('pipeline') == VERSION or (historical and state.get('pipeline')=='v2.6'), 'Legacy ledger is read-only. Start a new v2.9.2 shot.')
+    require(state['spec'] == read(folder/'shot.json'), 'Shot changed after lock')
+    for ref in [*state['refs'], *state['sources'], *state['previous'], *state.get('measurements',[state['measurement']]), state.get('pose_b'), state.get('original')]:
+        if not ref:
+            continue
+        require(asset(ref['path']) == ref, 'Locked input changed: '+ref['path'])
     return state
 
 
-def build(folder, state, spec):
-    require(set(spec) <= {'tasks', 'base', 'provider', 'outfit', 'scene'}, 'Do not supply manual paths or prompt')
-    tasks = spec['tasks']
-    require(isinstance(tasks, dict) and tasks and set(tasks) <= GROUP.keys(), 'Unknown task')
-    draft = 'draft' in tasks
-    require((draft and len(tasks) == 1 and 'base' not in spec) or
-            (not draft and 'base' in spec), 'Draft alone or edit with base required')
-    refs = state['refs']
-    dual = 'second' in refs
-    wanted = set(refs) if draft else set(tasks)
-    if tasks in ({'style':'wakeup_closeup'}, {'style':'wakeup_soft_crop'}, {'style':'wakeup_head'}, {'style':'wakeup_head_local'}):
-        require(state['event']=='love_night_stay' and state['slot']=='CG02' and not dual
-                and spec==dict(base='09.png',tasks=tasks), 'Expected V09 built-in edit')
-        soft=tasks['style']!='wakeup_closeup'
-        source=asset('PortraitsHD/er_expr_eleanor1_no_earrings_soft.png') if soft else refs['identity']
-        face=asset(folder/('soft-no-earrings-face.png' if soft else 'portrait-face.png'))
-        box=(488,226,920,588) if soft else (470,210,930,590)
-        if tasks['style'] in ('wakeup_head','wakeup_head_local'):
-            face=asset(folder/'soft-no-earrings-head.png')
-            box=(382,10,1008,592)
-        with Image.open(source['path']) as src, Image.open(face['path']) as dst:
-            require(dst.size==(box[2]-box[0],box[3]-box[1]) and src.crop(box).convert('RGBA').tobytes()
-                    ==dst.convert('RGBA').tobytes(), 'Portrait crop mismatch')
-        refs=dict(refs,identity=face)
-        wanted={'identity','style'}
-    if tasks in ({'style':'wakeup_face'}, {'style':'wakeup_portrait'}):
-        require(state['event']=='love_night_stay' and state['slot']=='CG02' and not dual
-                and spec.get('provider')=='Grok' and spec.get('base')=='09.png',
-                'Expected approved wakeup V09 face repair')
-        wanted={'identity','style'}
-    if tasks in ({'style':'face_only'}, {'style':'surfaces_only'}):
-        require(state['event']=='revolution_departure' and state['slot']=='CG02'
-                and spec.get('provider','ImageGen')=='ImageGen' and set(spec)<={'tasks','base','provider'},
-                'Invalid regional calibration')
-        if tasks['style']=='face_only':
-            wanted={'identity'}
-    if tasks in ({'style':'portrait_light'}, {'style':'departure_materials'}, {'style':'departure_finish'}):
-        require(not dual, 'Single portrait required')
-        wanted.add('identity')
-    if not draft and set(tasks) - {'style'}:
-        wanted.add('pose')
-    if tasks=={'detail':'departure_head'}:
-        require(state['event']=='revolution_departure' and state['slot']=='CG03'
-                and set(spec)=={'base','tasks'} and not dual
-                and asset(folder/spec['base'])==asset('Art/revolution-night-2026-12-17/departure_v1_cg03.png'),
-                'Wrong historical head repair source')
-        wanted={'identity'}
-    if dual and 'identity' in wanted:
-        wanted.add('second')
-    if dual and 'outfit' in wanted:
-        wanted.update(('identity', 'second', 'scene'))
-    if spec.get('scene')=='corner_mat':
-        refs = dict(refs,scene=asset('Art/archive/revolution-jacket-2026-12-22/CG02-960.png'))
-    images = {} if draft else {'base': asset(folder/spec['base'])}
-    images.update((k, v) for k, v in refs.items() if k in wanted)
-    require(len({r['sha256'] for r in images.values()}) == len(images), 'Duplicate edit input')
-    labels = dict(LABEL)
-    if tasks == {'detail':'restore_seated_contour'}:
-        require(state['event']=='revolution_departure' and state['slot']=='CG03'
-                and spec['base']=='07.png' and set(spec)=={'base','tasks'}, 'Wrong seated repair source')
-        images['contour'] = asset(folder/'04.png')
-        labels['contour'] = 'exact seated waist, hip and thigh outline guide only'
-    if tasks == {'detail':'restore_grip'}:
-        require(state['event']=='revolution_departure' and state['slot']=='CG03'
-                and spec['base']=='05.png' and set(spec)=={'base','tasks'}, 'Wrong repair source')
-        images['grip'] = asset(folder/'04.png')
-        labels['grip'] = 'copy only the two overlapping hands from this earlier frame'
-    if tasks in ({'style':'departure_materials'}, {'style':'surfaces_only'}):
-        require(state['event']=='revolution_departure' and state['slot']=='CG02', 'Wrong material reference')
-        images['materials'] = asset('Art/archive/revolution-barracks-2026-12-20/CG02-master.png')
-        labels['materials'] = 'material response of fabric, red mattress and steel only'
-    if dual:
-        labels['scene'] = 'established costumes of both characters, location and lighting only'
-    if draft:
-        labels['pose'] = 'source image to edit, preserve everything except face and hair'
-        for role in ('outfit','scene','style'):
-            labels[role] = 'inactive for this pass, ignore entirely'
-    lines = [f'Image {i}: {labels[k]}.' for i, k in enumerate(images, 1)]
-    lines.extend(compile_lines(spec, dual))
-    if tasks=={'style':'wakeup_head_local'}:
-        local=dict(base=asset(folder/'V09-head.png'),identity=images['identity'],style=asset(folder/'CG01-head-style.png'))
-        require(local['base']['sha256']=='ffe33df6bbed61c8baed29176e46a26c97d4c886c051094f2b7dfe7106791f90','V09 head changed')
-        with Image.open(images['style']['path']) as src, Image.open(local['style']['path']) as dest:
-            require(src.crop((160,0,610,360)).convert('RGB').tobytes()==dest.convert('RGB').tobytes(),'Style crop changed')
-        images=local
-    provider = spec.get('provider', 'ImageGen')
-    require(provider == 'ImageGen' or (provider == 'Grok' and
-            (draft or set(tasks) in ({'style'}, {'style', 'outfit', 'scene'}) or
-             (state['event']=='revolution_departure' and state['slot']=='CG02' and
-              set(tasks) in ({'outfit'}, {'scene'}, {'expand'})))), 'Invalid provider')
-    if provider == 'Grok' and not draft and not dual:
-        lines.append('Keep the exact same adult woman, the exact same character and pose. One person only. No text, no watermark.')
-    return dict(template=2, provider=provider, groups=sorted({GROUP[t] for t in tasks}), images=images,
-                args=dict(prompt='\n'.join(lines),
-                          referenced_image_paths=[a['path'] for a in images.values()]))
+def request(d, state, step):
+    row = read(d/f'{step}.request.json')
+    require(row['lock'] == digest(state) and row['step'] == step, 'Request mismatch')
+    return row
 
 
-def extension(folder, state, number, spec, packet):
-    path = folder/LEDGER/f'{number:04}.authorization.json'
-    if not path.exists():
-        return {}
-    grant = read(path)
-    require(grant.get('instruction', '').strip() and grant.get('number') == number
-            and grant.get('event') == state['event'] and grant.get('slot') == state['slot']
-            and grant.get('provider') == packet['provider']
-            and grant.get('tasks') == sorted(spec['tasks'])
-            and grant.get('base') == packet['images'].get('base'),
-            'Extra authorization does not match this request')
-    return {'authorization': grant}
+def output(d, state, name):
+    require(name in CANDIDATES, 'Unknown candidate')
+    step = 'draft' if name in DRAFTS else name
+    row = request(d, state, step)
+    result = read(d/f'{name}.result.json')
+    if name=='repair' and state['pipeline']==VERSION:
+        require(result['inspection'].strip() and result['zoom']==image(d/'patch-zoom.png') and
+                result['raw']==image(d/'patch.png'), 'Repair evidence missing or changed')
+    require(result['request'] == digest(row) and result['model'] == row['jobs'][name]
+            and result['options'] == row['options'][name] and result['channel'] == row['channel']
+            and result['status'] == 'output', 'Missing valid output')
+    ref = image(d/f'{name}.png')
+    require(result['image'] == ref, 'Candidate changed')
+    if step != 'draft':
+        require(row['base'] == output(d, state, row['parent']), 'Parent changed')
+    return ref
 
 
-def direct_departure(folder, state, number, grant):
-    return (folder.resolve() == ROOT/'Art/revolution-departure-repaint/departure-cg02'
-            and state['event'] == 'revolution_departure' and state['slot'] == 'CG02'
-            and 21 <= number <= 27 and grant.get('provider') == 'Grok'
-            and grant.get('number') == number and grant.get('direct_grok')
-            == '你可以直接从OpenRouter的Grok开始生成')
+def triage(d, state, name):
+    ref = output(d, state, name)
+    file = d/'qa'/f'{name}_metrics.json'
+    if not file.exists():
+        require(state['pipeline']==VERSION, 'Missing read-only historical triage')
+        branch = name if name in DRAFTS else read(d/'selection.json')['winner']
+        qa.board(recipe.branch(state,branch), ref, file.parent, name)
+    report = read(file)
+    require(report['sha256'] == ref['sha256'], 'Stale triage')
+    qa.check_metrics(state, report)
+    return asset(file)
 
 
-def shot_inputs(folder, state, number):
-    """Apply an author's locked composition change from its first call onward."""
-    for i in range(number, state['calls'], -1):
-        path = folder/LEDGER/f'{i:04}.authorization.json'
-        if not path.exists():
-            continue
-        grant = read(path)
-        if 'new_pose' in grant:
-            pose = grant['new_pose']
-            require(grant['tasks'] == ['draft'] and grant['number'] == i
-                    and (grant['provider'] == 'ImageGen' or
-                         (i in (21, 23) and direct_departure(folder, state, i, grant)))
-                    and asset(pose['path']) == pose,
-                    'Invalid replacement composition')
-            return dict(state, refs=dict(state['refs'], pose=pose))
-    return state
+def select(folder, name, score, reason):
+    d, state = folder/LEDGER, checked(folder)
+    require(not (d/'stopped.json').exists(), 'Stopped round')
+    require(name in DRAFTS and 8 <= score <= 10 and reason.strip(), 'Select a draft with H0 >= 8 and evidence')
+    elected, judgment = campaign.judge(d,state)
+    require(name==elected, 'Selection differs from anonymous comparison')
+    row = request(d, state, 'draft')
+    for branch in row['jobs']:
+        receipt = read(d/f'{branch}.result.json')
+        require(receipt['request'] == digest(row), 'Unrelated receipt')
+        if receipt['status'] == 'output':
+            output(d, state, branch)
+    choice = dict(winner=name, judgment=judgment, score=score, reason=reason, triage=triage(d,state,name),
+                  image=output(d,state,name))
+    write(d/'selection.json', choice)
+    return choice
 
 
-def profile_for(state, name=None):
-    pose = state['refs']['pose']
-    for path in sorted((ROOT/'Art/qa/contours').glob('*.json')):
-        if (name and path.stem != name) or (not name and path.stem == 'departure-232602_suit'):
-            continue
-        cfg = read(path)
-        if cfg.get('sha256') != pose['sha256']:
-            continue
-        require(asset(cfg['source']) == pose, 'Contour source mismatch')
-        zones = cfg['zones']
-        strict = [k for k,v in zones.items() if v[0] == 'strict']
-        require(len(strict) >= 2 and len(set(cfg['anchors'])) >= 2
-                and set(cfg['anchors']) <= zones.keys(), 'Incomplete contour profile')
-        return dict(name=path.stem, checksum=digest(cfg), pose=pose['sha256'],
-                    roles={k:v[0] for k,v in zones.items()})
-    raise ValueError('Register original pose in Art/qa/contours before dispatch')
+def winner(d, state):
+    require(not (d/'stopped.json').exists(), 'Stopped round')
+    choice = read(d/'selection.json')
+    name = choice['winner']
+    if state['pipeline']==VERSION:
+        require(campaign.judge(d,state)==(name,choice['judgment']), 'Changed comparison')
+    require(name in DRAFTS and 8 <= choice['score'] <= 10 and choice['reason'].strip()
+            and choice['triage'] == triage(d,state,name) and choice['image'] == output(d,state,name),
+            'Selection changed')
+    return name
 
 
-def production_packet(folder, state, spec):
-    packet = build(folder, state, spec)
-    if spec['tasks']=={'detail':'departure_head'}:
-        return dict(packet,stage='detail',repair='departure_head',region='departure_head',
-                    profile=profile_for(dict(refs={'pose':packet['images']['base']})))
-    if spec['tasks']=={'detail':'restore_seated_contour'}:
-        return dict(packet,stage='outfit',repair='restore_seated_contour',profile=profile_for(state))
-    if spec['tasks']=={'detail':'restore_grip'}:
-        return dict(packet,stage='outfit',repair='restore_grip',profile=profile_for(state))
-    require(len(spec['tasks'])==1 and next(iter(spec['tasks'])) in STAGES, 'One pipeline stage required')
-    packet['stage'] = next(iter(spec['tasks']))
-    packet['profile'] = profile_for(state)
-    if packet['profile']['name'] == 'departure-232602' and (
-            spec.get('outfit') in ('departure_drape', 'departure_folded_tab') or
-            packet['stage'] in ('scene', 'expand', 'style')):
-        packet['approved_profile'] = profile_for(state, 'departure-232602_suit')
-    if spec['tasks']=={'style':'wakeup_head_local'}:
-        packet['local_inputs']=packet['images']
-        packet['images']=dict(packet['images'],base=asset(folder/'09.png'),style=state['refs']['style'])
-        packet['portrait_source']=asset('PortraitsHD/er_expr_eleanor1_no_earrings_soft.png')
-        packet['region']='wakeup_face'
-        packet['crop_profile']=profile_for(dict(refs=dict(pose=read(folder/LEDGER/'0005.crop.json')['output'])))
-    if spec['tasks'] in ({'style':'wakeup_soft_crop'}, {'style':'wakeup_head'}):
-        packet['portrait_source']=asset('PortraitsHD/er_expr_eleanor1_no_earrings_soft.png')
-    if spec['tasks'] in ({'style':'wakeup_face'}, {'style':'wakeup_portrait'}, {'style':'wakeup_closeup'}, {'style':'wakeup_soft_crop'}, {'style':'wakeup_head'}):
-        packet['region']='wakeup_face'
-        packet['crop_profile']=profile_for(dict(refs=dict(pose=read(folder/LEDGER/'0005.crop.json')['output'])))
-    if spec['tasks']=={'style':'departure_finish'}:
-        require(state['event']=='revolution_departure' and state['slot']=='CG02'
-                and packet['provider']=='ImageGen', 'Wrong finishing pass')
-        packet['region']='departure_finish'
-        packet['crop_profile']=profile_for(dict(refs=dict(pose=read(folder/LEDGER/'0011.crop.json')['output'])))
-        packet['approved_profile']=profile_for(dict(refs=dict(pose=read(folder/LEDGER/'0019.request.json')['packet']['images']['base'])))
-    if spec['tasks'] in ({'style':'face_only'}, {'style':'surfaces_only'}):
-        packet['region'] = spec['tasks']['style']
-        packet['crop_profile'] = profile_for(dict(refs=dict(pose=read(folder/LEDGER/'0011.crop.json')['output'])))
-        if packet['region']=='surfaces_only':
-            packet['approved_profile'] = profile_for(dict(refs=dict(pose=packet['images']['base'])))
-    if packet['stage']=='style':
-        base = packet['images']['base']
-        for record in (folder/LEDGER).glob('*.crop.json'):
-            crop = read(record)
-            if crop['output'] != base:
-                continue
-            x,y,w,h = crop['cropXYWH']
-            with Image.open(crop['source']['path']) as src, Image.open(base['path']) as dst:
-                require(0<=x and 0<=y and x+w<=src.width and y+h<=src.height and
-                        dst.size==(w,h) and w*9==h*16 and
-                        src.crop((x,y,x+w,y+h)).convert('RGBA').tobytes()==dst.convert('RGBA').tobytes(),
-                        'Invalid crop')
-            packet['crop'] = crop
-            packet['crop_profile'] = profile_for(dict(refs=dict(pose=base)))
-            break
-    return packet
+def repair_inputs(d, state, name, ref, spec):
+    audit = checked_audit(d, state, name)
+    qa.check_metrics(state, read(Path(audit['files'][0]['path'])), final=True)
+    require(spec['audit'] == digest(audit) and spec['sfw'] is True and spec['defects'] == 1
+            and spec['area'] in ('hand','shoulder') and spec['evidence'].strip(),
+            'Require one documented isolated hand/shoulder issue and a safe crop')
+    x,y,size = spec['tile']
+    l,t,r,b = spec['mask']
+    with Image.open(ref['path']) as src:
+        require(all(type(n) is int for n in (x,y,size,l,t,r,b)) and min(x,y) >= 0
+                and x+size <= src.width and y+size <= src.height
+                and 0 <= l < r <= size and 0 <= t < b <= size
+                and 20*(r-l)*(b-t) <= src.width*src.height, 'Mask exceeds tile or 5% pixel limit')
+        tile = src.crop((x,y,x+size,y+size))
+        path = d/'tile.png'
+        tile.save(path)
+    area = spec['area']
+    prompt = (f'Refine the single visible {area} in this square detail. Preserve its exact gesture, '
+              'orientation, point of contact and outline. Make the joint connections anatomically clear '
+              'with natural proportions. Match the surrounding warm fine pixel lines, flat colors and lighting. '
+              'Keep the camera, framing and every background detail stationary.')
+    return [image(path)], prompt
 
 
-def history(folder, state):
-    directory = folder/LEDGER
-    rows = []
-    for i, file in enumerate(sorted(directory.glob('*.request.json')), state['calls']+1):
-        require(file.name == f'{i:04}.request.json', 'Ledger gap')
-        row = read(file)
-        inputs = shot_inputs(folder, state, i)
-        require(row.get('authorization') == extension(folder, state, i, row['spec'], row['packet']).get('authorization')
-                and row['lock'] == digest(state) and row['number'] == i, 'Request changed')
-        if row['packet'].get('template') == 2:
-            require(row['packet'] == production_packet(folder, inputs, row['spec']), 'Request or base changed')
-        else:
-            legacy = read(Path(__file__).with_name('cg_legacy_requests.json'))
-            require(legacy.get(digest(row)) == file.relative_to(ROOT).as_posix(), 'Unknown legacy request')
-            for ref in row['packet']['images'].values():
-                require(asset(ref['path']) == ref, 'Legacy input changed')
-        result = directory/f'{i:04}.result.json'
-        if result.exists():
-            receipt = read(result)
-            require(receipt['request'] == digest(row), 'Receipt mismatch')
-            row['result'] = receipt
-        rows.append(row)
-    return rows
+def composite(base, tile, spec, out):
+    x,y,size = spec['tile']
+    mask = Image.new('L', (size,size))
+    mask.paste(255, tuple(spec['mask']))
+    soft = mask.filter(ImageFilter.GaussianBlur(3))
+    soft.paste(0, mask=mask.point(lambda v: 255-v))
+    with Image.open(base) as src, Image.open(tile) as patch:
+        require(patch.width == patch.height, 'Expected square patch')
+        result = src.convert('RGB')
+        result.paste(patch.convert('RGB').resize((size,size), Image.Resampling.LANCZOS), (x,y), soft)
+        result.save(out)
 
 
-STAGES = ('draft','outfit','scene','expand','style')
-
-
-def check_chain(folder, rows, packet):
-    stage = packet['groups']
-    if stage == ['draft']:
-        return
-    base = packet['images']['base']
-    if packet.get('repair')=='departure_head':
-        original=read(ROOT/'Art/revolution-night-2026-12-17/cg03-shots.json')[0]
-        require(base['sha256']==original['export']['input_sha256']
-                and packet['images']['identity']==asset(original['referenced_image_paths'][1])
-                and packet['profile']==profile_for(dict(refs={'pose':base})), 'Historical reference mismatch')
-        return
-    if 'crop' in packet:
-        base = packet['crop']['source']
-    parent = next((r for r in reversed(rows) if r.get('result',{}).get('image') == base), None)
-    require(parent and parent['packet'].get('template')==2 and parent['packet']['profile']==packet['profile'],
-            'Need verified output of preceding stage with same original')
-    if packet.get('repair')=='restore_seated_contour':
-        require(parent['number']==7 and parent['packet'].get('repair')=='restore_grip'
-                and parent['packet']['images']['grip']==packet['images']['contour'], 'Wrong seated contour donor')
-        check_chain(folder, rows[:rows.index(parent)], parent['packet'])
-        return
-    if packet.get('repair')=='restore_grip':
-        require(parent['number']==5 and parent['packet']['stage']=='outfit' and
-                parent['packet']['images']['base']==packet['images']['grip'], 'Wrong grip donor')
-        check_chain(folder, rows[:rows.index(parent)], parent['packet'])
-        return
-    prev = STAGES.index(parent['packet']['stage'])
-    if 'region' in packet:
-        expected = 'portrait_light' if packet['region']=='face_only' else 'face_only'
-        if packet['region']=='wakeup_face':
-            require(parent['number']==9 and parent['packet']['provider']=='Grok', 'Expected V09')
-            expected='wakeup_pixels'
-        if packet['region']=='departure_finish':
-            require(parent['number']==19, 'Expected V19')
-            expected='surfaces_only'
-        require(parent['spec']['tasks']=={'style':expected} and
-                parent['packet'].get('crop_profile')==packet['crop_profile'], 'Wrong regional parent')
-    elif 'crop' in packet:
-        require(STAGES[prev]=='scene' and packet['stage']=='style','Wrong crop source stage')
+def preview(folder, step='draft'):
+    state, d = checked(folder), folder/LEDGER
+    require(step in STEPS and not (d/f'{step}.request.json').exists(), 'Unknown or already reserved step')
+    require(not (d/'stopped.json').exists(), 'Stopped round')
+    require(state['mode']!='calibration' or step=='draft','One directed edit only')
+    row = dict(step=step, lock=digest(state))
+    if step == 'draft':
+        refs, prompt = state['refs'], state['prompt']
+        jobs = dict(zip(DRAFTS, state['models']))
+        if state.get('pose_b'):
+            row['b_refs'] = recipe.branch(state,'b')['refs']
+            recipe.preflight(state,row['b_refs'],prompt)
     else:
-        require(prev + 1 < len(STAGES) and packet['stage'] == STAGES[prev+1], 'Wrong stage order')
-    verify(folder, parent['number'], base['path'], intermediate=True)
-
-
-def prepare(folder, spec, token=None):
-    state = checked(folder)
-    rows = history(folder, state)
-    require(all('result' in r for r in rows), 'Previous attempt unresolved')
-    packet = production_packet(folder, shot_inputs(folder, state, state['calls'] + len(rows) + 1), spec)
-    if packet['stage']=='scene':
-        require(spec['tasks']=={'scene':'replace'} and spec.get('scene') not in ('counter','deep_counter'),
-                'Keep original frame during scene replacement')
-    if rows and rows[-1]['result']['status'] in ('blocked', 'error'):
-        prev = rows[-1]
-        require(set(prev['spec']['tasks']) <= set(spec['tasks'])
-                and prev['spec'].get('base') == spec.get('base'),
-                'Retry cannot drop tasks or change base')
-    number = state['calls'] + len(rows) + 1
-    extra = extension(folder, state, number, spec, packet)
-    if packet.get('repair')=='departure_head':
-        require(number==9 and extra, 'One authorized head repair only')
-    # Keep request IDs contiguous. Only actual images consume production slots.
-    outputs = [r for r in rows if r['result']['status'] == 'output']
-    if len(rows)>=2 and all(r['result']['status'] in ('blocked','error') for r in rows[-2:]):
-        require(extra, 'Stage stopped after two consecutive failures')
-    require(state['calls'] + len(outputs) < state['limit'] or extra, 'Shot budget exhausted')
-    for group in packet['groups']:
-        used = state['used'].get(group, 0) + sum(group in r['packet']['groups'] for r in outputs)
-        require(used < 2 or extra, 'Stage exhausted: '+group)
-    if packet['provider']=='Grok' and spec['tasks']=={'style':'departure_materials'}:
-        grant = extra.get('authorization', {})
-        require(grant.get('explicit_materials') is True and
-                list(packet['images'])==['base','identity','style','materials'] and
-                grant.get('images_digest')==digest(packet['images']) and
-                rows and rows[-1]['packet']['provider']=='ImageGen' and
-                rows[-1]['result']['status']=='blocked' and
-                rows[-1]['spec']['tasks']=={'style':'master'} and
-                all(packet['images'][k]==v for k,v in rows[-1]['packet']['images'].items()),
-                'One-shot four-reference approval required')
-    elif packet['provider']=='Grok' and spec['tasks']=={'style':'portrait_light'}:
-        grant = extra.get('authorization', {})
-        require(grant.get('explicit_portrait_light') is True and
-                list(packet['images'])==['base','identity','style'] and
-                grant.get('images_digest')==digest(packet['images']) and
-                rows and rows[-1]['packet']['provider']=='Grok' and
-                rows[-1]['spec']['tasks']=={'style':'master'} and
-                rows[-1]['result']['status']=='output' and
-                all(packet['images'][k]==v for k,v in rows[-1]['packet']['images'].items()),
-                'One-shot portrait and lighting approval required for identical base and master')
-    elif packet.get('region')=='wakeup_face':
-        grant=extra.get('authorization',{})
-        authorized = (number==10 if spec['tasks']=={'style':'wakeup_face'} else
-                      number>10 and grant.get('preset')==spec['tasks']['style'])
-        require(authorized and grant.get('explicit_wakeup_face') is True
-                and list(packet['images'])==['base','identity','style']
-                and grant.get('images_digest')==digest(packet['images']),
-                'Expected authorized V09 face repair with matching references')
-    elif direct_departure(folder, state, number, extra.get('authorization', {})):
-        if number == 27:
-            require(extra['authorization']['instruction'] == '追加 1 次换装，保留 3 次完成后续阶段'
-                    and packet['stage'] == 'outfit' and spec.get('base') == 'cg-gate/0023.png',
-                    'Expected one V23 outfit retry')
-        require(sum(row['number'] >= 21 for row in outputs) < (9 if number == 27 else 8),
-                'Departure extension exhausted')
-        if packet['stage'] == 'draft':
-            require(spec['tasks']['draft'] in ('transfer','departure_expression')
-                    and len(packet['images']) == 5, 'Expected five-image departure draft')
+        name = winner(d, state)
+        if step == 'style':
+            require(not (d/'repair.request.json').exists(), 'Repair must be last')
+            refs = [output(d,state,name), state['style']]
+            prompt, jobs = recipe.STYLE_PROMPT, {'style': GROK}
         else:
-            require(number >= 24 and packet['profile']['name']=='departure-232602'
-                    and spec['tasks'] in ({'outfit':'match'}, {'scene':'replace'},
-                                          {'expand':'portrait_sides'}, {'style':'master'}),
-                    'Only the approved departure sequence is available')
-    elif packet['provider'] == 'Grok':
-        require(rows and rows[-1]['result']['status'] == 'blocked'
-                and rows[-1]['packet']['provider'] == 'ImageGen', 'No blocked built-in request')
-        if 'draft' in spec['tasks']:
-            require(rows[-1]['packet']['groups'] == ['draft'], 'No blocked built-in draft')
-            require(rows[-1]['packet']['args'] == packet['args'], 'Fallback changed inputs')
-        else:
-            scope = 'explicit_style_transfer' if set(spec['tasks']) == {'style'} else 'explicit_five_image_calibration'
-            require(extra.get('authorization', {}).get(scope) is True
-                    and len(packet['images']) == (2 if scope == 'explicit_style_transfer' else 5)
-                    and rows[-1]['spec']['tasks'] == spec['tasks']
-                    and rows[-1]['packet']['images'] == packet['images'],
-                    'Grok style pass requires one-shot author approval and identical inputs')
-    target = packet['images'].get('base') or packet['images']['pose']
-    if 'crop' in packet:
-        require(extra.get('authorization',{}).get('crop')==digest(packet['crop']), 'Crop approval required')
-    profile = packet.get('approved_profile') or packet.get('crop_profile',packet['profile'])
-    failed = failures(profile, measure(profile, target['path']))
-    # Expansion always rechecks the exact parent and its signed review in check_chain.
-    require(not failed or packet['stage']=='expand' or
-            (packet.get('repair')=='restore_grip' and failed==['far_hand']),
-            'Contour drift before dispatch: '+str(failed))
-    check_chain(folder, rows, packet)
-    row = dict(number=number, lock=digest(state), spec=spec, packet=packet, **extra)
-    if token is None:
+            spec = read(folder/'repair.json')
+            require(spec['parent'] in (name, 'style'), 'Repair the winner or its calibration only')
+            name = spec['parent']
+            refs, prompt = repair_inputs(d, state, name, output(d,state,name), spec)
+            row['repair'] = spec
+            jobs = {'repair': OPENAI}
+        row.update(parent=name, base=output(d,state,name))
+    recipe.preflight(state, refs, prompt)
+    if step == 'draft' and state['route'] == 'builtin_calibration':
+        row.update(jobs=jobs, refs=refs, prompt=prompt, aspect='16:9', channel='codex_builtin_imagegen',
+                   options={'a':dict(prompt=prompt, referenced_image_paths=[i['path'] for i in refs],
+                                     transparent_background=False)})
         return dict(token=digest(row), **row)
-    require(token == digest(row), 'Preview changed or already used')
-    directory = folder/LEDGER
-    write(directory/f'{number:04}.request.json', row)
-    if packet['provider'] == 'ImageGen':
-        return dict(number=number, args=packet['args'])
-    prompt = directory/f'{number:04}.txt'
-    prompt.write_text(packet['args']['prompt'], encoding='utf-8')
-    script = Path.home()/'.agents/skills/openrouter-image-gen/scripts/openrouter_image.mjs'
-    aspect = '16:9'
-    if packet['stage'] in ('draft','outfit','scene'):
-        with Image.open(packet['images']['pose']['path']) as original:
-            w,h = original.size
-        aspect = min(('1:1','16:9','9:16','4:3','3:4'),key=lambda a:abs(w/h-int(a.split(':')[0])/int(a.split(':')[1])))
-    cmd = ['node', str(script), 'edit', '--model', 'x-ai/grok-imagine-image-2.0',
-           '--aspect', aspect, '--resolution', '1K', '--quality', 'medium', '--retries', '0',
-           '--prompt-file', str(prompt), '--out', str(directory/f'{number:04}.png')]
-    for path in packet['args']['referenced_image_paths']:
-        cmd.extend(['--ref', path])
-    subprocess.run(cmd, check=True)
-    return dict(number=number)
+    aspect = '1:1' if step == 'repair' else '16:9'
+    row.update(jobs=jobs, refs=refs, prompt=prompt, aspect=aspect, channel='openrouter',
+               options={k:dict(aspect=aspect, retries=0, n=1, **OPTIONS[m]) for k,m in jobs.items()})
+    return dict(token=digest(row), **row)
 
 
-def finish(folder, number, status, evidence):
-    rows = history(folder, checked(folder))
-    require(rows and rows[-1]['number'] == number and 'result' not in rows[-1], 'No pending call')
-    require(status in ('blocked', 'error', 'output') and evidence.strip(), 'Missing evidence')
-    receipt = dict(request=digest(rows[-1]), status=status, evidence=evidence)
-    if status == 'output':
-        receipt['image'] = asset(folder/evidence)
-        require(receipt['image']['sha256'] not in
-                {r['sha256'] for r in rows[-1]['packet']['images'].values()}, 'Input as output')
-    write(folder/LEDGER/f'{number:04}.result.json', receipt)
+def command(row, name, prompt, dest):
+    cmd = ['node', str(ROUTER), 'edit', '--model', row['jobs'][name],
+           '--prompt-file', str(prompt), '--out', str(dest)]
+    for key, value in row['options'][name].items():
+        cmd += ['--'+key, str(value)]
+    for ref in row.get('b_refs',row['refs']) if name=='b' else row['refs']:
+        cmd += ['--ref', ref['path']]
+    return cmd
+
+
+def generate(cmd):
+    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace')
+    if result.returncode:
+        code = re.search(r'\[([A-Z_]{3,})\]', result.stderr)
+        raise ValueError(code.group(1) if code else 'OpenRouter CLI failed, exit '+str(result.returncode))
+
+
+def send(d, row, name):
+    model = row['jobs'][name]
+    receipt = dict(request=digest(row), model=model, options=row['options'][name], channel=row['channel'])
+    out = d/f'{name}.png'
+    raw = d/'patch.png' if name == 'repair' else out
+    try:
+        require(not raw.exists() and not out.exists(), 'Occupied output path')
+        generate(command(row, name, d/f"{row['step']}.txt", raw))
+        receipt['raw'] = image(raw)
+        require(receipt['raw']['sha256'] not in {r['sha256'] for r in row['refs']+row.get('b_refs',[])}, 'Input echoed')
+        if name == 'repair':
+            with Image.open(raw) as im:
+                require(im.width==im.height, 'Expected square patch')
+            zoom=d/'patch-zoom.png'
+            recipe.run_script('build_tournament_strip.py','zoom-tile','--tile',raw,'--out',zoom)
+            receipt.update(status='inspect',zoom=image(zoom))
+            write(d/'repair.pending.json',receipt)
+            return receipt
+        with Image.open(out) as im:
+            receipt['size'] = list(im.size)
+            expected = (1280,720) if model == GROK else (1536,864)
+            if name != 'repair':
+                require(im.size == expected, f'Wrong native size {im.size}, expected {expected}')
+        receipt.update(status='output', image=image(out))
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        receipt.update(status='error', error=str(exc))
+    write(d/f'{name}.result.json', receipt)
     return receipt
 
 
-def measure(profile, path):
-    import importlib.util
-    python = sys.executable if importlib.util.find_spec('cv2') else 'B:/ComfyUI-aki-v3.2/python/python.exe'
-    args = [python, str(Path(__file__).with_name('cg_zones.py')), profile['name'], str(path)]
-    run = subprocess.run(args, capture_output=True, text=True)
-    require(run.returncode == 0, 'Contour check failed: '+run.stderr[-500:])
-    result = json.loads(run.stdout)
-    require(result['image'] == asset(path)['sha256'], 'Wrong contour output')
+def finish_patch(folder, evidence):
+    d, state = folder/LEDGER, checked(folder)
+    row = request(d,state,'repair')
+    pending = read(d/'repair.pending.json')
+    require(evidence.strip() and pending['request']==digest(row)
+            and pending['raw']==image(d/'patch.png') and pending['zoom']==image(d/'patch-zoom.png')
+            and row['base']==output(d,state,row['parent']), 'Inspect the unchanged 4x repair tile first')
+    require(not (d/'repair.png').exists() and not (d/'repair.result.json').exists(),'Already merged')
+    composite(row['base']['path'],d/'patch.png',row['repair'],d/'repair.png')
+    pending.update(status='output',inspection=evidence,image=image(d/'repair.png'))
+    write(d/'repair.result.json',pending)
+    return triage(d,state,'repair')
+
+
+def finish_builtin(folder, source):
+    d, state = folder/LEDGER, checked(folder)
+    row = request(d,state,'draft')
+    require(not (d/'a.result.json').exists() and not (d/'stopped.json').exists(), 'Closed calibration')
+    require(row['channel'] == 'codex_builtin_imagegen' and row['refs'] == state['refs']
+            and row['prompt'] == state['prompt'], 'Mismatched calibration request')
+    info = dict(request=digest(row), model='imagegen', channel=row['channel'], options=row['options']['a'])
+    if source is None:
+        write(d/'a.result.json', dict(info,status='error'))
+        return
+    ref = image(source)
+    require(ref['sha256'] not in {r['sha256'] for r in row['refs']}, 'Echoed input')
+    with Image.open(source) as im:
+        size = list(im.size)
+    with (d/'a.png').open('xb') as f:
+        f.write(Path(source).read_bytes())
+    write(d/'a.result.json', dict(info,status='output',size=size,raw=ref,image=image(d/'a.png')))
+    campaign.tournament(d,state,{'a':image(d/'a.png')})
+    return triage(d,state,'a')
+
+
+def dispatch(folder, step, token):
+    row, d = preview(folder, step), folder/LEDGER
+    require(row.pop('token') == token, 'Preview changed')
+    if row['channel'] == 'openrouter':
+        require(ROUTER.is_file() and shutil.which('node'), 'Install openrouter-image-gen and Node')
+    for name in row['jobs']:
+        require(not (d/f'{name}.png').exists() and not (d/f'{name}.result.json').exists(),
+                'Occupied output or receipt path')
+    campaign.reserve(d,checked(folder),row)
+    write(d/f'{step}.request.json', row)
+    (d/f'{step}.txt').write_text(row['prompt'], encoding='utf-8')
+    if row['channel'] == 'codex_builtin_imagegen':
+        return row['options']['a']
+    with ThreadPoolExecutor(max_workers=len(row['jobs'])) as pool:
+        jobs = {name:pool.submit(send, d, row, name) for name in row['jobs']}
+        results = {name:job.result() for name,job in jobs.items()}
+    state = checked(folder)
+    if step=='draft':
+        campaign.tournament(d,state,{k:v['image'] for k,v in results.items() if v['status']=='output'})
+    for name, receipt in results.items():
+        if receipt['status'] == 'output':
+            try:
+                receipt['triage'] = triage(d, state, name)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                receipt['qa_error'] = str(exc)
+    return results
+
+
+def compare(folder, name):
+    d, state = folder/LEDGER, checked(folder)
+    require(name in (winner(d,state), 'style','repair'), 'Compare the selected master only')
+    ref = output(d,state,name)
+    prev = request(d,state,name)['base']['path'] if name not in DRAFTS else None
+    path = d/f'{name}.audit.json'
+    if not path.exists():
+        route = recipe.branch(state,winner(d,state))
+        files = qa.board(route, ref, d/'qa', f'final-{name}', final=True, prev=prev)
+        audit = dict(lock=digest(state), image=ref, files=files, peer=state['peer'])
+        if state['mode']=='calibration':
+            audit['local_delta']=campaign.local_delta(state,files[3]['path'])
+        audit['continuity']=state['spec']['continuity']
+        write(path, audit)
+    audit = checked_audit(d,state,name)
+    signature = digest(audit)
+    for role in ('producer','critic'):
+        form = d/f'{name}.{role}.json'
+        if not form.exists():
+            write(form, qa.template(signature, state['mode']=='calibration'))
+    metrics = read(Path(audit['files'][0]['path']))
+    qa.check_metrics(state, metrics, final=True)
+    return dict(audit=signature, local_delta=audit.get('local_delta'), continuity=audit['continuity'], files=audit['files'], peer=state['peer'],
+                hair=(metrics.get('hair_color') or {}).get('verdict'))
+
+
+def checked_audit(d, state, name):
+    audit = read(d/f'{name}.audit.json')
+    require(audit['lock'] == digest(state) and audit['image'] == output(d,state,name)
+            and audit['peer'] == state['peer'], 'Stale audit')
+    require(len(audit['files']) == (5 if state['pipeline']==VERSION else 4) and all(asset(f['path']) == f for f in audit['files']),
+            'Missing or changed boards')
+    return audit
+
+
+def verify(folder, name, path):
+    d, state = folder/LEDGER, checked(folder,historical=True)
+    require(name in (winner(d,state), 'style','repair'), 'Not selected')
+    if state['pipeline']==VERSION and name in DRAFTS:
+        form=read(d/'judge.json')
+        require(form['views'][str(form['best'])]['usable'],'Repairable draft requires an actual correction')
+    audit = checked_audit(d,state,name)
+    require(image(folder/path) == audit['image'], 'Wrong master')
+    metrics = read(Path(audit['files'][0]['path']))
+    require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
+    qa.check_metrics(state, metrics, final=True)
+    reviewers = []
+    for role in ('producer','critic'):
+        form = read(d/f'{name}.{role}.json')
+        reviewer = form['reviewer'].strip().casefold()
+        require(form['audit'] == digest(audit) and reviewer and reviewer not in reviewers,
+                'Require two independent reviews of this audit')
+        qa.assessment(metrics, form['score'], form['checks'], form['hair_note'],
+                      legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration')
+        reviewers.append(reviewer)
+    # A local tile never changes the provider or geometry of its full-size parent.
+    full = request(d,state,'repair')['parent'] if name == 'repair' else name
+    model = request(d,state,'draft' if full in DRAFTS else 'style')['jobs'][full]
+    result = dict(pipeline=state['pipeline'], candidate=name, image=audit['image'], reviewers=reviewers,
+                  provider={OPENAI:'openai', 'imagegen':'openai', SEED:'seedream', GROK:'grok'}[model])
+    if state['pipeline']==VERSION:
+        # Runtime files may themselves be the calibration input. Seal the evidence
+        # while they still match, so outcome recording never re-opens that input.
+        receipt = d/f'{name}.verified.json'
+        result.update(audit=digest(audit), runtime=audit['files'][3],
+                      reviews=[asset(d/f'{name}.{r}.json') for r in ('producer','critic')])
+        if receipt.exists():
+            require(read(receipt)==result,'Review changed after verification')
+        else:
+            write(receipt,result)
     return result
 
 
-def failures(profile, result):
-    require({k:z['role'] for k,z in result['zones'].items()} == profile['roles'],
-            'Incomplete contour measurements')
-    return [k for k,z in result['zones'].items() if z['role']=='strict' and z['state']!='within']
-
-
-def inspect_output(folder, number):
-    state = checked(folder)
-    rows = history(folder, state)
-    row = next((r for r in rows if r['number'] == number), None)
-    require(row and row.get('result', {}).get('status') == 'output', 'No output receipt')
-    inputs = shot_inputs(folder, state, number)
-    profile = row['packet'].get('approved_profile') or row['packet'].get('crop_profile') or profile_for(inputs)
-    if row['packet'].get('repair')=='departure_head':
-        inputs=dict(inputs,refs=dict(inputs['refs'],pose=row['packet']['images']['base']))
-        profile=profile_for(inputs)
-    output = row['result']['image']
-    require(asset(output['path']) == output, 'Output changed')
-    result = measure(profile, output['path'])
-    failed = failures(profile, result)
-    if 'region' in row['packet'] or row['spec']['tasks'] in ({'scene':'replace'},{'expand':'sides'},{'style':'master'},{'style':'portrait_light'},{'style':'departure_materials'}):
-        with Image.open(output['path']) as im:
-            w,h = im.size
-        if row['spec']['tasks']=={'scene':'replace'}:
-            with Image.open(row['packet']['images']['base']['path']) as im:
-                ratio = im.width/im.height
-        else:
-            ratio = 16/9
-        if abs(w/h-ratio) > 0.005:
-            failed.append('framing')
-    report = dict(request=digest(row), profile=profile, pose=inputs["refs"]["pose"], output=output, comparison=result,
-                  failed=failed, portrait=row['packet'].get('portrait_source',inputs['refs']['identity']), style=inputs['refs']['style'])
-    return row, report
-
-
-def review(folder, number):
-    row, report = inspect_output(folder, number)
-    return dict(token=digest(report), required_checks=sorted(review_axes(folder,row,report)), **report)
-
-
-def review_axes(folder, row, report):
-    axes = {'face','clothing','scene','style','contacts','anatomy'}
-    if 'second' in checked(folder)['refs']:
-        axes.add('second_face')
-    if 'base' in row['spec']:
-        axes.add('prior')
-    zones = report['comparison']['zones']
-    axes.update('zone.'+k for k,z in zones.items() if z['state']!='within')
-    return axes
-
-
-def validate_review(folder, row, report, evidence):
-    token = digest(report)
-    require(evidence.get('token') == token, 'Review no longer matches this comparison')
-    axes = review_axes(folder, row, report)
-    notes = evidence.get('checks', {})
-    require(isinstance(notes,dict), 'Invalid checks')
-    require(set(notes)==axes and all(isinstance(v,str) and len(v.strip())>=8 for v in notes.values())
-            and len(set(notes.values())) == len(axes) and evidence.get('decision')=='pass',
-            'Missing visual checks: '+str(sorted(axes-set(notes))))
-    return dict(token=token, reviewed=sorted(axes))
-
-
-def verify(folder, number, image, intermediate=False):
-    row, report = inspect_output(folder, number)
-    require(asset(folder/image) == row['result']['image'], 'Output changed')
-    approval = folder/LEDGER/f'{number:04}.author.json'
-    next_step = ('expand' if row['packet'].get('stage')=='scene' else
-                 'edge_aa' if row['packet'].get('region')=='departure_finish' else
-                 'surfaces_only' if row['packet'].get('region')=='face_only' else None)
-    accepted = intermediate and next_step and approval.is_file()
-    if accepted:
-        grant = read(approval)
-        require(grant.get('token')==digest(report) and grant.get('failed')==report['failed']
-                and grant.get('instruction','').strip() and grant.get('next')==next_step
-                and 'framing' not in report['failed'], 'Invalid author acceptance')
-    require(not report['failed'] or accepted, 'Strict contour failure: '+str(report['failed']))
-    path = folder/LEDGER/f'{number:04}.review.json'
-    require(path.is_file(), 'Missing visual review')
-    evidence = read(path)
-    if accepted:
-        require(grant['review']==digest(evidence), 'Review changed since acceptance')
-        supplement = grant.get('additional_checks', {})
-        require(not set(supplement).intersection(evidence['checks']), 'Cannot overwrite review')
-        evidence = dict(evidence,decision='pass',checks={**evidence['checks'],**supplement})
-    validate_review(folder, row, report, evidence)
-    require(intermediate or row['packet'].get('region')!='face_only', 'Material pass pending')
-    require(row['packet'].get('template')==2, 'Historical request is review only')
-    require(intermediate or row['packet']['stage']=='style' or
-            (number==9 and row['packet'].get('repair')=='departure_head'), 'Incomplete staged CG')
-    if row['packet']['stage']!='draft':
-        earlier = [r for r in history(folder,checked(folder)) if r['number']<number]
-        check_chain(folder, earlier, row['packet'])
-    return dict(number=number, tasks=list(row['spec']['tasks']), inputs=list(row['packet']['images']))
+def record_outcome(folder,name,decision,evidence,installed=None):
+    d=folder/LEDGER
+    require(name in CANDIDATES and decision in ('installed','approved','rejected')
+            and evidence.strip() and not (d/'stopped.json').exists(),'Invalid decision')
+    state=read(d/'lock.json')
+    require(state['pipeline']==VERSION,'Historical ledger is read-only')
+    sealed=read(d/f'{name}.verified.json')
+    audit=checked_audit(d,state,name)
+    require(sealed['audit']==digest(audit) and sealed['image']==audit['image']
+            and sealed['runtime']==audit['files'][3]
+            and sealed['reviews']==[asset(d/f'{name}.{r}.json') for r in ('producer','critic')],
+            'Verified material changed')
+    result=dict(sealed,outcome=decision,evidence=evidence)
+    path=d/'outcome.json'
+    if decision=='installed':
+        target = (Path(state['original']['path']) if state['original'] else
+                  recipe.ROOT/(installed or ''))
+        require(target.resolve().parent==recipe.ROOT/'Textures/Items' and target.name.startswith('er_event_')
+                and image(target)['sha256']==sealed['runtime']['sha256'],
+                'Expected verified 960 PNG at installed path')
+        result['installed']=asset(target)
+        if path.exists():
+            previous=read(path)
+            require(previous['outcome']=='approved' and previous['candidate']==name,
+                    'Only the approved candidate may advance to installed')
+            path=d/'installed.json'
+    write(path,result)
+    return result
 
 
 def verify_export(image):
-    """Keep legacy exports intact. Managed shots require a matching master receipt."""
     path = Path(image).resolve()
     for folder in path.parents:
         if (folder/LEDGER).exists():
-            rows = history(folder, checked(folder))
-            info = asset(path)
-            row = next((r for r in rows if r.get('result', {}).get('image') == info), None)
-            require(row, 'Unverified CG master')
-            verify(folder, row['number'], path)
-            return
+            if read(folder/LEDGER/'lock.json').get('pipeline') in (VERSION,'v2.6'):
+                return verify(folder, path.stem, path)
+            return legacy.verify_export(path)
         if folder == ROOT:
             break
 
 
-def audit(state, tasks, saved):
-    spec = dict(tasks={k: next(iter(TASKS[k])) for k in tasks})
-    if 'draft' not in tasks:
-        spec['base'] = saved['refs'][0]
-    packet = build(ROOT, state, spec)
-    actual = [asset(p) for p in saved['refs']]
-    missing = [k for k, v in packet['images'].items() if v not in actual]
-    require(actual == list(packet['images'].values()), 'Wrong order or missing: '+', '.join(missing))
-    return dict(paths_match=True)
-
-
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
-    commands = parser.add_subparsers(dest='op', required=True)
-    commands.add_parser('lock')
-    for name in ('preview', 'dispatch'):
-        p = commands.add_parser(name)
-        p.add_argument('spec')
-        if name == 'dispatch':
-            p.add_argument('token')
-            p.add_argument('--provider', choices=('ImageGen', 'Grok'), default='ImageGen')
-    p = commands.add_parser('finish')
-    p.add_argument('number', type=int)
-    p.add_argument('status')
+    ops = parser.add_subparsers(dest='op', required=True)
+    ops.add_parser('lock')
+    ops.add_parser('stats')
+    ops.add_parser('merge').add_argument('evidence')
+    ops.add_parser('stop').add_argument('reason')
+    ops.add_parser('finish').add_argument('source')
+    p=ops.add_parser('outcome')
+    p.add_argument('name')
+    p.add_argument('outcome',choices=['installed','rejected','approved'])
     p.add_argument('evidence')
-    p = commands.add_parser('verify')
-    p.add_argument('number', type=int)
+    p.add_argument('--installed',help='Project-relative new runtime path')
+    ops.add_parser('elect').add_argument('score',type=float)
+    for op in ('preview','dispatch'):
+        p = ops.add_parser(op)
+        p.add_argument('step', choices=STEPS)
+        if op == 'dispatch':
+            p.add_argument('token')
+    p = ops.add_parser('select')
+    p.add_argument('name', choices=DRAFTS)
+    p.add_argument('score', type=float)
+    p.add_argument('reason')
+    ops.add_parser('compare').add_argument('name')
+    p = ops.add_parser('verify')
+    p.add_argument('name')
     p.add_argument('image')
-    p = commands.add_parser('compare')
-    p.add_argument('number', type=int)
-    p = commands.add_parser('audit')
-    p.add_argument('saved')
-    p.add_argument('tasks', nargs='+')
-    a = parser.parse_args()
-    folder = a.folder.resolve()
-    if a.op == 'lock':
-        out = lock(folder)
-    elif a.op == 'finish':
-        out = finish(folder, a.number, a.status, a.evidence)
-    elif a.op == 'verify':
-        out = verify(folder, a.number, a.image)
-    elif a.op == 'compare':
-        out = review(folder, a.number)
-    elif a.op == 'audit':
-        out = audit(checked(folder), a.tasks, read(folder/a.saved))
+    args = parser.parse_args()
+    folder = args.folder.resolve(strict=True)
+    if args.op == 'lock':
+        result = lock(folder)
+    elif args.op == 'merge':
+        result = finish_patch(folder,args.evidence)
+    elif args.op == 'stats':
+        result = campaign.stats()
+    elif args.op == 'finish':
+        result = finish_builtin(folder,None if args.source=='error' else args.source)
+    elif args.op == 'stop':
+        state=checked(folder)
+        request(folder/LEDGER,state,'draft')
+        require(not (folder/LEDGER/'outcome.json').exists(),'Outcome already recorded')
+        require(args.reason.strip(), 'State why the round stopped')
+        result=dict(lock=digest(state),reason=args.reason)
+        write(folder/LEDGER/'stopped.json',result)
+    elif args.op == 'outcome':
+        result=record_outcome(folder,args.name,args.outcome,args.evidence,args.installed)
+    elif args.op == 'elect':
+        name,_=campaign.judge(folder/LEDGER,checked(folder))
+        result=select(folder,name,args.score,read(folder/LEDGER/'judge.json')['reason'])
+    elif args.op == 'preview':
+        result = preview(folder, args.step)
+    elif args.op == 'dispatch':
+        result = dispatch(folder, args.step, args.token)
+    elif args.op == 'select':
+        result = select(folder, args.name, args.score, args.reason)
+    elif read(folder/LEDGER/'lock.json').get('pipeline') == 'v2.6' and args.op=='compare':
+        raise ValueError('Read-only v2.6 ledger')
+    elif read(folder/LEDGER/'lock.json').get('pipeline') not in (VERSION,'v2.6'):
+        result = (legacy.review(folder, int(args.name)) if args.op == 'compare'
+                  else legacy.verify(folder, int(args.name), args.image))
+    elif args.op == 'compare':
+        result = compare(folder, args.name)
     else:
-        spec = read(folder/a.spec)
-        if a.op == 'dispatch':
-            require(spec.get('provider', 'ImageGen') == a.provider, 'Provider mismatch')
-        out = prepare(folder, spec, getattr(a, 'token', None))
-    print(json.dumps(out))
+        result = verify(folder, args.name, args.image)
+    print(json.dumps(result, indent=2))
+    if args.op == 'dispatch' and 'referenced_image_paths' not in result and not any(r.get('triage') or r.get('status')=='inspect' for r in result.values()):
+        raise SystemExit('No eligible candidate. Check receipts and revisit Stage 0.')
 
 
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, IndexError, sqlite3.Error) as exc:
         raise SystemExit(str(exc))

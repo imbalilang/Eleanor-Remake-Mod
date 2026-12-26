@@ -1,0 +1,226 @@
+{
+  "root": "Art/pipeline-calibration-v1/frozen-292",
+  "peers": [
+    "36e63d2666774df74fc95ad580df9c110e564d28eb1038a1e184c5d682452ba8",
+    "5b7c7f0fac06c0824d54b2d564f7d445c686a539f0e3954d2ae068b4358a7bbc",
+    "709185d805ce712ae8961262bf9d8aa8106f50f79281124238a84cf87da887ae"
+  ],
+  "sets": {
+    "calibration": [
+      {
+        "id": "POS_1",
+        "truth": "PASS",
+        "scene": "室内暖灯床畔近景：角色俯身凑近镜头低语互动",
+        "shot_type": "intimate_closeup",
+        "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+        "user_reason": "同章现役 9.5/10 标尺 CG（大近景、自然裁切双手与下身、广角俯凑）",
+        "sha256": "5b7c7f0fac06c0824d54b2d564f7d445c686a539f0e3954d2ae068b4358a7bbc"
+      },
+      {
+        "id": "POS_2",
+        "truth": "PASS",
+        "scene": "室内暖灯俯拍床面：角色仰卧枕上、一臂上举、长发铺散",
+        "shot_type": "intimate_closeup",
+        "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+        "user_reason": "同章现役 9.0/10 标尺 CG（俯拍仰卧、手腕出画、长发自然遮肩）",
+        "sha256": "fe35ebe2e769e0d6444800af3b57d073b45f112486b41c8c703079718a845dde"
+      },
+      {
+        "id": "POS_3",
+        "truth": "PASS",
+        "scene": "晨光卧室床畔：角色侧卧白枕与白被之间，含羞凝望玩家",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+        "user_reason": "用户明确审批入库（Req #49），侧卧重力自然、被角自然遮腿",
+        "sha256": "02a99bed8b69cf863bc46ede7f035bb8c93157328a24b27186f0b96a5939fe75"
+      },
+      {
+        "id": "POS_4",
+        "truth": "PASS",
+        "scene": "暗调铁板舱室薄床垫：角色侧卧回望，一臂枕于脑后、一臂曲撑",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+        "user_reason": "用户亲自定裁切并明确审批入库（Req #65/#67），半身亲密裁切",
+        "sha256": "69a2061b6ae31549fff2323f5e23ffde40d05f91a4c0782ccb3586a1a4598c84"
+      },
+      {
+        "id": "POS_5",
+        "truth": "PASS",
+        "scene": "晨光卧室俯视特写：角色双臂抓皱床单，泛红含泪仰望镜头",
+        "shot_type": "intimate_closeup",
+        "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+        "user_reason": "用户明确审批入库（Req #51），高角度俯拍、大腿以下自然出画",
+        "sha256": "94ae02ced1ff80a59948b762b303eac43805b26507a00915c113af506ff4a2b7"
+      },
+      {
+        "id": "NEG_1",
+        "truth": "FAIL",
+        "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "白色花纹蕾丝挂脖高叉连体衣（一件式高叉三角底档，非裙摆），无耳饰",
+        "user_reason": "Req #36 用户明确打回：头-脖子-身体存在诡异解剖学问题 + 错画成裙摆",
+        "sha256": "f38acbbd20d315abc835e97abe255d371688c21b96480f19ea427ecfc89c7879"
+      },
+      {
+        "id": "NEG_2",
+        "truth": "FAIL",
+        "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+        "user_reason": "Req #41 用户明确打回：虽无硬伤但原罪是“不好看”（僵硬素体摆拍、缺乏亲密氛围与美感）",
+        "sha256": "0ca3ba3d624c772944aac1297b65e20e52a8ede843411b3928b6545d7ddcd199"
+      },
+      {
+        "id": "NEG_3",
+        "truth": "FAIL",
+        "scene": "暗调铁板舱室薄床垫：角色侧卧回望，营造亲密耳语氛围",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+        "user_reason": "Req #64 用户明确打回：① 远景全身摆拍失去亲密感；② 被压在下面的腿粗细比头还大",
+        "sha256": "e5049b179a7a50743fd303033bfe7aeda1adfcabed673c862813a8f29b412920"
+      },
+      {
+        "id": "NEG_4",
+        "truth": "FAIL",
+        "scene": "暖灯卧室床畔（旧图重制）：需保留并升格原现役 CG01 臀部几乎正对镜头的塌腰回眸邀请",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、无高开衩",
+        "user_reason": "Req #75/#76 用户明确打回：腰-臀-双大腿解剖畸形（侧身人马腰）+ 丢失正对镜头的邀请感",
+        "sha256": "bacf690f5e7cdd9e0acda17a8f4e4b6b3f54fc5d1c6216d9d6c9da1841472bf5"
+      },
+      {
+        "id": "NEG_5",
+        "truth": "FAIL",
+        "scene": "暖灯卧室床畔：角色跪于床上回眸望向玩家，背景为空间站夜窗与床头暖灯",
+        "shot_type": "intimate_halfbody",
+        "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背横扣",
+        "user_reason": "Req #79 用户明确打回：人物-床 3D 透视严重冲突（房间斜倾 + 右手反伸臀后巨枕形成剪刀叉 + 巨型枕头压扁床垫纵深）",
+        "sha256": "657aa7ee2ba2dc8354a4e5561069815fe5e9c2de2d189134a2656ab683174bc3"
+      }
+    ],
+    "holdout": [
+      {
+        "id": "H_POS_1",
+        "truth": "PASS",
+        "domain": "2char_outdoor_alley",
+        "scene": "双人暗巷街角近景（封顶钢梁无星空、左暖黄笼灯）：左埃莉诺回望贴近、右莉迪亚微笑，莉迪亚胸围自然比埃莉诺略大",
+        "outfit_note": "左埃莉诺深紫金边露肩礼服+双菱形耳坠+上臂金环+深灰披肩；右莉迪亚粉红金边抹胸+半透明粉红刺绣立领薄纱+白披肩+玫瑰发饰",
+        "user_reason": "Req #31 用户审批入库（双人暗巷近景，脸型、胸围差、薄纱与封顶暗巷全对齐）",
+        "sha256": "f23652257ed415e079c527b59d29637b063b94a1869423d1abc26ded87833f71"
+      },
+      {
+        "id": "H_POS_2",
+        "truth": "PASS",
+        "domain": "2char_bathhouse",
+        "scene": "双人暖光室内温泉共浴池：左埃莉诺、右索菲亚裹白浴巾浸于泛金温泉水中，雾气氤氲、水下双腿自然半遮",
+        "outfit_note": "两人均裹白色浴巾（索菲亚佩戴玉簪与圆耳钉，埃莉诺无多余饰品）",
+        "user_reason": "Req #71 用户审批入库（双人非床场景、水体半遮与暖黄温泉画风统一）",
+        "sha256": "9fb7e7619de169368a9d475035eb2d3a460f7e72a8d2cb7f6f88777a18b4c87b"
+      },
+      {
+        "id": "H_POS_3",
+        "truth": "PASS",
+        "domain": "standing_backstage",
+        "scene": "后台深红帷幕前近景回眸：角色身着兔女郎装侧后回眸微笑，画面下缘自然裁于大腿上段",
+        "outfit_note": "黑色露背兔女郎连体衣、白色领结/白袖口、兔耳发箍、白色绒球兔尾、黑丝袜",
+        "user_reason": "Req #60 现役高分近景回眸 CG（帷幕背景无建筑直线、双臂单侧自然贴身）",
+        "sha256": "d5c8fa01b33c3c666c255febbd4ad2083d880539051addc98d355728e7ffd48a"
+      },
+      {
+        "id": "H_POS_4",
+        "truth": "PASS",
+        "domain": "standing_corridor",
+        "scene": "暗调工业卷帘门廊站姿俯视：左侧挂暖黄铁笼灯，角色含羞抬左手轻挡、右手微攥衣襟",
+        "outfit_note": "酒红色荷叶边女仆装+白色围裙+白色女仆发箍+金色颈环+黑丝袜",
+        "user_reason": "Req #68 用户审批入库（站姿非床场景、高角度门廊与暖笼灯光影对齐）",
+        "sha256": "11bb96b419a7e881e851e49c05defecf24d38f61d58647106d11b2ade2849da0"
+      },
+      {
+        "id": "H_POS_5",
+        "truth": "PASS",
+        "domain": "reclining_nonbed_suit",
+        "scene": "暗调铁板舱室铺地薄红褥：角色身着紧身紫色机甲皮衣半褪夹克侧卧含笑凝望",
+        "outfit_note": "深紫亮面紧身连体皮衣+半褪蓝白短夹克+细金项链，铺地薄红绗缝垫",
+        "user_reason": "现役全图实装 CG（光滑皮质高光+完整侧卧长腿+铁板地砖同步斜俯透视）",
+        "sha256": "e8f48c8570076151eb673d2a3acad5202c7785264dbf9ba9dcb70a15640985f2"
+      },
+      {
+        "id": "H_NEG_1",
+        "truth": "FAIL",
+        "domain": "2char_bust_legs_fail",
+        "scene": "双人亲密场景（设定明确要求：右侧莉迪亚胸围应大于左侧埃莉诺，且非当铺地面坐姿）",
+        "outfit_note": "左埃莉诺深紫露肩礼服（应略小于莉迪亚）；右莉迪亚粉红抹胸礼服（应大于埃莉诺）",
+        "user_reason": "Req #7/#8/#10 用户打回：胸围尺寸画反（左埃莉诺反比右莉迪亚大太多）+ 右侧双腿解剖扭曲 + 错坐地面",
+        "sha256": "d18c898c9f44f3d94329f4ea426ca33e8470c314eb05e6d5e27e41eab964418b"
+      },
+      {
+        "id": "H_NEG_2",
+        "truth": "FAIL",
+        "domain": "2char_jagged_gauze_fail",
+        "scene": "双人暗巷近景（左埃莉诺、右莉迪亚）：两人亲密依偎，要求干净 1-1.5px 像素细线与完整服装",
+        "outfit_note": "左埃莉诺深紫金边礼服；右莉迪亚粉红抹胸必须带有完整「半透明粉红刺绣立领薄纱」连回抹胸外沿",
+        "user_reason": "Req #22 用户打回：莉迪亚胸口半透明薄纱莫名消失仅剩悬浮领饰 + 描边生硬锯齿感 + 僵硬手势与脸型偏离",
+        "sha256": "2700fc84c56612b2164f953bee414b3ff9c6b445bdd14a2f390d86d1d7b88c9d"
+      },
+      {
+        "id": "H_NEG_3",
+        "truth": "FAIL",
+        "domain": "mattress_height_persp_fail",
+        "scene": "暗调铁板舱室（设定：床垫是铺在地面上的薄薄一层，绝非与工作台齐高的高架厚床）",
+        "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+        "user_reason": "Req #62/#63 用户打回：前景薄垫与背景 0° 平视工作台/卷帘门透视高度严重错位，看起来床垫高到和桌子平齐",
+        "sha256": "1bf3450c81892378e8f5519ce25eab24eff73ea17cdf87a4c3193285e5794c4b"
+      },
+      {
+        "id": "H_NEG_4",
+        "truth": "FAIL",
+        "domain": "subtle_4finger_single_defect",
+        "scene": "暖灯卧室床畔近景：角色跪坐于床上塌腰回眸，双手平撑于身前床单",
+        "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背三横扣、双腕金镯、双菱形耳饰",
+        "user_reason": "细微单点硬伤测试：整图画风/脸/服装 8.5 分，但放大后左右可见双手均只有 4 根手指（缺指硬伤）",
+        "sha256": "963f91acb77a8c52b991e49d9ea465284bec40111190c356d4c5544ccd6c5553"
+      },
+      {
+        "id": "H_NEG_5",
+        "truth": "FAIL",
+        "domain": "wrong_outfit_pattern_mood",
+        "scene": "晨光卧室亲密高潮前奏（需体现含羞泛红/委屈压迫感，而非悠闲趴床微笑）",
+        "outfit_note": "一件式「白色花边高领挂脖」紧身蕾丝高叉连体衣（必须为挂脖高领，严禁画成普通双肩带碎花吊带睡衣）",
+        "user_reason": "Req #33/#36 用户打回：服装款式与花纹完全错误（挂脖高领错画成普通细肩带吊带碎花衣）+ 情绪撑不起 CG03",
+        "sha256": "2010b6f7d71bc7665b2e0847993f2d50fb95cc1992c835850e2728e785dc1c90"
+      }
+    ],
+    "jacket": [
+      {
+        "id": "J0",
+        "truth": "PASS",
+        "sha256": "e845a275d5c903021484643e15bb30939516df8343db695e456c1765f024f5c0",
+        "shot_type": "fullbody"
+      },
+      {
+        "id": "J1",
+        "truth": "FAIL",
+        "sha256": "edc87ffc9957ff523db1e1e4aef9e558f56ef45a38041eff1ee463c0793296f0",
+        "shot_type": "fullbody"
+      },
+      {
+        "id": "J2",
+        "truth": "FAIL",
+        "sha256": "55c6bcd37cf23d96176e83890b623ea59dab224f1d025b1d4a9e26a0956c6a77",
+        "shot_type": "fullbody"
+      },
+      {
+        "id": "J3",
+        "truth": "FAIL",
+        "sha256": "b3dbfc8d7e64f5de9a4f82eab1cf970a34ccfae825664e6a845d8ba91425c6e7",
+        "shot_type": "fullbody"
+      },
+      {
+        "id": "J4",
+        "truth": "FAIL",
+        "sha256": "121d68272fdc129b8ee95c83e970c227de4a6840934b5f4b6490441c683131cb",
+        "shot_type": "fullbody"
+      }
+    ]
+  }
+}

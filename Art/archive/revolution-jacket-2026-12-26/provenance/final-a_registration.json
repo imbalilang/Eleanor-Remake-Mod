@@ -1,0 +1,27 @@
+{
+  "method": "Registered foreground, fixed reference ROI for both detections. See unpaired-a_metrics.json for baseline.",
+  "source_roi": [
+    [
+      [
+        206.4770087003708,
+        1.7068192481995084
+      ],
+      [
+        1254.4775408506393,
+        880.9787423133849
+      ]
+    ]
+  ],
+  "independent_roi": [
+    [
+      [
+        27.95480837821958,
+        0.0
+      ],
+      [
+        1654.1831195354462,
+        932.5426899909972
+      ]
+    ]
+  ]
+}

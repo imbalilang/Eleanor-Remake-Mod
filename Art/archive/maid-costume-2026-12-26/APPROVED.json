@@ -1,0 +1,40 @@
+{
+  "event": "maid_costume",
+  "chapter": "maid_night_costume",
+  "title": "兔女郎Play",
+  "status": "作者确认归档并覆盖实装 CG01 (er_event_maid_costume_cg_2) + CG03 (er_event_maid_costume_cg 无头留白 POV 像素升格版)；CG02 (er_event_maid_costume_cg_3) 保持原图作基准",
+  "shots": {
+    "CG01_frame1": {
+      "runtime_installed": "Textures/Items/er_event_maid_costume_cg_2.png",
+      "source": "Art/maid-costume-v25-v2-2026-12-25/cg2_v3_iris_seedream.png",
+      "master_size": [
+        1536,
+        864
+      ],
+      "runtime_size": [
+        960,
+        540
+      ],
+      "pixel_style_all_5_in_range": true,
+      "blind_critic_score": "9.0/10 PASS (CLEAN pose diff, unified iris/hair/plum-suit)"
+    },
+    "CG02_frame2": {
+      "runtime_installed": "Textures/Items/er_event_maid_costume_cg_3.png",
+      "status": "existing_benchmark_unchanged"
+    },
+    "CG03_frame3": {
+      "runtime_installed": "Textures/Items/er_event_maid_costume_cg.png",
+      "source": "Art/maid-costume-v25-v3-pov-2026-12-26/cg3_pov_step2_hand_seedream.png",
+      "master_size": [
+        1536,
+        864
+      ],
+      "runtime_size": [
+        960,
+        540
+      ],
+      "billed_calls": 2,
+      "blind_critic_score": "9.1/10 PASS (6/6 ALL PASS, headless POV preserved + Eleanor curls + fixed right-hand 5-finger polarity)"
+    }
+  }
+}

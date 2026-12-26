@@ -1,0 +1,124 @@
+{
+  "pipeline_version": "v2.5",
+  "candidate": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v25-p046-2026-12-25\\05_step6_facial_dreamy.png",
+  "candidate_size": [
+    1536,
+    864
+  ],
+  "tag": "step6_facial",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v25-p046-2026-12-25\\qa\\step6_facial-960.png",
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "missing_shoulder": [
+          "L_shoulder",
+          "R_shoulder"
+        ]
+      },
+      "cand_metrics": {
+        "eye_span": 95.63,
+        "face_h": 127.13,
+        "shoulder_width": 321.51,
+        "shoulder_mid": [
+          490.0,
+          384.4
+        ],
+        "shoulder_angle_deg": 136.09,
+        "nose_to_shmid_ratio": 0.4887,
+        "nose_axial_neck_ratio": 0.4389,
+        "nose_lateral_offset_ratio": 0.215,
+        "chin_to_shmid_ratio": 0.2709,
+        "chin_axial_neck_ratio": 0.167,
+        "chin_to_shmid_over_faceh": 0.6851,
+        "chin_axial_over_faceh": 0.4224,
+        "L_upper_arm_deg": -18.5,
+        "L_upper_arm_len": 354.9,
+        "L_forearm_deg": 72.4,
+        "L_forearm_len": 225.9,
+        "R_upper_arm_deg": 129.0,
+        "R_upper_arm_len": 346.0,
+        "R_forearm_deg": -75.3,
+        "R_forearm_len": 306.7,
+        "L_hand": {
+          "palm_cross": -0.924,
+          "sign": -1,
+          "thumb_pinky_cross": -0.797,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": -0.184,
+          "sign": -1,
+          "thumb_pinky_cross": -0.638,
+          "thumb_sign": -1
+        }
+      },
+      "deltas": {},
+      "alerts": [],
+      "uncertain": [
+        "FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder', 'R_shoulder'] (verify on X-ray/Anaglyph board!)"
+      ],
+      "status": "UNCERTAIN"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": -0.0938,
+      "dy_norm": -0.1437,
+      "shift_mag_norm": 0.1716,
+      "zero_shift_edge_corr": 0.0114,
+      "peak_edge_corr": 0.1267
+    }
+  },
+  "mechanical_alerts": [
+    "[eleanor] EDGE_PATCH_SHIFT: ROI shifted (-9.4%, -14.4%) vs ref"
+  ],
+  "mechanical_uncertain": [
+    "[eleanor] FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder', 'R_shoulder'] (verify on X-ray/Anaglyph board!)"
+  ],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.05,
+      "flat_ratio": 0.057,
+      "palette_5bit": 1701.0,
+      "edge_density": 0.1429,
+      "smooth_fraction": 0.604
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0625 / 0.1071\n  flat_ratio: 0.026 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0703 / 0.1647 / 0.2997\n  smooth_fraction: 0.38 / 0.617 / 0.854\nB:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v25-p046-2026-12-25\\qa\\step6_facial-960.png\n  hf_ratio: 0.05\n  flat_ratio: 0.057\n  palette_5bit: 1701\n  edge_density: 0.1429\n  smooth_fraction: 0.604"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v25-p046-2026-12-25\\qa\\step6_facial-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 83485,
+    "coverage": 0.16104,
+    "median_rgb": [
+      192,
+      101,
+      59
+    ],
+    "median_hex": "#C0653B",
+    "mean_rgb": [
+      186,
+      101,
+      66
+    ],
+    "mean_hex": "#BA6542",
+    "delta_e_base": 14.53,
+    "delta_e_highlight": 23.68,
+    "delta_e_reference": 18.89,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 0.98,
+    "sat_delta": 3.72,
+    "val_delta": -4.71,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  }
+}

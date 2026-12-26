@@ -1,0 +1,180 @@
+{
+  "pipeline_version": "v2.6",
+  "candidate": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/a.png",
+  "candidate_size": [
+    1672,
+    941
+  ],
+  "tag": "a",
+  "shot_type": "wide",
+  "runtime_960": null,
+  "intimacy_scale": {
+    "eleanor": {
+      "face_h_over_img_h": 0.1326,
+      "eye_span_over_img_h": 0.0577,
+      "shot_type": "wide"
+    }
+  },
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "eye_span": 79.94,
+        "face_h": 117.71,
+        "face_h_over_img_h": 0.1251,
+        "eye_span_over_img_h": 0.085,
+        "shoulder_width": 200.1,
+        "shoulder_mid": [
+          509.4,
+          295.3
+        ],
+        "shoulder_angle_deg": 139.13,
+        "nose_to_shmid_ratio": 0.7331,
+        "nose_axial_neck_ratio": 0.6652,
+        "nose_lateral_offset_ratio": 0.3082,
+        "chin_to_shmid_ratio": 0.345,
+        "chin_axial_neck_ratio": 0.2713,
+        "chin_to_shmid_over_faceh": 0.5865,
+        "chin_axial_over_faceh": 0.4611,
+        "L_upper_arm_deg": 79.1,
+        "L_upper_arm_len": 269.5,
+        "L_forearm_deg": 157.6,
+        "L_forearm_len": 272.1,
+        "R_upper_arm_deg": 96.4,
+        "R_upper_arm_len": 176.0,
+        "R_forearm_deg": -122.1,
+        "R_forearm_len": 136.8,
+        "L_hand": {
+          "palm_cross": -0.467,
+          "sign": -1,
+          "thumb_pinky_cross": -0.322,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": -0.327,
+          "sign": -1,
+          "thumb_pinky_cross": -0.592,
+          "thumb_sign": -1
+        },
+        "L_thigh_len": 461.4,
+        "L_thigh_deg": 148.4,
+        "L_calf_len": 512.8,
+        "L_calf_deg": 11.7,
+        "L_knee_inner_deg": 43.3,
+        "R_thigh_len": 312.8,
+        "R_thigh_deg": 143.3,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "lower_body_bbox_norm": [
+          0.256,
+          0.385,
+          0.821,
+          0.992
+        ]
+      },
+      "cand_metrics": {
+        "eye_span": 54.29,
+        "face_h": 124.77,
+        "face_h_over_img_h": 0.1326,
+        "eye_span_over_img_h": 0.0577,
+        "shoulder_width": 130.13,
+        "shoulder_mid": [
+          533.6,
+          271.1
+        ],
+        "shoulder_angle_deg": 135.33,
+        "nose_to_shmid_ratio": 1.3992,
+        "nose_axial_neck_ratio": 1.1081,
+        "nose_lateral_offset_ratio": 0.8544,
+        "chin_to_shmid_ratio": 0.7399,
+        "chin_axial_neck_ratio": 0.4302,
+        "chin_to_shmid_over_faceh": 0.7716,
+        "chin_axial_over_faceh": 0.4487,
+        "L_upper_arm_deg": 79.4,
+        "L_upper_arm_len": 276.1,
+        "L_forearm_deg": 157.9,
+        "L_forearm_len": 266.5,
+        "R_upper_arm_deg": 71.6,
+        "R_upper_arm_len": 183.5,
+        "L_hand": {
+          "palm_cross": -0.507,
+          "sign": -1,
+          "thumb_pinky_cross": -0.32,
+          "thumb_sign": -1
+        },
+        "L_thigh_len": 456.9,
+        "L_thigh_deg": 147.3,
+        "L_calf_len": 505.4,
+        "L_calf_deg": 12.9,
+        "L_knee_inner_deg": 45.6,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          15
+        ],
+        "lower_body_bbox_norm": [
+          0.282,
+          0.379,
+          0.816,
+          1.0
+        ]
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": -0.0134,
+          "dy": 0.0124,
+          "mag": 0.0183
+        },
+        "chin_axial_neck_ratio": {
+          "fig1": 0.2713,
+          "cand": 0.4302,
+          "delta": 0.1589
+        },
+        "chin_axial_over_faceh": {
+          "fig1": 0.4611,
+          "cand": 0.4487,
+          "delta": -0.0124
+        },
+        "head_lateral_offset_delta": 0.5462,
+        "shoulder_angle_delta_deg": 3.8,
+        "shoulder_width_ratio": 0.65,
+        "L_upper_arm_deg_delta": 0.3,
+        "R_upper_arm_deg_delta": 24.8,
+        "L_forearm_deg_delta": 0.3
+      },
+      "alerts": [
+        "HEAD_OFF_CENTER: head shifted laterally by 0.55x shoulder width vs Fig 1",
+        "SHOULDER_WIDTH_DRIFT: shoulder span ratio = 0.65x Fig 1",
+        "ARM_ANGLE_DRIFT (R_upper_arm_deg): drifted 24.8 deg vs Fig 1 (>22 deg)"
+      ],
+      "uncertain": [],
+      "status": "ALERT"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0,
+      "dy_norm": 0.0,
+      "shift_mag_norm": 0.0,
+      "zero_shift_edge_corr": 0.9334,
+      "peak_edge_corr": 0.9334
+    }
+  },
+  "mechanical_alerts": [
+    "[eleanor] HEAD_OFF_CENTER: head shifted laterally by 0.55x shoulder width vs Fig 1",
+    "[eleanor] SHOULDER_WIDTH_DRIFT: shoulder span ratio = 0.65x Fig 1",
+    "[eleanor] ARM_ANGLE_DRIFT (R_upper_arm_deg): drifted 24.8 deg vs Fig 1 (>22 deg)"
+  ],
+  "mechanical_uncertain": [],
+  "pixel_style": null,
+  "hair_color": null,
+  "sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb"
+}

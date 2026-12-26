@@ -1,0 +1,193 @@
+{
+  "pipeline_version": "v2.6",
+  "candidate": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG01/cg-gate/a.png",
+  "candidate_size": [
+    960,
+    540
+  ],
+  "tag": "final-a",
+  "shot_type": "wide",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG01\\cg-gate\\qa\\final-a-960.png",
+  "intimacy_scale": {
+    "eleanor": {
+      "face_h_over_img_h": 0.1223,
+      "eye_span_over_img_h": 0.0899,
+      "shot_type": "wide"
+    }
+  },
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "eye_span": 47.56,
+        "face_h": 65.34,
+        "face_h_over_img_h": 0.121,
+        "eye_span_over_img_h": 0.0881,
+        "shoulder_width": 173.43,
+        "shoulder_mid": [
+          479.5,
+          215.0
+        ],
+        "shoulder_angle_deg": 174.87,
+        "nose_to_shmid_ratio": 0.5417,
+        "nose_axial_neck_ratio": 0.5345,
+        "nose_lateral_offset_ratio": 0.0881,
+        "chin_to_shmid_ratio": 0.2828,
+        "chin_axial_neck_ratio": 0.2828,
+        "chin_to_shmid_over_faceh": 0.7508,
+        "chin_axial_over_faceh": 0.7507,
+        "L_upper_arm_deg": 73.1,
+        "L_upper_arm_len": 139.1,
+        "L_forearm_deg": 76.2,
+        "L_forearm_len": 53.9,
+        "R_upper_arm_deg": 97.1,
+        "R_upper_arm_len": 145.5,
+        "R_forearm_deg": 121.4,
+        "R_forearm_len": 41.9,
+        "L_thigh_len": 127.3,
+        "L_thigh_deg": -27.1,
+        "R_thigh_len": 159.6,
+        "R_thigh_deg": -157.0,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "lower_body_bbox_norm": [
+          0.185,
+          0.596,
+          0.813,
+          0.955
+        ]
+      },
+      "cand_metrics": {
+        "eye_span": 48.54,
+        "face_h": 66.02,
+        "face_h_over_img_h": 0.1223,
+        "eye_span_over_img_h": 0.0899,
+        "shoulder_width": 174.89,
+        "shoulder_mid": [
+          479.1,
+          213.5
+        ],
+        "shoulder_angle_deg": 174.88,
+        "nose_to_shmid_ratio": 0.5559,
+        "nose_axial_neck_ratio": 0.5497,
+        "nose_lateral_offset_ratio": 0.0826,
+        "chin_to_shmid_ratio": 0.2978,
+        "chin_axial_neck_ratio": 0.2977,
+        "chin_to_shmid_over_faceh": 0.789,
+        "chin_axial_over_faceh": 0.7886,
+        "L_upper_arm_deg": 73.7,
+        "L_upper_arm_len": 139.0,
+        "L_forearm_deg": 73.2,
+        "L_forearm_len": 57.0,
+        "R_upper_arm_deg": 96.6,
+        "R_upper_arm_len": 145.7,
+        "R_forearm_deg": 118.3,
+        "R_forearm_len": 44.4,
+        "L_thigh_len": 124.8,
+        "L_thigh_deg": -26.4,
+        "R_thigh_len": 157.5,
+        "R_thigh_deg": -157.7,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "lower_body_bbox_norm": [
+          0.186,
+          0.596,
+          0.813,
+          0.949
+        ]
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": 0.0001,
+          "dy": -0.0092,
+          "mag": 0.0092
+        },
+        "chin_axial_neck_ratio": {
+          "fig1": 0.2828,
+          "cand": 0.2977,
+          "delta": 0.0149
+        },
+        "chin_axial_over_faceh": {
+          "fig1": 0.7507,
+          "cand": 0.7886,
+          "delta": 0.0379
+        },
+        "head_lateral_offset_delta": 0.0055,
+        "shoulder_angle_delta_deg": 0.0,
+        "shoulder_width_ratio": 1.008,
+        "L_upper_arm_deg_delta": 0.6,
+        "R_upper_arm_deg_delta": 0.5,
+        "L_forearm_deg_delta": 3.0,
+        "R_forearm_deg_delta": 3.1
+      },
+      "alerts": [],
+      "uncertain": [],
+      "status": "CLEAN"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0,
+      "dy_norm": 0.0,
+      "shift_mag_norm": 0.0,
+      "zero_shift_edge_corr": 0.931,
+      "peak_edge_corr": 0.931
+    }
+  },
+  "mechanical_alerts": [],
+  "mechanical_uncertain": [],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0978,
+      "flat_ratio": 0.088,
+      "palette_5bit": 2548.0,
+      "edge_density": 0.1555,
+      "smooth_fraction": 0.624
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0623 / 0.1071\n  flat_ratio: 0.037 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0738 / 0.1643 / 0.2997\n  smooth_fraction: 0.391 / 0.617 / 0.777\nB:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG01\\cg-gate\\qa\\final-a-960.png\n  hf_ratio: 0.0978\n  flat_ratio: 0.088\n  palette_5bit: 2548\n  edge_density: 0.1555\n  smooth_fraction: 0.624"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-face-sync\\CG01\\cg-gate\\qa\\final-a-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 87560,
+    "coverage": 0.1689,
+    "median_rgb": [
+      164,
+      73,
+      51
+    ],
+    "median_hex": "#A44933",
+    "mean_rgb": [
+      172,
+      79,
+      54
+    ],
+    "mean_hex": "#AC4F36",
+    "delta_e_base": 15.55,
+    "delta_e_highlight": 32.82,
+    "delta_e_reference": 23.36,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 4.19,
+    "sat_delta": 3.32,
+    "val_delta": -15.69,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  },
+  "sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c"
+}

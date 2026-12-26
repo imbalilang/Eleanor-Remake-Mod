@@ -2,12 +2,13 @@
   "event": "harem_fireworks",
   "chapter": "dual_night_fireworks",
   "title": "双人接吻",
-  "status": "CG01 作者确认归档，未实装。CG02 沿用实装原图。",
+  "status": "CG01/CG02/CG03 均已确认归档并实装三镜运行图（er_event_harem_fireworks_cg_2 → er_event_harem_fireworks_cg → er_event_harem_fireworks_cg_3）。",
   "sequence": [
     "CG01",
-    "CG02"
+    "CG02",
+    "CG03"
   ],
-  "decision": "取消背拥方案，原接吻特写排第二，不再追加第三镜。",
+  "decision": "保留窗台近景排第 1（er_event_harem_fireworks_cg_2）、原烟花接吻特写排第 2（沿用老存档解锁键 er_event_harem_fireworks_cg），2026-12-25 新增吻后暗廊贴近扯松薄纱领口 CG03 排第 3（er_event_harem_fireworks_cg_3）。",
   "shots": {
     "CG01": {
       "version": "03-earrings-v3",
@@ -83,7 +84,11 @@
           "path": "Art/harem-fireworks-2026-12-18/CG01-test02/earring-source.png",
           "sha256": "184f85bba6b5ed81b420c46c5a1f57aa418e3d36d97e4454fd652ed328c3b751"
         }
-      ]
+      ],
+      "runtime": {
+        "path": "Textures/Items/er_event_harem_fireworks_cg_2.png",
+        "sha256": "b931a74fa15d756fa2371346c7b19f3fcd260de89a1c748198def9ebbfec4048"
+      }
     },
     "CG02": {
       "version": "original",
@@ -98,6 +103,88 @@
         "path": "Art/eleanor-lydia-fireworks-kiss-cg-2026-11-25/eleanor_lydia_fireworks_kiss_pixel_v4_master.png",
         "sha256": "a4eb1dfe629c0e9aa1db6a8a4198ab7089443f29173ac11463013e6a68ebd05b"
       }
+    },
+    "CG03": {
+      "version": "v2.1-call4-4005",
+      "description": "吻后空间站下层封闭暗廊近景。埃莉诺仰望羞红着脸亲手扯松莉迪亚解开的半透明绣花薄纱领口（保留真实布料褶皱与稳妥兜住覆盖），莉迪亚垂眸含笑反撩；基于 BD2 4005 构图，经 game-art-pipeline v2.1 4 次 OpenAI 调用闭环与独立盲审双签通过。",
+      "source": "Art/harem-fireworks-cg03-v2pipeline-4005-2026-12-25/04_call4_lydia_fixed_16x9.png",
+      "record": "Art/harem-fireworks-cg03-v2pipeline-4005-2026-12-25/V2_PIPELINE_4005_RECORD.json",
+      "prompt_file": "Art/archive/harem-fireworks-2026-12-23/CG03-prompt.txt",
+      "qa_file": "Art/archive/harem-fireworks-2026-12-23/CG03-master-qa.json",
+      "channel": "OpenRouter",
+      "model_id": "openai/gpt-image-2.6-flare",
+      "quality": "high",
+      "aspect_ratio": "16:9",
+      "size": [
+        1536,
+        864
+      ],
+      "billed_calls": 4,
+      "references": [
+        {
+          "path": "D:\\Download\\涩图参考\\棕色尘埃2\\特殊插画\\bg_idcard_bg_specialillust_4005.png",
+          "sha256": "a082e35965d79d11eedbdd92c7baf144e9bf851b7e09a856686edb9a9ce4628b"
+        },
+        {
+          "path": "Art\\character-assets-2026-11-20\\portrait_regeneration_2026-11-20\\transparent_masters\\eleanor1_transparent_master.png",
+          "sha256": "888b3966020579a7bdd43c4eeb92a4c16f5ff1c7f52c1d7cb1d967fbdf32b6e6"
+        },
+        {
+          "path": "Art\\character-assets-2026-11-20\\portrait_regeneration_2026-11-20\\transparent_masters\\lydia_date_transparent_master.png",
+          "sha256": "fb694ce1bcb93e15c18bd061e8be21ebb0f88089db173b522fe8ccfa5c715920"
+        },
+        {
+          "path": "Art\\archive\\harem-fireworks-2026-12-23\\CG01-earring-source.png",
+          "sha256": "184f85bba6b5ed81b420c46c5a1f57aa418e3d36d97e4454fd652ed328c3b751"
+        },
+        {
+          "path": "Art\\场景参考\\场景参考2.png",
+          "sha256": "654b77de86695a243704d30aac5014ecc9353e7d5788588557aec7943982fe6b"
+        },
+        {
+          "path": "Art\\cg_style_master.png",
+          "sha256": "e37268b7d589b493dddf7f90567a095a574fd975084fb93c380c63e538a81a8e"
+        },
+        {
+          "path": "Textures\\Items\\er_event_harem_lydia_date_cg.png",
+          "sha256": "a5ec72acc1038e81c91dcad98eb9705e0ecddb3bb206c29e5a9825bd04676e8a"
+        },
+        {
+          "path": "Textures\\Items\\er_event_harem_bath_cg.png",
+          "sha256": "5bb4283aa02a7edd1db2be225b3ccb25192613a8e5827d677aa94a99e3c72db4"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/harem-fireworks-2026-12-23/CG03-master.png",
+        "input_size": [
+          1536,
+          864
+        ],
+        "input_sha256": "317eb3a18a7dd0b1d0c8beb029fb9c1f599ff5940877a404a25618227832f633",
+        "geometry": "uniform_resize",
+        "output": "Art/archive/harem-fireworks-2026-12-23/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "f23652257ed415e079c527b59d29637b063b94a1869423d1abc26ded87833f71",
+        "provider": "openai",
+        "scale": 0.625,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "runtime": {
+        "path": "Textures/Items/er_event_harem_fireworks_cg_3.png",
+        "sha256": "f23652257ed415e079c527b59d29637b063b94a1869423d1abc26ded87833f71"
+      },
+      "artifacts": {
+        "CG03-960.png": "f23652257ed415e079c527b59d29637b063b94a1869423d1abc26ded87833f71",
+        "CG03-master.png": "317eb3a18a7dd0b1d0c8beb029fb9c1f599ff5940877a404a25618227832f633",
+        "CG03-prompt.txt": "8efbaece6a029f776105bef58fc55212c45f6047448fd882d1d41be61588bc5b",
+        "CG03-master-qa.json": "06514ea0877fe0b6f56cfb68a556ba85b13b75b1ada7d748c3d49546da719243"
+      },
+      "review": "作者确认 v2.1 Call 4 定稿入库。主审 6/6 + 独立盲审 Critic 6/6 双签 PASS；5 项细像素指标全落现役 33 张 CG 区间（hf=0.0471, flat=0.059, palette_5bit=2754, edge=0.2228, smooth=0.527），埃莉诺发色 ΔH=0.17°。"
     }
   }
 }

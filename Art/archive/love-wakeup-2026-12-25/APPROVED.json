@@ -1,0 +1,54 @@
+{
+  "event": "love_wakeup",
+  "chapter": "love_night_stay",
+  "title": "一起醒来",
+  "status": "作者确认归档并实装 CG02 + CG03（v2.5.0 + Facial.png 骨相锚点）",
+  "shots": {
+    "CG02": {
+      "version": "v2.5_step6_facial_dreamy",
+      "source": "Art/love-wakeup-cg02-v25-p046-2026-12-25/05_step6_facial_dreamy.png",
+      "pose_guide": "D:/绘图参考/作图姿势库/full_sexy_P046_diag.png",
+      "outfit_master": "Art/eleanor-white-floral-bodysuit-2026-11-17/eleanor_white_floral_bodysuit_master_v1.png",
+      "face_anchor": "Facial.png (dreamy cell) + Art/cg_style_master.png",
+      "model_id": "bytedance-seed/seedream-5-5",
+      "aspect_ratio": "16:9",
+      "master_size": [
+        1536,
+        864
+      ],
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_installed": "Textures/Items/er_event_love_wakeup_cg_2.png",
+      "pixel_style_all_5_in_range": true,
+      "hair_hue_delta_deg": 0.98,
+      "blind_critic_H0_score": "8.5/10 PASS"
+    },
+    "CG03": {
+      "version": "v2.5_v2_step3_rhand_5finger",
+      "source": "Art/love-wakeup-cg03-v25-v2-2026-12-25/03_step3_seedream_rhand.png",
+      "pose_guide": "D:/绘图参考/作图姿势库/full_sexy_P065_high.png",
+      "outfit_master": "Art/eleanor-white-floral-bodysuit-2026-11-17/eleanor_white_floral_bodysuit_master_v1.png",
+      "face_anchor": "Facial.png (flustered cell bone anchor, free expressive acting) + Art/cg_style_master.png",
+      "models": [
+        "x-ai/grok-imagine-image-2.0 (step1)",
+        "bytedance-seed/seedream-5-5 (step2+step3 5-finger hand polish)"
+      ],
+      "v2_billed_calls": 4,
+      "aspect_ratio": "16:9",
+      "master_size": [
+        1536,
+        864
+      ],
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_installed": "Textures/Items/er_event_love_wakeup_cg_3.png",
+      "pixel_style_all_5_in_range": true,
+      "hair_hue_delta_deg": 2.63,
+      "blind_critic_H0_score": "8.6/10 PASS (12/12 ALL PASS)"
+    }
+  }
+}

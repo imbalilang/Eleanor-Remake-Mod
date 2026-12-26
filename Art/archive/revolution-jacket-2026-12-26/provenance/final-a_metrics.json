@@ -1,0 +1,225 @@
+{
+  "pipeline_version": "v2.6",
+  "candidate": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/a.png",
+  "candidate_size": [
+    1672,
+    941
+  ],
+  "tag": "final-a",
+  "shot_type": "wide",
+  "runtime_960": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-mat-continuity\\CG02\\cg-gate\\qa\\final-a-960.png",
+  "intimacy_scale": {
+    "eleanor": {
+      "face_h_over_img_h": 0.1269,
+      "eye_span_over_img_h": 0.0834,
+      "shot_type": "wide"
+    }
+  },
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "eye_span": 79.94,
+        "face_h": 117.71,
+        "face_h_over_img_h": 0.1251,
+        "eye_span_over_img_h": 0.085,
+        "shoulder_width": 200.1,
+        "shoulder_mid": [
+          509.4,
+          295.3
+        ],
+        "shoulder_angle_deg": 139.13,
+        "nose_to_shmid_ratio": 0.7331,
+        "nose_axial_neck_ratio": 0.6652,
+        "nose_lateral_offset_ratio": 0.3082,
+        "chin_to_shmid_ratio": 0.345,
+        "chin_axial_neck_ratio": 0.2713,
+        "chin_to_shmid_over_faceh": 0.5865,
+        "chin_axial_over_faceh": 0.4611,
+        "L_upper_arm_deg": 79.1,
+        "L_upper_arm_len": 269.5,
+        "L_forearm_deg": 157.6,
+        "L_forearm_len": 272.1,
+        "R_upper_arm_deg": 96.4,
+        "R_upper_arm_len": 176.0,
+        "R_forearm_deg": -122.1,
+        "R_forearm_len": 136.8,
+        "L_hand": {
+          "palm_cross": -0.467,
+          "sign": -1,
+          "thumb_pinky_cross": -0.322,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": -0.327,
+          "sign": -1,
+          "thumb_pinky_cross": -0.592,
+          "thumb_sign": -1
+        },
+        "L_thigh_len": 461.4,
+        "L_thigh_deg": 148.4,
+        "L_calf_len": 512.8,
+        "L_calf_deg": 11.7,
+        "L_knee_inner_deg": 43.3,
+        "R_thigh_len": 312.8,
+        "R_thigh_deg": 143.3,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "lower_body_bbox_norm": [
+          0.256,
+          0.385,
+          0.821,
+          0.992
+        ]
+      },
+      "cand_metrics": {
+        "eye_span": 78.51,
+        "face_h": 119.44,
+        "face_h_over_img_h": 0.1269,
+        "eye_span_over_img_h": 0.0834,
+        "shoulder_width": 201.49,
+        "shoulder_mid": [
+          508.8,
+          295.0
+        ],
+        "shoulder_angle_deg": 139.2,
+        "nose_to_shmid_ratio": 0.7285,
+        "nose_axial_neck_ratio": 0.6597,
+        "nose_lateral_offset_ratio": 0.3091,
+        "chin_to_shmid_ratio": 0.3376,
+        "chin_axial_neck_ratio": 0.2584,
+        "chin_to_shmid_over_faceh": 0.5696,
+        "chin_axial_over_faceh": 0.4359,
+        "L_upper_arm_deg": 78.9,
+        "L_upper_arm_len": 276.5,
+        "L_forearm_deg": 159.4,
+        "L_forearm_len": 270.9,
+        "R_upper_arm_deg": 96.4,
+        "R_upper_arm_len": 181.9,
+        "R_forearm_deg": -119.1,
+        "R_forearm_len": 141.6,
+        "L_hand": {
+          "palm_cross": -0.497,
+          "sign": -1,
+          "thumb_pinky_cross": -0.34,
+          "thumb_sign": -1
+        },
+        "R_hand": {
+          "palm_cross": -0.308,
+          "sign": -1,
+          "thumb_pinky_cross": -0.604,
+          "thumb_sign": -1
+        },
+        "L_thigh_len": 467.1,
+        "L_thigh_deg": 149.9,
+        "L_calf_len": 511.1,
+        "L_calf_deg": 12.2,
+        "L_knee_inner_deg": 42.3,
+        "R_thigh_len": 337.3,
+        "R_thigh_deg": 145.2,
+        "lower_kpts_present": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "lower_body_bbox_norm": [
+          0.257,
+          0.39,
+          0.818,
+          0.994
+        ]
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": -0.0005,
+          "dy": 0.0,
+          "mag": 0.0005
+        },
+        "chin_axial_neck_ratio": {
+          "fig1": 0.2713,
+          "cand": 0.2584,
+          "delta": -0.0129
+        },
+        "chin_axial_over_faceh": {
+          "fig1": 0.4611,
+          "cand": 0.4359,
+          "delta": -0.0252
+        },
+        "head_lateral_offset_delta": 0.0009,
+        "shoulder_angle_delta_deg": 0.1,
+        "shoulder_width_ratio": 1.007,
+        "L_upper_arm_deg_delta": 0.2,
+        "R_upper_arm_deg_delta": 0.0,
+        "L_forearm_deg_delta": 1.8,
+        "R_forearm_deg_delta": 3.0
+      },
+      "alerts": [],
+      "uncertain": [],
+      "status": "CLEAN"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0,
+      "dy_norm": 0.0,
+      "shift_mag_norm": 0.0,
+      "zero_shift_edge_corr": 0.9334,
+      "peak_edge_corr": 0.9334
+    }
+  },
+  "mechanical_alerts": [],
+  "mechanical_uncertain": [],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0847,
+      "flat_ratio": 0.057,
+      "palette_5bit": 2792.0,
+      "edge_density": 0.1879,
+      "smooth_fraction": 0.521
+    },
+    "outside_33cg_range": [],
+    "all_5_in_range": true,
+    "raw": "Current event CGs: 33 (min / median / max, diagnostics only)\n  hf_ratio: 0.0263 / 0.0623 / 0.1071\n  flat_ratio: 0.037 / 0.082 / 0.217\n  palette_5bit: 1570 / 2592.0 / 4568\n  edge_density: 0.0738 / 0.1643 / 0.2997\n  smooth_fraction: 0.391 / 0.617 / 0.777\nB:\\Eleanor Story Expand\\Art\\revolution-jacket-mat-continuity\\CG02\\cg-gate\\qa\\final-a-960.png\n  hf_ratio: 0.0847\n  flat_ratio: 0.057\n  palette_5bit: 2792\n  edge_density: 0.1879\n  smooth_fraction: 0.521"
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\revolution-jacket-mat-continuity\\CG02\\cg-gate\\qa\\final-a-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "verdict": "FAIL",
+    "pixels": 155402,
+    "coverage": 0.29977,
+    "median_rgb": [
+      158,
+      69,
+      43
+    ],
+    "median_hex": "#9E452B",
+    "mean_rgb": [
+      162,
+      75,
+      50
+    ],
+    "mean_hex": "#A24B32",
+    "delta_e_base": 17.68,
+    "delta_e_highlight": 34.61,
+    "delta_e_reference": 24.77,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 2.33,
+    "sat_delta": 6.86,
+    "val_delta": -18.04,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    }
+  },
+  "sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb"
+}

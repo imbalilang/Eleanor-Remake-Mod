@@ -7,10 +7,11 @@ Contract: `cg_pixel_contract_v5`
 
 - Native generation / approval master:
   - OpenAI `gpt-image-2.6-flare`: **1536 × 864** (request `aspect_ratio=16:9` only, no `size`)
+  - Seedream 5.5 `bytedance-seed/seedream-5-5`, **1536 × 864** (1.5K 16:9)
   - Grok `x-ai/grok-imagine-image-2.0`: **1280 × 720** (1K 16:9)
   - Hunyuan `tencent/hy-image-v3.5-preview`: **1024 × 576** (1K 16:9)
 - Runtime export: **960 × 540**
-- Scale: **62.5%** for OpenAI (5/8); **75%** for Grok (3/4); **93.75%** for Hunyuan (15/16)
+- Scale: **62.5%** for OpenAI and Seedream (5/8); **75%** for Grok (3/4); **93.75%** for Hunyuan (15/16)
 - Resample: **Lanczos** by default (`box`/`bicubic` available for testing only)
 - Output: **PNG, lossless**
 - Display reference: 1920 × 1080 (2× nearest), not the runtime file
@@ -34,7 +35,7 @@ The built-in tool has also returned **1672×941** and **1671×941**. These obser
 
 ## Rules
 
-- Approve and QC at the provider-specific native master: OpenAI **1536×864**, Grok **1280×720**, Hunyuan **1024×576**.
+- Approve and QC at the provider-specific native master: OpenAI or Seedream **1536×864**, Grok **1280×720**, Hunyuan **1024×576**.
 - Use `tools/export_cg_runtime_960.py` for all five supported sizes. The three exact 16:9 sizes use `uniform_resize`.
 - Do not use generative re-grid or style pass for the runtime export.
 - Install only the reviewed 960×540 export of the approved master. Check the runtime asset key and compare the file hash against the approved export.
@@ -47,4 +48,4 @@ The built-in tool has also returned **1672×941** and **1671×941**. These obser
 python tools/export_cg_runtime_960.py <native_master.png> <runtime960x540.png> --filter lanczos
 ```
 
-The tool accepts 1536×864, 1672×941 and 1671×941 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan). Keep trial exports in the art working directory, separate from installed textures.
+The tool accepts 1536×864 (OpenAI or Seedream), 1672×941 and 1671×941 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan). The v2.9.2 ledger identifies the provider for 1536×864 masters. For an unmanaged Seedream master use `--provider seedream`. Keep trial exports in the art working directory, separate from installed textures.

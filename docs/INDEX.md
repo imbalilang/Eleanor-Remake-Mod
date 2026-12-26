@@ -1,6 +1,6 @@
 # 文档索引与权威性说明
 
-最后整理：2026-12-16（[1.64 发布后](archive/releases/RELEASE_1.64.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
+最后整理：2026-12-27（[1.65 发布后](archive/releases/RELEASE_1.65.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
 
 > **线上工坊标题与简介由作者维护；工坊更新说明可由 Agent 随发布创建并提交。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是线上状态的权威副本；不要拿本地记录去推断线上现状。
 
@@ -12,11 +12,11 @@
 | CG 独立章节（24 场） | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` + 仓库根 `CG规划.xlsx` | `src/ChapterScripts.g.cs`、`Localization/{zh,en}.csv` | 生成物 |
 | 英文 | `Content/*.json` 内 `en` 字段、`Content/cg_chapters_en.json`、`tools/en_v06_part*.json`、`tools/ui_text_en.json` | `Localization/en.csv` | 生成物 |
 | 日语 | `tools/ja_translations.json` + `tools/ja_batch_*.py` 覆盖层 | `Localization/ja.csv`（由 `tools/apply_ja_translations.py` 生成） | 生成物 |
-| 韩语 | `Localization/ko.csv`（直接维护，与简中/英/日 4,258 键对齐） | 无生成脚本 | — |
+| 韩语 | `Localization/ko.csv`（直接维护，与简中/英/日 4,261 键对齐） | 无生成脚本 | — |
 | 路线/结局/节点（预览页） | [route_map.html](route_map.html) 的 `DATA`/`CHART`（仅作者要求时维护，可落后于实现） | [ROUTE_MAP_MAINTENANCE.md](ROUTE_MAP_MAINTENANCE.md) 日志 | — |
 | 规则与创作原则 | [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md)、[COLLABORATION_PROTOCOL.md](COLLABORATION_PROTOCOL.md)、仓库根 `CLAUDE.md` | 各设计文档引用 | — |
-| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.64） | — | — |
-| 运行美术资源 | `Textures/Items/`（120 张 PNG）+ `PortraitsHD/`（81 张高清源图与 `index.csv`）+ [当前正式美术变更](../Art/approved-assets-2026-12-13/README.md) + [1.61 发布基线](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | `Art/` 存母版与交付记录，打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `preview.png` 单列为发布封面，候选不进入运行区 |
+| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.65） | — | — |
+| 运行美术资源 | `Textures/Items/`（145 张 PNG）+ `PortraitsHD/`（81 张高清源图与 `index.csv`）+ [当前正式美术变更](../Art/approved-assets-2026-12-13/README.md) + [1.61 发布基线](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | `Art/` 存母版与交付记录，打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `preview.png` 单列为发布封面，候选不进入运行区 |
 
 阅读材料：当前正文阅读底稿是 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)（由 `tools/render_current_reading.py` 从 `Content/` 生成，块级）；更早的旧阅读稿已归档到 [archive/script_docs/](archive/script_docs/)。
 
@@ -66,7 +66,7 @@
 
 ### 4.2 像素 CG 合同、导出与质量门槛
 
-2026-12-16 更新。新会话从[项目 CG 接手指引](../AGENTS.md)进入。亲密事件用[美术规范的亲密场景章节](../Art/SCENE_CG_STYLE.md#亲密场景)判断尺度、构图和保留项。各轮选稿与禁改细节写入[逐镜记录](CG_PROMPT_TEMPLATE.md#逐镜记录)。
+新会话从[项目 CG 接手指引](../AGENTS.md)进入，派发按 [v2.9.2 门禁](CG_GATE.md)执行。亲密事件用[美术规范的亲密场景章节](../Art/SCENE_CG_STYLE.md#亲密场景)判断尺度、构图和保留项。各轮选稿与禁改细节写入[逐镜记录](CG_PROMPT_TEMPLATE.md#逐镜记录)。
 
 | 文档 | 用途 |
 |---|---|
@@ -87,12 +87,12 @@
 
 | 文档/路径 | 用途 |
 |---|---|
-| [JA_LOCALIZATION_STYLE.md](JA_LOCALIZATION_STYLE.md)、[KO_LOCALIZATION_STYLE.md](KO_LOCALIZATION_STYLE.md) | 日语/韩语本地化风格规则；当前四语（ZH/EN/JA/KO）均对齐为 4,258 键 |
+| [JA_LOCALIZATION_STYLE.md](JA_LOCALIZATION_STYLE.md)、[KO_LOCALIZATION_STYLE.md](KO_LOCALIZATION_STYLE.md) | 日语/韩语本地化风格规则；当前四语（ZH/EN/JA/KO）均对齐为 4,261 键 |
 | [NEXUS_README.txt](NEXUS_README.txt) | Nexus 打包输入（当前已同步至 1.58；线上页面文案仍以作者手动同步为准） |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.59 版本脉络、生产方式与文档演变 |
 | `docs/archive/workshop/` | 旧工坊/Nexus 简介与更新说明历史记录（0.61–1.23；非权威） |
-| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61–1.64 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
-| `docs/archive/releases/` | 0.67–1.64 全部 98 份发布记录（变更与验证证据） |
+| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61–1.65 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
+| `docs/archive/releases/` | 0.67–1.65 全部 99 份发布记录（变更与验证证据） |
 | `dist/` | 本地最新打包与平台回执证据（不入库） |
 
 ## 6. 写作生产管线（本地工具）

@@ -26,15 +26,16 @@ def main():
     ap=argparse.ArgumentParser(description='Export a supported CG master to a 960x540 lossless PNG.')
     ap.add_argument('input'); ap.add_argument('output')
     ap.add_argument('--filter', choices=sorted(FILTERS), default='lanczos')
-    ap.add_argument('--provider', choices=['auto','openai','grok','hunyuan'], default='auto', help='Infer the provider from both canvas dimensions unless specified.')
+    ap.add_argument('--provider', choices=['auto','openai','seedream','grok','hunyuan'], default='auto',
+                    help='Use the verified provider when available, otherwise infer from canvas dimensions.')
     a=ap.parse_args()
     if __package__:
         from .cg_gate import verify_export
     else:
         from cg_gate import verify_export
     try:
-        verify_export(a.input)
-    except (OSError, KeyError, ValueError) as exc:
+        approval = verify_export(a.input)
+    except (OSError, KeyError, TypeError, ValueError) as exc:
         ap.error(str(exc))
     outp = Path(a.output)
     if outp.exists() and outp.samefile(a.input):
@@ -44,7 +45,9 @@ def main():
         if size not in MASTER_SIZES:
             allowed = ' or '.join(f'{w}x{h}' for w, h in MASTER_SIZES)
             ap.error(f'input must be {allowed}, got {size}')
-        provider = MASTER_SIZES[size]
+        provider = (approval or {}).get('provider', MASTER_SIZES[size])
+        if not approval and size == (1536, 864) and a.provider == 'seedream':
+            provider = 'seedream'
         if a.provider not in ('auto', provider):
             ap.error(f'{size} belongs to {provider}, not {a.provider}')
         has_alpha = 'A' in src.getbands() or 'transparency' in src.info

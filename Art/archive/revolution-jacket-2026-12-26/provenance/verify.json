@@ -1,0 +1,13 @@
+{
+  "pipeline": "v2.6",
+  "candidate": "a",
+  "image": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG02/cg-gate/a.png",
+    "sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb"
+  },
+  "reviewers": [
+    "codex producer",
+    "jacket_mat_02"
+  ],
+  "provider": "openai"
+}

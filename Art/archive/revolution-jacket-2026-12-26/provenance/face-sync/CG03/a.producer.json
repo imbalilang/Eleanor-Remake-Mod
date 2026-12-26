@@ -1,0 +1,60 @@
+{
+  "audit": "7c4d9d114b362f3775ba3237f14ba88947e4ba121bdc9bbba0ea1550790e23db",
+  "reviewer": "Codex producer",
+  "score": 8.6,
+  "hair_note": "暖顶光下两侧暗发偏红棕，局部铜橙与前镜接近。自动掩膜混入锈红垫面。发顶 (643,41) 中心9×9的中值在本轮调整前后均为 #D75D37。",
+  "checks": {
+    "H0": {
+      "status": "PASS",
+      "evidence": "左侧夹克平衡右侧撑起的人物，脸、肩口和撑手组成三角。"
+    },
+    "Q1": {
+      "status": "PASS",
+      "evidence": "颏下短阴影接入颈侧，未见重影。"
+    },
+    "Q2": {
+      "status": "PASS",
+      "evidence": "屈臂侧与支撑侧肩线自然错开。"
+    },
+    "Q3": {
+      "status": "PASS",
+      "evidence": "画左上臂接肘后折返肩口，画右臂伸至掌根。"
+    },
+    "Q4": {
+      "status": "PASS",
+      "evidence": "侧髋与手掌共同支撑上身。"
+    },
+    "Q5": {
+      "status": "PASS",
+      "evidence": "腋侧在前臂后，轮廓能接回肩关节。"
+    },
+    "H1": {
+      "status": "PASS",
+      "evidence": "白夹克已脱，紫皮衣拉链位置和细链未改，无耳坠。"
+    },
+    "H2": {
+      "status": "PASS",
+      "evidence": "短下颌、绿瞳、微翘薄唇和弧眉贴近温柔差分。"
+    },
+    "H3": {
+      "status": "PASS",
+      "evidence": "侧髋转入两腿，拉链末端与腹部中线连贯。"
+    },
+    "H4": {
+      "status": "PASS",
+      "evidence": "支掌、发尾和搁置的夹克下均有暗部，沿用上一轮行军垫。"
+    },
+    "H5": {
+      "status": "PASS",
+      "evidence": "正视浅笑保留，眼尾略微扬起。"
+    },
+    "H6b": {
+      "status": "PASS",
+      "evidence": "画右手掌根撑垫，拇指朝下边，提肩手屈指握住肩口，足部出框。"
+    },
+    "H7": {
+      "status": "PASS",
+      "evidence": "眼缘干净，拉链和发丝阶梯清晰，指标5/5。"
+    }
+  }
+}

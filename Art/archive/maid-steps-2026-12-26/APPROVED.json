@@ -1,0 +1,14 @@
+{
+  "blind_critic_verdict": "APPROVE 13/13 ALL PASS (8.9/10, cold-start v2.6)",
+  "backup_original": "replaced_originals/er_event_maid_steps_cg_2_orig.png",
+  "calls_total": 2,
+  "master_file": "F1-maid_steps_cg_2-final-1280.png",
+  "mechanical_pose_diff": "CLEAN",
+  "runtime_file": "F1-maid_steps_cg_2-final-960.png",
+  "approved_date": "2026-12-26",
+  "hair_hue_delta_deg": 1.5,
+  "target": "Textures/Items/er_event_maid_steps_cg_2.png",
+  "pipeline_version": "v2.6",
+  "pixel_style_all_5_in_range": true,
+  "chapter": "maid_night_steps"
+}

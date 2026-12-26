@@ -1,0 +1,60 @@
+{
+  "audit": "00bfb6503384a479fc1f21d2cd72e18899cb39341694a59b830ddba9f8eeea41",
+  "reviewer": "Codex producer",
+  "score": 8.6,
+  "hair_note": "暖顶光下两侧暗发偏红棕，局部铜橙与前镜接近。自动掩膜混入锈红垫面。发顶 (448,43) 中心9×9的中值在本轮调整前后均为 #E16636。",
+  "checks": {
+    "H0": {
+      "status": "PASS",
+      "evidence": "居中俯拍，发丝和床垫边缘向脸聚拢，目光对镜。"
+    },
+    "Q1": {
+      "status": "PASS",
+      "evidence": "微偏的下颌和颈根自然相接，阴影在下巴下方。"
+    },
+    "Q2": {
+      "status": "PASS",
+      "evidence": "夹克两肩同属颈根，锁骨倾角连贯。"
+    },
+    "Q3": {
+      "status": "PASS",
+      "evidence": "两袖分别从肩向下伸，前臂在抬起的腿后。"
+    },
+    "Q4": {
+      "status": "PASS",
+      "evidence": "肩背贴着绗缝面，膝部向上靠近镜头。"
+    },
+    "Q5": {
+      "status": "PASS",
+      "evidence": "前臂藏于大腿后，袖缘与肩肘走向不冲突。"
+    },
+    "H1": {
+      "status": "PASS",
+      "evidence": "白蓝夹克、紫色连体衣、细链和无耳坠保持。"
+    },
+    "H2": {
+      "status": "PASS",
+      "evidence": "下颌略短，鼻尖点高光，虹膜由浓绿向立绘的灰绿色靠近。"
+    },
+    "H3": {
+      "status": "PASS",
+      "evidence": "两侧大腿向外抬起，膝弯和亮带未断开。"
+    },
+    "H4": {
+      "status": "PASS",
+      "evidence": "卷发铺在垫上，头部和垫沿接触阴影连贯。"
+    },
+    "H5": {
+      "status": "PASS",
+      "evidence": "保留微张嘴与汗珠，两眼向上看。"
+    },
+    "H6b": {
+      "status": "PASS",
+      "evidence": "手与脚均没露出，膝旁没有多出的手指或肢体。"
+    },
+    "H7": {
+      "status": "PASS",
+      "evidence": "睫毛和发丝边有细像素阶梯，面颊排线清晰，指标5/5。"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "request": "6f6e1cced343c8261d81baa97791b2089829cdf669333f4bc5abcda47facc6ac",
+  "model": "imagegen",
+  "channel": "codex_builtin_imagegen",
+  "options": {
+    "prompt": "Output ONLY the horizontal three-panel portrait strip shown in Image 2, aspect 8:3, exactly three equal adjacent rectangles. Image 1 provides scene lighting only. Edit the facial features inside Image 2 in place. All three panels depict the same adult Eleanor. Match the official portrait faces in Images 3 and 4 exactly: compact midface, softly rounded cheeks, short gentle chin, open sage-green almond eyes, delicate curved upper lash lines with short tips, soft brows, tiny dot nose, fine blush hatching, small unpainted lips. Keep her copper bangs, head scale, tilt, cropping, shading and background precisely registered. Left: surprised, parted lips, perspiration. Center: tilted sideways, tender closed smile. Right: direct, slightly playful smile. Preserve fine pixel illustration edges. Borderless, textless.",
+    "referenced_image_paths": [
+      "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+      "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/poses.png",
+      "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/soft.png",
+      "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/smile.png"
+    ],
+    "transparent_background": false
+  },
+  "status": "output",
+  "size": [
+    960,
+    540
+  ],
+  "raw": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/faces.png",
+    "sha256": "d6b98ec5b782c1f42b0e637b231de1593ca17acc309644ad2802607d7da3f9c0"
+  },
+  "composition": {
+    "changed_pixels": 13205,
+    "panel": 1,
+    "source": {
+      "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+      "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+    },
+    "atlas": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/faces.png",
+      "sha256": "d6b98ec5b782c1f42b0e637b231de1593ca17acc309644ad2802607d7da3f9c0"
+    },
+    "layout": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/Atlas.cs",
+      "sha256": "75817202583dde72cc643359f82a1ddd9a62d555eed92a41e8acb7ca95287694"
+    },
+    "bounds": [
+      388,
+      49,
+      511,
+      182
+    ]
+  },
+  "model_calls": 1,
+  "image": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG01/cg-gate/a.png",
+    "sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c"
+  }
+}

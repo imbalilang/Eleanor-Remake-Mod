@@ -13,6 +13,12 @@
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <GameManagedDir Condition="'$(GameManagedDir)' == '' and Exists('..\Probably Stolen_Data\Managed\Assembly-CSharp.dll')">..\Probably Stolen_Data\Managed</GameManagedDir>
+    <GameManagedDir Condition="'$(GameManagedDir)' == '' and Exists('D:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\Probably Stolen_Data\Managed\Assembly-CSharp.dll')">D:\Program Files (x86)\Steam\steamapps\common\Probably Stolen\Probably Stolen_Data\Managed</GameManagedDir>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">..\Probably Stolen_Data\Managed</GameManagedDir>
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Remove="dist/**" />
     <Compile Remove="Art/**" />
@@ -22,47 +28,47 @@
     <Compile Remove="tools/NovelWorkFlow_Eleanor_backup_*/**" />
     <Compile Remove="tools/super_qa/**" />
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\Probably Stolen_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>..\Probably Stolen_Data\Managed\0Harmony.dll</HintPath>
+      <HintPath>$(GameManagedDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
-      <HintPath>..\Probably Stolen_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Unity.TextMeshPro.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Unity.Localization">
-      <HintPath>..\Probably Stolen_Data\Managed\Unity.Localization.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Unity.Localization.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UIModule">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.UIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\Probably Stolen_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Febucci.TextAnimator.Runtime">
-      <HintPath>..\Probably Stolen_Data\Managed\Febucci.TextAnimator.Runtime.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Febucci.TextAnimator.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

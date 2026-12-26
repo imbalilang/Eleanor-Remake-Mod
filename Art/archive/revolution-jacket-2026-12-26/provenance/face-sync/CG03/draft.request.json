@@ -1,0 +1,37 @@
+{
+  "step": "draft",
+  "lock": "9a8150f27b2cf99ec047d69db72c1b5d8c5491e1a7b5845ddf6aecfe4eeedf37",
+  "jobs": {
+    "a": "imagegen"
+  },
+  "channel": "shared_face_atlas_export",
+  "options": {
+    "a": {
+      "model_calls": 0,
+      "shared_request": {
+        "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG01/cg-gate/draft.request.json",
+        "sha256": "33edb78ff63bd7fe3c46e6c755cf97a7ea453fc38161b0e808688df1fac781bc"
+      },
+      "panel": 3
+    }
+  },
+  "refs": [
+    {
+      "path": "B:/Eleanor Story Expand/Textures/Items/er_event_revolution_jacket_cg.png",
+      "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+    },
+    {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/poses.png",
+      "sha256": "a997ebff25123b2c14991a3e109b803eb385dbab84219d4a7af2a3021499a73c"
+    },
+    {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/soft.png",
+      "sha256": "7f8fed3c2acc54af072e4f7dd23c317216c5c94c8c958f41d06432073af03690"
+    },
+    {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/smile.png",
+      "sha256": "793845dcc6f4a507c9b40f97572bc7b53468153dc25b0a726b7f053c42c4ba68"
+    }
+  ],
+  "prompt": "Output ONLY the horizontal three-panel portrait strip shown in Image 2, aspect 8:3, exactly three equal adjacent rectangles. Image 1 provides scene lighting only. Edit the facial features inside Image 2 in place. All three panels depict the same adult Eleanor. Match the official portrait faces in Images 3 and 4 exactly: compact midface, softly rounded cheeks, short gentle chin, open sage-green almond eyes, delicate curved upper lash lines with short tips, soft brows, tiny dot nose, fine blush hatching, small unpainted lips. Keep her copper bangs, head scale, tilt, cropping, shading and background precisely registered. Left: surprised, parted lips, perspiration. Center: tilted sideways, tender closed smile. Right: direct, slightly playful smile. Preserve fine pixel illustration edges. Borderless, textless."
+}

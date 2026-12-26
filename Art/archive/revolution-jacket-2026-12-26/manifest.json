@@ -1,0 +1,200 @@
+{
+  "event": "revolution_jacket",
+  "chapter": "rev_night_jacket",
+  "title": "皮衣 Play",
+  "approved_date": "2026-12-26",
+  "status": "作者确认归档，已替换项目正式资源",
+  "shots": {
+    "CG01": {
+      "version": "face-sync",
+      "record": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/CG01/draft.request.json",
+      "prompt_file": "Art/archive/revolution-jacket-2026-12-26/CG01-prompt.txt",
+      "channel": "codex_builtin_imagegen",
+      "model_id": "not exposed",
+      "quality": "not exposed",
+      "size": [
+        960,
+        540
+      ],
+      "aspect_ratio": "16:9",
+      "references": [
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg.png",
+          "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7",
+          "original_path": "Textures/Items/er_event_revolution_jacket_cg.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/poses.png",
+          "sha256": "a997ebff25123b2c14991a3e109b803eb385dbab84219d4a7af2a3021499a73c",
+          "original_path": "Art/revolution-jacket-face-sync/poses.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/soft.png",
+          "sha256": "7f8fed3c2acc54af072e4f7dd23c317216c5c94c8c958f41d06432073af03690",
+          "original_path": "Art/revolution-jacket-face-sync/soft.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/smile.png",
+          "sha256": "793845dcc6f4a507c9b40f97572bc7b53468153dc25b0a726b7f053c42c4ba68",
+          "original_path": "Art/revolution-jacket-face-sync/smile.png"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-jacket-2026-12-26/CG01-master.png",
+        "input_size": [
+          960,
+          540
+        ],
+        "input_sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c",
+        "geometry": "native_960",
+        "output": "Art/archive/revolution-jacket-2026-12-26/CG01-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c",
+        "provider": "openai",
+        "scale": 1,
+        "filter": "none",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认统一脸部版。保留已审核的原尺寸成图。",
+      "base_master": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg.png",
+      "base_master_sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7",
+      "prompt_scope": "三镜共享表情图，第1格。组合后按原始960×540像素归档。",
+      "target": "Textures/Items/er_event_revolution_jacket_cg.png",
+      "installed": true,
+      "installed_sha256": "3fad69b25f9f8352433b22aa15344d931fa8592acfb9a3626312f4a8f7d7774c",
+      "backup_original": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg.png",
+      "backup_sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7"
+    },
+    "CG02": {
+      "version": "V04-mat",
+      "record": "Art/archive/revolution-jacket-2026-12-26/provenance/draft.request.json",
+      "prompt_file": "Art/archive/revolution-jacket-2026-12-26/CG02-prompt.txt",
+      "channel": "codex_builtin_imagegen",
+      "model_id": "not exposed",
+      "size": [
+        1672,
+        941
+      ],
+      "aspect_ratio": "16:9",
+      "quality": "not exposed",
+      "references": [
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg_2.png",
+          "sha256": "e8f48c8570076151eb673d2a3acad5202c7785264dbf9ba9dcb70a15640985f2",
+          "original_path": "Textures/Items/er_event_revolution_jacket_cg_2.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg.png",
+          "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7",
+          "original_path": "Textures/Items/er_event_revolution_jacket_cg.png"
+        },
+        {
+          "path": "Art/eleanor-revolution-jacket-cg-2026-11-27/eleanor_revolution_jacket_pixel_v8_master.png",
+          "sha256": "a28dbf219fa63c15fea41e888e2b2eedd7101baf10219bf05a93888dcf6bbcd4"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-jacket-2026-12-26/CG02-master.png",
+        "input_size": [
+          1672,
+          941
+        ],
+        "input_sha256": "33e725eef00a2ef633954a18605bb4ab2c3ce46e66ba2a3489d9f70a12fd2ecb",
+        "geometry": "centered_fit",
+        "output": "Art/archive/revolution-jacket-2026-12-26/CG02-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "e845a275d5c903021484643e15bb30939516df8343db695e456c1765f024f5c0",
+        "provider": "openai",
+        "scale": 0.5741626794258373,
+        "filter": "lanczos",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认仅修复场景床垫。沿用 V04 的人物及表情，未采用后续改脸稿。",
+      "base_master": "Art/archive/revolution-jacket-2026-12-22/CG02-master.png",
+      "base_master_sha256": "f4981c9165ea13a36cd8aeaaae0b2cca5d896a4eb13a0a23a02dd7eeb4d5c1a4",
+      "base_record": "Art/archive/revolution-jacket-2026-12-22/APPROVED.json",
+      "prompt_scope": "行军垫背景图层",
+      "target": "Textures/Items/er_event_revolution_jacket_cg_2.png",
+      "installed": true,
+      "installed_sha256": "e845a275d5c903021484643e15bb30939516df8343db695e456c1765f024f5c0",
+      "backup_original": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg_2.png",
+      "backup_sha256": "e8f48c8570076151eb673d2a3acad5202c7785264dbf9ba9dcb70a15640985f2"
+    },
+    "CG03": {
+      "version": "face-sync",
+      "record": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/CG03/draft.request.json",
+      "prompt_file": "Art/archive/revolution-jacket-2026-12-26/CG03-prompt.txt",
+      "channel": "codex_builtin_imagegen",
+      "model_id": "not exposed",
+      "quality": "not exposed",
+      "size": [
+        960,
+        540
+      ],
+      "aspect_ratio": "16:9",
+      "references": [
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg.png",
+          "sha256": "eead0bc6baab2ee998bbae05dafb60eaf281b78aed6163a12b5da8890a6e84f7",
+          "original_path": "Textures/Items/er_event_revolution_jacket_cg.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/poses.png",
+          "sha256": "a997ebff25123b2c14991a3e109b803eb385dbab84219d4a7af2a3021499a73c",
+          "original_path": "Art/revolution-jacket-face-sync/poses.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/soft.png",
+          "sha256": "7f8fed3c2acc54af072e4f7dd23c317216c5c94c8c958f41d06432073af03690",
+          "original_path": "Art/revolution-jacket-face-sync/soft.png"
+        },
+        {
+          "path": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/smile.png",
+          "sha256": "793845dcc6f4a507c9b40f97572bc7b53468153dc25b0a726b7f053c42c4ba68",
+          "original_path": "Art/revolution-jacket-face-sync/smile.png"
+        }
+      ],
+      "export": {
+        "input": "Art/archive/revolution-jacket-2026-12-26/CG03-master.png",
+        "input_size": [
+          960,
+          540
+        ],
+        "input_sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5",
+        "geometry": "native_960",
+        "output": "Art/archive/revolution-jacket-2026-12-26/CG03-960.png",
+        "output_size": [
+          960,
+          540
+        ],
+        "output_sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5",
+        "provider": "openai",
+        "scale": 1,
+        "filter": "none",
+        "format": "png_lossless",
+        "alpha": false
+      },
+      "review": "作者确认统一脸部版。保留已审核的原尺寸成图。",
+      "base_master": "Art/archive/revolution-jacket-2026-12-26/provenance/face-sync/CG03-base-960.png",
+      "base_master_sha256": "e32c604ca8db54f869b3db16935d8821e8d7cb49d0d3c7129918d05ef45ad156",
+      "prompt_scope": "三镜共享表情图，第3格。组合后按原始960×540像素归档。",
+      "target": "Textures/Items/er_event_revolution_jacket_cg_3.png",
+      "installed": true,
+      "installed_sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5",
+      "backup_original": "Art/archive/revolution-jacket-2026-12-26/replaced_originals/er_event_revolution_jacket_cg_3.png",
+      "backup_sha256": "952ac7abbfd585b278e6b85f5ee969c6268132a6d53f3eaba62b8e3d870732e5"
+    }
+  },
+  "manifest": "Art/archive/revolution-jacket-2026-12-26/manifest.json",
+  "pipeline_version": "v2.6",
+  "installed_date": "2026-12-26",
+  "verification": "Art/archive/revolution-jacket-2026-12-26/provenance/preinstall-verify.json"
+}

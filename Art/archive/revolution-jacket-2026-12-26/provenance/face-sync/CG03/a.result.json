@@ -1,0 +1,49 @@
+{
+  "request": "b3b54a6ca015aa4108b76ba94f4f7231c0cdb55f5e2f786424fa245f0f9d542b",
+  "model": "imagegen",
+  "channel": "shared_face_atlas_export",
+  "options": {
+    "model_calls": 0,
+    "shared_request": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG01/cg-gate/draft.request.json",
+      "sha256": "33edb78ff63bd7fe3c46e6c755cf97a7ea453fc38161b0e808688df1fac781bc"
+    },
+    "panel": 3
+  },
+  "status": "output",
+  "size": [
+    960,
+    540
+  ],
+  "raw": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/faces.png",
+    "sha256": "d6b98ec5b782c1f42b0e637b231de1593ca17acc309644ad2802607d7da3f9c0"
+  },
+  "composition": {
+    "changed_pixels": 15254,
+    "panel": 3,
+    "source": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-mat-continuity/CG03-960.png",
+      "sha256": "e32c604ca8db54f869b3db16935d8821e8d7cb49d0d3c7129918d05ef45ad156"
+    },
+    "atlas": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/faces.png",
+      "sha256": "d6b98ec5b782c1f42b0e637b231de1593ca17acc309644ad2802607d7da3f9c0"
+    },
+    "layout": {
+      "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/Atlas.cs",
+      "sha256": "75817202583dde72cc643359f82a1ddd9a62d555eed92a41e8acb7ca95287694"
+    },
+    "bounds": [
+      568,
+      60,
+      711,
+      200
+    ]
+  },
+  "model_calls": 0,
+  "image": {
+    "path": "B:/Eleanor Story Expand/Art/revolution-jacket-face-sync/CG03/cg-gate/a.png",
+    "sha256": "9052cc4a1c712bfaed0bfc66211d312763db0a6576d2cd90a8930e851515cfa5"
+  }
+}

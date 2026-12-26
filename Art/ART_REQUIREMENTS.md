@@ -189,7 +189,7 @@ Lydia 中性像略收眼睑，表现见过世面的从容。smile、flustered �
 
 CG 开工先看[事件美术规范](SCENE_CG_STYLE.md)及[地点与投放规划](../docs/CG_LOCATION_AND_PLACEMENT_PLAN.md)。亲密事件执行[额外要求](SCENE_CG_STYLE.md#亲密场景)，以《棕色尘埃2》为尺度与镜头表现参照，以《一起醒来》为唯一画风母图。结局页另用原作 `CG参考1.png`。按[实装总表](../docs/CG_CURRENT_PLAN.md)和当前章节核对每一镜，使用[逐镜记录](../docs/CG_PROMPT_TEMPLATE.md#逐镜记录)保留服装定稿、画外留白和作者退回项。
 
-**亲密 CG 构图参考**　从本机 `D:\Download\涩图参考\棕色尘埃2` 的「技能演出」「特殊插画」中查找图 1。图库只收以成年女性角色为主体、具有较强性吸引力的画面，按[入选条件与选图方法](SCENE_CG_STYLE.md#图-1-的主动选取)筛选。图 2–5 仍用项目定稿。外部插画留在图库，不随 MOD 发布。
+**亲密 CG 构图参考**　从本机 `D:\Download\涩图参考\棕色尘埃2` 的「技能演出」「特殊插画」中查找图 1。图库只收以成年女性角色为主体、具有较强性吸引力的画面，按[入选条件与选图方法](SCENE_CG_STYLE.md#图-1-的主动选取)筛选。其余参考按[一体化起稿](SCENE_CG_STYLE.md#亲密-cg-一体化起稿)取项目定稿。外部插画留在图库，不随 MOD 发布。
 
 **运行规格**　按[画风合同 v5](../docs/CG_STYLE_CONTRACT.md)及[转绘流程](../docs/CG_STYLE_REFINEMENT_WORKFLOW.md)验收。标准尺寸母图用 `tools/export_cg_runtime_960.py`，内置 ImageGen 返回的 1672×941 或 1671×941 母图按[居中等比导出](../docs/CG_RUNTIME_EXPORT_STANDARD_2026-11-23.md#built-in-imagegen)处理。均从定稿单次 Lanczos 输出 **960×540 无损 PNG**，游戏内最近邻显示。旧版 1664×936 高清事件图与历史后宫结局图 `er_ending_harem_cg.png` 均已替换（后宫结局现用 `er_ending_harem_shop_cg.png`）。早期记录见[接管报告](runtime-audit-1.61-2026-12-12/README.md)、[0.89 像素结局](route-endings-pixel-2026-11-11/ART_DELIVERY.md)与[11-18 高清校验](cg-display-2026-11-18/asset_validation.json)。
 

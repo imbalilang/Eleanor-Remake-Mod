@@ -38,7 +38,7 @@ namespace EleanorRomance
                 Chapter("love_night_supper", "er_event_love_supper_cg_2", "er_event_love_supper_cg_3"),
                 Chapter("love_day_promenade"),
                 Chapter("love_trade_kiss"),
-                Chapter("love_night_stay", "er_event_love_wakeup_cg_2"),
+                Chapter("love_night_stay", "er_event_love_wakeup_cg_2", "er_event_love_wakeup_cg_3"),
                 Chapter("love_night_bathhouse", "er_event_love_bathhouse_cg_2", "er_event_love_bathhouse_cg_3"),
                 new Entry("er_ending_love_wedding", "er_ending_love_title")),
             new Route("er_album_maid",
@@ -59,8 +59,8 @@ namespace EleanorRomance
                 new Entry("er_event_harem_nod_cg", "er_cg_dv13_title"),
                 Chapter("dual_night_bath", "er_event_harem_bath_cg_2", "er_event_harem_bath_cg_3"),
                 Chapter("dual_trade_brooch"),
-                // The original fireworks kiss keeps its saved key as frame 2 while the new window close-up opens the scene.
-                Chapter("dual_night_fireworks", "er_event_harem_fireworks_cg"),
+                // The original fireworks kiss keeps its saved key as frame 2 while the new window close-up opens and the post-kiss close-up closes the scene.
+                Chapter("dual_night_fireworks", "er_event_harem_fireworks_cg", "er_event_harem_fireworks_cg_3"),
                 Chapter("dual_night_hotel", "er_event_harem_hotel_cg_2", "er_event_harem_hotel_cg_3"),
                 new Entry("er_ending_harem_shop_cg", "er_cg_shop_title")),
             new Route("er_album_rev",

@@ -153,10 +153,10 @@ Assert (($frames.Invoke($stepsReload,@($stepsEntry)) -join '|') -ceq ($stepsKeys
 Assert ($count.GetValue($stepsReload) -eq 2) 'Apron daily + 3-frame steps should occupy two distinct album slots'
 'PASS maid_night_steps 3-frame sequence and legacy key preservation on v2_apron_prep.'
 
-# Verify Love route multi-frame entries (supper 3-frame, wakeup 2-frame, bathhouse branch-specific 3-frame)
+# Verify Love route multi-frame entries (supper 3-frame, wakeup 3-frame, bathhouse branch-specific 3-frame)
 foreach ($spec in @(
     @{ name='love_night_supper'; keys=@('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3') },
-    @{ name='love_night_stay'; keys=@('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2') }
+    @{ name='love_night_stay'; keys=@('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2','er_event_love_wakeup_cg_3') }
 )) {
     $firstKey = $spec.keys[0]
     $entry = $entries[$keys.IndexOf($firstKey)]
@@ -183,12 +183,12 @@ Assert (($frames.Invoke($b1Rel,@($bathEntry)) -join '|') -ceq "$($bathKeys[0])|$
 Assert (Sync-TestAlbum $b1Rel $bathKeys[2]) 'Bathhouse branch 2 failed to save CG03'
 $bFull = New-TestAlbum; Assert (Sync-TestAlbum $bFull)
 Assert (($frames.Invoke($bFull,@($bathEntry)) -join '|') -ceq ($bathKeys -join '|')) 'Bathhouse full replay order mismatch'
-'PASS love route multi-frame entries (supper 3-frame, wakeup 2-frame, bathhouse branch-specific unlocks).'
+'PASS love route multi-frame entries (supper 3-frame, wakeup 3-frame, bathhouse branch-specific unlocks).'
 
-# Verify Dual route multi-frame entries (bath 3-frame, fireworks 2-frame w/ legacy key, hotel 3-frame)
+# Verify Dual route multi-frame entries (bath 3-frame, fireworks 3-frame w/ legacy key, hotel 3-frame)
 foreach ($spec in @(
     @{ name='dual_night_bath'; keys=@('er_event_harem_bath_cg','er_event_harem_bath_cg_2','er_event_harem_bath_cg_3'); legacy='er_event_harem_bath_cg' },
-    @{ name='dual_night_fireworks'; keys=@('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg'); legacy='er_event_harem_fireworks_cg' },
+    @{ name='dual_night_fireworks'; keys=@('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg','er_event_harem_fireworks_cg_3'); legacy='er_event_harem_fireworks_cg' },
     @{ name='dual_night_hotel'; keys=@('er_event_harem_hotel_cg','er_event_harem_hotel_cg_2','er_event_harem_hotel_cg_3'); legacy='er_event_harem_hotel_cg' }
 )) {
     $entry = $entries[$keys.IndexOf($spec.keys[0])]
@@ -204,7 +204,7 @@ foreach ($spec in @(
     Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
     Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
 }
-'PASS dual route multi-frame entries (bath 3-frame, fireworks 2-frame legacy-preserving, hotel 3-frame).'
+'PASS dual route multi-frame entries (bath 3-frame, fireworks 3-frame legacy-preserving, hotel 3-frame).'
 
 # Verify Revolution route multi-frame entries (departure 3-frame, jacket 3-frame, barracks 3-frame)
 foreach ($spec in @(

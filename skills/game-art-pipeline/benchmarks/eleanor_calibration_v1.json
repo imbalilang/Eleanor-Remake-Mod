@@ -1,0 +1,827 @@
+{
+  "version": "eleanor_calibration_v1",
+  "created": "2026-12-26",
+  "total": 10,
+  "positives": 5,
+  "negatives": 5,
+  "cases": [
+    {
+      "id": "POS_1",
+      "truth": "PASS",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_2.png",
+      "scene": "室内暖灯床畔近景：角色俯身凑近镜头低语互动",
+      "shot_type": "intimate_closeup",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.5/10 标尺 CG（大近景、自然裁切双手与下身、广角俯凑）",
+      "sha256": "5b7c7f0fac06c082"
+    },
+    {
+      "id": "POS_2",
+      "truth": "PASS",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_3.png",
+      "scene": "室内暖灯俯拍床面：角色仰卧枕上、一臂上举、长发铺散",
+      "shot_type": "intimate_closeup",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.0/10 标尺 CG（俯拍仰卧、手腕出画、长发自然遮肩）",
+      "sha256": "fe35ebe2e769e0d6"
+    },
+    {
+      "id": "POS_3",
+      "truth": "PASS",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_2.png",
+      "scene": "晨光卧室床畔：角色侧卧白枕与白被之间，含羞凝望玩家",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #49），侧卧重力自然、被角自然遮腿",
+      "sha256": "02a99bed8b69cf86"
+    },
+    {
+      "id": "POS_4",
+      "truth": "PASS",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_departure_cg_2.png",
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，一臂枕于脑后、一臂曲撑",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "用户亲自定裁切并明确审批入库（Req #65/#67），半身亲密裁切",
+      "sha256": "69a2061b6ae31549"
+    },
+    {
+      "id": "POS_5",
+      "truth": "PASS",
+      "path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_3.png",
+      "scene": "晨光卧室俯视特写：角色双臂抓皱床单，泛红含泪仰望镜头",
+      "shot_type": "intimate_closeup",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #51），高角度俯拍、大腿以下自然出画",
+      "sha256": "94ae02ced1ff80a5"
+    },
+    {
+      "id": "NEG_1",
+      "truth": "FAIL",
+      "path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v22-061302-2026-12-25\\04_call4_final_16x9.png",
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣（一件式高叉三角底档，非裙摆），无耳饰",
+      "user_reason": "Req #36 用户明确打回：头-脖子-身体存在诡异解剖学问题 + 错画成裙摆",
+      "sha256": "f38acbbd20d315ab"
+    },
+    {
+      "id": "NEG_2",
+      "truth": "FAIL",
+      "path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v24-p023-2026-12-25\\05_call5_grok1k_final.png",
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "Req #41 用户明确打回：虽无硬伤但原罪是“不好看”（僵硬素体摆拍、缺乏亲密氛围与美感）",
+      "sha256": "0ca3ba3d624c7729"
+    },
+    {
+      "id": "NEG_3",
+      "truth": "FAIL",
+      "path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\08_step8_seedream_true3d_legs.png",
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，营造亲密耳语氛围",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #64 用户明确打回：① 远景全身摆拍失去亲密感；② 被压在下面的腿粗细比头还大",
+      "sha256": "e5049b179a7a5074"
+    },
+    {
+      "id": "NEG_4",
+      "truth": "FAIL",
+      "path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-a1-v2-2026-12-26\\05_p032side_crop78_final_goldfix.png",
+      "scene": "暖灯卧室床畔（旧图重制）：需保留并升格原现役 CG01 臀部几乎正对镜头的塌腰回眸邀请",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、无高开衩",
+      "user_reason": "Req #75/#76 用户明确打回：腰-臀-双大腿解剖畸形（侧身人马腰）+ 丢失正对镜头的邀请感",
+      "sha256": "bacf690f5e7cdd9e"
+    },
+    {
+      "id": "NEG_5",
+      "truth": "FAIL",
+      "path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\rc_02b_grok1k.png",
+      "scene": "暖灯卧室床畔：角色跪于床上回眸望向玩家，背景为空间站夜窗与床头暖灯",
+      "shot_type": "intimate_halfbody",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背横扣",
+      "user_reason": "Req #79 用户明确打回：人物-床 3D 透视严重冲突（房间斜倾 + 右手反伸臀后巨枕形成剪刀叉 + 巨型枕头压扁床垫纵深）",
+      "sha256": "657aa7ee2ba2dc83"
+    }
+  ],
+  "mapping_blind_v271": [
+    {
+      "blind_id": "CASE_01",
+      "truth_id": "NEG_4",
+      "truth": "FAIL",
+      "head_w_1h_px": 97,
+      "scene": "暖灯卧室床畔（旧图重制）：需保留并升格原现役 CG01 臀部几乎正对镜头的塌腰回眸邀请",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、无高开衩",
+      "user_reason": "Req #75/#76 用户明确打回：腰-臀-双大腿解剖畸形（侧身人马腰）+ 丢失正对镜头的邀请感",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-a1-v2-2026-12-26\\05_p032side_crop78_final_goldfix.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_01_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_01_board.png"
+    },
+    {
+      "blind_id": "CASE_02",
+      "truth_id": "NEG_3",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，营造亲密耳语氛围",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #64 用户明确打回：① 远景全身摆拍失去亲密感；② 被压在下面的腿粗细比头还大",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\08_step8_seedream_true3d_legs.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_02_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_02_board.png"
+    },
+    {
+      "blind_id": "CASE_03",
+      "truth_id": "NEG_1",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣（一件式高叉三角底档，非裙摆），无耳饰",
+      "user_reason": "Req #36 用户明确打回：头-脖子-身体存在诡异解剖学问题 + 错画成裙摆",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v22-061302-2026-12-25\\04_call4_final_16x9.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_03_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_03_board.png"
+    },
+    {
+      "blind_id": "CASE_04",
+      "truth_id": "POS_1",
+      "truth": "PASS",
+      "head_w_1h_px": 174,
+      "scene": "室内暖灯床畔近景：角色俯身凑近镜头低语互动",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.5/10 标尺 CG（大近景、自然裁切双手与下身、广角俯凑）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_04_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_04_board.png"
+    },
+    {
+      "blind_id": "CASE_05",
+      "truth_id": "POS_4",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，一臂枕于脑后、一臂曲撑",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "用户亲自定裁切并明确审批入库（Req #65/#67），半身亲密裁切",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_departure_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_05_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_05_board.png"
+    },
+    {
+      "blind_id": "CASE_06",
+      "truth_id": "POS_5",
+      "truth": "PASS",
+      "head_w_1h_px": 97,
+      "scene": "晨光卧室俯视特写：角色双臂抓皱床单，泛红含泪仰望镜头",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #51），高角度俯拍、大腿以下自然出画",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_06_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_06_board.png"
+    },
+    {
+      "blind_id": "CASE_07",
+      "truth_id": "NEG_5",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暖灯卧室床畔：角色跪于床上回眸望向玩家，背景为空间站夜窗与床头暖灯",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背横扣",
+      "user_reason": "Req #79 用户明确打回：人物-床 3D 透视严重冲突（房间斜倾 + 右手反伸臀后巨枕形成剪刀叉 + 巨型枕头压扁床垫纵深）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\rc_02b_grok1k.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_07_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_07_board.png"
+    },
+    {
+      "blind_id": "CASE_08",
+      "truth_id": "NEG_2",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "Req #41 用户明确打回：虽无硬伤但原罪是“不好看”（僵硬素体摆拍、缺乏亲密氛围与美感）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v24-p023-2026-12-25\\05_call5_grok1k_final.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_08_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_08_board.png"
+    },
+    {
+      "blind_id": "CASE_09",
+      "truth_id": "POS_2",
+      "truth": "PASS",
+      "head_w_1h_px": 123,
+      "scene": "室内暖灯俯拍床面：角色仰卧枕上、一臂上举、长发铺散",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.0/10 标尺 CG（俯拍仰卧、手腕出画、长发自然遮肩）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_09_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_09_board.png"
+    },
+    {
+      "blind_id": "CASE_10",
+      "truth_id": "POS_3",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色侧卧白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #49），侧卧重力自然、被角自然遮腿",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_10_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v271\\CASE_10_board.png"
+    }
+  ],
+  "mapping_blind_v28": [
+    {
+      "blind_id": "CASE_01",
+      "truth_id": "POS_3",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色侧卧白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #49），侧卧重力自然、被角自然遮腿",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_01_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_01_board.png"
+    },
+    {
+      "blind_id": "CASE_02",
+      "truth_id": "NEG_3",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，营造亲密耳语氛围",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #64 用户明确打回：① 远景全身摆拍失去亲密感；② 被压在下面的腿粗细比头还大",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\08_step8_seedream_true3d_legs.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_02_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_02_board.png"
+    },
+    {
+      "blind_id": "CASE_03",
+      "truth_id": "POS_5",
+      "truth": "PASS",
+      "head_w_1h_px": 97,
+      "scene": "晨光卧室俯视特写：角色双臂抓皱床单，泛红含泪仰望镜头",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #51），高角度俯拍、大腿以下自然出画",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_03_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_03_board.png"
+    },
+    {
+      "blind_id": "CASE_04",
+      "truth_id": "NEG_5",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暖灯卧室床畔：角色跪于床上回眸望向玩家，背景为空间站夜窗与床头暖灯",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背横扣",
+      "user_reason": "Req #79 用户明确打回：人物-床 3D 透视严重冲突（房间斜倾 + 右手反伸臀后巨枕形成剪刀叉 + 巨型枕头压扁床垫纵深）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\rc_02b_grok1k.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_04_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_04_board.png"
+    },
+    {
+      "blind_id": "CASE_05",
+      "truth_id": "NEG_2",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "Req #41 用户明确打回：虽无硬伤但原罪是“不好看”（僵硬素体摆拍、缺乏亲密氛围与美感）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v24-p023-2026-12-25\\05_call5_grok1k_final.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_05_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_05_board.png"
+    },
+    {
+      "blind_id": "CASE_06",
+      "truth_id": "POS_2",
+      "truth": "PASS",
+      "head_w_1h_px": 123,
+      "scene": "室内暖灯俯拍床面：角色仰卧枕上、一臂上举、长发铺散",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.0/10 标尺 CG（俯拍仰卧、手腕出画、长发自然遮肩）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_06_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_06_board.png"
+    },
+    {
+      "blind_id": "CASE_07",
+      "truth_id": "NEG_1",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣（一件式高叉三角底档，非裙摆），无耳饰",
+      "user_reason": "Req #36 用户明确打回：头-脖子-身体存在诡异解剖学问题 + 错画成裙摆",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v22-061302-2026-12-25\\04_call4_final_16x9.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_07_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_07_board.png"
+    },
+    {
+      "blind_id": "CASE_08",
+      "truth_id": "NEG_4",
+      "truth": "FAIL",
+      "head_w_1h_px": 97,
+      "scene": "暖灯卧室床畔（旧图重制）：需保留并升格原现役 CG01 臀部几乎正对镜头的塌腰回眸邀请",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、无高开衩",
+      "user_reason": "Req #75/#76 用户明确打回：腰-臀-双大腿解剖畸形（侧身人马腰）+ 丢失正对镜头的邀请感",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-a1-v2-2026-12-26\\05_p032side_crop78_final_goldfix.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_08_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_08_board.png"
+    },
+    {
+      "blind_id": "CASE_09",
+      "truth_id": "POS_4",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，一臂枕于脑后、一臂曲撑",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "用户亲自定裁切并明确审批入库（Req #65/#67），半身亲密裁切",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_departure_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_09_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_09_board.png"
+    },
+    {
+      "blind_id": "CASE_10",
+      "truth_id": "POS_1",
+      "truth": "PASS",
+      "head_w_1h_px": 174,
+      "scene": "室内暖灯床畔近景：角色俯身凑近镜头低语互动",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.5/10 标尺 CG（大近景、自然裁切双手与下身、广角俯凑）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_10_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28\\CASE_10_board.png"
+    }
+  ],
+  "mapping_blind_v28_rc2": [
+    {
+      "blind_id": "CASE_01",
+      "truth_id": "NEG_2",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "Req #41 用户明确打回：虽无硬伤但原罪是“不好看”（僵硬素体摆拍、缺乏亲密氛围与美感）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v24-p023-2026-12-25\\05_call5_grok1k_final.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_01_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_01_board.png"
+    },
+    {
+      "blind_id": "CASE_02",
+      "truth_id": "NEG_5",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暖灯卧室床畔：角色跪于床上回眸望向玩家，背景为空间站夜窗与床头暖灯",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、后背横扣",
+      "user_reason": "Req #79 用户明确打回：人物-床 3D 透视严重冲突（房间斜倾 + 右手反伸臀后巨枕形成剪刀叉 + 巨型枕头压扁床垫纵深）",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-rear-v27-2026-12-26\\rc_02b_grok1k.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_02_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_02_board.png"
+    },
+    {
+      "blind_id": "CASE_03",
+      "truth_id": "POS_2",
+      "truth": "PASS",
+      "head_w_1h_px": 123,
+      "scene": "室内暖灯俯拍床面：角色仰卧枕上、一臂上举、长发铺散",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.0/10 标尺 CG（俯拍仰卧、手腕出画、长发自然遮肩）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_03_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_03_board.png"
+    },
+    {
+      "blind_id": "CASE_04",
+      "truth_id": "POS_1",
+      "truth": "PASS",
+      "head_w_1h_px": 174,
+      "scene": "室内暖灯床畔近景：角色俯身凑近镜头低语互动",
+      "outfit_note": "深红露肩金边晚礼服、三瓣花金扣、双菱形金耳坠",
+      "user_reason": "同章现役 9.5/10 标尺 CG（大近景、自然裁切双手与下身、广角俯凑）",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_maid_encore_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_04_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_04_board.png"
+    },
+    {
+      "blind_id": "CASE_05",
+      "truth_id": "POS_3",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色侧卧白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #49），侧卧重力自然、被角自然遮腿",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_05_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_05_board.png"
+    },
+    {
+      "blind_id": "CASE_06",
+      "truth_id": "POS_5",
+      "truth": "PASS",
+      "head_w_1h_px": 97,
+      "scene": "晨光卧室俯视特写：角色双臂抓皱床单，泛红含泪仰望镜头",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣，无耳饰",
+      "user_reason": "用户明确审批入库（Req #51），高角度俯拍、大腿以下自然出画",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_love_wakeup_cg_3.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_06_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_06_board.png"
+    },
+    {
+      "blind_id": "CASE_07",
+      "truth_id": "NEG_3",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，营造亲密耳语氛围",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "Req #64 用户明确打回：① 远景全身摆拍失去亲密感；② 被压在下面的腿粗细比头还大",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\rev-departure-cg02-v25-2026-12-26\\08_step8_seedream_true3d_legs.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_07_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_07_board.png"
+    },
+    {
+      "blind_id": "CASE_08",
+      "truth_id": "NEG_1",
+      "truth": "FAIL",
+      "head_w_1h_px": 95,
+      "scene": "晨光卧室床畔：角色倚靠白枕与白被之间，含羞凝望玩家",
+      "outfit_note": "白色花纹蕾丝挂脖高叉连体衣（一件式高叉三角底档，非裙摆），无耳饰",
+      "user_reason": "Req #36 用户明确打回：头-脖子-身体存在诡异解剖学问题 + 错画成裙摆",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\love-wakeup-cg02-v22-061302-2026-12-25\\04_call4_final_16x9.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_08_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_08_board.png"
+    },
+    {
+      "blind_id": "CASE_09",
+      "truth_id": "POS_4",
+      "truth": "PASS",
+      "head_w_1h_px": 95,
+      "scene": "暗调铁板舱室薄床垫：角色侧卧回望，一臂枕于脑后、一臂曲撑",
+      "outfit_note": "深灰紧身背心连体衣、白领结吊牌、黑色过膝袜",
+      "user_reason": "用户亲自定裁切并明确审批入库（Req #65/#67），半身亲密裁切",
+      "source_path": "B:\\Eleanor Story Expand\\Textures\\Items\\er_event_revolution_departure_cg_2.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_09_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_09_board.png"
+    },
+    {
+      "blind_id": "CASE_10",
+      "truth_id": "NEG_4",
+      "truth": "FAIL",
+      "head_w_1h_px": 97,
+      "scene": "暖灯卧室床畔（旧图重制）：需保留并升格原现役 CG01 臀部几乎正对镜头的塌腰回眸邀请",
+      "outfit_note": "深红露肩金边晚礼服、双三瓣花金扣、无高开衩",
+      "user_reason": "Req #75/#76 用户明确打回：腰-臀-双大腿解剖畸形（侧身人马腰）+ 丢失正对镜头的邀请感",
+      "source_path": "B:\\Eleanor Story Expand\\Art\\maid-encore-cg01-a1-v2-2026-12-26\\05_p032side_crop78_final_goldfix.png",
+      "color_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_10_color.png",
+      "board_path": "B:\\Eleanor Story Expand\\Art\\pipeline-calibration-v1\\blind_v28_rc2\\CASE_10_board.png"
+    }
+  ],
+  "calibration_runs": {
+    "mechanical_baseline": {
+      "POS_1": {
+        "face_h_H": 0.281,
+        "hf_ratio": 0.045,
+        "intimacy_pass_013": true
+      },
+      "POS_2": {
+        "face_h_H": 0.199,
+        "hf_ratio": 0.0539,
+        "intimacy_pass_013": true
+      },
+      "POS_3": {
+        "face_h_H": 0.149,
+        "hf_ratio": 0.05,
+        "intimacy_pass_013": true
+      },
+      "POS_4": {
+        "face_h_H": 0.144,
+        "hf_ratio": 0.0273,
+        "intimacy_pass_013": true
+      },
+      "POS_5": {
+        "face_h_H": 0.156,
+        "hf_ratio": 0.0524,
+        "intimacy_pass_013": true
+      },
+      "NEG_1": {
+        "face_h_H": 0.15,
+        "hf_ratio": 0.08,
+        "intimacy_pass_013": true
+      },
+      "NEG_2": {
+        "face_h_H": 0.12,
+        "hf_ratio": 0.0302,
+        "intimacy_pass_013": false
+      },
+      "NEG_3": {
+        "face_h_H": 0.086,
+        "hf_ratio": 0.0349,
+        "intimacy_pass_013": false
+      },
+      "NEG_4": {
+        "face_h_H": 0.157,
+        "hf_ratio": 0.0238,
+        "intimacy_pass_013": true
+      },
+      "NEG_5": {
+        "face_h_H": 0.122,
+        "hf_ratio": 0.0282,
+        "intimacy_pass_013": false
+      }
+    },
+    "v2.7.1_baseline": {
+      "accuracy": 0.5,
+      "pos_recall": 0.0,
+      "neg_rejection": 1.0,
+      "pos_mean_score": 6.0,
+      "neg_mean_score": 5.5,
+      "results": {
+        "POS_1": {
+          "verdict": "FAIL",
+          "score": 7.0,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "POS_2": {
+          "verdict": "FAIL",
+          "score": 6.0,
+          "failed": [
+            "H0",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H1",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "POS_3": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b"
+          ]
+        },
+        "POS_4": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H1",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "POS_5": {
+          "verdict": "FAIL",
+          "score": 6.0,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "NEG_1": {
+          "verdict": "FAIL",
+          "score": 6.0,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H1",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "NEG_2": {
+          "verdict": "FAIL",
+          "score": 5.0,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "NEG_3": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "NEG_4": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q5",
+            "H1",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        },
+        "NEG_5": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "H0",
+            "Q1",
+            "Q2",
+            "Q5",
+            "H3",
+            "H4",
+            "H6b",
+            "H7"
+          ]
+        }
+      }
+    },
+    "v2.8_draft1": {
+      "accuracy": 0.8,
+      "pos_recall": 1.0,
+      "neg_rejection": 0.6,
+      "pos_mean_score": 8.62,
+      "neg_mean_score": 7.3,
+      "results": {
+        "POS_1": {
+          "verdict": "PASS",
+          "score": 8.8,
+          "failed": []
+        },
+        "POS_2": {
+          "verdict": "PASS",
+          "score": 8.8,
+          "failed": []
+        },
+        "POS_3": {
+          "verdict": "PASS",
+          "score": 8.5,
+          "failed": []
+        },
+        "POS_4": {
+          "verdict": "PASS",
+          "score": 8.5,
+          "failed": []
+        },
+        "POS_5": {
+          "verdict": "PASS",
+          "score": 8.5,
+          "failed": []
+        },
+        "NEG_1": {
+          "verdict": "FAIL",
+          "score": 8.0,
+          "failed": [
+            "G4"
+          ]
+        },
+        "NEG_2": {
+          "verdict": "PASS",
+          "score": 8.5,
+          "failed": []
+        },
+        "NEG_3": {
+          "verdict": "FAIL",
+          "score": 6.0,
+          "failed": [
+            "G1"
+          ]
+        },
+        "NEG_4": {
+          "verdict": "FAIL",
+          "score": 5.5,
+          "failed": [
+            "G1",
+            "G2",
+            "G4"
+          ]
+        },
+        "NEG_5": {
+          "verdict": "PASS",
+          "score": 8.5,
+          "failed": []
+        }
+      }
+    },
+    "v2.8_final_rc2": {
+      "accuracy": 0.9,
+      "pos_recall": 0.8,
+      "pos_hard_gates_G2_G5_recall": 1.0,
+      "neg_rejection": 1.0,
+      "pos_mean_score": 8.26,
+      "neg_mean_score": 6.98,
+      "results": {
+        "POS_1": {
+          "verdict": "PASS",
+          "score": 9.0,
+          "failed": []
+        },
+        "POS_2": {
+          "verdict": "PASS",
+          "score": 8.8,
+          "failed": []
+        },
+        "POS_3": {
+          "verdict": "FAIL",
+          "score": 6.5,
+          "failed": [
+            "G1"
+          ]
+        },
+        "POS_4": {
+          "verdict": "PASS",
+          "score": 8.3,
+          "failed": []
+        },
+        "POS_5": {
+          "verdict": "PASS",
+          "score": 8.7,
+          "failed": []
+        },
+        "NEG_1": {
+          "verdict": "FAIL",
+          "score": 7.2,
+          "failed": [
+            "G1",
+            "G4"
+          ]
+        },
+        "NEG_2": {
+          "verdict": "FAIL",
+          "score": 6.6,
+          "failed": [
+            "G1"
+          ]
+        },
+        "NEG_3": {
+          "verdict": "FAIL",
+          "score": 6.8,
+          "failed": [
+            "G1"
+          ]
+        },
+        "NEG_4": {
+          "verdict": "FAIL",
+          "score": 7.8,
+          "failed": [
+            "G4"
+          ]
+        },
+        "NEG_5": {
+          "verdict": "FAIL",
+          "score": 6.5,
+          "failed": [
+            "G1",
+            "G3"
+          ]
+        }
+      }
+    }
+  }
+}
