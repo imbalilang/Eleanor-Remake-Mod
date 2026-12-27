@@ -195,7 +195,6 @@ namespace EleanorRomance
         internal static bool CanAdvance(DialogUIManager ui)
         {
             if (ReferenceEquals(ui, null) || !IsOwningDialogue(ui.currentDialog)) return true;
-            if (CgStageBackdrop.Active) CgStageBackdrop.SyncElevations(ui);
             if (!ui.isSecMonologuePlaying)
             {
                 ui.isSecMonologuePlaying = true;
@@ -446,18 +445,12 @@ namespace EleanorRomance
                 }
             }
 
-            if (!CgStageBackdrop.Show(cgKey, ui))
-            {
-                ResetWindow();
-                return false;
-            }
+            // A missing or incompatible rendering layer must not skip the actual
+            // conversation or its choices. Show cleans up on failure.
+            CgStageBackdrop.Show(cgKey, ui);
             try
             {
-                if (ui.StartDialogue(head, forcedStart: true))
-                {
-                    CgStageBackdrop.SyncElevations(ui);
-                    return true;
-                }
+                if (ui.StartDialogue(head, forcedStart: true)) return true;
             }
             catch (Exception ex) { ModEntry.LogError("CG stage dialogue: " + ex); }
             if (ReferenceEquals(windowTicket, ticket)) ResetWindow();

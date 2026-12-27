@@ -4,8 +4,15 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.66
+- MOD版本：1.67
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.67 CG 舞台对白层与隐藏对白修正
+
+- 全屏 CG 舞台的底图与「隐藏对白／显示对白」按钮改用游戏原生对白画布承载，不再改写原版对白气泡的透明度与点击组件；隐藏对白时新出现的旁白与选项也会一并遮住，选项点击保持正常。
+- 隐藏对白时，点击画面、键盘或手柄推进都会先恢复对白再继续，不会直接跳掉一句；点击画面推进沿用游戏原生推进逻辑。
+- 舞台关闭或重建时先停用并清理遮罩、还原画布排序；结局页关闭时先隐藏页面再销毁，避免遮挡随后开始的对白。
+- CG 舞台底图无法初始化时会正常继续该段剧情与选项，不再跳过对话；保留 1.66 的 61 格相册与《公主抱约会》重绘、1.65 多镜 CG 舞台等全部内容。
 
 ## 1.66 相册逐张解锁与《公主抱约会》重绘
 
@@ -877,13 +884,13 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
 - 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
-- 历史文档（0.67–1.66 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
+- 历史文档（0.67–1.67 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.66） |
+| `manifest.xml` | MOD 清单与当前版本（1.67） |
 | `src/` | C# 源码（74 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |

@@ -111,6 +111,8 @@ namespace EleanorRomance
         {
             if (routeRoot != null)
             {
+                // The next dialogue can start in this click, before Destroy runs.
+                routeRoot.SetActive(false);
                 UnityEngine.Object.Destroy(routeRoot);
                 routeRoot = null;
             }

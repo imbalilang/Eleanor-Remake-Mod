@@ -41,9 +41,6 @@ namespace EleanorRomance
             return !string.IsNullOrEmpty(narrator) && string.Equals(line.title, narrator, StringComparison.Ordinal);
         }
 
-        internal static GameObject CurrentObject
-            => !ReferenceEquals(box, null) && box != null ? box.gameObject : null;
-
         internal static bool IsShowing(DialogUIManager ui)
             => showing && !ReferenceEquals(ui, null) && ReferenceEquals(owner, ui) && !ReferenceEquals(box, null) && box != null && box.gameObject.activeSelf;
 
@@ -138,7 +135,6 @@ namespace EleanorRomance
 
                 TextBubble target = EnsureBox(ui);
                 if (target == null || target.typewriter == null) return false;
-                if (CgStageBackdrop.Active) CgStageBackdrop.EnsureElevated(target.gameObject);
 
                 displayingUncompletedDialog = dialogue;
                 LocGenderHelper.ResolveDialogueLine(dialogue);

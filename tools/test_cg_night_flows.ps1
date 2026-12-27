@@ -126,6 +126,17 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     $historyList = $stageType.GetField('ShownCgHistory',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)
     $startHistCount = [Math]::Max(0, $historyList.Count - 1)
     Assert ($stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "$id did not launch CgStageBackdrop after still."
+    Assert (!(Hook CgStageBackdrop get_BubblesHidden)) "$id entered with dialogue hidden."
+    $firstLine = [DialogUIManager]::TestInstance.currentDialog
+    Assert ($null -ne $firstLine -and $firstLine.plainText) "$id is missing its opening dialogue."
+    Hook CgStageBackdrop SetBubblesHidden @($true)
+    Assert (Hook CgStageBackdrop get_BubblesHidden) "$id could not hide dialogue."
+    Hook CgStageBackdrop OnBackdropClicked
+    Assert (!(Hook CgStageBackdrop get_BubblesHidden)) "$id backdrop click did not reveal dialogue."
+    Hook CgStageBackdrop SetBubblesHidden @($true)
+    Assert (!(Hook ChapterStageAdvancePatch Prefix)) "$id advanced while text was hidden."
+    Assert ((Hook ChapterStageAdvancePatch Prefix) -and !(Hook CgStageBackdrop get_BubblesHidden)) "$id advance did not restore normal input."
+    Assert ([object]::ReferenceEquals($firstLine,[DialogUIManager]::TestInstance.currentDialog)) "$id lost its first line during restore."
     Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq $expectedKey) "$id showed wrong CG backdrop key."
     Assert (Hook ChapterVisits get_Talking) "$id CgStageBackdrop did not hold Talking guard."
     Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) "$id CgStageBackdrop left door/bedroll/map unlocked."
@@ -657,7 +668,9 @@ Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,N
 Assert ($null -ne $swapHead.nextDialogue -and $null -ne $swapHead.nextDialogue.startAction) 'Multi-CG directive did not bind startAction to next node.'
 $swapHead.nextDialogue.startAction.Invoke()
 Assert ($stageType.GetProperty('CurrentCgKey',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null) -ceq 'er_event_maid_encore_cg') 'Multi-CG SwapCg did not update CurrentCgKey.'
+Hook CgStageBackdrop SetBubblesHidden @($true)
 $stageType.GetMethod('Hide',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@())
+Assert (!(Hook CgStageBackdrop get_BubblesHidden) -and (Hook ChapterStageAdvancePatch Prefix)) 'Hidden state or input interception leaked out of CG stage.'
 Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'CgStageBackdrop.Hide did not clear Active.'
 'PASS 4-route choice branch 2 verification and mid-dialogue multi-CG swap (`切图`).'
 

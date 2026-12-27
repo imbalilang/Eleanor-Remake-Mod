@@ -16,34 +16,13 @@ namespace EleanorRomance
     {
         private const string BackdropObjectName = "er_cg_stage_backdrop";
         private const string ToggleObjectName = "er_cg_stage_ui_toggle";
-        private const int BackdropSortOrder = 29000;
-        private const int BubbleSortOrder = 29500;
-        private const int ToggleSortOrder = 29600;
-
-        private sealed class ElevatedRecord
-        {
-            internal GameObject Target;
-            internal Canvas Canvas;
-            internal bool AddedCanvas;
-            internal bool PrevOverrideSorting;
-            internal int PrevSortingOrder;
-            internal int PrevSortingLayerId;
-            internal GraphicRaycaster Raycaster;
-            internal bool AddedRaycaster;
-            internal CanvasGroup Group;
-            internal bool AddedGroup;
-            internal float PrevAlpha;
-            internal bool PrevInteractable;
-            internal bool PrevBlocksRaycasts;
-        }
-
+        private const int StageSortOrder = 29000;
+        private static Canvas dialogCanvas;
+        private static int previousSortOrder;
         private static GameObject backdropRoot;
         private static GameObject toggleRoot;
         private static Image cgImage;
         private static TextMeshProUGUI toggleLabel;
-        private static Canvas cachedDialogCanvas;
-        private static readonly List<ElevatedRecord> elevated = new List<ElevatedRecord>();
-        private static readonly HashSet<GameObject> elevatedSet = new HashSet<GameObject>();
         private static bool bubblesHidden;
 
         internal static bool Active { get; private set; }
@@ -73,16 +52,26 @@ namespace EleanorRomance
             try
             {
                 Sprite sprite = EndingPageUI.GetCgSprite(cgKey);
-                Canvas dialogCanvas = dialogUi.clientBubble.GetComponentInParent<Canvas>();
-                if (dialogCanvas != null) dialogCanvas = dialogCanvas.rootCanvas;
-                cachedDialogCanvas = dialogCanvas;
-
-                backdropRoot = BuildCanvasRoot(BackdropObjectName, dialogCanvas, BackdropSortOrder);
-                Image bg = CreateImage(backdropRoot.transform, "bg", new Color(0.015f, 0.018f, 0.025f, 0.98f));
+                // In the game's CanvasBack the native bubbles, names, choices and the
+                // narration clone are siblings. Use their actual canvas and raycaster.
+                // A separate overlay canvas can cover nested canvases even with a lower
+                // order, especially when letterboxing changes the UI camera.
+                Transform host = dialogUi.clientBubble.transform.parent;
+                Canvas canvas = host == null ? null : host.GetComponent<Canvas>();
+                var raycaster = host == null ? null : host.GetComponent<GraphicRaycaster>();
+                if (canvas == null || !canvas.isActiveAndEnabled || !canvas.isRootCanvas
+                    || raycaster == null || !raycaster.isActiveAndEnabled)
+                    throw new InvalidOperationException("Native dialogue canvas unavailable");
+                previousSortOrder = canvas.sortingOrder;
+                dialogCanvas = canvas;
+                canvas.sortingOrder = StageSortOrder;
+                backdropRoot = CreateLayer(BackdropObjectName, host);
+                backdropRoot.transform.SetAsFirstSibling();
+                Image bg = CreateImage(backdropRoot.transform, "bg", new Color(0.015f, 0.018f, 0.025f, 1f));
                 Stretch(bg.rectTransform);
                 bg.raycastTarget = true;
 
-                // Full-screen click surface behind elevated bubbles:
+                // Full-screen click surface behind native bubbles:
                 // restores bubbles if hidden, otherwise advances native dialogue.
                 Button clickAdvance = bg.gameObject.AddComponent<Button>();
                 clickAdvance.transition = Selectable.Transition.None;
@@ -101,8 +90,7 @@ namespace EleanorRomance
                     EndingPageUI.TrackCg(cgImage, cgKey);
                 }
 
-                ElevateDialogObjects(dialogUi);
-                BuildHideToggle(dialogCanvas);
+                BuildHideToggle(host);
                 return true;
             }
             catch (Exception ex)
@@ -145,197 +133,74 @@ namespace EleanorRomance
             }
         }
 
-        internal static void SyncElevations(DialogUIManager ui)
-        {
-            if (!Active || ReferenceEquals(ui, null)) return;
-            try { ElevateDialogObjects(ui); }
-            catch (Exception ex) { ModEntry.LogError("CgStageBackdrop.SyncElevations failed: " + ex); }
-        }
-
-        internal static void EnsureElevated(GameObject target)
-        {
-            if (!Active || ReferenceEquals(target, null) || target == null) return;
-            if (elevatedSet.Contains(target)) return;
-            try
-            {
-                Canvas existingCanvas = target.GetComponent<Canvas>();
-                bool addedCanvas = existingCanvas == null;
-                Canvas canvas = addedCanvas ? target.AddComponent<Canvas>() : existingCanvas;
-
-                var rec = new ElevatedRecord
-                {
-                    Target = target,
-                    Canvas = canvas,
-                    AddedCanvas = addedCanvas,
-                    PrevOverrideSorting = canvas.overrideSorting,
-                    PrevSortingOrder = canvas.sortingOrder,
-                    PrevSortingLayerId = canvas.sortingLayerID,
-                };
-
-                canvas.overrideSorting = true;
-                if (cachedDialogCanvas != null) canvas.sortingLayerID = cachedDialogCanvas.sortingLayerID;
-                canvas.sortingOrder = BubbleSortOrder;
-
-                GraphicRaycaster existingRaycaster = target.GetComponent<GraphicRaycaster>();
-                if (existingRaycaster == null)
-                {
-                    rec.Raycaster = target.AddComponent<GraphicRaycaster>();
-                    rec.AddedRaycaster = true;
-                }
-                else
-                {
-                    rec.Raycaster = existingRaycaster;
-                }
-
-                CanvasGroup existingGroup = target.GetComponent<CanvasGroup>();
-                bool addedGroup = existingGroup == null;
-                CanvasGroup group = addedGroup ? target.AddComponent<CanvasGroup>() : existingGroup;
-                rec.Group = group;
-                rec.AddedGroup = addedGroup;
-                rec.PrevAlpha = group.alpha;
-                rec.PrevInteractable = group.interactable;
-                rec.PrevBlocksRaycasts = group.blocksRaycasts;
-
-                if (bubblesHidden)
-                {
-                    group.alpha = 0f;
-                    group.interactable = false;
-                    group.blocksRaycasts = false;
-                }
-
-                elevated.Add(rec);
-                elevatedSet.Add(target);
-            }
-            catch (Exception ex)
-            {
-                ModEntry.LogError("CgStageBackdrop.EnsureElevated failed: " + ex);
-            }
-        }
-
         internal static void Hide()
         {
             Active = false;
             CurrentCgKey = null;
             bubblesHidden = false;
-            RestoreElevated();
-            cachedDialogCanvas = null;
             cgImage = null;
             toggleLabel = null;
-
-            if (!ReferenceEquals(toggleRoot, null))
-            {
-                try { if (toggleRoot != null) UnityEngine.Object.Destroy(toggleRoot); }
-                catch { }
-                toggleRoot = null;
-            }
-            if (!ReferenceEquals(backdropRoot, null))
-            {
-                try { if (backdropRoot != null) UnityEngine.Object.Destroy(backdropRoot); }
-                catch { }
-                backdropRoot = null;
-            }
+            RemoveLayer(ref toggleRoot);
+            RemoveLayer(ref backdropRoot);
+            if (!ReferenceEquals(dialogCanvas, null) && dialogCanvas != null
+                && dialogCanvas.sortingOrder == StageSortOrder)
+                dialogCanvas.sortingOrder = previousSortOrder;
+            dialogCanvas = null;
         }
 
-        private static void ElevateDialogObjects(DialogUIManager ui)
+        private static void RemoveLayer(ref GameObject layer)
         {
-            if (ui.clientBubble != null) EnsureElevated(ui.clientBubble.gameObject);
-            if (ui.clientNameBubble != null) EnsureElevated(ui.clientNameBubble);
-            if (ui.playerBubble != null) EnsureElevated(ui.playerBubble.gameObject);
-            if (ui.secBubble != null) EnsureElevated(ui.secBubble.gameObject);
-            if (ui.secNameBubble != null) EnsureElevated(ui.secNameBubble);
-            if (ui.dialogChoiceBubbles != null)
+            if (!ReferenceEquals(layer, null) && layer != null)
             {
-                for (int i = 0; i < ui.dialogChoiceBubbles.Count; i++)
-                {
-                    var cb = ui.dialogChoiceBubbles[i];
-                    if (cb != null) EnsureElevated(cb.gameObject);
-                }
+                // Destroy is deferred. Stop blocking clicks in the same frame.
+                layer.SetActive(false);
+                UnityEngine.Object.Destroy(layer);
             }
-            GameObject narObj = NarrationBox.CurrentObject;
-            if (narObj != null) EnsureElevated(narObj);
+            layer = null;
         }
-
-        private static void RestoreElevated()
-        {
-            for (int i = elevated.Count - 1; i >= 0; i--)
-            {
-                var rec = elevated[i];
-                try
-                {
-                    if (rec.Target == null) continue;
-                    if (rec.Group != null)
-                    {
-                        if (rec.AddedGroup) UnityEngine.Object.Destroy(rec.Group);
-                        else
-                        {
-                            rec.Group.alpha = rec.PrevAlpha;
-                            rec.Group.interactable = rec.PrevInteractable;
-                            rec.Group.blocksRaycasts = rec.PrevBlocksRaycasts;
-                        }
-                    }
-                    if (rec.AddedRaycaster && rec.Raycaster != null)
-                        UnityEngine.Object.Destroy(rec.Raycaster);
-                    if (rec.Canvas != null)
-                    {
-                        if (rec.AddedCanvas) UnityEngine.Object.Destroy(rec.Canvas);
-                        else
-                        {
-                            rec.Canvas.overrideSorting = rec.PrevOverrideSorting;
-                            rec.Canvas.sortingLayerID = rec.PrevSortingLayerId;
-                            rec.Canvas.sortingOrder = rec.PrevSortingOrder;
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ModEntry.LogError("CgStageBackdrop.RestoreElevated failed: " + ex);
-                }
-            }
-            elevated.Clear();
-            elevatedSet.Clear();
-        }
-
-        private static readonly System.Reflection.MethodInfo onBubbleClickedMethod =
-            HarmonyLib.AccessTools.Method(typeof(DialogUIManager), "OnBubbleClicked");
 
         private static void OnBackdropClicked()
         {
-            if (!Active) return;
-            if (bubblesHidden)
-            {
-                SetBubblesHidden(false);
-                return;
-            }
+            if (!Active || RestoreIfHidden()) return;
             var ui = DialogUIManager.Instance;
             if (ReferenceEquals(ui, null)) return;
             if (ui.currentDialog != null && ui.currentDialog.choices != null && ui.currentDialog.choices.Count > 0)
                 return;
             try
             {
-                if (onBubbleClickedMethod != null) onBubbleClickedMethod.Invoke(ui, null);
-                else ui.ContinueConversation();
+                if (TutorialUIManager.Instance != null)
+                    TutorialUIManager.Instance.DismissAdvanceDialogHint();
+                ui.OnAdvancePressed();
             }
             catch (Exception ex) { ModEntry.LogError("CgStageBackdrop advance failed: " + ex); }
+        }
+
+        internal static bool RestoreIfHidden()
+        {
+            if (!Active || !bubblesHidden) return false;
+            SetBubblesHidden(false);
+            return true;
         }
 
         private static void SetBubblesHidden(bool hidden)
         {
             bubblesHidden = hidden;
-            for (int i = 0; i < elevated.Count; i++)
+            if (ReferenceEquals(backdropRoot, null) || backdropRoot == null) return;
+            // Cover the native UI only on explicit request. Do not write alpha or
+            // interactability on pooled bubbles, including newly cloned narration.
+            if (hidden)
             {
-                var rec = elevated[i];
-                if (rec.Group == null) continue;
-                rec.Group.alpha = hidden ? 0f : rec.PrevAlpha;
-                rec.Group.interactable = !hidden && rec.PrevInteractable;
-                rec.Group.blocksRaycasts = !hidden && rec.PrevBlocksRaycasts;
+                backdropRoot.transform.SetAsLastSibling();
+                toggleRoot.transform.SetAsLastSibling();
             }
+            else backdropRoot.transform.SetAsFirstSibling();
             if (toggleLabel != null)
                 toggleLabel.text = hidden ? "显示对白" : "隐藏对白";
         }
 
-        private static void BuildHideToggle(Canvas dialogCanvas)
+        private static void BuildHideToggle(Transform host)
         {
-            toggleRoot = BuildCanvasRoot(ToggleObjectName, dialogCanvas, ToggleSortOrder);
+            toggleRoot = CreateLayer(ToggleObjectName, host);
             GameObject frame = new GameObject("frame", typeof(RectTransform));
             frame.transform.SetParent(toggleRoot.transform, false);
             Stretch(frame.GetComponent<RectTransform>());
@@ -364,30 +229,12 @@ namespace EleanorRomance
             Stretch(toggleLabel.rectTransform);
         }
 
-        private static GameObject BuildCanvasRoot(string name, Canvas matchCanvas, int sortOrder)
+        private static GameObject CreateLayer(string name, Transform host)
         {
-            GameObject root = new GameObject(name,
-                typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            UnityEngine.Object.DontDestroyOnLoad(root);
-            Canvas c = root.GetComponent<Canvas>();
-            if (matchCanvas != null && matchCanvas.renderMode != RenderMode.ScreenSpaceOverlay && matchCanvas.worldCamera != null)
-            {
-                c.renderMode = matchCanvas.renderMode;
-                c.worldCamera = matchCanvas.worldCamera;
-                c.planeDistance = matchCanvas.planeDistance;
-                c.sortingLayerID = matchCanvas.sortingLayerID;
-            }
-            else
-            {
-                c.renderMode = RenderMode.ScreenSpaceOverlay;
-            }
-            c.sortingOrder = sortOrder;
-
-            CanvasScaler scaler = root.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            return root;
+            GameObject layer = new GameObject(name, typeof(RectTransform));
+            layer.transform.SetParent(host, false);
+            Stretch(layer.GetComponent<RectTransform>());
+            return layer;
         }
 
         private static Image CreateImage(Transform parent, string name, Color color)

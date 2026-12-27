@@ -77,14 +77,17 @@ namespace EleanorRomance
         private static void Prefix() => ChapterVisits.OnLeaveStore();
     }
 
+    // Keyboard/controller advance must reveal hidden text before consuming a line.
+    [HarmonyPatch(typeof(DialogUIManager), nameof(DialogUIManager.OnAdvancePressed))]
+    internal static class ChapterStageAdvancePatch
+    {
+        private static bool Prefix() => !CgStageBackdrop.RestoreIfHidden();
+    }
+
     [HarmonyPatch(typeof(DialogUIManager), nameof(DialogUIManager.ContinueConversation))]
     internal static class ChapterWindowDialogueContinuePatch
     {
         private static bool Prefix(DialogUIManager __instance) => ChapterVisits.CanAdvance(__instance);
-        private static void Postfix(DialogUIManager __instance)
-        {
-            if (CgStageBackdrop.Active) CgStageBackdrop.SyncElevations(__instance);
-        }
     }
 
     [HarmonyPatch(typeof(DialogUIManager), nameof(DialogUIManager.RemoveCurrentDialog))]

@@ -1,0 +1,13 @@
+1.67 CG 舞台对白层与隐藏对白修正
+
+- 全屏 CG 舞台的底图与「隐藏对白／显示对白」按钮改用游戏原生对白画布承载，不再改写原版对白气泡的透明度与点击组件；隐藏对白时新出现的旁白与选项也会一并遮住，选项点击与对白推进保持正常。
+- 隐藏对白时，点击画面、键盘或手柄推进都会先恢复对白再继续，不会直接跳掉一句；点击画面推进沿用游戏原生推进逻辑。
+- 舞台关闭或重建时先停用并清理遮罩、还原画布排序；结局页关闭时先隐藏页面再销毁，避免遮挡随后开始的对白。
+- CG 舞台底图无法初始化时会正常继续该段剧情与选项，不再跳过对话；保留 1.66 的 61 格相册与《公主抱约会》重绘、1.65 多镜 CG 舞台等全部内容（四语 4,261 键）。
+
+1.67 CG stage dialogue layer and hidden-dialogue fixes
+
+- The full-screen CG stage backdrop and its Hide/Show Dialogue button now live on the game's native dialogue canvas, no longer rewriting the alpha or click components of the original speech bubbles. Hiding dialogue also covers newly shown narration and choices, while choice clicks and dialogue advance keep working normally.
+- While dialogue is hidden, clicking the backdrop or pressing keyboard/controller advance first restores the text and then continues, instead of skipping a line; clicking the backdrop advance now follows the game's native advance path.
+- Closing or rebuilding the stage now disables and cleans up its layers and restores canvas sorting, and ending pages hide before being destroyed so they cannot cover the dialogue that starts next.
+- If the CG stage backdrop cannot initialize, the scene's dialogue and choices now continue instead of being skipped. 1.66's 61-slot album and Princess-Carry Date redraw, 1.65's multi-frame CG stages and all other content remain (4,261 keys in all four languages).
