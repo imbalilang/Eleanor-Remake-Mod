@@ -180,6 +180,30 @@ def composite(base, tile, spec, out):
         result.save(out)
 
 
+def scene_edit(folder, d, state, name):
+    """One directed scene correction on a verified redesign, consuming its style slot."""
+    require(state['mode']=='redesign' and (d/f'{name}.verified.json').exists(),
+            'Scene edits require a verified redesign')
+    base = verify(folder, name, d/f'{name}.png')['image']
+    edit = read(folder/'scene_calibration.json')
+    require(edit['base_sha256']==base['sha256'] and edit['edit_boxes'] and edit['target'].strip(),
+            'Bind the edit to the reviewed master and declare the change')
+    for rect in edit['edit_boxes']:
+        recipe.box(rect)
+    l,t,r,b = edit['scene_box']
+    require((r-l)*(b-t)<.5 and all(r<=x or l>=u or b<=y or t>=v
+            for x,y,u,v in state['spec']['original_boxes']), 'Crop the setting only')
+    scene = recipe.strip(d/'scene-swatch.png',[recipe.crop(state['original']['path'],edit['scene_box'])])
+    refs = [base, state['refs'][1], scene, state['style']]
+    prompt = ('Edit Image 1 in place. Preserve the exact framing, perspective, face, gaze, smile, '
+              'hair silhouette, hand anatomy, finger positions, knees, clothing and accessories of Image 1. '
+              'Image 2 confirms identity only. Image 3 supplies the setting only. Match Image 4 only for '
+              'surface rendering, never its pose or outfit. Deliver one full-bleed 16:9 illustration. '
+              + edit['target'].strip())
+    require(80 <= len(prompt.split()) <= 130, 'Scene edit must contain 80–130 words')
+    return edit,refs,prompt
+
+
 def preview(folder, step='draft'):
     state, d = checked(folder), folder/LEDGER
     require(step in STEPS and not (d/f'{step}.request.json').exists(), 'Unknown or already reserved step')
@@ -196,6 +220,15 @@ def preview(folder, step='draft'):
         name = winner(d, state)
         if step == 'style':
             require(not (d/'repair.request.json').exists(), 'Repair must be last')
+            if (folder/'scene_calibration.json').is_file():
+                edit, refs, prompt = scene_edit(folder,d,state,name)
+                recipe.preflight(state, refs, prompt)
+                options = dict(prompt=prompt, referenced_image_paths=[i['path'] for i in refs],
+                               transparent_background=False)
+                row.update(parent=name,base=refs[0],scene_edit=edit,jobs={'style':'imagegen'},
+                           refs=refs,prompt=prompt,aspect='16:9',channel='codex_builtin_imagegen',
+                           options={'style':options})
+                return dict(token=digest(row), **row)
             refs = [output(d,state,name), state['style']]
             prompt, jobs = recipe.STYLE_PROMPT, {'style': GROK}
         else:
@@ -279,25 +312,44 @@ def finish_patch(folder, evidence):
     return triage(d,state,'repair')
 
 
-def finish_builtin(folder, source):
+def finish_builtin(folder, source, step='draft'):
     d, state = folder/LEDGER, checked(folder)
-    row = request(d,state,'draft')
-    require(not (d/'a.result.json').exists() and not (d/'stopped.json').exists(), 'Closed calibration')
-    require(row['channel'] == 'codex_builtin_imagegen' and row['refs'] == state['refs']
-            and row['prompt'] == state['prompt'], 'Mismatched calibration request')
-    info = dict(request=digest(row), model='imagegen', channel=row['channel'], options=row['options']['a'])
+    row = request(d,state,step)
+    name = 'style' if step=='style' else 'a'
+    receipt = d/f'{name}.result.json'
+    require(not receipt.exists() and not (d/'stopped.json').exists(), 'Closed calibration')
+    require(row['channel']=='codex_builtin_imagegen', 'Not a built-in edit')
+    if step=='style':
+        state = scene_state(d,state,row)
+    else:
+        require(row['refs']==state['refs'] and row['prompt']==state['prompt'], 'Mismatched calibration request')
+    info = dict(request=digest(row), model='imagegen', channel=row['channel'], options=row['options'][name])
     if source is None:
-        write(d/'a.result.json', dict(info,status='error'))
+        write(receipt, dict(info,status='error'))
         return
     ref = image(source)
     require(ref['sha256'] not in {r['sha256'] for r in row['refs']}, 'Echoed input')
     with Image.open(source) as im:
         size = list(im.size)
-    with (d/'a.png').open('xb') as f:
+    with (d/f'{name}.png').open('xb') as f:
         f.write(Path(source).read_bytes())
-    write(d/'a.result.json', dict(info,status='output',size=size,raw=ref,image=image(d/'a.png')))
-    campaign.tournament(d,state,{'a':image(d/'a.png')})
-    return triage(d,state,'a')
+    master = image(d/f'{name}.png')
+    write(receipt, dict(info,status='output',size=size,raw=ref,image=master))
+    board = d/'scene' if step=='style' else d
+    board.mkdir(exist_ok=True)
+    campaign.tournament(board,state,{name:master})
+    return triage(d,checked(folder),name)
+
+
+def scene_state(d,state,row):
+    # The installed comparison image is replaced before recording the outcome.
+    # Bind to the selected, sealed master without reopening that old runtime.
+    parent = row['parent']
+    require(parent in DRAFTS and parent==read(d/'selection.json')['winner'] and
+            row['base']==output(d,state,parent)==read(d/f'{parent}.verified.json')['image'] and
+            row['scene_edit']==read(d.parent/'scene_calibration.json') and
+            all(image(r['path'])==r for r in row['refs']), 'Scene edit input changed')
+    return dict(state,mode='calibration',original=row['base'],spec=dict(state['spec'],**row['scene_edit']))
 
 
 def dispatch(folder, step, token):
@@ -312,7 +364,7 @@ def dispatch(folder, step, token):
     write(d/f'{step}.request.json', row)
     (d/f'{step}.txt').write_text(row['prompt'], encoding='utf-8')
     if row['channel'] == 'codex_builtin_imagegen':
-        return row['options']['a']
+        return row['options'][next(iter(row['jobs']))]
     with ThreadPoolExecutor(max_workers=len(row['jobs'])) as pool:
         jobs = {name:pool.submit(send, d, row, name) for name in row['jobs']}
         results = {name:job.result() for name,job in jobs.items()}
@@ -334,11 +386,19 @@ def compare(folder, name):
     ref = output(d,state,name)
     prev = request(d,state,name)['base']['path'] if name not in DRAFTS else None
     path = d/f'{name}.audit.json'
+    scene = request(d,state,name) if name=='style' else {}
+    local = state['mode']=='calibration' or 'scene_edit' in scene
+    if 'scene_edit' in scene:
+        edit = scene_state(d,state,scene)
+        selected, ballot = campaign.judge(d/'scene',edit)
+        require(selected==name, 'Scene edit did not improve the winner')
     if not path.exists():
         route = recipe.branch(state,winner(d,state))
         files = qa.board(route, ref, d/'qa', f'final-{name}', final=True, prev=prev)
         audit = dict(lock=digest(state), image=ref, files=files, peer=state['peer'])
-        if state['mode']=='calibration':
+        if 'scene_edit' in scene:
+            audit.update(local_delta=campaign.local_delta(edit,files[3]['path']),scene_ballot=ballot)
+        elif state['mode']=='calibration':
             audit['local_delta']=campaign.local_delta(state,files[3]['path'])
         audit['continuity']=state['spec']['continuity']
         write(path, audit)
@@ -347,7 +407,7 @@ def compare(folder, name):
     for role in ('producer','critic'):
         form = d/f'{name}.{role}.json'
         if not form.exists():
-            write(form, qa.template(signature, state['mode']=='calibration'))
+            write(form, qa.template(signature, local))
     metrics = read(Path(audit['files'][0]['path']))
     qa.check_metrics(state, metrics, final=True)
     return dict(audit=signature, local_delta=audit.get('local_delta'), continuity=audit['continuity'], files=audit['files'], peer=state['peer'],
@@ -356,6 +416,9 @@ def compare(folder, name):
 
 def checked_audit(d, state, name):
     audit = read(d/f'{name}.audit.json')
+    if name=='style' and 'scene_edit' in (row:=request(d,state,name)):
+        require(campaign.judge(d/'scene',scene_state(d,state,row))==(name,audit['scene_ballot'])
+                and audit['local_delta'], 'Changed scene judgment')
     require(audit['lock'] == digest(state) and audit['image'] == output(d,state,name)
             and audit['peer'] == state['peer'], 'Stale audit')
     require(len(audit['files']) == (5 if state['pipeline']==VERSION else 4) and all(asset(f['path']) == f for f in audit['files']),
@@ -381,7 +444,7 @@ def verify(folder, name, path):
         require(form['audit'] == digest(audit) and reviewer and reviewer not in reviewers,
                 'Require two independent reviews of this audit')
         qa.assessment(metrics, form['score'], form['checks'], form['hair_note'],
-                      legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration')
+                      legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration' or 'scene_ballot' in audit)
         reviewers.append(reviewer)
     # A local tile never changes the provider or geometry of its full-size parent.
     full = request(d,state,'repair')['parent'] if name == 'repair' else name
@@ -450,7 +513,9 @@ def main():
     ops.add_parser('stats')
     ops.add_parser('merge').add_argument('evidence')
     ops.add_parser('stop').add_argument('reason')
-    ops.add_parser('finish').add_argument('source')
+    finish=ops.add_parser('finish')
+    finish.add_argument('source')
+    finish.add_argument('--style',action='store_true')
     p=ops.add_parser('outcome')
     p.add_argument('name')
     p.add_argument('outcome',choices=['installed','rejected','approved'])
@@ -479,7 +544,7 @@ def main():
     elif args.op == 'stats':
         result = campaign.stats()
     elif args.op == 'finish':
-        result = finish_builtin(folder,None if args.source=='error' else args.source)
+        result = finish_builtin(folder,None if args.source=='error' else args.source,'style' if args.style else 'draft')
     elif args.op == 'stop':
         state=checked(folder)
         request(folder/LEDGER,state,'draft')

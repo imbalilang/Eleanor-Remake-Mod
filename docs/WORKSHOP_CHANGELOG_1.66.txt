@@ -1,0 +1,13 @@
+1.66 相册逐张解锁与《公主抱约会》场景重绘
+
+- Esc 菜单中的埃莉诺相册改为每张 CG 单独一格：恋爱线 15 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 61 格。多镜场景按剧情顺序编号（01、02、03），每张图单独解锁、计数和回看；旧存档的解锁记录与原有解锁键保持兼容（如《双人接吻》的原接吻特写仍为第 2 帧）。
+- 相册入口改用 Esc 菜单中「设置」按钮正下方的原生菜单行，与菜单其他行样式和点击反馈一致；相册按路线固定以 4 列布局显示。
+- 恋爱线《公主抱约会》重绘：场景改为封顶的下层区金属商街、暖色橱窗与冷暗金属顶板；埃莉诺耳垂无饰物，细化暖棕像素线条与光影。
+- 保留 1.65 全路线 12 场多镜 CG 舞台、「隐藏对白／显示对白」按钮与四语言文本整修（4,261 键）；1.62–1.64 内容不变。
+
+1.66 Per-CG album slots and Princess-Carry Date CG redraw
+
+- The Esc Eleanor Album now gives every CG its own slot (15 Love, 16 Attendant, 15 Harem, 15 Revolution; 61 slots in total). Multi-frame scenes are numbered 01, 02 and 03 in story order, and each picture unlocks, counts and replays on its own; legacy save unlocks and keys stay compatible (the original A Kiss for Two close-up is still frame 2).
+- The album now opens from a native menu row directly below Settings in the Esc menu, matching the other rows in style and click feedback; each route lays out its slots in four columns.
+- The Love route's Princess-Carry Date CG is redrawn: the setting is now the enclosed lower-deck metal market street with warm shop windows and a cool dark metal ceiling; Eleanor's ears are bare and the warm brown pixel linework and lighting are refined.
+- 1.65's 12 multi-frame CG stages across all four routes, the Hide/Show Dialogue button and the four-language dialogue revision (4,261 keys) remain; 1.62–1.64 content is unchanged.

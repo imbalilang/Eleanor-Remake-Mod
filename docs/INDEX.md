@@ -1,6 +1,6 @@
 # 文档索引与权威性说明
 
-最后整理：2026-12-27（[1.65 发布后](archive/releases/RELEASE_1.65.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
+最后整理：2026-12-27（[1.66 发布后](archive/releases/RELEASE_1.66.md)）。本文件是 `docs/` 的总入口：说明每类文档的用途、权威性和维护义务。新增、移动或归档文档时，同步更新本文件与 [archive/README.md](archive/README.md)。
 
 > **线上工坊标题与简介由作者维护；工坊更新说明可由 Agent 随发布创建并提交。** 本仓库里的 `NEXUS_README.txt` 与 `archive/workshop/` 只是本地打包输入或历史记录，不是线上状态的权威副本；不要拿本地记录去推断线上现状。
 
@@ -15,7 +15,7 @@
 | 韩语 | `Localization/ko.csv`（直接维护，与简中/英/日 4,261 键对齐） | 无生成脚本 | — |
 | 路线/结局/节点（预览页） | [route_map.html](route_map.html) 的 `DATA`/`CHART`（仅作者要求时维护，可落后于实现） | [ROUTE_MAP_MAINTENANCE.md](ROUTE_MAP_MAINTENANCE.md) 日志 | — |
 | 规则与创作原则 | [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md)、[COLLABORATION_PROTOCOL.md](COLLABORATION_PROTOCOL.md)、仓库根 `CLAUDE.md` | 各设计文档引用 | — |
-| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.65） | — | — |
+| 发布证据 | `dist/`（不入库）+ [archive/releases/](archive/releases/)（0.67–1.66） | — | — |
 | 运行美术资源 | `Textures/Items/`（145 张 PNG）+ `PortraitsHD/`（81 张高清源图与 `index.csv`）+ [当前正式美术变更](../Art/approved-assets-2026-12-13/README.md) + [1.61 发布基线](../Art/runtime-audit-1.61-2026-12-12/inventory.json) | `Art/` 存母版与交付记录，打包时由 `tools/pack_hd_portraits.py` 导出无损差分 | `preview.png` 单列为发布封面，候选不进入运行区 |
 
 阅读材料：当前正文阅读底稿是 [CURRENT_TEXT_READING.md](CURRENT_TEXT_READING.md)（由 `tools/render_current_reading.py` 从 `Content/` 生成，块级）；更早的旧阅读稿已归档到 [archive/script_docs/](archive/script_docs/)。
@@ -57,7 +57,7 @@
 | 文档 | 状态/用途 |
 |---|---|
 | [Art/README.md](../Art/README.md)、[Art/ART_REQUIREMENTS.md](../Art/ART_REQUIREMENTS.md)、[Art/PROMPT_TEMPLATES.md](../Art/PROMPT_TEMPLATES.md)、[Art/SCENE_CG_STYLE.md](../Art/SCENE_CG_STYLE.md) | 现行立绘/表情（288×212 常规 + 1470×1070 高清）、提示词模板与非结局 CG 规范 |
-| [CG_CURRENT_PLAN.md](CG_CURRENT_PLAN.md) | 现行 CG 排期与实装对照表（4 路线 × 9 格 = 36 张，已全部以 960×540 实装） |
+| [CG_CURRENT_PLAN.md](CG_CURRENT_PLAN.md) | 现行 CG 排期与实装对照表（4 条路线 37 个场景、61 格，已全部以 960×540 实装） |
 | [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md) | 地点、站位、服装、投放类别与 brief 字段（强制约束） |
 | [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md) | 36 格候选扩张池（非当前排期，用于后续增量参考） |
 | [LONG_EVENT_CG_HOOKS.md](LONG_EVENT_CG_HOOKS.md) | 长对白事件的动作/交易断点与中场 CG 挂点 |
@@ -81,7 +81,7 @@
 | [T0_ANATOMY_POLICY_2026-11-20.md](T0_ANATOMY_POLICY_2026-11-20.md)、[T0_OCCLUSION_RULES_2026-11-20.md](T0_OCCLUSION_RULES_2026-11-20.md)、[PROMPT_MINIMALISM_POLICY_2026-11-20.md](PROMPT_MINIMALISM_POLICY_2026-11-20.md)、[REGENERATION_FIRST_CORRECTION_POLICY.md](REGENERATION_FIRST_CORRECTION_POLICY.md) | 解剖 T0 验收、遮挡判定、提示词精简与重生成优先规则 |
 | [IMAGE_MODEL_ROUTES_2026-11-20.md](IMAGE_MODEL_ROUTES_2026-11-20.md) + [image_model_routes_2026-11-20.json](image_model_routes_2026-11-20.json)、[GROK_LARGE_CG_ROUTING_2026-11-21.md](GROK_LARGE_CG_ROUTING_2026-11-21.md)、[GROK_PIXEL_SIZE_POLICY_2026-11-23.md](GROK_PIXEL_SIZE_POLICY_2026-11-23.md)、[GROK_STYLE_LANE_2026-11-23.md](GROK_STYLE_LANE_2026-11-23.md)、[OPENROUTER_GROK_IMAGE_PARAMS_2026-11-21.md](OPENROUTER_GROK_IMAGE_PARAMS_2026-11-21.md)、[OPENROUTER_HUNYUAN_SIZE_RULE_2026-11-23.json](OPENROUTER_HUNYUAN_SIZE_RULE_2026-11-23.json)、[OPENROUTER_IMAGES_SIZE_RULE_2026-11-23.json](OPENROUTER_IMAGES_SIZE_RULE_2026-11-23.json)、[GALLERY_METADATA_LOOKUP.md](GALLERY_METADATA_LOOKUP.md) | OpenRouter / Grok / 混元生图接口、尺寸规则与画廊元数据查询 |
 
-**结局与 CG 事实说明**：现行五个结局为 **E1 恋爱、E2 朋友、E3 侍从、E4 后宫、E9 革命军**。四条路线完成结局 **E1/E3/E4/E9** 各配独立结局页与结局 CG（连同事件 CG 共 36 张，全部以 960×540 像素规范实装）；E2 朋友结局沿用原生 GameOver，不配 MOD 页面/CG。
+**结局与 CG 事实说明**：现行五个结局为 **E1 恋爱、E2 朋友、E3 侍从、E4 后宫、E9 革命军**。四条路线完成结局 **E1/E3/E4/E9** 各配独立结局页与结局 CG（连同事件 CG 共 61 张，全部以 960×540 像素规范实装）；E2 朋友结局沿用原生 GameOver，不配 MOD 页面/CG。
 
 ## 5. 本地化与发布
 
@@ -91,8 +91,8 @@
 | [NEXUS_README.txt](NEXUS_README.txt) | Nexus 打包输入（当前已同步至 1.58；线上页面文案仍以作者手动同步为准） |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 项目制作过程、0.1–1.59 版本脉络、生产方式与文档演变 |
 | `docs/archive/workshop/` | 旧工坊/Nexus 简介与更新说明历史记录（0.61–1.23；非权威） |
-| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61–1.65 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
-| `docs/archive/releases/` | 0.67–1.65 全部 99 份发布记录（变更与验证证据） |
+| `docs/WORKSHOP_CHANGELOG_<version>.txt` | 本地工坊更新说明源文件（当前保留 1.24–1.34、1.59、1.61–1.66 双语记录；发布时用 `-NotesFile` 传入，旧版移入 `archive/workshop/`） |
+| `docs/archive/releases/` | 0.67–1.66 全部 100 份发布记录（变更与验证证据） |
 | `dist/` | 本地最新打包与平台回执证据（不入库） |
 
 ## 6. 写作生产管线（本地工具）

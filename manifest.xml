@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.65</ModVersion>
-  <Description>1.65 expands all 12 intimate CG chapters across all four routes into multi-frame full-screen CG stage scenes with mid-dialogue image swaps and a dialogue toggle (37 album slots, 61 runtime CGs in total, with 25 new CGs plus art unification across Love, Attendant, Harem and Revolution routes). The Esc-opened Eleanor Album now replays unlocked frames in story order while preserving legacy save unlocks, and adds the Attendant apron chapter slot. All four languages updated (4,261 keys); 1.62 and earlier content remain. 1.65 将四条路线全部 12 场亲密 CG 章节升级为全屏 CG 舞台多镜演出，支持对白中途自动切图与隐藏/显示对白按钮（共 37 格相册、61 张运行 CG，新增 25 张亲密分镜并对恋爱、侍从、后宫、革命军路线多张 CG 完成重绘与画风统一）。Esc 埃莉诺相册支持按剧情顺序回放已解锁分镜并保留老存档解锁记录，侍从线新增《改裙与围裙》格位。四语言同步更新，键集 4,261；保留 1.62 及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.66</ModVersion>
+  <Description>1.66 reworks the Esc-menu Eleanor Album so every CG takes its own slot (15 Love, 16 Attendant, 15 Harem, 15 Revolution; 61 slots in total) with multi-frame scenes numbered in story order and each picture counted and replayed separately, keeping legacy save unlocks and keys. The album opens from a native menu row directly below Settings, and the Love route's Princess-Carry Date CG is redrawn in the enclosed lower-deck steel arcade with bare ears and finer pixel lines. 1.65's full-screen multi-frame CG stages, hide/show dialogue button and four-language revision (4,261 keys) remain, as does 1.62 and earlier content. 1.66 重构 Esc 菜单中的埃莉诺相册：每张 CG 单独占一格（恋爱线 15 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 61 格），多镜场景按剧情顺序编号并逐张解锁、计数与回看，保留旧存档解锁记录与原有解锁键；相册入口改为「设置」按钮正下方的原生菜单行；恋爱线《公主抱约会》重绘为封顶的下层区金属商街，耳垂无饰物并细化像素线条。保留 1.65 的全屏多镜 CG 舞台、隐藏/显示对白按钮与四语言文本整修（4,261 键），以及 1.62 及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

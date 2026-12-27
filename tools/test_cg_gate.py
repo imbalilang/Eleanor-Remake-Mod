@@ -339,6 +339,45 @@ class Gate(unittest.TestCase):
         self.mark('b','GENUINE_UPGRADE')
         g.select(self.folder,'b',9,'upgrade')
 
+    def test_verified_scene_edit_shares_style_slot(self):
+        self.existing('redesign')
+        self.start()
+        self.send()
+        self.mark('b','GENUINE_UPGRADE')
+        g.select(self.folder,'b',9,'fixture')
+        base = self.d/'b.png'
+        g.write(self.folder/'scene_calibration.json',dict(
+            base_sha256=g.image(base)['sha256'],scene_box=[.55,.05,.95,.6],
+            edit_boxes=[[.55,0,1,1]],target='Replace the sunlit arcade with a sealed metal corridor. '
+            'Keep the lights along the left wall and use warm brown outlines, subtle shading and fine highlights.'))
+        with self.assertRaisesRegex(ValueError,'verified redesign'):
+            g.preview(self.folder,'style')
+        g.compare(self.folder,'b')
+        self.fill('b','producer','P')
+        self.fill('b','critic','C')
+        g.verify_export(base)
+        args=self.send('style')
+        self.assertEqual(args['referenced_image_paths'], [f.as_posix() for f in
+            (base,self.d/'identity.png',self.d/'scene-swatch.png',self.root/'style.png')])
+        self.assertEqual(len(self.calls),2)
+        with self.assertRaises(ValueError):
+            self.send('style')
+        source=self.folder/'edit.png'
+        Image.new('RGB',(1536,864),'green').save(source)
+        g.finish_builtin(self.folder,source,'style')
+        with patch.object(self,'d',self.d/'scene'):
+            self.mark('style','TARGET_FIXED')
+        self.assertIn('protected_mae',g.compare(self.folder,'style')['local_delta'])
+        self.assertIn('protected',g.read(self.d/'style.critic.json')['checks'])
+        self.fill('style','producer','P')
+        self.fill('style','critic','C2')
+        self.assertEqual(g.verify_export(self.d/'style.png')['provider'],'openai')
+        g.verify_export(base)
+        runtime = Path(g.read(self.d/'style.verified.json')['runtime']['path'])
+        Path(self.spec['original']).write_bytes(runtime.read_bytes())
+        installed = g.record_outcome(self.folder,'style','installed','scene calibration')
+        self.assertEqual(installed['installed']['sha256'],g.image(runtime)['sha256'])
+
     def test_calibration(self):
         self.existing('calibration')
         self.start()

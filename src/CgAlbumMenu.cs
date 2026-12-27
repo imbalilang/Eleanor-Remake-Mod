@@ -1,6 +1,8 @@
 using System;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 
 namespace EleanorRomance
@@ -11,8 +13,12 @@ namespace EleanorRomance
         private static void Postfix(EscapeUIManager __instance)
         {
             if (!ModEntry.Enabled) return;
-            try { EndingPageUI.AddAlbumButton(__instance.menuPanel); }
-            catch (Exception ex) { ModEntry.LogError("Could not add the album button: " + ex.Message); }
+            try { EndingPageUI.AddAlbumButton(__instance); }
+            catch (Exception ex)
+            {
+                EndingPageUI.RemoveAlbumMenu();
+                ModEntry.LogError("Could not add the album button: " + ex.Message);
+            }
         }
     }
 
@@ -44,29 +50,58 @@ namespace EleanorRomance
     public static partial class EndingPageUI
     {
         private static GameObject albumButton;
+        private static RectTransform albumMenuList;
+        private static float albumRowHeight;
         private static AlbumView album;
         internal static bool AlbumOpen => album != null && album.Visible;
 
-        internal static void AddAlbumButton(GameObject menu)
+        internal static void AddAlbumButton(EscapeUIManager manager)
         {
             RemoveAlbumMenu();
+            GameObject menu = manager.menuPanel;
             if (menu == null || !menu.activeInHierarchy) return;
 
-            // The native 300 x 330 menu is centered in the full-screen panel.
-            // Stay outside its layout group and inherit the menu's visibility and lifetime.
-            Image face = NewImage(menu.transform, "er_open_cg_album", AlbumView.Gold);
-            albumButton = face.gameObject;
-            RectTransform rect = face.rectTransform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(264, 48);
-            rect.anchoredPosition = new Vector2(0, -203);
+            // Clone the native row, including its sprite, transitions, font and layout.
+            var template = menu.transform.Find("_EscapeMenu/ButtonOption") as RectTransform;
+            if (template == null) throw new InvalidOperationException("Escape menu option row missing");
+            var layout = template.parent.GetComponent<VerticalLayoutGroup>();
+            if (layout == null) throw new InvalidOperationException("Escape menu layout missing");
+            albumButton = UnityEngine.Object.Instantiate(template.gameObject, layout.transform, false);
+            albumButton.name = "er_open_cg_album";
+            albumButton.transform.SetSiblingIndex(template.GetSiblingIndex() + 1);
 
-            AlbumView.Label(face.transform, L.Get("er_album_title"), ResolvePageFont(), 24, AlbumView.Ink);
-            AlbumView.Click(face, () =>
+            // The prefab has a persistent OnOption listener and two native label writers.
+            // RemoveAllListeners alone would leave the serialized settings action intact.
+            var button = albumButton.GetComponent<Button>();
+            button.onClick = new Button.ButtonClickedEvent();
+            var label = albumButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            var localizer = label.GetComponent<TMPLocalizer>();
+            if (localizer != null) localizer.enabled = false;
+            var localized = label.GetComponent<LocalizeStringEvent>();
+            if (localized != null) localized.enabled = false;
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = label.fontSize * 0.65f;
+            label.enableAutoSizing = true;
+            label.enableWordWrapping = false;
+            label.text = L.Get("er_album_title");
+
+            albumMenuList = (RectTransform)layout.transform;
+            albumRowHeight = template.rect.height + layout.spacing;
+            albumMenuList.sizeDelta += Vector2.up * albumRowHeight;
+            button.onClick.AddListener(() =>
             {
-                if (PageOpen || menu == null || !menu.activeInHierarchy) return;
-                album = new AlbumView();
-                album.Open(menu.transform);
+                if (AlbumOpen || PageOpen || menu == null || !menu.activeInHierarchy) return;
+                try
+                {
+                    manager.OnAnyClick();
+                    album = new AlbumView();
+                    album.Open(menu.transform);
+                }
+                catch (Exception ex)
+                {
+                    CloseAlbum();
+                    ModEntry.LogError("CG album view failed: " + ex);
+                }
             });
         }
 
@@ -91,6 +126,9 @@ namespace EleanorRomance
                 UnityEngine.Object.Destroy(albumButton);
             }
             albumButton = null;
+            if (!ReferenceEquals(albumMenuList, null) && albumMenuList != null)
+                albumMenuList.sizeDelta -= Vector2.up * albumRowHeight;
+            albumMenuList = null;
         }
     }
 }

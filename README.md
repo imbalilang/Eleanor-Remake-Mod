@@ -4,20 +4,27 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.65
+- MOD版本：1.66
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.66 相册逐张解锁与《公主抱约会》重绘
+
+- Esc 菜单中的埃莉诺相册改为每张 CG 单独一格：恋爱线 15 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 61 格。多镜场景按剧情顺序编号（01、02、03），每张图单独解锁、计数和回看；旧存档的解锁记录与原有解锁键保持兼容（如《双人接吻》的原接吻特写仍为第 2 帧）。
+- 相册入口改用 Esc 菜单中「设置」按钮下方的原生菜单行，与菜单其他行样式一致；相册固定为 4 列布局。
+- 恋爱线《公主抱约会》重绘：场景改为封顶的下层区金属商街、暖色橱窗与冷暗金属顶板；埃莉诺耳垂无饰物，细化暖棕像素线条与光影。
+- 保留 1.65 的全路线 12 场多镜 CG 舞台、隐藏／显示对白按钮与四语言文本整修（4,261 键）；1.62–1.64 内容不变。
 
 ## 1.65 全路线多镜 CG 舞台与文本整修
 
 - 四条路线 12 场亲密 CG 章节改为全屏 CG 舞台多镜演出：CG 铺满全屏，对白、选项和旁白叠在画面上；剧情推进时自动切到下一张分镜。对白栏右上角新增「隐藏对白／显示对白」按钮。
-- 新增 25 张亲密分镜，并对多条路线 CG 重绘与画风统一；相册共 37 格、运行 CG 共 61 张。《埃莉诺的初拥》《一起醒来》《共浴》（按分支）、《主从 Play》《兔女郎 Play》《黄金体验》、《莉迪亚邀请》《双人接吻》《双人床上邀请》、《出发前夜》《皮衣 Play》《按摩 Play》均为多镜演出。
-- 侍从线相册新增《改裙与围裙》格位，共 10 格；多镜章节按剧情顺序回放已解锁分镜，一章多图仍占一格，旧存档解锁与原有解锁键保留。
+- 新增 25 张亲密分镜，并对多条路线 CG 重绘与画风统一；共 37 个场景、61 张 CG。《埃莉诺的初拥》《一起醒来》《共浴》（按分支）、《主从 Play》《兔女郎 Play》《黄金体验》、《莉迪亚邀请》《双人接吻》《双人床上邀请》、《出发前夜》《皮衣 Play》《按摩 Play》均为多镜演出。
+- 侍从线新增《改裙与围裙》，保留原版坐姿女仆装插图和旧存档的解锁记录。
 - CG 章节、四条路线与经营界面对白和旁白整修；简体中文 / English / 日本語 / 한국어 四语言同步更新（4,261 键）。
 - 保留 1.62 的埃莉诺相册与立绘表情，1.63/1.64 的 CG 章节顺序触发与《侍从店长》窗口立绘修复。
 
-## 1.62 埃莉诺相册与表情更新
+## 埃莉诺相册
 
-进入游戏后按 **Esc**，点击菜单下方的 **埃莉诺相册**。恋爱线、侍从线、后宫线和革命军线各有 9 张 CG，共 36 张。未看过的图片会隐藏画面和标题。
+进入游戏后按 **Esc**，在设置按钮下方选择 **埃莉诺相册**。每张 CG 单独占一格，恋爱线 15 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 61 格。多图章节按剧情顺序编号，未看过的分支图片会隐藏画面和标题。
 
 - 在剧情或结局里看到 CG 后，图片会自动加入相册。点击缩略图全屏查看，点击画面隐藏或显示按钮。上一张、下一张只切换本路线已解锁的图片。
 - 按 Esc 从大图返回相册，再按一次回到游戏菜单。回看只显示插图，不推进剧情、结算奖励或改变时间。
@@ -730,7 +737,7 @@
 
 - 从第 23 天（或选择「旧日回想」天赋从第 12 天）起扩展 Eleanor 个人线，包含共同线核心剧情与 **恋爱线（E1）、后宫线（E4）、侍从线（E3）、革命军线（E9）** 四条正式路线，另有朋友结局（E2）、背叛/退出失败分支与各线结局后循环日常。
 - 主要载体是原生售卖亭窗口访客、买卖、物品检视、举报、拘捕、王尔德项目、新闻与经营流程；不新建后间、通讯中心或独立案卷 UI。
-- 四条路线共实装 **36 张 960×540 像素 CG**（其中 24 场独立 CG 章节含窗口前场、图注与 CG 后对白选择，12 场内嵌主线与 E1/E3/E4/E9 独立结局页）。
+- 四条路线共实装 **37 个场景、61 张 960×540 像素 CG**（其中 24 场独立 CG 章节含窗口前场、图注与 CG 后对白选择，13 场内嵌主线与 E1/E3/E4/E9 独立结局页）。
 - 关键经营与关系行为决定走向：公平收购、压价、让利、援助、假叔叔箱子与举报/警告、800 信用点调查款、数据盘保管、保护渠道与研究处理（归还/保留仅作为经营与背景台词风味，不拆分关系结局；未保护便立即公开则转入革命军线）。
 
 ## 开局时间
@@ -843,7 +850,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 
 ## 本地化状态
 
-- 四语完全对齐：**简体中文 / English / 日本語 / 한국어** 均为 **3,693 键**（覆盖共同线、四条主线、24 场独立 CG 章节、结局后日常、结局页、配置项与全部 UI）。
+- 四语完全对齐：**简体中文 / English / 日本語 / 한국어** 均为 **4,261 键**（覆盖共同线、四条主线、24 场独立 CG 章节、结局后日常、结局页、配置项与全部 UI）。
 - `zh.csv` 与 `en.csv` 由 `tools/build_content.py` 从 `Content/` 与 `tools/ui_text_*.json` 生成；`ja.csv` 由 `tools/ja_translations.json` 覆盖层经 `tools/apply_ja_translations.py` 生成；`ko.csv` 直接维护（含 1.52 社区校对成果）。
 - 其他未覆盖语言按原版机制回退英文。
 
@@ -853,7 +860,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - **莉迪亚：** 日常 `er_portrait_lydia_female_beauty`、约会 `er_portrait_lydia_date_female_beauty`、Rivals 服装 `er_portrait_lydia_white_mesh_halter_female_beauty`；缺失时回退 `femaleUpper10`。
 - **母亲索菲娅：** 日常 `er_portrait_mother_female_beauty`、私服 `er_portrait_mother_home_female_beauty`；缺失时回退 `femaleUpper3`。
 - **埃莉诺服装：** 基础常服 `cp_portrait_eleanor1/2/3/scav/rev`（常服 2、3 分别有 6 张和 2 张独立表情）、无耳饰常服 `er_portrait_eleanor_casual_no_earrings_female_beauty`、女仆 `er_portrait_eleanor_maid_female_beauty`、礼服 `er_portrait_eleanor_gala_female_beauty`、恋爱私服 `er_portrait_eleanor_love_intimate_female_beauty`、Rivals 服装 `er_portrait_eleanor_black_mesh_halter_female_beauty`、革命军战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`、革命军约会皮衣 `er_portrait_eleanor_revolution_date_female_beauty`。
-- **CG 与物品：** 运行目录 `Textures/Items/` 共 120 张 PNG（21 张 288×212 基础立绘 + 60 张表情差分 + 36 张 960×540 像素事件/结局 CG + 3 张 64×64 物品图标）。
+- **CG 与物品：** 运行目录 `Textures/Items/` 共 145 张 PNG（21 张 288×212 基础立绘 + 60 张表情差分 + 61 张 960×540 像素事件/结局 CG + 3 张 64×64 物品图标）。
 - **画像类型：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（跟随《少女当铺》高清包：启用时使用高清晰度，否则使用低清晰度），也可手动切换「低清晰度」或「高清晰度」。高清晰度可能在部分分辨率下表现异常，如遇异常可手动切换到低清晰度。高清源图存放在 `PortraitsHD/`（21 张 1470×1070 基础底图 + 60 张表情，打包时无损裁切为变化区域 patch）。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式（`portrait_mode`）。
 - 实现位于 `src/PortraitCompat.cs`、`src/PortraitQuality.cs` 与 `src/PortraitExpression.cs`；Credits：CutePortraits by 远风肆业（Steam Workshop 3829696854），included with the author's permission。
 - 详见[美术入口](Art/README.md)、[当前正式资源变更](Art/approved-assets-2026-12-13/README.md)、[1.61 发布基线与 SHA-256](Art/runtime-audit-1.61-2026-12-12/inventory.json)及[逐图审阅台](Art/runtime-audit-1.61-2026-12-12/index.html)。
@@ -870,18 +877,18 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
 - 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
-- 历史文档（0.67–1.61 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
+- 历史文档（0.67–1.66 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.65） |
-| `src/` | C# 源码（69 个 `.cs` 文件，含生成的 `*.g.cs`） |
+| `manifest.xml` | MOD 清单与当前版本（1.66） |
+| `src/` | C# 源码（74 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |
-| `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（3,693 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
-| `Textures/Items/` | 构建使用的 120 张 PNG（288×212 立绘与表情、36 张 960×540 CG、3 张物品图标） |
+| `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（4,261 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
+| `Textures/Items/` | 构建使用的 145 张 PNG（288×212 立绘与表情、61 张 960×540 CG、3 张物品图标） |
 | `PortraitsHD/` | 81 张 1470×1070 高清立绘/表情源图与 `index.csv`（打包时由 `tools/pack_hd_portraits.py` 无损压缩） |
 | `preview.png` | 工坊/模组预览图 |
 | `build.sh` / `EleanorRomance.csproj` | 编译 Release、打包高清立绘差分并部署到 `Mods/EleanorRomance` |

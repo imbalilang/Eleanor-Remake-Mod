@@ -295,7 +295,10 @@ def _edge_portrait(im, pose, detection):
     if t > .07*h or b < .91*h or (l > .05*w and r < .95*w):
         return None
     choices = []
-    for width in (.64, .70, .76, .84):
+    # Include square and landscape boxes for shoulders beyond a tight face crop.
+    # Uniform sweep independent of the other image. Keep all landmarks in original pixels.
+    for percent in range(60, 121, 4):
+        width = percent / 100
         # A portrait-width crop of the detected side, with the same original coordinates.
         left = max(0,w-h*width) if l+r > w else 0
         pts = _locate_person(im, pose, (np.array([left,0]), np.array([min(w,left+h*width),h])))
@@ -310,7 +313,20 @@ def _edge_portrait(im, pose, detection):
         choices.append(pts)
     if not choices:
         return None
-    pts=max(choices,key=lambda p:sum(p[k][2] for k in (0,1,2,5,6,17)))
+    # Use the most confident complete detection for the limbs. For a single
+    # consistent face cluster, pool the six head/shoulder landmarks so that one
+    # confident but unstable shoulder estimate cannot decide neck clearance.
+    pts = max(choices, key=lambda p: sum(p[k][2] for k in keys)).copy()
+    xy = np.array([[sample[k][:2] for k in keys] for sample in choices])
+    center = np.median(xy, axis=0)
+    consistent = np.max(np.linalg.norm(xy - center, axis=2), axis=1) <= .08*h
+    if consistent.sum() >= 2 and consistent.mean() > .5:
+        for j, k in enumerate(keys):
+            samples = np.array([sample[k] for sample in choices])[consistent]
+            coords = np.median(samples, axis=0)
+            scatter = np.median(np.linalg.norm(samples[:, :2] - coords[:2], axis=1))
+            coords[3] = max(coords[3], scatter)
+            pts[k] = coords.tolist()
     return dict(detection,points=pts,all_points=[pts],rot_deg_cw=0,portrait_probe=True)
 
 
@@ -322,7 +338,11 @@ def extract_skeleton(im: Image.Image, det=None, pose=None, target_center_px=None
         return {"available": False, "points": {}}
     best = _extract_single_orientation(im, det, pose, target_center_px=target_center_px)
     body_hits = sum(1 for k in (0, 5, 6, 7, 8, 17) if k in best["points"])
-    if not all(k in best["points"] for k in (0,1,2,5,6,17)):
+    points = best["points"]
+    # DWPose may assign both eyes to the same eye on a large, partly cropped head.
+    incomplete = not all(k in points for k in (0,1,2,5,6,17))
+    if incomplete or (points[17][1] - (points[1][1] + points[2][1])/2 > .17*im.height
+                      and abs(points[1][0] - points[2][0]) < .10*im.height):
         portrait = _edge_portrait(im,pose,best)
         if portrait:
             return portrait

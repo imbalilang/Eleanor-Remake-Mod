@@ -10,6 +10,7 @@ $staticFlags=[Reflection.BindingFlags]'NonPublic,Static'
 $routes=$albumType.GetField('Routes',$staticFlags).GetValue($null)
 $sync=$albumType.GetMethod('Sync',$instanceFlags)
 $count=$albumType.GetProperty('CountAll',$instanceFlags)
+$routeCount=$albumType.GetMethod('Count',$instanceFlags)
 $seen=$albumType.GetMethod('Seen',$instanceFlags)
 $ctor=$albumType.GetConstructors($instanceFlags)[0]
 $store=@{text=$null; writes=0; failRead=$false; failWrite=$false}
@@ -26,7 +27,7 @@ $album=New-TestAlbum
 $keys=@()
 $titles=@()
 $entries=@()
-$expectedRouteCounts=@(9,10,9,9)
+$expectedRouteCounts=@(15,16,15,15)
 Assert ($routes.Count -eq 4) 'Expected 4 routes'
 for ($ri=0; $ri -lt $routes.Count; $ri++) {
     $route=$routes[$ri]
@@ -42,11 +43,30 @@ for ($ri=0; $ri -lt $routes.Count; $ri++) {
 }
 $totalSlots = $entries.Count
 $plan=Get-Content (Join-Path $root 'docs/CG_CURRENT_PLAN.md') -Raw -Encoding utf8
-$expected=@([regex]::Matches($plan,'(?m)^\| \d+ \|.*?`(er_(?:event|ending)_\w+)\.png` \|') | ForEach-Object { $_.Groups[1].Value })
-Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN'
-Assert ($keys[5] -ceq 'er_event_love_heart_kiss_cg' -and $keys[6] -ceq 'er_event_love_wakeup_cg') 'Love album order does not follow story progression.'
-Assert ($keys[10] -ceq 'er_event_maid_steps_cg' -and $keys[11] -ceq 'er_event_maid_shopkeeper_cg' -and $keys[12] -ceq 'er_event_maid_soundcheck_cg' -and $keys[13] -ceq 'er_event_maid_steps_cg_2') 'Maid album order does not follow story progression.'
-Assert ($keys[29] -ceq 'er_event_revolution_wrist_cg' -and $keys[30] -ceq 'er_event_revolution_ride_cg') 'Revolution album order does not follow story progression.'
+# Expand the planned first images independently using the actual compiled stage commands.
+$chapters=[EleanorRomance.ModEntry].Assembly.GetType('EleanorRomance.ChapterScripts').GetField('All',$staticFlags).GetValue($null)
+$expected=@()
+$sequences=@{}
+foreach ($row in [regex]::Matches($plan,'(?m)^\| \d+ \|[^|]+\| `(\w+)` \|.*?`(er_(?:event|ending)_\w+)\.png` \|')) {
+    $id=$row.Groups[1].Value
+    $first=$row.Groups[2].Value
+    $expected+=$first
+    $chapter=$chapters | Where-Object { (Get-AlbumField $_ 'Id') -ceq $id }
+    if (!$chapter) { continue }
+    $lines=@(Get-AlbumField $chapter 'PostCg')
+    foreach ($choice in (Get-AlbumField $chapter 'PostChoices')) {
+        $lines+=@(Get-AlbumField $choice 'Reply')
+    }
+    $lines+=@(Get-AlbumField $chapter 'PostMerge')
+    $more=@($lines | Where-Object { $_ -clike '切图　*' } | ForEach-Object { $_.Substring(3).Trim() } | Select-Object -Unique)
+    if ($more.Count) {
+        $sequences[$id]=@($first)+$more
+        $expected+=$more
+    }
+}
+Assert ($sequences.Count -eq 12 -and $totalSlots -eq 61) 'Expected 12 multi-image scenes and 61 photos'
+Assert ($albumType.GetField('Total',$staticFlags).GetValue($null) -eq $totalSlots) 'Incorrect total'
+Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN or stage scripts'
 foreach ($key in $keys) {
     Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing CG $key"
 }
@@ -57,17 +77,17 @@ foreach ($lang in 'zh','en','ja','ko') {
     Import-Csv (Join-Path $root "Localization/$lang.csv") -Header 'key','text' -Encoding utf8 | ForEach-Object { $map[$_.key]=$_.text }
     foreach ($k in ($titles+$labels)) { Assert (![string]::IsNullOrWhiteSpace($map[$k])) "$lang missing $k" }
 }
-"PASS 4 routes (9/10/9/9 = $totalSlots CG slots) in the planned order, runtime files and four languages."
+"PASS 4 routes (15/16/15/15 = $totalSlots CG slots) in the planned order, runtime files and four languages."
 
 Assert (Sync-TestAlbum $album) 'Fresh album did not open'
 Assert (Sync-TestAlbum $album 'er_fake_cg') 'Unrecognized key raised an error'
 Assert ($store.writes -eq 0 -and $count.GetValue($album) -eq 0) 'Browsing or missing art granted progress'
-foreach ($slot in 16,16,6,28,36,6) { Assert (Sync-TestAlbum $album $keys[$slot]) 'Record failed' }
+foreach ($slot in 16,16,6,42,60,6) { Assert (Sync-TestAlbum $album $keys[$slot]) 'Record failed' }
 Assert ($store.writes -eq 4 -and $count.GetValue($album) -eq 4) 'Repeated views were not idempotent'
 $reopened=New-TestAlbum
 Assert (Sync-TestAlbum $reopened) 'Album failed to reload'
 for ($i=0;$i -lt $totalSlots;$i++) {
-    Assert ($seen.Invoke($reopened,@($entries[$i])) -eq ($i -in 6,16,28,36)) "Wrong unlock at slot $i"
+    Assert ($seen.Invoke($reopened,@($entries[$i])) -eq ($i -in 6,16,42,60)) "Wrong unlock at slot $i"
 }
 Assert ($store.writes -eq 4) 'Review modified the album'
 'PASS empty album, exact unlocks, deduplication and cross-session reload.'
@@ -87,145 +107,48 @@ Assert ($store.writes -eq 5 -and $store.text.Contains('future_key')) 'Lost unkno
 foreach ($key in $keys) { Assert (Sync-TestAlbum $retry $key) "Could not unlock $key" }
 $complete=New-TestAlbum
 Assert ((Sync-TestAlbum $complete) -and $count.GetValue($complete) -eq $totalSlots) "Album cannot reach $totalSlots/$totalSlots"
+for ($i=0; $i -lt $routes.Count; $i++) {
+    Assert ($routeCount.Invoke($complete,@($routes[$i])) -eq $expectedRouteCounts[$i]) "Incorrect completed route counter $i"
+}
 "PASS storage recovery, preservation of previous keys and $totalSlots/$totalSlots completion."
 
-# A previously unlocked overhead illustration still belongs to this chapter.
-# Only the turn-around branch should add the back view, even across sessions.
-$opening='er_event_maid_costume_cg_2'
-$turn='er_event_maid_costume_cg_3'
-$overhead='er_event_maid_costume_cg'
-$costume=$entries[$keys.IndexOf($opening)]
-$frames=$albumType.GetMethod('UnlockedFrames',$instanceFlags)
-$order=@(Get-AlbumField $costume 'Frames')
-Assert (($order -join '|') -ceq "$opening|$turn|$overhead") 'Costume chapter order changed'
-foreach ($key in $order) {
-    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing costume illustration $key"
-}
-$store.text=$overhead
-$legacy=New-TestAlbum
-Assert (Sync-TestAlbum $legacy) 'Cannot load old costume unlock'
-Assert (($frames.Invoke($legacy,@($costume)) -join '|') -ceq $overhead) 'Legacy unlock lost its photo or revealed a new one'
-$store.text=''
-$skip=New-TestAlbum
-foreach ($key in $opening,$overhead) { Assert (Sync-TestAlbum $skip $key) 'Costume branch 2 failed to save' }
-$reload=New-TestAlbum
-Assert (Sync-TestAlbum $reload) 'Costume album reload failed'
-Assert (($frames.Invoke($reload,@($costume)) -join '|') -ceq "$opening|$overhead") 'Branch 2 revealed the turn or lost a shared photo'
-Assert (Sync-TestAlbum $reload $turn) 'Turn image failed to save'
-$full=New-TestAlbum
-Assert (Sync-TestAlbum $full) 'Full costume album reload failed'
-Assert (($frames.Invoke($full,@($costume)) -join '|') -ceq "$opening|$turn|$overhead") 'Order must follow script, not unlock time'
-Assert ($count.GetValue($full) -eq 1) 'Three costume frames should occupy one chapter slot'
-'PASS costume album legacy key, branch-specific unlocks, ordered replay and chapter count.'
-
-$first='er_event_maid_encore_cg'
-$encore=$entries[$keys.IndexOf($first)]
-$store.text=$first
-$legacy=New-TestAlbum
-Assert (Sync-TestAlbum $legacy) 'Cannot load old encore unlock'
-Assert (($frames.Invoke($legacy,@($encore)) -join '|') -ceq $first) 'Legacy encore revealed unseen frames'
-foreach ($key in $first,"${first}_2","${first}_3") {
-    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing encore illustration $key"
-    Assert (Sync-TestAlbum $legacy $key) "Cannot save encore frame $key"
-}
-$reload=New-TestAlbum
-Assert (Sync-TestAlbum $reload) 'Encore album reload failed'
-Assert (($frames.Invoke($reload,@($encore)) -join '|') -ceq "$first|${first}_2|${first}_3") 'Incorrect encore replay order'
-Assert ($count.GetValue($reload) -eq 1) 'Encore should occupy one chapter slot'
-'PASS encore album legacy key, ordered replay and chapter count.'
-
-$apronKey='er_event_maid_steps_cg'
-$apronEntry=$entries[$keys.IndexOf($apronKey)]
-$stepsKeys=@('er_event_maid_steps_cg_2','er_event_maid_steps_cg_3','er_event_maid_steps_cg_4')
-$stepsEntry=$entries[$keys.IndexOf($stepsKeys[0])]
-$store.text=$apronKey
-$legacyApron=New-TestAlbum
-Assert (Sync-TestAlbum $legacyApron) 'Cannot load old steps/apron unlock'
-Assert (($frames.Invoke($legacyApron,@($apronEntry)) -join '|') -ceq $apronKey) 'Legacy steps key did not migrate to apron daily slot'
-Assert (($frames.Invoke($legacyApron,@($stepsEntry)) -join '|') -ceq '') 'Legacy steps key unexpectedly unlocked new 3-frame steps CGs'
-foreach ($key in $stepsKeys) {
-    Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$key.png")) "Missing new steps illustration $key"
-    Assert (Sync-TestAlbum $legacyApron $key) "Cannot save steps frame $key"
-}
-$stepsReload=New-TestAlbum
-Assert (Sync-TestAlbum $stepsReload) 'Steps album reload failed'
-Assert (($frames.Invoke($stepsReload,@($stepsEntry)) -join '|') -ceq ($stepsKeys -join '|')) 'Incorrect steps 3-frame replay order'
-Assert ($count.GetValue($stepsReload) -eq 2) 'Apron daily + 3-frame steps should occupy two distinct album slots'
-'PASS maid_night_steps 3-frame sequence and legacy key preservation on v2_apron_prep.'
-
-# Verify Love route multi-frame entries (supper 3-frame, wakeup 3-frame, bathhouse branch-specific 3-frame)
-foreach ($spec in @(
-    @{ name='love_night_supper'; keys=@('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3') },
-    @{ name='love_night_stay'; keys=@('er_event_love_wakeup_cg','er_event_love_wakeup_cg_2','er_event_love_wakeup_cg_3') }
-)) {
-    $firstKey = $spec.keys[0]
-    $entry = $entries[$keys.IndexOf($firstKey)]
-    $store.text = $firstKey
-    $leg = New-TestAlbum
-    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
-    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $firstKey) "Legacy $($spec.name) leaked unseen frames"
-    foreach ($k in $spec.keys) {
-        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
-        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+# Each slot has its own key. A legacy file containing only one key reveals only that image,
+# including the former opening images that are now frame 2 or 3.
+$frameKeys=@()
+foreach ($id in $sequences.Keys) {
+    $order=$sequences[$id]
+    Assert ($order.Count -eq 3) "Expected three frames for $id"
+    $frameKeys+=$order
+    $start=$keys.IndexOf($order[0])
+    for ($i=0; $i -lt $order.Count; $i++) {
+        $entry=$entries[$start+$i]
+        Assert ((Get-AlbumField $entry 'FrameNumber') -eq ($i+1)) "Incorrect frame number in $id"
+        Assert ((Get-AlbumField $entry 'Title') -ceq (Get-AlbumField $entries[$start] 'Title')) "Wrong title in $id"
     }
-    $rel = New-TestAlbum
-    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
-    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
-}
-$bathKeys = @('er_event_love_bathhouse_cg','er_event_love_bathhouse_cg_2','er_event_love_bathhouse_cg_3')
-$bathEntry = $entries[$keys.IndexOf($bathKeys[0])]
-foreach ($k in $bathKeys) { Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing bathhouse art $k" }
-$store.text = ''
-$b1 = New-TestAlbum
-foreach ($k in $bathKeys[0],$bathKeys[1]) { Assert (Sync-TestAlbum $b1 $k) "Bathhouse branch 1 failed to save $k" }
-$b1Rel = New-TestAlbum; Assert (Sync-TestAlbum $b1Rel)
-Assert (($frames.Invoke($b1Rel,@($bathEntry)) -join '|') -ceq "$($bathKeys[0])|$($bathKeys[1])") 'Bathhouse branch 1 leaked CG03'
-Assert (Sync-TestAlbum $b1Rel $bathKeys[2]) 'Bathhouse branch 2 failed to save CG03'
-$bFull = New-TestAlbum; Assert (Sync-TestAlbum $bFull)
-Assert (($frames.Invoke($bFull,@($bathEntry)) -join '|') -ceq ($bathKeys -join '|')) 'Bathhouse full replay order mismatch'
-'PASS love route multi-frame entries (supper 3-frame, wakeup 3-frame, bathhouse branch-specific unlocks).'
-
-# Verify Dual route multi-frame entries (bath 3-frame, fireworks 3-frame w/ legacy key, hotel 3-frame)
-foreach ($spec in @(
-    @{ name='dual_night_bath'; keys=@('er_event_harem_bath_cg','er_event_harem_bath_cg_2','er_event_harem_bath_cg_3'); legacy='er_event_harem_bath_cg' },
-    @{ name='dual_night_fireworks'; keys=@('er_event_harem_fireworks_cg_2','er_event_harem_fireworks_cg','er_event_harem_fireworks_cg_3'); legacy='er_event_harem_fireworks_cg' },
-    @{ name='dual_night_hotel'; keys=@('er_event_harem_hotel_cg','er_event_harem_hotel_cg_2','er_event_harem_hotel_cg_3'); legacy='er_event_harem_hotel_cg' }
-)) {
-    $entry = $entries[$keys.IndexOf($spec.keys[0])]
-    $store.text = $spec.legacy
-    $leg = New-TestAlbum
-    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
-    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $spec.legacy) "Legacy $($spec.name) leaked unseen frames"
-    foreach ($k in $spec.keys) {
-        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
-        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+    foreach ($chosen in @(@{ indexes=@(0,1) },@{ indexes=@(0,2) },@{ indexes=@(2,0,1) })) {
+        $store.text=''
+        $branch=New-TestAlbum
+        foreach ($i in $chosen.indexes) {
+            Assert (Sync-TestAlbum $branch $order[$i]) "Save failed for $id"
+        }
+        $reload=New-TestAlbum
+        Assert (Sync-TestAlbum $reload) "Reload failed for $id"
+        Assert ($count.GetValue($reload) -eq $chosen.indexes.Count) "Wrong photo count for $id"
+        for ($i=0; $i -lt $order.Count; $i++) {
+            Assert ($seen.Invoke($reload,@($entries[$start+$i])) -eq ($i -in $chosen.indexes)) "Incorrect branch unlock for $id frame $i"
+        }
     }
-    $rel = New-TestAlbum
-    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
-    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
 }
-'PASS dual route multi-frame entries (bath 3-frame, fireworks 3-frame legacy-preserving, hotel 3-frame).'
-
-# Verify Revolution route multi-frame entries (departure 3-frame, jacket 3-frame, barracks 3-frame)
-foreach ($spec in @(
-    @{ name='rev_night_departure'; keys=@('er_event_revolution_departure_cg','er_event_revolution_departure_cg_2','er_event_revolution_departure_cg_3'); legacy='er_event_revolution_departure_cg' },
-    @{ name='rev_night_jacket'; keys=@('er_event_revolution_jacket_cg','er_event_revolution_jacket_cg_2','er_event_revolution_jacket_cg_3'); legacy='er_event_revolution_jacket_cg' },
-    @{ name='rev_night_barracks'; keys=@('er_event_revolution_barracks_cg','er_event_revolution_barracks_cg_2','er_event_revolution_barracks_cg_3'); legacy='er_event_revolution_barracks_cg' }
-)) {
-    $entry = $entries[$keys.IndexOf($spec.keys[0])]
-    $store.text = $spec.legacy
-    $leg = New-TestAlbum
-    Assert (Sync-TestAlbum $leg) "Cannot load legacy $($spec.name)"
-    Assert (($frames.Invoke($leg,@($entry)) -join '|') -ceq $spec.legacy) "Legacy $($spec.name) leaked unseen frames"
-    foreach ($k in $spec.keys) {
-        Assert (Test-Path -LiteralPath (Join-Path $root "Textures/Items/$k.png")) "Missing $($spec.name) art $k"
-        Assert (Sync-TestAlbum $leg $k) "Cannot save $($spec.name) frame $k"
+foreach ($entry in $entries) {
+    $store.text=Get-AlbumField $entry 'Key'
+    $legacy=New-TestAlbum
+    Assert (Sync-TestAlbum $legacy) 'Could not load a single legacy key'
+    Assert ($count.GetValue($legacy) -eq 1 -and $seen.Invoke($legacy,@($entry))) "Wrong legacy unlock for $($store.text)"
+    if ($store.text -notin $frameKeys) {
+        Assert ((Get-AlbumField $entry 'FrameNumber') -eq 0) "Single photo received a frame number"
     }
-    $rel = New-TestAlbum
-    Assert (Sync-TestAlbum $rel) "Reload failed for $($spec.name)"
-    Assert (($frames.Invoke($rel,@($entry)) -join '|') -ceq ($spec.keys -join '|')) "Wrong order for $($spec.name)"
 }
-'PASS revolution route multi-frame entries (departure 3-frame, jacket 3-frame, barracks 3-frame).'
+'PASS independent legacy unlocks, skipped branches, frame numbering and script order across all 12 sequences.'
 
 # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
 $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'
@@ -240,3 +163,16 @@ $forbidden=@($view.Methods.Body.Instructions | Where-Object {
 })
 Assert ($view -and $forbidden.Count -eq 0) 'Album can start a story or grant an unlock'
 'PASS capture sites and read-only viewer boundary.'
+
+# Inspect the compiled menu hook. Unity serializes OnOption as a persistent listener.
+$insert = ($uiType.Methods | Where-Object Name -eq 'AddAlbumButton').Body.Instructions
+$calls = @($insert | Where-Object { $_.Operand -is [Mono.Cecil.MethodReference] } | ForEach-Object { $_.Operand.Name })
+foreach ($call in 'Instantiate','SetSiblingIndex','set_onClick','AddListener','set_sizeDelta') {
+    Assert ($calls -contains $call) "Missing native menu integration: $call"
+}
+Assert ($calls -notcontains 'NewImage' -and $calls -notcontains 'OnOption') 'The album must reuse the native button without opening settings'
+$cleanup = ($uiType.Methods | Where-Object Name -eq 'RemoveAlbumMenu').Body.Instructions
+foreach ($call in 'Destroy','set_sizeDelta') {
+    Assert ($cleanup.Operand.Name -contains $call) "Missing menu cleanup: $call"
+}
+'PASS native menu clone, listener replacement and layout cleanup (assembly inspection).'

@@ -151,44 +151,35 @@ namespace EleanorRomance
                 var close = Box(page, "close", Panel, 112, 902, 322, 68);
                 Label(close.transform, L.Get("er_album_close"), font, 26, Paper);
                 Click(close, CloseAlbum);
-                for (int i = 0; i < route.Photos.Length; ++i) Card(page, route.Photos[i], i, route.Photos.Length);
+                for (int i = 0; i < route.Photos.Length; ++i) Card(page, route.Photos[i], i);
             }
 
-            private void Card(Transform page, CgAlbum.Entry entry, int index, int routeCount)
+            private void Card(Transform page, CgAlbum.Entry entry, int index)
             {
-                var frames = progress.UnlockedFrames(entry);
-                bool seen = frames.Length > 0;
+                bool seen = progress.Seen(entry);
                 int photo = available.Count;
-                Sprite sprite = null;
-                string title = seen ? L.Get(entry.Title) : L.Get("er_album_locked");
-                foreach (string key in frames)
+                Sprite sprite = seen ? GetCgSprite(entry.Key) : null;
+                string title;
+                if (sprite == null) title = L.Get(seen ? "er_album_missing" : "er_album_locked");
+                else
                 {
-                    Sprite next = GetCgSprite(key);
-                    if (next == null) continue;
-                    if (sprite == null) sprite = next;
-                    available.Add((next, title));
+                    title = L.Get(entry.Title);
+                    if (entry.FrameNumber > 0) title += "  " + entry.FrameNumber.ToString("D2");
+                    available.Add((sprite, title));
                 }
-                if (seen && sprite == null) title = L.Get("er_album_missing");
-                else if (seen && entry.Frames.Length > 1) title += "    " + frames.Length + " / " + entry.Frames.Length;
-                bool fourCol = routeCount > 9;
-                int cols = fourCol ? 4 : 3;
-                float cardW = fourCol ? 304f : 408f;
-                float cardH = 270f;
-                float stepX = fourCol ? 332f : 436f;
-                float stepY = 296f;
-                float artW = cardW - 8f;
-                float artH = fourCol ? 166f : 225f;
-                float footY = artH + 4f;
-                float footH = cardH - footY;
+                // Four rows fit between y=108 and y=970. Keep every thumbnail at 16:9.
+                const int cols = 4;
+                const float cardW = 296, cardH = 202, stepX = 328, stepY = 220;
+                const float artW = cardW - 8, artH = artW * 9 / 16;
+                const float footY = artH + 4, footH = cardH - footY;
                 var card = Box(page, "slot_" + (index + 1), seen ? Rim : Panel,
                     528 + (index % cols) * stepX, 108 + (index / cols) * stepY, cardW, cardH);
                 var art = Box(card.transform, "thumbnail", sprite == null ? Panel : Color.white,
                     4, 4, artW, artH, cardW, cardH);
                 var number = Box(card.transform, "number", Color.clear, 10, footY, 44, footH, cardW, cardH);
-                Label(number.transform, (index + 1).ToString("D2"), font, fourCol ? 19 : 21, seen ? Gold : Muted);
+                Label(number.transform, (index + 1).ToString("D2"), font, 19, seen ? Gold : Muted);
                 var text = Box(card.transform, "caption", Color.clear, 58, footY, cardW - 66, footH, cardW, cardH);
-                var caption = Label(text.transform, title, font, fourCol ? 20 : 23, seen ? Paper : Muted, TextAlignmentOptions.Left);
-                if (fourCol) caption.enableWordWrapping = true;
+                Label(text.transform, title, font, 20, seen ? Paper : Muted, TextAlignmentOptions.Left);
                 if (sprite == null)
                 {
                     if (!seen)
