@@ -164,6 +164,14 @@ $forbidden=@($view.Methods.Body.Instructions | Where-Object {
 Assert ($view -and $forbidden.Count -eq 0) 'Album can start a story or grant an unlock'
 'PASS capture sites and read-only viewer boundary.'
 
+# Unity starts a color tween when Button.colors is assigned on an active button.
+$click = Method $mod 'EleanorRomance.EndingPageUI/AlbumView' 'Click' 3
+$tintCalls = @($click.Body.Instructions | Where-Object {
+    $_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.Name -in 'get_normalColor','SetColor','set_colors'
+} | ForEach-Object { $_.Operand.Name })
+Assert (($tintCalls -join ',') -like '*get_normalColor,SetColor,set_colors') 'Album buttons must start at their normal tint before Unity starts the transition'
+'PASS album button initial tint precedes color transitions (assembly inspection).'
+
 # Inspect the compiled menu hook. Unity serializes OnOption as a persistent listener.
 $insert = ($uiType.Methods | Where-Object Name -eq 'AddAlbumButton').Body.Instructions
 $calls = @($insert | Where-Object { $_.Operand -is [Mono.Cecil.MethodReference] } | ForEach-Object { $_.Operand.Name })

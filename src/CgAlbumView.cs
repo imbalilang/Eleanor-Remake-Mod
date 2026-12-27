@@ -94,6 +94,9 @@ namespace EleanorRomance
                     colors.selectedColor = colors.normalColor;
                     colors.fadeDuration = 0.08f;
                     face.color = Color.white;
+                    // Assigning colors starts a tween from the renderer's current tint.
+                    // Seed it first so rebuilding a route never fades in from white.
+                    face.canvasRenderer.SetColor(colors.normalColor);
                     button.colors = colors;
                 }
                 else button.transition = Selectable.Transition.None;
