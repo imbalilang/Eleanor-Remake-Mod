@@ -104,7 +104,7 @@ def triage(d, state, name):
     ref = output(d, state, name)
     file = d/'qa'/f'{name}_metrics.json'
     if not file.exists():
-        require(state['pipeline']==VERSION, 'Missing read-only historical triage')
+        require(state['pipeline']==VERSION and not (d/'stopped.json').exists(), 'Missing read-only historical triage')
         branch = name if name in DRAFTS else read(d/'selection.json')['winner']
         qa.board(recipe.branch(state,branch), ref, file.parent, name)
     report = read(file)
@@ -131,8 +131,10 @@ def select(folder, name, score, reason):
     return choice
 
 
-def winner(d, state):
-    require(not (d/'stopped.json').exists(), 'Stopped round')
+def winner(d, state, *, review_only=False):
+    if (d/'stopped.json').exists():
+        require(review_only and state['pipeline'] == VERSION and
+                read(d/'stopped.json')['lock'] == digest(state), 'Stopped round')
     choice = read(d/'selection.json')
     name = choice['winner']
     if state['pipeline']==VERSION:
@@ -182,7 +184,7 @@ def composite(base, tile, spec, out):
 
 def scene_edit(folder, d, state, name):
     """One directed scene correction on a verified redesign, consuming its style slot."""
-    require(state['mode']=='redesign' and (d/f'{name}.verified.json').exists(),
+    require(state['mode']=='redesign' and verified_path(d, name).exists(),
             'Scene edits require a verified redesign')
     base = verify(folder, name, d/f'{name}.png')['image']
     edit = read(folder/'scene_calibration.json')
@@ -301,6 +303,7 @@ def send(d, row, name):
 def finish_patch(folder, evidence):
     d, state = folder/LEDGER, checked(folder)
     row = request(d,state,'repair')
+    require(not (d/'stopped.json').exists(), 'Stopped round')
     pending = read(d/'repair.pending.json')
     require(evidence.strip() and pending['request']==digest(row)
             and pending['raw']==image(d/'patch.png') and pending['zoom']==image(d/'patch-zoom.png')
@@ -346,7 +349,7 @@ def scene_state(d,state,row):
     # Bind to the selected, sealed master without reopening that old runtime.
     parent = row['parent']
     require(parent in DRAFTS and parent==read(d/'selection.json')['winner'] and
-            row['base']==output(d,state,parent)==read(d/f'{parent}.verified.json')['image'] and
+            row['base']==output(d,state,parent)==read(verified_path(d, parent))['image'] and
             row['scene_edit']==read(d.parent/'scene_calibration.json') and
             all(image(r['path'])==r for r in row['refs']), 'Scene edit input changed')
     return dict(state,mode='calibration',original=row['base'],spec=dict(state['spec'],**row['scene_edit']))
@@ -380,12 +383,23 @@ def dispatch(folder, step, token):
     return results
 
 
+def audit_dir(d, name):
+    # A closed round can be missing the original draft's final boards.
+    # In that case only the separate review workspace receives new files.
+    if (d/'stopped.json').exists() and not (d/f'{name}.audit.json').exists():
+        return d.parent/'cg-reviews'/name/'boards'
+    return d
+
+
 def compare(folder, name):
     d, state = folder/LEDGER, checked(folder)
-    require(name in (winner(d,state), 'style','repair'), 'Compare the selected master only')
+    elected = winner(d, state, review_only=True)
+    require(name in (elected, 'style','repair'), 'Compare the selected master only')
     ref = output(d,state,name)
     prev = request(d,state,name)['base']['path'] if name not in DRAFTS else None
-    path = d/f'{name}.audit.json'
+    dest = audit_dir(d, name)
+    dest.mkdir(parents=True, exist_ok=True)
+    path = dest/f'{name}.audit.json'
     scene = request(d,state,name) if name=='style' else {}
     local = state['mode']=='calibration' or 'scene_edit' in scene
     if 'scene_edit' in scene:
@@ -393,8 +407,8 @@ def compare(folder, name):
         selected, ballot = campaign.judge(d/'scene',edit)
         require(selected==name, 'Scene edit did not improve the winner')
     if not path.exists():
-        route = recipe.branch(state,winner(d,state))
-        files = qa.board(route, ref, d/'qa', f'final-{name}', final=True, prev=prev)
+        route = recipe.branch(state, elected)
+        files = qa.board(route, ref, dest/'qa', f'final-{name}', final=True, prev=prev)
         audit = dict(lock=digest(state), image=ref, files=files, peer=state['peer'])
         if 'scene_edit' in scene:
             audit.update(local_delta=campaign.local_delta(edit,files[3]['path']),scene_ballot=ballot)
@@ -404,18 +418,21 @@ def compare(folder, name):
         write(path, audit)
     audit = checked_audit(d,state,name)
     signature = digest(audit)
-    for role in ('producer','critic'):
-        form = d/f'{name}.{role}.json'
-        if not form.exists():
-            write(form, qa.template(signature, local))
     metrics = read(Path(audit['files'][0]['path']))
     qa.check_metrics(state, metrics, final=True)
-    return dict(audit=signature, local_delta=audit.get('local_delta'), continuity=audit['continuity'], files=audit['files'], peer=state['peer'],
-                hair=(metrics.get('hair_color') or {}).get('verdict'))
+    if not (d/'stopped.json').exists():
+        for role in ('producer','critic'):
+            form = d/f'{name}.{role}.json'
+            if not form.exists():
+                write(form, qa.template(signature, local, metrics))
+    diagnostics = qa.diagnostics(metrics)
+    return dict(audit=signature, local_delta=audit.get('local_delta'), continuity=audit['continuity'],
+                files=audit['files'], peer=state['peer'], diagnostics=diagnostics,
+                hair=diagnostics.get('hair', {}).get('verdict'))
 
 
 def checked_audit(d, state, name):
-    audit = read(d/f'{name}.audit.json')
+    audit = read(audit_dir(d, name)/f'{name}.audit.json')
     if name=='style' and 'scene_edit' in (row:=request(d,state,name)):
         require(campaign.judge(d/'scene',scene_state(d,state,row))==(name,audit['scene_ballot'])
                 and audit['local_delta'], 'Changed scene judgment')
@@ -426,25 +443,96 @@ def checked_audit(d, state, name):
     return audit
 
 
+def verified_path(d, name):
+    sidecar = d.parent/'cg-reviews'/name
+    directory = sidecar if (sidecar/'request.json').exists() else d
+    return directory/f'{name}.verified.json'
+
+
+def review_context(d, name, audit, reason, *, stopped):
+    require(reason.strip(), 'Explain why the earlier decision warrants reassessment')
+    prior = [d/'selection.json', d/'judge.json',
+             d/f'{name}.producer.json', d/f'{name}.critic.json']
+    if stopped:
+        prior.append(d/'stopped.json')
+    return dict(candidate=name, audit=digest(audit), reason=reason, stopped=stopped,
+                previous=[asset(p) for p in prior if p.exists()])
+
+
+def reassess(folder, name, reason):
+    # This is a new pair of signatures, never a rewrite of the blind ballot.
+    d = folder/LEDGER
+    require(name in CANDIDATES and reason.strip(), 'Name the candidate and explain the reassessment')
+    require(not (campaign.outcome_dir(d)/'outcome.json').exists() and not verified_path(d, name).exists(),
+            'Already decided or verified')
+    info = compare(folder, name)
+    audit = checked_audit(d, checked(folder), name)
+    context = review_context(d, name, audit, reason, stopped=(d/'stopped.json').exists())
+    dest = folder/'cg-reviews'/name
+    dest.mkdir(parents=True, exist_ok=True)
+    require(not (dest/'request.json').exists(), 'Use the existing review forms in '+str(dest))
+    write(dest/'request.json', context)
+    metrics = read(Path(audit['files'][0]['path']))
+    for role in ('producer', 'critic'):
+        form = qa.template(digest(audit), 'local_delta' in audit, metrics)
+        form.update(reassessment=digest(context), reconsideration='')
+        write(dest/f'{name}.{role}.json', form)
+    return dict(info, status='AWAITING_TWO_REVIEWS', forms=str(dest))
+
+
+def author_preview(folder, name):
+    # A read-only pointer to a measured 960 review copy. Never issue an export receipt.
+    d, state = folder/LEDGER, checked(folder)
+    require(name in (winner(d, state, review_only=True), 'style', 'repair'), 'Not selected')
+    require((audit_dir(d, name)/f'{name}.audit.json').is_file(), 'Run compare before author-preview')
+    audit = checked_audit(d, state, name)
+    metrics = read(Path(audit['files'][0]['path']))
+    require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
+    qa.check_metrics(state, metrics, final=True)
+    return dict(status='AUTHOR_PREVIEW_ONLY', runtime=audit['files'][3],
+                diagnostics=qa.diagnostics(metrics), stopped=(d/'stopped.json').exists(),
+                audit=digest(audit))
+
+
+def review_location(d, state, name, audit):
+    if state['pipeline'] != VERSION:
+        return d, None
+    dest = d.parent/'cg-reviews'/name
+    path = dest/'request.json'
+    if path.exists():
+        context = read(path)
+        require(context == review_context(d, name, audit, context['reason'], stopped=context['stopped']),
+                'Reassessment history changed')
+        return dest, digest(context)
+    if name in DRAFTS:
+        ballot = read(d/'judge.json')
+        require(ballot['views'][str(ballot['best'])]['usable'], 'Repairable draft requires reassess')
+    require(not (d/'stopped.json').exists() or (d/f'{name}.verified.json').is_file(),
+            'Stopped round requires reassess')
+    return d, None
+
+
 def verify(folder, name, path):
     d, state = folder/LEDGER, checked(folder,historical=True)
-    require(name in (winner(d,state), 'style','repair'), 'Not selected')
-    if state['pipeline']==VERSION and name in DRAFTS:
-        form=read(d/'judge.json')
-        require(form['views'][str(form['best'])]['usable'],'Repairable draft requires an actual correction')
+    require(name in (winner(d,state,review_only=True), 'style','repair'), 'Not selected')
     audit = checked_audit(d,state,name)
+    reviews, revision = review_location(d, state, name, audit)
     require(image(folder/path) == audit['image'], 'Wrong master')
     metrics = read(Path(audit['files'][0]['path']))
     require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
     qa.check_metrics(state, metrics, final=True)
     reviewers = []
     for role in ('producer','critic'):
-        form = read(d/f'{name}.{role}.json')
+        form = read(reviews/f'{name}.{role}.json')
+        if revision:
+            require(form.get('reassessment') == revision and form.get('reconsideration', '').strip(),
+                    'Independently address the original reason for reassessment')
         reviewer = form['reviewer'].strip().casefold()
         require(form['audit'] == digest(audit) and reviewer and reviewer not in reviewers,
                 'Require two independent reviews of this audit')
         qa.assessment(metrics, form['score'], form['checks'], form['hair_note'],
-                      legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration' or 'scene_ballot' in audit)
+                      legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration' or 'scene_ballot' in audit,
+                      pixel_notes=form.get('pixel_notes'), benchmark_note=form.get('benchmark_note', ''))
         reviewers.append(reviewer)
     # A local tile never changes the provider or geometry of its full-size parent.
     full = request(d,state,'repair')['parent'] if name == 'repair' else name
@@ -454,9 +542,11 @@ def verify(folder, name, path):
     if state['pipeline']==VERSION:
         # Runtime files may themselves be the calibration input. Seal the evidence
         # while they still match, so outcome recording never re-opens that input.
-        receipt = d/f'{name}.verified.json'
+        receipt = reviews/f'{name}.verified.json'
+        if revision:
+            result['reassessment'] = revision
         result.update(audit=digest(audit), runtime=audit['files'][3],
-                      reviews=[asset(d/f'{name}.{r}.json') for r in ('producer','critic')])
+                      reviews=[asset(reviews/f'{name}.{r}.json') for r in ('producer','critic')])
         if receipt.exists():
             require(read(receipt)==result,'Review changed after verification')
         else:
@@ -467,17 +557,21 @@ def verify(folder, name, path):
 def record_outcome(folder,name,decision,evidence,installed=None):
     d=folder/LEDGER
     require(name in CANDIDATES and decision in ('installed','approved','rejected')
-            and evidence.strip() and not (d/'stopped.json').exists(),'Invalid decision')
+            and evidence.strip(),'Invalid decision')
     state=read(d/'lock.json')
     require(state['pipeline']==VERSION,'Historical ledger is read-only')
-    sealed=read(d/f'{name}.verified.json')
     audit=checked_audit(d,state,name)
+    reviews, revision = review_location(d, state, name, audit)
+    sealed=read(reviews/f'{name}.verified.json')
+    require(sealed.get('reassessment') == revision, 'Changed reassessment')
     require(sealed['audit']==digest(audit) and sealed['image']==audit['image']
             and sealed['runtime']==audit['files'][3]
-            and sealed['reviews']==[asset(d/f'{name}.{r}.json') for r in ('producer','critic')],
+            and sealed['reviews']==[asset(reviews/f'{name}.{r}.json') for r in ('producer','critic')],
             'Verified material changed')
     result=dict(sealed,outcome=decision,evidence=evidence)
-    path=d/'outcome.json'
+    decisions = campaign.outcome_dir(d)
+    decisions.mkdir(exist_ok=True)
+    path=decisions/'outcome.json'
     if decision=='installed':
         target = (Path(state['original']['path']) if state['original'] else
                   recipe.ROOT/(installed or ''))
@@ -489,7 +583,7 @@ def record_outcome(folder,name,decision,evidence,installed=None):
             previous=read(path)
             require(previous['outcome']=='approved' and previous['candidate']==name,
                     'Only the approved candidate may advance to installed')
-            path=d/'installed.json'
+            path=decisions/'installed.json'
     write(path,result)
     return result
 
@@ -532,6 +626,11 @@ def main():
     p.add_argument('score', type=float)
     p.add_argument('reason')
     ops.add_parser('compare').add_argument('name')
+    p = ops.add_parser('author-preview', help='Inspect a measured candidate without approving it')
+    p.add_argument('name', choices=CANDIDATES)
+    p = ops.add_parser('reassess', help='Open a separate offline review of an elected candidate')
+    p.add_argument('name', choices=CANDIDATES)
+    p.add_argument('reason')
     p = ops.add_parser('verify')
     p.add_argument('name')
     p.add_argument('image')
@@ -552,6 +651,10 @@ def main():
         require(args.reason.strip(), 'State why the round stopped')
         result=dict(lock=digest(state),reason=args.reason)
         write(folder/LEDGER/'stopped.json',result)
+    elif args.op == 'author-preview':
+        result=author_preview(folder, args.name)
+    elif args.op == 'reassess':
+        result=reassess(folder, args.name, args.reason)
     elif args.op == 'outcome':
         result=record_outcome(folder,args.name,args.outcome,args.evidence,args.installed)
     elif args.op == 'elect':

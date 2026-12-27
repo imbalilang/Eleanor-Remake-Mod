@@ -23,3 +23,5 @@
 - G5（960×540 运行态画风统一）：对照同分辨率 `PEER_BENCHMARK_960`，是否属于同一套暖棕线稿日系像素/赛璐璐画风？【判 FAIL：明显糊斑、脏噪点贴图、生硬外轮廓锯齿/粗黑线团块、拼缝残影或写实 3D 油光；豁免：960×540 下采样正常柔化、暖灯柔光与半透薄纱/皮衣质感】
 
 独立填写 identity、expression 和 costume、props、space、light、performance，每项给出可复查的部位或跨镜差异。局部校准还须逐项说明 target 和 protected，查看 edit_mae、protected_mae 和变化范围。全部 PASS 且双方各自总分至少 7.8 才能通过，任一角色失真或表演不自然均可单独否决。实际结构见项目 tools/cg_review.py。
+
+核对 diagnostics。像素测量缺项停止。每个越界指标写入 pixel_notes，两项及以上另填 benchmark_note，对比母图和同级标尺。发色提示用 hair_note 独立复核场景光源及取样。复评表用 reconsideration 回答原疑点。作者预览用 author-preview，正式交付前通过 verify。

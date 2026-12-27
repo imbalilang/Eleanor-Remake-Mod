@@ -57,6 +57,26 @@ def palette_distance_lab(rgb, palettes):
     return np.min(np.stack(ds, -1), axis=-1)
 
 
+def lighting_diagnosis(report):
+    """Triage, not automatic approval. Also works on archived colour measurements."""
+    if report.get('verdict') == 'NO_HAIR_MASK':
+        return 'NO_HAIR_MASK', 'check_mask'
+    if 'hue_delta_deg' not in report:
+        return report['verdict'], 'legacy'
+    hue = abs(report['hue_delta_deg'])
+    sat = abs(report['sat_delta'])
+    value = abs(report['val_delta'])
+    # Hue is the primary signal. Exposure or strong saturation changes still
+    # need a reviewer to inspect lit and shaded strands in the actual scene.
+    if hue > 8:
+        return 'FAIL', 'hue_shift'
+    if hue > 4 or sat > 12:
+        return 'WARN', 'check_hue_saturation'
+    if value > 10 or report['delta_e_reference'] > 6:
+        return 'WARN', 'check_lighting'
+    return 'PASS', 'stable'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('image')
@@ -88,7 +108,8 @@ def main():
     mask = hair_mask_for(a)
 
     if mask.sum() < 50:
-        out = {'image': str(Path(args.image).resolve()), 'verdict': 'NO_HAIR_MASK', 'pixels': int(mask.sum()), 'coverage': float(mask.mean())}
+        out = {'image': str(Path(args.image).resolve()), 'verdict': 'NO_HAIR_MASK', 'reason': 'check_mask',
+               'pixels': int(mask.sum()), 'coverage': float(mask.mean())}
         print(json.dumps(out, indent=2, ensure_ascii=False) if args.json else out)
         return 2
 
@@ -112,7 +133,7 @@ def main():
     out = {
         'image': str(Path(args.image).resolve()),
         'reference': args.reference,
-        'verdict': verdict,
+        'neutral_verdict': verdict,
         'pixels': int(mask.sum()),
         'coverage': round(float(mask.mean()), 5),
         'median_rgb': [int(x) for x in median],
@@ -128,6 +149,7 @@ def main():
         'val_delta': round((vv - bv) * 100, 2),
         'canonical': {'base':'#CC6A47','highlight':'#EEA175','shadow':'#83344D'},
     }
+    out['verdict'], out['reason'] = lighting_diagnosis(out)
     if args.save_mask:
         m = (mask[..., None] * np.array([255, 255, 255], dtype=np.uint8))
         Image.fromarray(m.astype(np.uint8)).save(args.save_mask)

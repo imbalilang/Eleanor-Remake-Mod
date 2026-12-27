@@ -199,13 +199,20 @@
     "content_first": true,
     "uncertain_is_not_pass": true,
     "numeric_metrics_role": "required_for_intimate_cg_with_independent_visual_review",
-    "pixel_style_required": 5,
+    "pixel_measurements_required": 5,
+    "pixel_review": {
+      "auto": 5,
+      "review": 4,
+      "deep_review_at_most": 3,
+      "retain_visual_veto": true
+    },
     "h0_min": 8,
     "reviews": [
       "producer",
       "critic"
     ],
-    "checks_per_review": 13
+    "checks_per_review": 12,
+    "additional_local_checks": ["target", "protected"]
   },
   "production_recipe": {
     "style_mothers": "one_event_master_and_separate_ending_reference",

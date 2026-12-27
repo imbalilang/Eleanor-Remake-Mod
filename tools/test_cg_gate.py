@@ -67,7 +67,9 @@ class Gate(unittest.TestCase):
     def board(self,state,ref,d,tag,initial=False,final=False,prev=None):
         d.mkdir(exist_ok=True)
         report = dict(sha256=ref['sha256'], pose_diff={}, intimacy_scale={}, mechanical_alerts=[],
-                      mechanical_uncertain=[], hair_color={'verdict':'PASS'}, pixel_style={'all_5_in_range':True})
+                      mechanical_uncertain=[], hair_color={'verdict':'PASS'},
+                      pixel_style=dict(all_5_in_range=True, outside_33cg_range=[],
+                                       values=dict.fromkeys(g.qa.METRICS, .1) | {'palette_5bit':1800}))
         for c in state['chars'].split(','):
             report['pose_diff'][c] = dict(available=True, people=len(state['spec']['cast']),nose=[len(report['pose_diff']),0], status='SINGLE_ONLY' if initial else 'CLEAN',
                                            fig1_metrics={'x':1}, cand_metrics={'x':1})
@@ -455,6 +457,143 @@ class Gate(unittest.TestCase):
         self.assertEqual(len(self.calls),6)
         self.assertEqual(g.campaign.stats()['requests'],6)
         self.assertEqual(g.campaign.stats()['draft_yield'],.5)
+
+    def test_pixel_review_and_hair_triage(self):
+        metrics = dict(pixel_style=dict(all_5_in_range=True, outside_33cg_range=[],
+                                        values=dict.fromkeys(g.qa.METRICS, .3) | {'palette_5bit':1800}))
+        style = metrics['pixel_style']
+        self.assertEqual(g.qa.pixel_review(style)['tier'], 'AUTO')
+        for bad in [dict(values={}), dict(all_5_in_range=False), dict(outside_33cg_range=['fake']),
+                    dict(values=dict(style['values'], flat_ratio=float('nan'))),
+                    dict(all_5_in_range=False, outside_33cg_range=['flat_ratio']*2)]:
+            with self.assertRaises(ValueError):
+                g.qa.pixel_review(dict(style, **bad))
+        checks = {k: dict(status='PASS', evidence='evidence') for k in g.qa.CHECKS}
+        style.update(all_5_in_range=False, outside_33cg_range=['flat_ratio','palette_5bit'])
+        self.assertEqual(g.qa.pixel_review(style)['tier'], 'DEEP_REVIEW')
+        notes = {'flat_ratio':'texture', 'palette_5bit':'limited palette'}
+        with self.assertRaisesRegex(ValueError, 'style master'):
+            g.qa.assessment(metrics, 9, checks, '', pixel_notes=notes)
+        g.qa.assessment(metrics, 9, checks, '', pixel_notes=notes, benchmark_note='master and peer')
+        metrics['hair_color'] = dict(verdict='FAIL', hue_delta_deg=.92, sat_delta=.15,
+                                     val_delta=-11.37, delta_e_reference=22.24)
+        hair = g.qa.diagnostics(metrics)['hair']
+        self.assertEqual((hair['verdict'], hair['reason']), ('WARN','check_lighting'))
+        with self.assertRaisesRegex(ValueError, 'hair'):
+            g.qa.assessment(metrics, 9, checks, '', pixel_notes=notes, benchmark_note='evidence')
+        metrics['hair_color']['hue_delta_deg'] = 10
+        self.assertEqual(g.qa.diagnostics(metrics)['hair']['verdict'], 'FAIL')
+
+    def test_four_of_five_needs_both_explanations_and_no_veto(self):
+        self.choose()
+        def outside(*args, **kwargs):
+            files = self.board(*args, **kwargs)
+            path = Path(files[0]['path'])
+            report = g.read(path)
+            report['pixel_style'].update(all_5_in_range=False, outside_33cg_range=['flat_ratio'])
+            path.write_text(json.dumps(report))
+            files[0] = g.asset(path)
+            return files
+        g.qa.board.side_effect = outside
+        result = g.compare(self.folder, 'b')
+        self.assertEqual(result['diagnostics']['pixel']['tier'], 'REVIEW')
+        self.assertEqual(g.author_preview(self.folder,'b')['status'], 'AUTHOR_PREVIEW_ONLY')
+        self.assertFalse((self.d/'b.verified.json').exists())
+        self.fill('b','producer','P')
+        self.fill('b','critic','C')
+        for role in ('producer','critic'):
+            with self.assertRaisesRegex(ValueError, 'flat_ratio'):
+                g.verify_export(self.d/'b.png')
+            path = self.d/f'b.{role}.json'
+            form = g.read(path)
+            self.assertEqual(form['pixel_notes'], {'flat_ratio':''})
+            form['pixel_notes']['flat_ratio'] = 'cloth compared at 960'
+            path.write_text(json.dumps(form))
+        for key in ('G2','G5','costume','performance','identity'):
+            form['checks'][key]['status'] = 'FAIL'
+            path.write_text(json.dumps(form))
+            with self.assertRaisesRegex(ValueError, key):
+                g.verify_export(self.d/'b.png')
+            form['checks'][key]['status'] = 'PASS'
+        path.write_text(json.dumps(form))
+        g.verify_export(self.d/'b.png')
+
+    def test_stopped_repairable_draft_reassessed_without_reopening(self):
+        state = self.start()
+        self.send()
+        self.mark()
+        ballot = g.read(self.d/'judge.json')
+        ballot['views'][str(ballot['best'])].update(usable=False, repairable='review the lighting')
+        (self.d/'judge.json').write_text(json.dumps(ballot))
+        g.select(self.folder,'b',8.4,'candidate')
+        g.compare(self.folder,'b')
+        self.send('style')
+        g.compare(self.folder,'style')
+        g.write(self.d/'stopped.json', dict(lock=g.digest(state),reason='style drift'))
+        before = {p:g.asset(p) for p in self.d.rglob('*') if p.is_file()}
+        g.author_preview(self.folder,'b')
+        with self.assertRaisesRegex(ValueError,'reassess'):
+            g.verify_export(self.d/'b.png')
+        with self.assertRaises(ValueError):
+            g.reassess(self.folder, 'a', 'not elected')
+        data = g.reassess(self.folder, 'b', 'compare the original against the calibration')
+        forms = Path(data['forms'])
+        with patch.object(self,'d',forms):
+            self.fill('b','producer','P')
+            self.fill('b','critic','C')
+        for role in ('producer','critic'):
+            with self.assertRaisesRegex(ValueError, 'Independently'):
+                g.verify_export(self.d/'b.png')
+            path = forms/f'b.{role}.json'
+            form = g.read(path)
+            form['reconsideration'] = 'checked hair under the warm rim light'
+            path.write_text(json.dumps(form))
+        receipt = g.verify_export(self.d/'b.png')
+        self.assertEqual(receipt['reassessment'],g.digest(g.read(forms/'request.json')))
+        self.assertEqual(before,{p:g.asset(p) for p in self.d.rglob('*') if p.is_file()})
+        with self.assertRaisesRegex(ValueError, 'Stopped'):
+            g.preview(self.folder,'repair')
+        self.assertEqual(len(self.calls),3)
+        self.assertEqual(g.campaign.stats()['draft_yield'],0)
+        g.record_outcome(self.folder,'b','approved','approval')
+        self.assertEqual(before,{p:g.asset(p) for p in self.d.rglob('*') if p.is_file()})
+        self.assertEqual(g.campaign.stats()['author_rejection'],0)
+        (forms/'request.json').write_text(json.dumps(dict(g.read(forms/'request.json'),reason='changed')))
+        with self.assertRaises(ValueError):
+            g.verify_export(self.d/'b.png')
+
+    def test_reassessment_seal_survives_stop_and_rejects_changed_reviews(self):
+        self.choose()
+        info = g.reassess(self.folder, 'b', 'revisit the light')
+        dest = Path(info['forms'])
+        with self.assertRaisesRegex(ValueError, 'existing review'):
+            g.reassess(self.folder, 'b', 'overwrite')
+        with patch.object(self,'d',dest):
+            for role in ('producer','critic'):
+                self.fill('b',role,role)
+                path = dest/f'b.{role}.json'
+                form = dict(g.read(path), reconsideration='lighting in the dark hair')
+                path.write_text(json.dumps(form))
+        sealed = g.verify_export(self.d/'b.png')
+        g.write(self.d/'stopped.json', dict(lock=g.digest(g.checked(self.folder)), reason='later closed'))
+        self.assertEqual(g.verify_export(self.d/'b.png'), sealed)
+        path.write_text(json.dumps(dict(form,score=8)))
+        with self.assertRaisesRegex(ValueError, 'Review changed'):
+            g.verify_export(self.d/'b.png')
+        with self.assertRaisesRegex(ValueError, 'material changed'):
+            g.record_outcome(self.folder,'b','approved','changed review')
+
+    def test_closed_round_without_prior_boards(self):
+        self.choose()
+        state = g.checked(self.folder)
+        g.write(self.d/'stopped.json', dict(lock=g.digest(state),reason='stopped'))
+        result = g.compare(self.folder,'b')
+        self.assertTrue(Path(result['files'][3]['path']).is_relative_to(self.folder/'cg-reviews'))
+        self.assertFalse((self.d/'b.audit.json').exists())
+        self.assertEqual(g.author_preview(self.folder,'b')['audit'], result['audit'])
+        with self.assertRaisesRegex(ValueError, 'reassess'):
+            g.verify_export(self.d/'b.png')
+        self.assertEqual(len(self.calls), 2)
 
     def test_geometry_regressions(self):
         import sys

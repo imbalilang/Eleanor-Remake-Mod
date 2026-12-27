@@ -381,26 +381,23 @@ def main():
         inspect_im = Image.open(rt_path).convert("RGB")
 
         pix_script = resolve_path(root, pack["style_master"]["pixel_qa_script"])
-        r2 = subprocess.run([sys.executable, str(pix_script), str(rt_path), "--compare-current"], capture_output=True, text=True)
-        pix_txt = (r2.stdout or "") + "\n" + (r2.stderr or "")
-        parsed = {}
-        outside = []
-        for m in re.finditer(r"^\s*(hf_ratio|flat_ratio|palette_5bit|edge_density|smooth_fraction):\s*([0-9.]+)(.*)$", pix_txt, re.M):
-            k, val, tail = m.group(1), float(m.group(2)), m.group(3)
-            if "/" not in tail:
-                parsed[k] = val
-                if "outside" in tail.lower():
-                    outside.append(k)
+        r2 = subprocess.run([sys.executable, "-X", "utf8", str(pix_script), str(rt_path),
+                             "--compare-current", "--json"], capture_output=True, encoding="utf-8", check=True)
+        report = json.loads(r2.stdout)
+        row, = report["candidates"]
+        parsed = {key: row["measured"][key] for key in report["ranges"]}
+        outside = row["outside_observed_range"]
         metrics_out["pixel_style"] = {
             "values": parsed,
+            "ranges": report["ranges"],
+            "reference_count": report["reference_count"],
             "outside_33cg_range": outside,
-            "all_5_in_range": len(parsed) == 5 and len(outside) == 0,
-            "raw": pix_txt.strip(),
+            "all_5_in_range": len(parsed) == 5 and not outside,
         }
 
         if "eleanor" in chars or "sophia" in chars:
             hair_script = resolve_path(root, pack["style_master"]["hair_qa_script"])
-            r3 = subprocess.run([sys.executable, str(hair_script), "--json", str(rt_path)], capture_output=True, text=True)
+            r3 = subprocess.run([sys.executable, "-X", "utf8", str(hair_script), "--json", str(rt_path)], capture_output=True, encoding="utf-8")
             try:
                 metrics_out["hair_color"] = json.loads(r3.stdout)
             except Exception:

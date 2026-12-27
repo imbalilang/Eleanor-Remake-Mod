@@ -81,6 +81,28 @@ python tools/cg_gate.py $shot compare b
 {"parent":"b","audit":"替换为本次摘要","defects":1,"area":"hand","evidence":"填写局部证据","sfw":true,"tile":[60,100,256],"mask":[40,50,164,180]}
 ```
 
+## 复评与预览
+
+`compare` 核对硬性结构、取景、原图与图板，报告 `diagnostics`。五项像素测量必须齐全。角色身份、表情、人体、服装、空间、表演和连续性等所有人工检查仍须双方独立通过，每人至少 7.8 分。G5 始终由视觉审核决定。
+
+| 像素结果 | 双方各自需填写 |
+| --- | --- |
+| 5/5 AUTO | 免像素例外说明，保留 G5 证据 |
+| 4/5 REVIEW | 在 `pixel_notes` 中按超界指标名记录实测结果、对应区域及判断依据 |
+| 3/5 及以下 DEEP_REVIEW | 逐项填写 `pixel_notes`，另用 `benchmark_note` 记录与画风母图和同景别标尺在 960 下的对比 |
+
+发色优先看色相，结合明暗和饱和度，保留中性光诊断。非 PASS 或缺少可靠的发色遮罩时两人分别在 `hair_note` 记录光源、发束取样和结论。详见[发色标准](CG_STYLE_CONTRACT.md#hair-colour-qa-gate-2026-11-23)。真实偏色、人体错误或无法判定均不得签 PASS。
+
+```powershell
+python tools/cg_gate.py $shot compare b
+python tools/cg_gate.py $shot author-preview b
+python tools/cg_gate.py $shot reassess b "校准后脸部过暗，回查原稿在实装尺寸下的脸部与光向"
+```
+
+- `author-preview` 只读返回带 AUTHOR_PREVIEW_ONLY 状态的 960 审阅图路径与诊断。先执行 compare。预览不代表验收、归档、实装或发布。
+- 原稿已入选且初判可直接采用时，校准后仍可对原稿独立走 compare 和 verify。初判只能修补、已停轮或确需重新评级时，用 `reassess` 加理由另起复评。只对入选稿或其校准、局修结果开放，不能换掉匿名胜者或更改原稿。保留原始评分、两轮六次限额与首稿统计。
+- 在返回的 `cg-reviews/<候选>/` 中两人分别填写新表，保留原摘要与 `reassessment`，各自用 `reconsideration` 对原问题给出复查结论。禁止照搬原评分或代签。签完仍须走同一 verify 和导出，复评不能恢复付费调用。停轮后补做的板和决定另存至 cg-reviews，既有账本只读。v2.6 沿用历史规则。
+
 ## 终审与交付
 
 在 `cg-gate/<候选>.producer.json` 与 `<候选>.critic.json` 分别填写真实审阅人、分数和逐项状态及证据。保留 `audit` 摘要。按[复核流程](CG_STYLE_REFINEMENT_WORKFLOW.md)执行独立盲审。发色诊断非 PASS 时，双方都要记录光源与取样复核依据 `hair_note`，确有偏差则相关项判 FAIL。禁止代签。

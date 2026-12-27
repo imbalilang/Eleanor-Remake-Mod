@@ -120,6 +120,11 @@ def local_delta(state, candidate):
     return dict(edit_mae=inside,protected_mae=outside,review_drift=outside>=inside)
 
 
+def outcome_dir(d):
+    # Closed ledgers stay immutable, even when a review is completed later.
+    return d.parent/'cg-reviews' if (d/'stopped.json').exists() else d
+
+
 def stats():
     from contextlib import closing
     with closing(connect()) as db:
@@ -142,6 +147,7 @@ def stats():
                 usable+=sum(flags)
                 pairs+=1
                 hits+=int(any(flags))
+        d = outcome_dir(d)
         if (d/'outcome.json').exists():
             outcome=r.read(d/('installed.json' if (d/'installed.json').exists() else 'outcome.json'))['outcome']
             approved+=outcome=='installed'
