@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.67</ModVersion>
-  <Description>1.67 fixes the full-screen CG stage dialogue layer and its Hide/Show Dialogue button: the backdrop and toggle now use the game's native dialogue canvas, hiding covers all dialogue including newly shown narration and choices, clicking the backdrop uses the native advance path, and keyboard/controller advance first restores hidden dialogue instead of skipping a line. Stage cleanup and ending-page close no longer leave stray layers, and a failed backdrop no longer skips the scene's conversation. 1.66's 61-slot album and Princess-Carry Date redraw, 1.65's multi-frame CG stages and all earlier content remain (4,261 keys). 1.67 修正全屏 CG 舞台的对白层与「隐藏对白／显示对白」：底图与按钮改用游戏原生对白画布承载，隐藏时新出现的旁白与选项也会一并遮住，点击画面沿用原生推进；隐藏对白时按键盘／手柄推进或点击画面会先恢复对白再继续，不会直接跳掉台词。舞台关闭与结局页切换不再残留遮罩或排序；底图无法初始化时仍会继续该段剧情与选项。保留 1.66 相册 61 格与《公主抱约会》重绘、1.65 多镜 CG 舞台等全部内容（4,261 键）。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.68</ModVersion>
+  <Description>1.68 fixes the Eleanor Album rebuild tint so route buttons no longer fade in from white, and expands the dev-only F9 test tools (available only with dev.txt) with direct playback for all 24 CG chapters plus the missing harem, attendant and revolution v2 chapters. 1.67's CG stage dialogue layer and hidden-dialogue fixes, 1.66's 61-slot album and Princess-Carry Date redraw and all earlier content remain (4,261 keys). 1.68 修复埃莉诺相册重建时按钮从白色淡入的问题，并扩充仅在 dev.txt 启用时出现的 F9 调试工具：24 个 CG 章节直达，以及补全后宫、侍从、革命军 v2 章节按钮。保留 1.67 的 CG 舞台对白层与隐藏对白修正、1.66 的 61 格相册与《公主抱约会》重绘等全部内容（4,261 键）。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

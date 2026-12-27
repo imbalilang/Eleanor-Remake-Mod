@@ -1,0 +1,11 @@
+1.68 相册按钮色调修正与调试入口补全
+
+- 修复埃莉诺相册切换路线时按钮从白色淡入的问题：重建列表前先写入按钮正常色调，直接按正常配色显示。
+- 新增仅在游戏根目录存在 dev.txt 时出现的 F9 调试按钮：通过统一入口直接播放全部 24 个 CG 章节（按原流程走睡前对话、营业交易或闭店来访），并补全后宫线 v2 13 场、侍从线 v2 20 场、革命军线 v2 11 段的章节按钮；测试文档同步更新。
+- 保留 1.67 的 CG 舞台对白层与隐藏对白修正、1.66 的 61 格相册与《公主抱约会》重绘，以及 1.65 全路线多镜 CG 舞台等全部内容（四语 4,261 键）。
+
+1.68 Album button tint fix and dev test tools
+
+- Fixes the Eleanor Album buttons fading in from white when switching routes by seeding each button's normal tint before the list is rebuilt.
+- Adds dev-only F9 test buttons (shown only when dev.txt exists in the game folder): one unified debug entry plays any of the 24 CG chapters through its normal flow (bedtime talk, trade visit or closing walk-in), and the remaining harem v2 (13 scenes), attendant v2 (20 scenes) and revolution v2 (11 chapters) chapter buttons are filled in. The testing guide is updated.
+- 1.67's CG stage dialogue layer and hidden-dialogue fixes, 1.66's 61-slot album and Princess-Carry Date redraw, 1.65's multi-frame CG stages and all earlier content remain (4,261 keys in all four languages).

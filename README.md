@@ -4,8 +4,14 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.67
+- MOD版本：1.68
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.68 相册按钮色调修正与调试入口补全
+
+- 修复埃莉诺相册切换路线时按钮从白色淡入的问题：重建列表前先写入按钮正常色调，直接按正常配色显示。
+- 新增仅在游戏根目录存在 `dev.txt` 时出现的 F9 调试按钮：`ChapterVisits.DebugPlay(id)` 统一入口直达全部 24 个 CG 章节（睡前／营业交易／闭店来访按原流程启动），并补全后宫线 v2 全部 13 场、侍从线 v2 全部 20 场、革命军线 v2 全部 11 段章节按钮；`docs/TESTING_CONSOLE.md` 同步更新。
+- 保留 1.67 的 CG 舞台对白层与隐藏对白修正、1.66 的 61 格相册与《公主抱约会》重绘、1.65 全路线多镜 CG 舞台等全部内容（四语言 4,261 键）。
 
 ## 1.67 CG 舞台对白层与隐藏对白修正
 
@@ -884,13 +890,13 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 - 文档导航、权威性说明与维护规则：[docs/INDEX.md](docs/INDEX.md)
 - 制作过程、版本脉络与生产方式：[docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)
 - 实装逻辑与文案调用图：[docs/RUNTIME_TEXT_MAP.md](docs/RUNTIME_TEXT_MAP.md)
-- 历史文档（0.67–1.67 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
+- 历史文档（0.67–1.68 发布记录、旧设计、旧审查、旧美术批次）：[docs/archive/README.md](docs/archive/README.md)
 
 ### 运行与构建
 
 | 路径 | 用途 |
 |---|---|
-| `manifest.xml` | MOD 清单与当前版本（1.67） |
+| `manifest.xml` | MOD 清单与当前版本（1.68） |
 | `src/` | C# 源码（74 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |

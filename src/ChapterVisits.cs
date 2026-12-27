@@ -140,6 +140,11 @@ namespace EleanorRomance
             var c = Eligible("love_night_stay") ? Find("love_night_stay")
                 : ChapterScripts.All.FirstOrDefault(x => x.BedtimeCue != null && Eligible(x.Id));
             if (c == null) return false;
+            return PlayBedtime(c, sleep);
+        }
+
+        private static bool PlayBedtime(CgChapter c, Action sleep)
+        {
             int day = Day;
             return WindowTalk(c.Id, ResolveLines(c.Intro), () =>
             {
@@ -162,6 +167,156 @@ namespace EleanorRomance
                     if (!c.ShowStill(afterStill)) afterStill();
                 }
             }, ResolveLine(c.BedtimeCue));
+        }
+
+        // Debug-panel shortcut: rebuild the minimum route state for one CG chapter
+        // and start it through its normal entry (bedtime window talk, trade visit or
+        // closing walk-in). Test shortcut only; it resets the mod's run state.
+        internal static string DebugPlay(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !Art.ContainsKey(id))
+                return "未知 CG 章节：" + id;
+            var ui = DialogUIManager.Instance;
+            var store = PlayerStore.Instance;
+            var manager = store?.storeClientManager;
+            if (!RomanceState.StoryActive || ReferenceEquals(ui, null) || store == null || manager == null)
+                return "当前不在可测试的经营场景。";
+            if (Talking || EndingPageUI.PageOpen || store.currentClientInstance != null
+                || store.isClientBeingArrested || store.isHandlingShootout
+                || MaidGalaClosing.Active || LoveA2Closing.OwnsTonight || MaidGalaClosing.OwnsTonight)
+                return "请先结束当前客人并关闭弹窗，再播放 CG 章节。";
+
+            bool closing = id == "love_day_promenade" || id == "maid_stage_soundcheck";
+            if (closing && store.storeState != PlayerStore.StoreState.OPEN)
+                return "闭店 CG 章节需要先开门营业且柜台前没有客人。";
+            string title = L.Get(Find(id).Title);
+            DebugPrepareRoute(id);
+            if (id.Contains("_trade_"))
+            {
+                manager.clientStack?.RemoveAll(IsChapterClient);
+                var client = Trade(Find(id));
+                if (client == null) return "CG 章节创建失败：《" + title + "》";
+                manager.AddNextClient(client);
+                if (store.storeState == PlayerStore.StoreState.OPEN)
+                {
+                    store.TryCallNextClient();
+                    if (ReferenceEquals(store.currentClientInstance?.GetClientBlueprint(), client))
+                        return "已启动 CG 章节《" + title + "》（" + id + "，营业交易；路线状态已重置）。";
+                }
+                return "已排队 CG 章节《" + title + "》（" + id + "，营业交易；开门后客人会出现）。";
+            }
+            if (closing)
+            {
+                if (!ClosingWalkIn(Find(id), null))
+                    return "闭店 CG 章节《" + title + "》启动失败（请确认营业中且柜台前没有客人）。";
+                return "已启动 CG 章节《" + title + "》（" + id + "，闭店来访；路线状态已重置）。";
+            }
+            if (!PlayBedtime(Find(id), () => { }))
+                return "CG 章节《" + title + "》启动失败（请先结束当前对话）。";
+            return "已启动 CG 章节《" + title + "》（" + id + "，睡前"
+                + (id == "love_night_stay" ? "；唤醒页在次日早晨出现" : "") + "；路线状态已重置）。";
+        }
+
+        // Route fixtures for DebugPlay. Each resets the run state so the chapter
+        // cannot be pre-empted by another route or a stale "already seen" flag.
+        private static void DebugPrepareRoute(string id)
+        {
+            bool early = RomanceState.EarlyStart;
+            RomanceState.ResetForNewGame(early);
+            int day = Day;
+            if (id.StartsWith("love_", StringComparison.Ordinal))
+            {
+                RomanceState.Route = 2;
+                RomanceState.MotherState = 1;
+                LoveState.Start(LoveState.Today);
+                switch (id)
+                {
+                    case "love_night_book": LoveState.T1Done = true; break;
+                    case "love_trade_wall": LoveState.A2T2Done = true; break;
+                    case "love_night_supper": LoveState.Act2Done = true; break;
+                    case "love_day_promenade": LoveState.A3T1Done = true; LoveState.NextVisitDay = day; break;
+                    case "love_night_stay":
+                        LoveState.A3T2Done = true;
+                        LoveState.A3T3Done = true;
+                        LoveState.LastImportantDay = day;
+                        break;
+                    case "love_trade_kiss": LoveState.A3T2Done = true; break;
+                    case "love_night_bathhouse": LoveState.A3T3Done = true; LoveState.LastImportantDay = day - 1; break;
+                }
+                return;
+            }
+            if (id.StartsWith("dual_", StringComparison.Ordinal))
+            {
+                RomanceState.Route = 1;
+                RomanceState.MotherState = 1;
+                DualState.Accept();
+                switch (id)
+                {
+                    case "dual_trade_dice": DualState.Flag("scene.dv01", true); break;
+                    case "dual_night_bath": DebugDualPair(day - 1); break;
+                    case "dual_trade_brooch": DebugDualPair(day - 3); break;
+                    case "dual_night_fireworks": DebugDualPair(day - 4); break;
+                    case "dual_night_hotel": DebugDualPair(day - 5); break;
+                }
+                return;
+            }
+            if (id.StartsWith("maid_", StringComparison.Ordinal))
+            {
+                RomanceState.Route = 2;
+                RomanceState.MotherState = 1;
+                RomanceState.ProtectionReady = true;
+                RomanceState.DriveState = 4;
+                MaidV2State.Enter();
+                MaidState.Flag("v2.wilde_intro_done", true);
+                switch (id)
+                {
+                    case "maid_stage_soundcheck": MaidV2State.Act2Done = true; break;
+                    case "maid_trade_shopkeeper": MaidState.Progress = 18; break;
+                    case "maid_night_steps": MaidV2State.Act2Done = true; break;
+                    case "maid_trade_shutters": MaidV2State.Residency = true; break;
+                    case "maid_night_costume":
+                        MaidState.Progress = 26;
+                        MaidState.ProgressDay = day - 1;
+                        break;
+                    case "maid_night_encore":
+                        MaidState.Progress = 27;
+                        MaidState.ProgressDay = day - 1;
+                        MaidV2State.GalaInvited = true;
+                        break;
+                }
+                return;
+            }
+            if (id.StartsWith("rev_", StringComparison.Ordinal))
+            {
+                RomanceState.Route = 3;
+                RomanceState.MotherState = 2;
+                RomanceState.DriveState = 5;
+                RomanceState.RevVersion = 2;
+                switch (id)
+                {
+                    case "rev_trade_sill": RevolutionV2State.Progress = 283; break;
+                    case "rev_ride": RevolutionV2State.Progress = 284; break;
+                    case "rev_trade_wrist": RevolutionV2State.Progress = 283; break;
+                    case "rev_night_departure": RevolutionV2State.Progress = 286; break;
+                    case "rev_night_jacket":
+                        RevolutionV2State.Progress = 286;
+                        RomanceState.RevComplete = true;
+                        ModHelper.SetModDataInt(ModConstants.ModId, "revv2.cg.reunion_day", day - 2);
+                        break;
+                    case "rev_night_barracks":
+                        RevolutionV2State.Progress = 286;
+                        RomanceState.RevComplete = true;
+                        ModHelper.SetModDataInt(ModConstants.ModId, "revv2.cg.reunion_day", day - 3);
+                        break;
+                }
+            }
+        }
+
+        private static void DebugDualPair(int dv13Day)
+        {
+            DualState.Relation = 2;
+            DualState.Flag("scene.dv13", true);
+            DualState.SetSceneDay("dv13", dv13Day);
         }
         // Ignore stale end actions from a dialogue belonging to another day or loaded slot.
         private static object windowTicket;

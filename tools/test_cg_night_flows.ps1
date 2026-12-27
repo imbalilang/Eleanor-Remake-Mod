@@ -754,6 +754,58 @@ $store.storeState = 'CLOSED'; $counts.sleep = 0
 $bed.OnEndDayButtonClick()
 Assert ($counts.sleep -eq 1) 'ChapterMorningPatch did not clear stale sleepStarting.'
 'PASS dual_night_bath ContinueConversation advance, door/bedroll/map guards, abort/EndConversation/leave-store recovery, cross-mod sleep interception, and native monologue preservation.'
+
+# Unified debug entry: ChapterVisits.DebugPlay(id) rebuilds the route state and starts
+# any CG chapter through its normal trigger (bedtime, trade or closing walk-in).
+$cgDebug = @{
+    'love_night_book'='bedtime'; 'love_night_supper'='bedtime'; 'love_night_bathhouse'='bedtime';
+    'love_night_stay'='stay'; 'dual_night_bath'='bedtime'; 'dual_night_fireworks'='bedtime';
+    'dual_night_hotel'='bedtime'; 'maid_night_steps'='bedtime'; 'maid_night_costume'='bedtime';
+    'maid_night_encore'='bedtime'; 'rev_ride'='bedtime'; 'rev_night_departure'='bedtime';
+    'rev_night_jacket'='bedtime'; 'rev_night_barracks'='bedtime';
+    'love_trade_wall'='trade'; 'love_trade_kiss'='trade'; 'maid_trade_shopkeeper'='trade';
+    'maid_trade_shutters'='trade'; 'dual_trade_dice'='trade'; 'dual_trade_brooch'='trade';
+    'rev_trade_sill'='trade'; 'rev_trade_wrist'='trade';
+    'love_day_promenade'='closing'; 'maid_stage_soundcheck'='closing'
+}
+Assert ($cgDebug.Count -eq 24) 'Expected 24 CG chapters in the debug entry check.'
+foreach ($id in $cgDebug.Keys) {
+    Fresh 60
+    $msg = Hook ChapterVisits DebugPlay @($id)
+    switch ($cgDebug[$id]) {
+        'bedtime' {
+            Assert ($msg -like '已启动 CG 章节*' -and (Hook ChapterVisits get_Talking)) "DebugPlay bedtime failed for $id ($msg)"
+            Assert ((Hook ChapterVisits DebugPlay @($id)) -like '*请先结束当前*') "DebugPlay did not guard a running talk for $id."
+            Hook ChapterVisits ResetWindow
+        }
+        'stay' {
+            Assert ($msg -like '*唤醒页*' -and (Hook ChapterVisits get_Talking)) "DebugPlay stay failed ($msg)"
+            FinishWindow
+            Assert ((Mark love_night_stay) -eq 60 -and (Mark wake) -eq 61) 'DebugPlay stay did not schedule the next-morning wake page.'
+        }
+        'trade' {
+            Assert ($msg -like '已排队 CG 章节*') "DebugPlay trade should queue while closed (${id}: $msg)"
+            Assert (@($store.storeClientManager.clientStack | Where-Object { $_.identifier -ceq "er_story_cg_$id" }).Count -eq 1) "DebugPlay did not queue $id."
+        }
+        'closing' {
+            Assert ($msg -like '*需要先开门营业*') "DebugPlay closing should require an open shop (${id}: $msg)"
+        }
+    }
+}
+# Full playback through DebugPlay: bathhouse (bedtime + two choices) and a closing walk-in.
+Fresh 60
+$msg = Hook ChapterVisits DebugPlay @('love_night_bathhouse')
+Assert ($msg -like '已启动 CG 章节*' -and $msg -like '*love_night_bathhouse*') "DebugPlay bathhouse failed ($msg)"
+FinishWindow;Choose
+FinishCgStage 'love_night_bathhouse' 1
+Assert ((Mark love_night_bathhouse) -eq 60 -and (Mark night) -eq 60) 'DebugPlay bathhouse did not complete.'
+Fresh 60 OPEN
+$msg = Hook ChapterVisits DebugPlay @('love_day_promenade')
+Assert ($msg -like '已启动 CG 章节*' -and $msg -like '*love_day_promenade*') "DebugPlay closing failed ($msg)"
+FinishClosingWalkIn;Choose
+FinishCgStage 'love_day_promenade' 0
+Assert ((Mark love_day_promenade) -eq 60) 'DebugPlay closing walk-in did not complete.'
+'PASS DebugPlay starts all 24 CG chapters with rebuilt route state and completes bedtime and closing examples.'
 if($ReleasedSnapshots){
     $rows=Get-Content -LiteralPath $ReleasedSnapshots -Raw | ConvertFrom-Json -AsHashtable
     $checked=0

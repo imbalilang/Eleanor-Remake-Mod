@@ -25,11 +25,19 @@ namespace EleanorRomance
             Add("测试：第 7 章 拾荒", TestScavenger);
             Add("测试：第 10 章 莉迪亚", TestLydia);
             Add("测试：后宫线入口（手镯）", TestD01, tall: true);
-            Add("测试：后宫线 v2 第一幕（怀表）", TestDv01, tall: true);
-            Add("测试：后宫线 v2 矿石交易", TestDv03, tall: true);
-            Add("测试：后宫线 v2 保护（关门前）", TestDv06, tall: true);
-            Add("测试：后宫线 v2 黑幕（开门）", TestDv10, tall: true);
-            Add("测试：后宫线 v2 三人确认 / E4（点头）", TestDv13, tall: true);
+            Add("测试：后宫线 v2 第一幕（怀表）", () => TestDualScene(1), true);
+            Add("测试：后宫线 v2 血袋", () => TestDualScene(2), true);
+            Add("测试：后宫线 v2 矿石交易", () => TestDualScene(3), true);
+            Add("测试：后宫线 v2 问路", () => TestDualScene(4), true);
+            Add("测试：后宫线 v2 傍晚", () => TestDualScene(5), true);
+            Add("测试：后宫线 v2 保护（关门前）", () => TestDualScene(6), true);
+            Add("测试：后宫线 v2 扫玻璃", () => TestDualScene(7), true);
+            Add("测试：后宫线 v2 搬货", () => TestDualScene(8), true);
+            Add("测试：后宫线 v2 开价", () => TestDualScene(9), true);
+            Add("测试：后宫线 v2 黑幕（开门）", () => TestDualScene(10), true);
+            Add("测试：后宫线 v2 停下", () => TestDualScene(11), true);
+            Add("测试：后宫线 v2 祝福", () => TestDualScene(12), true);
+            Add("测试：后宫线 v2 三人确认 / E4（点头）", () => TestDualScene(13), true);
             Add("测试：多人演出 POC / Multi presentation", TestPresentation, true);
             Add("测试：第 12 章 调查款（正常）", TestSavingsNormal);
             Add("测试：第 12 章 调查款（逾期补款）", TestSavingsLate);
@@ -55,13 +63,24 @@ namespace EleanorRomance
             Add("测试：恋爱线 第三幕D（婚礼）", () => TestLoveVisit(10), true);
             Add("测试：打印恋爱线状态 / Print love state", PrintLoveState);
             Add("测试：重置恋爱线 / Reset love", ResetLove, true);
-            Add("测试：革命军线第 1 段", TestRevolutionOpening);
+            Add("测试：革命军线第 1 段", () => TestRevolutionChapter(RevolutionV2Story.ChR01));
+            Add("测试：革命军线 药先拿", () => TestRevolutionChapter(RevolutionV2Story.ChR02), true);
+            Add("测试：革命军线 短了一行", () => TestRevolutionChapter(RevolutionV2Story.ChR03), true);
+            Add("测试：革命军线 空着手", () => TestRevolutionChapter(RevolutionV2Story.ChR04), true);
+            Add("测试：革命军线 第七行", () => TestRevolutionChapter(RevolutionV2Story.ChR05), true);
+            Add("测试：革命军线 门还没开", () => TestRevolutionChapter(RevolutionV2Story.ChR06), true);
+            Add("测试：革命军线 不用等", () => TestRevolutionChapter(RevolutionV2Story.ChR07), true);
+            Add("测试：革命军线 折价", () => TestRevolutionChapter(RevolutionV2Story.ChR08), true);
+            Add("测试：革命军线 带话", () => TestRevolutionChapter(RevolutionV2Story.ChR09), true);
+            Add("测试：革命军线 快到了", () => TestRevolutionChapter(RevolutionV2Story.ChR10), true);
+            Add("测试：革命军线 门外", () => TestRevolutionChapter(RevolutionV2Story.ChR11), true);
             Add("测试：后日谈", TestEpilogue);
             Add("测试：旧档档案员", TestOldSavePrompt);
             Add("测试：通关后重置档案员", TestRouteResetPrompt, true);
             Add("测试：好感 +5", AddAffection);
             Add("标记完整恋爱线（测试）", MarkRomanceComplete);
             RegisterMaidTests();
+            RegisterCgChapterTests();
             Add("测试：打印后宫状态 / Print harem state", PrintDualState);
             Add("测试：重置后宫 / Reset harem", () =>
             {
@@ -261,45 +280,14 @@ namespace EleanorRomance
                 DualState.Flag("scene.dv" + i.ToString("00"), true);
         }
 
-        private static void TestDv01()
+        private static void TestDualScene(int scene)
         {
             SetupDAct2Test();
-            if (!DualDirector.ForceQueue("dv01"))
-                StoryDirector.Notify("后宫线 v2 第一幕排队失败。");
-        }
-
-        private static void TestDv03()
-        {
-            SetupDAct2Test();
-            MarkDvDone(2);
-            if (!DualDirector.ForceQueue("dv03"))
-                StoryDirector.Notify("后宫线 v2 矿石交易排队失败。");
-        }
-
-        private static void TestDv06()
-        {
-            SetupDAct2Test();
-            MarkDvDone(5);
-            if (!DualDirector.ForceQueue("dv06"))
-                StoryDirector.Notify("后宫线 v2 保护事件排队失败。");
-        }
-
-        private static void TestDv10()
-        {
-            SetupDAct2Test();
-            MarkDvDone(9);
-            DualState.Relation = 1;
-            if (!DualDirector.ForceQueue("dv10"))
-                StoryDirector.Notify("后宫线 v2 黑幕日排队失败。");
-        }
-
-        private static void TestDv13()
-        {
-            SetupDAct2Test();
-            MarkDvDone(12);
-            DualState.Relation = 1;
-            if (!DualDirector.ForceQueue("dv13"))
-                StoryDirector.Notify("后宫线 v2 三人确认排队失败。");
+            MarkDvDone(scene - 1);
+            if (scene >= 10) DualState.Relation = 1;
+            string id = "dv" + scene.ToString("00");
+            if (!DualDirector.ForceQueue(id))
+                StoryDirector.Notify("后宫线 v2 场景 " + id + " 排队失败。");
         }
 
         private static void TestPresentation()
@@ -438,14 +426,15 @@ namespace EleanorRomance
             QueueTestChapter(24);
         }
 
-        private static void TestRevolutionOpening()
+        private static void TestRevolutionChapter(int chapter)
         {
             SetupCommon();
             RomanceState.Route = 3;
             RomanceState.MotherState = 2;
             RomanceState.DriveState = 5;
             RomanceState.RevVersion = 2;
-            QueueTestChapter(RevolutionV2Story.ChR01);
+            if (chapter > RevolutionV2Story.ChR01) RevolutionV2State.Progress = chapter - 1;
+            QueueTestChapter(chapter);
         }
 
         private static void TestEpilogue()
@@ -647,9 +636,21 @@ namespace EleanorRomance
         private static void RegisterMaidTests()
         {
             Add("测试：侍从入口 / Attendant entry",()=>{SetupCommon();RomanceState.Savings=800;MaidV2State.GapPaid=true;QueueTestChapter(12);},true);
+            Add("测试：侍从 v2 还差一截", () => TestMaidChapter(8), true);
+            Add("测试：侍从 v2 夹层里的盘", () => TestMaidChapter(13), true);
+            Add("测试：侍从 v2 跑腿钱", () => TestMaidChapter(14), true);
+            Add("测试：侍从 v2 原话", () => TestMaidChapter(15), true);
+            Add("测试：侍从 v2 换了地方", () => TestMaidChapter(16), true);
+            Add("测试：侍从 v2 日用品", () => TestMaidChapter(17), true);
             Add("测试：女仆首秀 / Maid debut",()=>{SetupMaidFixture(false);QueueTestChapter(18);},true);
             Add("测试：侍从告白 / Attendant confession",()=>{SetupMaidFixture(false);QueueTestChapter(19);},true);
+            Add("测试：侍从 v2 想试一次", () => TestMaidChapter(20), true);
+            Add("测试：侍从 v2 唱快了", () => TestMaidChapter(21), true);
             Add("测试：侍从基础结局 / Base conclusion",()=>{SetupMaidFixture(true);QueueTestChapter(22);},true);
+            Add("测试：侍从 v2 王尔德的门路", () => TestMaidChapter(23), true);
+            Add("测试：侍从 v2 楼上的风声", () => TestMaidChapter(24), true);
+            Add("测试：侍从 v2 改裙与围裙", () => TestMaidChapter(29), true);
+            Add("测试：侍从 v2 安顿新住处", () => TestMaidChapter(30), true);
             Add("测试：王尔德P1 / Wilde housing",()=>{SetupMaidFixture(false);MaidProjects.OnLoaded();ModHelper.OpenWildNetwork();},true);
             Add("测试：23章后未付P1 / Late housing",()=>
             {SetupMaidFixture(true);StoryDirector.CompleteCore();MaidState.BasicComplete=true;MaidState.ProgressDay=MaidState.Today;MaidProjects.OnLoaded();ModHelper.OpenWildNetwork();},true);
@@ -695,6 +696,42 @@ namespace EleanorRomance
             {StoryDirector.Notify("请先结束当前客人 / Finish the current visitor first.");return;}
             MaidState.PendingVisit=id;MaidState.NextVisitDay=MaidState.Today;
             QueueTestClient(()=>MaidStory.CreateEvent(id));
+        }
+        private static void TestMaidChapter(int code)
+        {
+            SetupMaidFixture(false);
+            QueueTestChapter(code);
+        }
+        private static void AddCgChapter(string label, string id)
+        {
+            Add("测试：CG " + label, () => StoryDirector.Notify(ChapterVisits.DebugPlay(id)), true);
+        }
+        private static void RegisterCgChapterTests()
+        {
+            AddCgChapter("恋爱 看书害羞", "love_night_book");
+            AddCgChapter("恋爱 壁咚", "love_trade_wall");
+            AddCgChapter("恋爱 埃莉诺的初拥", "love_night_supper");
+            AddCgChapter("恋爱 公主抱约会", "love_day_promenade");
+            AddCgChapter("恋爱 一起醒来", "love_night_stay");
+            AddCgChapter("恋爱 红心Kiss", "love_trade_kiss");
+            AddCgChapter("恋爱 共浴", "love_night_bathhouse");
+            AddCgChapter("侍从 第一场演出", "maid_stage_soundcheck");
+            AddCgChapter("侍从 侍从店长", "maid_trade_shopkeeper");
+            AddCgChapter("侍从 主从Play", "maid_night_steps");
+            AddCgChapter("侍从 打扫高处", "maid_trade_shutters");
+            AddCgChapter("侍从 兔女郎Play", "maid_night_costume");
+            AddCgChapter("侍从 黄金体验", "maid_night_encore");
+            AddCgChapter("后宫 听色情故事", "dual_trade_dice");
+            AddCgChapter("后宫 莉迪亚邀请", "dual_night_bath");
+            AddCgChapter("后宫 争宠", "dual_trade_brooch");
+            AddCgChapter("后宫 双人接吻", "dual_night_fireworks");
+            AddCgChapter("后宫 双人床上邀请", "dual_night_hotel");
+            AddCgChapter("革命军 坐在窗沿", "rev_trade_sill");
+            AddCgChapter("革命军 皮衣摩托狂飙", "rev_ride");
+            AddCgChapter("革命军 旧伤", "rev_trade_wrist");
+            AddCgChapter("革命军 出发前夜", "rev_night_departure");
+            AddCgChapter("革命军 皮衣Play", "rev_night_jacket");
+            AddCgChapter("革命军 按摩Play", "rev_night_barracks");
         }
     }
 }
