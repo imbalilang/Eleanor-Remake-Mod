@@ -55,7 +55,7 @@ namespace EleanorRomance
             line.sizeDelta = new Vector2(width, height);
         }
 
-        private static Button BuildStoryContinue(Transform parent, TMP_FontAsset font)
+        internal static Button BuildStoryContinue(Transform parent, TMP_FontAsset font)
         {
             Image rim = NewImage(parent, "continue", new Color32(55, 36, 23, 255));
             RectTransform hit = rim.rectTransform;

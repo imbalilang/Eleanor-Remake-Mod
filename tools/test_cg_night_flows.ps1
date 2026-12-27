@@ -806,6 +806,12 @@ FinishClosingWalkIn;Choose
 FinishCgStage 'love_day_promenade' 0
 Assert ((Mark love_day_promenade) -eq 60) 'DebugPlay closing walk-in did not complete.'
 'PASS DebugPlay starts all 24 CG chapters with rebuilt route state and completes bedtime and closing examples.'
+
+# The caption page's Continue button persists on the CG stage and advances the same dialogue.
+$hideToggle = Method $mod 'EleanorRomance.CgStageBackdrop' 'BuildHideToggle'
+$toggleCalls = @($hideToggle.Body.Instructions | Where-Object { $_.Operand -is [Mono.Cecil.MethodReference] } | ForEach-Object { $_.Operand.Name })
+Assert ($toggleCalls -contains 'BuildStoryContinue' -and $toggleCalls -contains 'OnBackdropClicked' -and $toggleCalls -contains 'AddListener') 'CG stage must keep the caption page Continue button wired to the dialogue advance.'
+'PASS CG stage keeps the Continue button through the CG dialogue (assembly inspection).'
 if($ReleasedSnapshots){
     $rows=Get-Content -LiteralPath $ReleasedSnapshots -Raw | ConvertFrom-Json -AsHashtable
     $checked=0

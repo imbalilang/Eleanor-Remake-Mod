@@ -227,6 +227,11 @@ namespace EleanorRomance
             toggleLabel.color = new Color(0.92f, 0.88f, 0.80f, 0.95f);
             toggleLabel.raycastTarget = false;
             Stretch(toggleLabel.rectTransform);
+
+            // Keep the caption page's Continue button on screen through the CG dialogue,
+            // in the same place and style; it advances the same native dialogue.
+            Button continueButton = EndingPageUI.BuildStoryContinue(frame.transform, font);
+            continueButton.onClick.AddListener(OnBackdropClicked);
         }
 
         private static GameObject CreateLayer(string name, Transform host)
