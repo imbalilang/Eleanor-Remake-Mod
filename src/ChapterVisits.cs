@@ -63,7 +63,7 @@ namespace EleanorRomance
             "dual_night_bath" => (ModConstants.LydiaPortraitBeauty, null),
             "dual_trade_brooch" => (ModConstants.EleanorBlackMeshPortrait, ModConstants.LydiaWhiteMeshPortrait),
             "dual_night_fireworks" => ("eleanor1", PortraitCompat.LydiaDateBeautyKey),
-            "maid_stage_soundcheck" => ("eleanor_scav", null),
+            "maid_stage_soundcheck" => (ModConstants.EleanorPlainCasualPortrait, null),
             "maid_trade_shopkeeper" => ("maleLower1", PortraitCompat.MaidKey),
             "maid_night_steps" or "maid_trade_shutters" or "maid_night_costume" => (PortraitCompat.MaidKey, null),
             "maid_night_encore" => (PortraitCompat.GalaKey, null),
@@ -98,31 +98,31 @@ namespace EleanorRomance
                 // Route-phase gates only: delayed play must not lose a CG to an
                 // absolute calendar window. Dates remain as old-save fallbacks.
                 case "love_night_book": return love && LoveState.T1Done && !LoveState.Act1Done;
-                case "love_trade_wall": return love && LoveState.A2T2Done && !LoveState.Act3Done;
+                case "love_trade_wall": return love && LoveState.A2T2Done && Get("love_night_supper") < 0 && !LoveState.Act3Done;
                 case "love_night_supper": return love && LoveState.Act2Done && !LoveState.A3T3Done;
                 case "love_day_promenade": return love && LoveState.A3T1Done && !LoveState.A3T2Done
                     && (Day > LoveState.LastImportantDay || LoveState.NextVisitDay <= Day + 1);
                 case "love_night_stay": return love && LoveState.A3T3Done && LoveState.LastImportantDay == Day && !LoveState.Act3Done;
                 case "love_trade_kiss": return love && LoveState.A3T2Done && !LoveState.Act3Done;
-                case "love_night_bathhouse": return love && LoveState.A3T3Done;
+                case "love_night_bathhouse": return love && LoveState.A3T3Done && !LoveState.Act3Done
+                    && (LoveState.LastImportantDay < 0 || Day >= LoveState.LastImportantDay + 2);
                 case "dual_trade_dice": return dual && DualState.Done("dv01") && !DualState.Done("dv04");
-                case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 1 : Date >= 68);
+                case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 2 : Date >= 69);
                 case "dual_trade_brooch": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 : Date >= 70);
-                case "dual_night_fireworks": return pair && (dv13Day >= 0
-                    ? Day >= dv13Day + 3 && (Day >= dv13Day + 4 || Get("trade") != Day)
-                    : Date >= 70 && (Date >= 71 || Get("trade") != Day));
+                case "dual_night_fireworks": return pair && (dv13Day >= 0 ? Day >= dv13Day + 4 : Date >= 71);
                 case "dual_night_hotel": return pair && (dv13Day >= 0 ? Day >= dv13Day + 5 : Date >= 72);
                 case "maid_stage_soundcheck": return maid && MaidV2State.Act2Done;
                 case "maid_trade_shopkeeper": return maid && MaidState.Progress >= 18;
-                case "maid_night_steps": return maid && MaidV2State.Act2Done && Get("maid_stage_soundcheck") != Day;
-                case "maid_trade_shutters": return maid && MaidV2State.Residency;
+                case "maid_night_steps": return maid && MaidV2State.Act3Done && Get("maid_stage_soundcheck") != Day;
+                case "maid_trade_shutters": return maid && MaidV2State.Act2Done;
                 case "maid_night_costume": return maid && MaidState.Progress >= 26
                     && (MaidState.ProgressDay < 0 || Day >= MaidState.ProgressDay + 1);
                 case "maid_night_encore": return maid && MaidV2State.GalaInvited && MaidState.Progress == 27
                     && (MaidState.ProgressDay < 0 || Day >= MaidState.ProgressDay + 1);
-                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 283;
-                case "rev_ride": return station && RevolutionV2State.Progress >= 284;
-                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283;
+                case "rev_trade_sill": return station && RevolutionV2State.Progress >= 283 && Get("rev_night_departure") < 0;
+                case "rev_ride": return station && RevolutionV2State.Progress >= 284
+                    && (RevolutionV2State.ProgressDay < 0 || Day >= RevolutionV2State.ProgressDay + 1);
+                case "rev_trade_wrist": return station && RevolutionV2State.Progress >= 283 && Get("rev_night_departure") < 0;
                 case "rev_night_departure": return station && RevolutionV2State.Progress == 286;
                 case "rev_night_jacket": return rev && RomanceState.RevComplete
                     && (revReunion >= 0 ? Day >= revReunion + 2 : Date >= 73);
@@ -241,7 +241,7 @@ namespace EleanorRomance
                         LoveState.LastImportantDay = day;
                         break;
                     case "love_trade_kiss": LoveState.A3T2Done = true; break;
-                    case "love_night_bathhouse": LoveState.A3T3Done = true; LoveState.LastImportantDay = day - 1; break;
+                    case "love_night_bathhouse": LoveState.A3T3Done = true; LoveState.LastImportantDay = day - 2; break;
                 }
                 return;
             }
@@ -253,7 +253,7 @@ namespace EleanorRomance
                 switch (id)
                 {
                     case "dual_trade_dice": DualState.Flag("scene.dv01", true); break;
-                    case "dual_night_bath": DebugDualPair(day - 1); break;
+                    case "dual_night_bath": DebugDualPair(day - 2); break;
                     case "dual_trade_brooch": DebugDualPair(day - 3); break;
                     case "dual_night_fireworks": DebugDualPair(day - 4); break;
                     case "dual_night_hotel": DebugDualPair(day - 5); break;
@@ -272,8 +272,8 @@ namespace EleanorRomance
                 {
                     case "maid_stage_soundcheck": MaidV2State.Act2Done = true; break;
                     case "maid_trade_shopkeeper": MaidState.Progress = 18; break;
-                    case "maid_night_steps": MaidV2State.Act2Done = true; break;
-                    case "maid_trade_shutters": MaidV2State.Residency = true; break;
+                    case "maid_night_steps": MaidV2State.Act2Done = true; MaidV2State.Act3Done = true; break;
+                    case "maid_trade_shutters": MaidV2State.Act2Done = true; break;
                     case "maid_night_costume":
                         MaidState.Progress = 26;
                         MaidState.ProgressDay = day - 1;
@@ -295,7 +295,7 @@ namespace EleanorRomance
                 switch (id)
                 {
                     case "rev_trade_sill": RevolutionV2State.Progress = 283; break;
-                    case "rev_ride": RevolutionV2State.Progress = 284; break;
+                    case "rev_ride": RevolutionV2State.Progress = 284; RevolutionV2State.ProgressDay = day - 1; break;
                     case "rev_trade_wrist": RevolutionV2State.Progress = 283; break;
                     case "rev_night_departure": RevolutionV2State.Progress = 286; break;
                     case "rev_night_jacket":
@@ -700,12 +700,12 @@ namespace EleanorRomance
 
         private static int TradeWindowEnd(string id) => id switch
         {
-            "love_trade_wall" => 62,
+            "love_trade_wall" => 60,
             "love_trade_kiss" => 68,
             "dual_trade_dice" => 56,
-            "dual_trade_brooch" => DualState.SceneDay("dv13") >= 0 ? DualState.SceneDay("dv13") + 5 + StoryDirector.StoryOffset() : 72,
+            "dual_trade_brooch" => DualState.SceneDay("dv13") >= 0 ? DualState.SceneDay("dv13") + 3 + StoryDirector.StoryOffset() : 70,
             "maid_trade_shopkeeper" => 50,
-            "maid_trade_shutters" => 59,
+            "maid_trade_shutters" => 55,
             "rev_trade_sill" => 57,
             "rev_trade_wrist" => 59,
             _ => 0

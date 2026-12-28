@@ -74,21 +74,8 @@ namespace EleanorRomance
         {
             StoreClient client = Lydia("dual_d01");
 
-            Dialogue root = DualText.BuildForChoice("d01_b001", "d01_b002");
-            Dialogue push = BuildD01Rest("d01_b003");
-            Dialogue refuse = BuildD01Rest("d01_b004");
-            Dialogue putBack = BuildD01Rest("d01_b005");
-            DualText.Choices(root,
-                DualText.Choice("d01_c1_1", push),
-                DualText.Choice("d01_c1_2", refuse),
-                DualText.Choice("d01_c1_3", putBack));
-
-            return Ready(client, root, "d01_b001");
-        }
-
-        private static Dialogue BuildD01End(string secondBlock)
-        {
-            Dialogue branch = DualText.BuildForChoice(secondBlock, "d01_b010");
+            Dialogue root = DualText.BuildForChoice(
+                "d01_b001", "d01_b002", "d01_b003", "d01_b006", "d01_b007", "d01_b010");
             Dialogue accept = DualText.Build("d01_b011");
             Dialogue decline = DualText.Build("d01_b012");
             DualText.Finish(accept, () =>
@@ -102,23 +89,11 @@ namespace EleanorRomance
                 DualState.Entry = 3;
                 DualDirector.CompleteScene("entry");
             });
-            DualText.Choices(branch,
+            DualText.Choices(root,
                 DualText.Choice("d01_c3_1", accept),
                 DualText.Choice("d01_c3_2", decline));
-            return branch;
-        }
 
-        private static Dialogue BuildD01Rest(string firstBlock)
-        {
-            Dialogue head = DualText.BuildForChoice(firstBlock, "d01_b006");
-            Dialogue list = BuildD01End("d01_b008");
-            Dialogue noSend = BuildD01End("d01_b007");
-            Dialogue take = BuildD01End("d01_b009");
-            DualText.Choices(head,
-                DualText.Choice("d01_c2_1", list),
-                DualText.Choice("d01_c2_2", noSend),
-                DualText.Choice("d01_c2_3", take));
-            return head;
+            return Ready(client, root, "d01_b001");
         }
 
         private static StoreClient CreateReward()

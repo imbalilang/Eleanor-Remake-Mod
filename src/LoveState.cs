@@ -102,10 +102,12 @@ namespace EleanorRomance
             foreach (string key in new System.Collections.Generic.List<string>(ModHelper.GetModDataKeys(ModConstants.ModId)))
                 if (key.StartsWith(Prefix + "cursor.", StringComparison.Ordinal))
                     ModHelper.SetModData(ModConstants.ModId, key, "");
-            // Leave room for the day off after Old Friend and the separate pre-wedding visits.
+            // Leave room for the day off after Old Friend and two separate pre-wedding
+            // nights (stayover + bathhouse) even when A3T3 finishes late.
             int[] targetDays = { 54, 55, 56, 57, 58, 60, 61, 63, 65, 69 };
+            int minGap = visit == 9 ? 3 : 1;
             NextVisitDay = Act3Done || visit >= targetDays.Length ? -1
-                : Math.Max(day + 1, StoryDirector.StoryDay(targetDays[visit]));
+                : Math.Max(day + minGap, StoryDirector.StoryDay(targetDays[visit]));
         }
 
         public static void Reset()

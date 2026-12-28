@@ -475,16 +475,8 @@ namespace EleanorRomance
         {
             Dialogue head = MaidV2Text.Build("v2_a0c2_post_s0");
             Dialogue tail = MaidV2Text.Build("v2_a0c2_post_s1");
-            Dialogue o1 = MaidV2Text.Build("v2_a0c2_post_c1_o1");
-            Dialogue o2 = MaidV2Text.Build("v2_a0c2_post_c1_o2");
-            if (head == null || tail == null || o1 == null || o2 == null) return head;
-            StoryEngine.Tail(o1).SetNextDialogue(tail);
-            StoryEngine.Tail(o2).SetNextDialogue(tail);
-            Dialogue prompt = StoryEngine.Tail(head);
-            prompt.AddChoice(DirectoryMaster.Item("yes"), L.Get("er_maid_v2_v2_a0c2_post_c1_o1"), "",
-                StoryEngine.PlayerReply(L.Get("er_maid_v2_v2_a0c2_post_c1_o1"), o1), null, null);
-            prompt.AddChoice(DirectoryMaster.Item("yes"), L.Get("er_maid_v2_v2_a0c2_post_c1_o2"), "",
-                StoryEngine.PlayerReply(L.Get("er_maid_v2_v2_a0c2_post_c1_o2"), o2), null, null);
+            if (head == null || tail == null) return head;
+            StoryEngine.Tail(head).SetNextDialogue(tail);
             return head;
         }
 

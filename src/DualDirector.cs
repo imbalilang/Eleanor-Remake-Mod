@@ -61,7 +61,9 @@ namespace EleanorRomance
             if (string.IsNullOrEmpty(id) && DualState.Active)
             {
                 if (DualRewards.DueRewrittenReward(day) > 0) id = "reward";
-                else if (DualState.Confirmed && RouteStoryFinished && day >= DualState.LastDailyDay + 4)
+                else if (DualState.Confirmed && RouteStoryFinished
+                    && (ChapterFinales.ShopFinished || DualState.Flag("ending_card_shown"))
+                    && day >= DualState.LastDailyDay + 4)
                     id = "daily";
             }
             if (string.IsNullOrEmpty(id)) return false;

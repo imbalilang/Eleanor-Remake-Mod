@@ -131,11 +131,7 @@ namespace EleanorRomance
         {
             StoreClient client = Lydia("dual_dv01");
             var tracker = ConfigureLydiaLuxuryBuy(client, 500);
-            Dialogue root = BuildForChoice("Eleanor", "dv01_b001");
-            DualText.Choices(root,
-                DualText.Choice("dv01_c1_1", Build("Eleanor", "dv01_b004", "dv01_shop")),
-                DualText.Choice("dv01_c1_2", Build("Eleanor", "dv01_b002", "dv01_shop")),
-                DualText.Choice("dv01_c1_3", Build("Eleanor", "dv01_b003", "dv01_b004", "dv01_shop")));
+            Dialogue root = Build("Eleanor", "dv01_b001", "dv01_b004", "dv01_shop");
             StoryEngine.InterceptDismiss(client, () => TradeOutcome("dv01", "Eleanor", tracker, seller: false), () =>
             {
                 DualState.SetSceneDay("dv01", DualState.Today);
@@ -204,12 +200,7 @@ namespace EleanorRomance
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: false);
             };
 
-            Dialogue root = BuildForChoice("Eleanor", "dv03_b001");
-            Dialogue branch = Build("Eleanor", "dv03_b002", "dv03_snack");
-            Dialogue common = Build("Eleanor", "dv03_b003", "dv03_snack");
-            DualText.Choices(root,
-                DualText.Choice("dv03_c3_1", common),
-                DualText.Choice("dv03_c3_2", branch));
+            Dialogue root = Build("Eleanor", "dv03_b001", "dv03_b003", "dv03_snack");
             StoryEngine.InterceptDismiss(client, () => TradeReaction(tracker), () =>
             {
                 DualState.SetSceneDay("dv03", DualState.Today);
@@ -228,20 +219,28 @@ namespace EleanorRomance
             return Build("Eleanor", label);
         }
 
-        private static StoreClient CreateDv04() => SimpleChoice(Thug("dual_dv04"),
-            "dv04", null, 1, "dv04_b001", "dv04_b004", 2,
-            new[] { "dv04_b002", "dv04_b003" });
+        private static StoreClient CreateDv04()
+        {
+            StoreClient client = Thug("dual_dv04");
+            Dialogue root = Build(null, "dv04_b001", "dv04_b004");
+            Finish(client, root, "dv04");
+            return Ready(client, root);
+        }
 
         private static StoreClient CreateDv05() => Single(Lydia("dual_dv05"),
             "dv05", "Eleanor", "dv05_b001", "dv05_b001");
 
-        private static StoreClient CreateDv06() => SimpleChoice(Lydia("dual_dv06"),
-            "dv06", "Eleanor", 2, "dv06_b001", "dv06_b003", 1,
-            new[] { "dv06_b002" }, "dv06_b001", () =>
+        private static StoreClient CreateDv06()
+        {
+            StoreClient client = Lydia("dual_dv06");
+            Dialogue root = Build("Eleanor", "dv06_b001", "dv06_b003");
+            Finish(client, root, "dv06", () =>
             {
                 DualState.Flag("dv06.injured", true);
                 DualState.Flag("dv06.store_damaged", true);
             });
+            return Ready(client, root, "dv06_b001");
+        }
 
         private static StoreClient CreateDv07() => Single(Eleanor("dual_dv07"),
             "dv07", "Lydia", "dv07_b001", "dv07_b001");
@@ -256,14 +255,7 @@ namespace EleanorRomance
             {
                 if (item != null) tracker.Record(item, paid, eleanorIsSeller: true);
             };
-            Dialogue root = BuildForChoice(null, "dv08_b001");
-            Dialogue common = Build(null, "dv08_b004");
-            Dialogue b2 = Build(null, "dv08_b002", "dv08_b004");
-            Dialogue b3 = Build(null, "dv08_b003", "dv08_b004");
-            DualText.Choices(root,
-                DualText.Choice("dv08_c1_1", common),
-                DualText.Choice("dv08_c1_2", b2),
-                DualText.Choice("dv08_c1_3", b3));
+            Dialogue root = Build(null, "dv08_b001", "dv08_b004");
             StoryEngine.OnDialogueFinished(root, () =>
             {
                 SpawnDv08Stock();
@@ -286,22 +278,18 @@ namespace EleanorRomance
             return Ready(client, root);
         }
 
-        private static StoreClient CreateDv09() => SimpleChoice(LydiaDate("dual_dv09"),
-            "dv09", null, 2, "dv09_b001", "dv09_b004", 1,
-            new[] { "dv09_b002", "dv09_b003" }, null,
-            () => DualState.Flag("dv09.agreed", true));
+        private static StoreClient CreateDv09()
+        {
+            StoreClient client = LydiaDate("dual_dv09");
+            Dialogue root = Build(null, "dv09_b001", "dv09_b004");
+            Finish(client, root, "dv09", () => DualState.Flag("dv09.agreed", true));
+            return Ready(client, root);
+        }
 
         private static StoreClient CreateDv10()
         {
             StoreClient client = LydiaDate("dual_dv10");
-            Dialogue root = BuildForChoice(null, "dv10_b001");
-            Dialogue branch = Build(null, "dv10_b002", "dv10_b004");
-            Dialogue branch3 = Build(null, "dv10_b003", "dv10_b004");
-            Dialogue common = Build(null, "dv10_b004");
-            DualText.Choices(root,
-                DualText.Choice("dv10_c3_1", common),
-                DualText.Choice("dv10_c3_2", branch),
-                DualText.Choice("dv10_c3_3", branch3));
+            Dialogue root = Build(null, "dv10_b001", "dv10_b004");
             StoryEngine.OnDialogueFinished(root, DualClosingDay.Finish);
             return Ready(client, root);
         }
@@ -310,14 +298,7 @@ namespace EleanorRomance
         {
             StoreClient client = Lydia("dual_dv11");
             var tracker = ConfigureLydiaLuxuryBuy(client, 500);
-            Dialogue root = BuildForChoice(null, "dv11_b001");
-            Dialogue common = Build(null, "dv11_b004", "dv11_shop");
-            Dialogue b2 = Build(null, "dv11_b002", "dv11_b004", "dv11_shop");
-            Dialogue b3 = Build(null, "dv11_b003", "dv11_b004", "dv11_shop");
-            DualText.Choices(root,
-                DualText.Choice("dv11_c4_1", common),
-                DualText.Choice("dv11_c4_2", b2),
-                DualText.Choice("dv11_c4_3", b3));
+            Dialogue root = Build(null, "dv11_b001", "dv11_b004", "dv11_shop");
             StoryEngine.InterceptDismiss(client, () => TradeOutcome("dv11", null, tracker, seller: false), () =>
             {
                 DualState.Flag("dv11.told", true);

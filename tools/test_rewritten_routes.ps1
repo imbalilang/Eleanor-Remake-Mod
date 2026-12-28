@@ -1,18 +1,13 @@
 # Run with test_runtime_flows.ps1 -Rewrite against the installed game assembly.
-foreach($index in 0..1){
-    Reset-Run 10
-    $client=[EleanorRomance.EleanorStory]::CreateClient(10);Use-Client $client
-    $store.TryPlayerDismissCurrentClient($true)
-    $wrap=$ui.currentDialog
-    $menu=Choice-Node $wrap
-    Finish-Dialogue $wrap
-    Assert ($menu -and [PlayerStore]::TestDismissCount -eq 0 -and
-        [EleanorRomance.RomanceState]::PendingChapter -eq 10) 'Unanswered bracelet prompt committed or dismissed.'
-    Finish-Dialogue $menu.choices[$index].Item2
-    Assert ([EleanorRomance.RomanceState]::DPreludeState -eq 2 -and
-        [EleanorRomance.RomanceState]::Chapter -eq 12 -and
-        [PlayerStore]::TestDismissCount -eq 1) 'Selected bracelet refusal failed to commit exactly once.'
-}
+Reset-Run 10
+$client=[EleanorRomance.EleanorStory]::CreateClient(10);Use-Client $client
+$store.TryPlayerDismissCurrentClient($true)
+$wrap=$ui.currentDialog
+Assert ($null -ne $wrap -and $null -eq (Choice-Node $wrap)) 'Linear bracelet refusal should not pause on a filler choice menu.'
+Finish-Dialogue $wrap
+Assert ([EleanorRomance.RomanceState]::DPreludeState -eq 2 -and
+    [EleanorRomance.RomanceState]::Chapter -eq 12 -and
+    [PlayerStore]::TestDismissCount -eq 1) 'Linear bracelet refusal failed to commit exactly once.'
 
 Reset-Run 11
 [EleanorRomance.RomanceState]::DPreludeState=1

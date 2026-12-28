@@ -10,5 +10,6 @@ namespace EleanorRomance
         public static bool Expedition { get => ModHelper.GetModDataBool(ModConstants.ModId, P + "expedition", false); set => ModHelper.SetModDataBool(ModConstants.ModId, P + "expedition", value); }
         public static bool Ended { get => ModHelper.GetModDataBool(ModConstants.ModId, P + "ended", false); set => ModHelper.SetModDataBool(ModConstants.ModId, P + "ended", value); }
         public static int Progress { get => ModHelper.GetModDataInt(ModConstants.ModId, P + "progress", 0); set => ModHelper.SetModDataInt(ModConstants.ModId, P + "progress", value); }
+        public static int ProgressDay { get => ModHelper.GetModDataInt(ModConstants.ModId, P + "progress_day", -1); set => ModHelper.SetModDataInt(ModConstants.ModId, P + "progress_day", value); }
     }
 }

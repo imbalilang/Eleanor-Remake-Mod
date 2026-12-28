@@ -422,11 +422,13 @@
             },
             {
               "speaker": "eleanor",
-              "text": "我没有别的家人。只有母亲。"
+              "text": "我没有别的家人。只有母亲。",
+              "expr": "sad"
             },
             {
               "speaker": "eleanor",
-              "text": "要是能回到上面，我就能把事情解释清楚。"
+              "text": "要是能回到上面，我就能把事情解释清楚。",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
@@ -438,7 +440,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "在这下面过日子，也用不着像要赴宴一样打扮自己。"
+              "text": "在这下面过日子，也用不着像要赴宴一样打扮自己。",
+              "expr": "tsun"
             },
             {
               "speaker": "narrator",
@@ -527,7 +530,8 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "还有这个。"
+              "text": "还有这个。",
+              "expr": "serious"
             },
             {
               "speaker": "narrator",
@@ -535,11 +539,13 @@
             },
             {
               "speaker": "eleanor",
-              "text": "是母亲以前送我的。先问个价。我还没想好。"
+              "text": "是母亲以前送我的。先问个价。我还没想好。",
+              "expr": "sad"
             },
             {
               "speaker": "eleanor",
-              "text": "……今天不卖这个。"
+              "text": "……今天不卖这个。",
+              "expr": "determined"
             },
             {
               "speaker": "narrator",
@@ -564,7 +570,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "你连价都不还？"
+              "text": "你连价都不还？",
+              "expr": "tsun"
             }
           ]
         },
@@ -592,11 +599,13 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "算了。……下次我要是真拿来，你可别装大方。"
+              "text": "算了。……下次我要是真拿来，你可别装大方。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
-              "text": "我走了。钱我会算着花。"
+              "text": "我走了。钱我会算着花。",
+              "expr": "soft"
             }
           ]
         }
@@ -809,11 +818,13 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "我母亲已经被关起来了，他们还嫌不够？"
+              "text": "我母亲已经被关起来了，他们还嫌不够？",
+              "expr": "angry"
             },
             {
               "speaker": "eleanor",
-              "text": "我……得想一想。"
+              "text": "我……得想一想。",
+              "expr": "sad"
             },
             {
               "speaker": "eleanor",
@@ -821,11 +832,13 @@
             },
             {
               "speaker": "eleanor",
-              "text": "以后这种盒子，我得先看标签。"
+              "text": "以后这种盒子，我得先看标签。",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
-              "text": "你提醒了我。收下这个吧。我从家里带出来的最后一点东西。"
+              "text": "你提醒了我。收下这个吧。我从家里带出来的最后一点东西。",
+              "expr": "soft"
             }
           ]
         },
@@ -898,7 +911,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "我叔叔？我根本没有叔叔。"
+              "text": "我叔叔？我根本没有叔叔。",
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
@@ -906,11 +920,13 @@
             },
             {
               "speaker": "eleanor",
-              "text": "他们想让我被抓。就像我母亲一样。"
+              "text": "他们想让我被抓。就像我母亲一样。",
+              "expr": "sad"
             },
             {
               "speaker": "eleanor",
-              "text": "她已经关在里面了，他们还嫌不够？"
+              "text": "她已经关在里面了，他们还嫌不够？",
+              "expr": "angry"
             },
             {
               "speaker": "narrator",
@@ -918,7 +934,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "你报的警？"
+              "text": "你报的警？",
+              "expr": "serious"
             },
             {
               "speaker": "player",
@@ -926,7 +943,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "……你报警没错。不过下次别自作主张。"
+              "text": "……你报警没错。不过下次别自作主张。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -1001,7 +1019,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "判决下来了。他们认定我母亲有罪。"
+              "text": "判决下来了。他们认定我母亲有罪。",
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
@@ -1214,15 +1233,18 @@
             },
             {
               "speaker": "eleanor",
-              "text": "况且，我差不多也习惯这股恶臭了。"
+              "text": "况且，我差不多也习惯这股恶臭了。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
-              "text": "我母亲多半是被上层区的某个人栽赃了，"
+              "text": "我母亲多半是被上层区的某个人栽赃了，",
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
-              "text": "我必须重新振作起来，想办法还她清白，"
+              "text": "我必须重新振作起来，想办法还她清白，",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
@@ -1238,11 +1260,13 @@
             },
             {
               "speaker": "eleanor",
-              "text": "不得不承认，这里有着真正的社区精神。"
+              "text": "不得不承认，这里有着真正的社区精神。",
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
-              "text": "总之，来看看我的收获吧！"
+              "text": "总之，来看看我的收获吧！",
+              "expr": "smile"
             }
           ]
         },
@@ -3374,7 +3398,8 @@
             {
               "speaker": "eleanor",
               "text": "你算带路的。路我早就认得。",
-              "en": "It makes you the guide. I knew the way already."
+              "en": "It makes you the guide. I knew the way already.",
+              "expr": "tsun"
             },
             {
               "speaker": "lydia",
@@ -3420,7 +3445,8 @@
             {
               "speaker": "eleanor",
               "text": "你们俩倒是熟。",
-              "en": "You two sure are close."
+              "en": "You two sure are close.",
+              "expr": "serious"
             },
             {
               "speaker": "lydia",
@@ -3435,7 +3461,8 @@
             {
               "speaker": "eleanor",
               "text": "她话多。你别都当真。",
-              "en": "She talks a lot. Don't take it all seriously."
+              "en": "She talks a lot. Don't take it all seriously.",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -3445,7 +3472,8 @@
             {
               "speaker": "eleanor",
               "text": "她昨天来过你这儿。回去以后一个字都没跟我说。",
-              "en": "She came here yesterday. After she got back, she didn't say a word to me."
+              "en": "She came here yesterday. After she got back, she didn't say a word to me.",
+              "expr": "serious"
             },
             {
               "speaker": "player",
@@ -3476,7 +3504,8 @@
             {
               "speaker": "eleanor",
               "text": "盒子裂的是盖，底是好的。线我自己量过，没断。",
-              "en": "The crack's in the lid. The bottom's fine. I measured the wire myself. Nothing broken."
+              "en": "The crack's in the lid. The bottom's fine. I measured the wire myself. Nothing broken.",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
@@ -3491,7 +3520,8 @@
             {
               "speaker": "eleanor",
               "text": "跟我算的差不多。少一点，我也认。",
-              "en": "About what I figured. A little less and I'd still take it."
+              "en": "About what I figured. A little less and I'd still take it.",
+              "expr": "smile"
             },
             {
               "speaker": "narrator",
@@ -3517,15 +3547,18 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "有一笔旧账我没忘。那个冒充我叔叔的人送来的箱子，你收下了。"
+              "text": "有一笔旧账我没忘。那个冒充我叔叔的人送来的箱子，你收下了。",
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
-              "text": "后来你补上了，我才愿意再信你一次。"
+              "text": "后来你补上了，我才愿意再信你一次。",
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
-              "text": "但做错了就是做错了。"
+              "text": "但做错了就是做错了。",
+              "expr": "determined"
             },
             {
               "speaker": "player",
@@ -3581,7 +3614,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "你先别打岔。"
+              "text": "你先别打岔。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -3589,7 +3623,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "后来去别的黑店，他们压我的价、扣我的成色，我也没回来找你补。"
+              "text": "后来去别的黑店，他们压我的价、扣我的成色，我也没回来找你补。",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
@@ -3606,7 +3641,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "就这些，你看着办。"
+              "text": "就这些，你看着办。",
+              "expr": "tsun"
             }
           ]
         },
@@ -3728,7 +3764,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "你先别打岔。"
+              "text": "你先别打岔。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
@@ -3736,7 +3773,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "后来去别的黑店，他们压我的价、扣我的成色，我也没回来找你补。"
+              "text": "后来去别的黑店，他们压我的价、扣我的成色，我也没回来找你补。",
+              "expr": "determined"
             },
             {
               "speaker": "eleanor",
@@ -3753,7 +3791,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "就这些，你看着办。"
+              "text": "就这些，你看着办。",
+              "expr": "tsun"
             }
           ]
         }
@@ -3995,7 +4034,8 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "研究那边来人了，问我们愿不愿意帮忙整理母亲留下的记录。"
+              "text": "研究那边来人了，问我们愿不愿意帮忙整理母亲留下的记录。",
+              "expr": "serious"
             },
             {
               "speaker": "eleanor",
@@ -4003,7 +4043,8 @@
             },
             {
               "speaker": "eleanor",
-              "text": "我妈想继续做研究。我也想把那些我看不懂的部分弄明白。"
+              "text": "我妈想继续做研究。我也想把那些我看不懂的部分弄明白。",
+              "expr": "determined"
             }
           ]
         },
@@ -4168,19 +4209,23 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "我妈最近总让我多带一份吃的。"
+              "text": "我妈最近总让我多带一份吃的。",
+              "expr": "smile"
             },
             {
               "speaker": "eleanor",
-              "text": "这份是给你的。"
+              "text": "这份是给你的。",
+              "expr": "soft"
             },
             {
               "speaker": "eleanor",
-              "text": "房间小，钱得算着花。我妈还会做噩梦。"
+              "text": "房间小，钱得算着花。我妈还会做噩梦。",
+              "expr": "sad"
             },
             {
               "speaker": "eleanor",
-              "text": "她醒过来时，我就在旁边。"
+              "text": "她醒过来时，我就在旁边。",
+              "expr": "determined"
             }
           ]
         },
@@ -4326,15 +4371,18 @@
           "lines": [
             {
               "speaker": "eleanor",
-              "text": "货我都按成色分好了，坏零件也单独挑了出来。"
+              "text": "货我都按成色分好了，坏零件也单独挑了出来。",
+              "expr": "smile"
             },
             {
               "speaker": "eleanor",
-              "text": "我现在怎么也算半个老手了，不许再提我第一次去拾荒的事。"
+              "text": "我现在怎么也算半个老手了，不许再提我第一次去拾荒的事。",
+              "expr": "tsun"
             },
             {
               "speaker": "eleanor",
-              "text": "行了，来看看今天这些能给多少。"
+              "text": "行了，来看看今天这些能给多少。",
+              "expr": "determined"
             }
           ]
         }

@@ -22,13 +22,15 @@ namespace EleanorRomance
         internal static bool AtBedtime(Action resume)
         {
             if (!RomanceState.StoryActive || EndingPageUI.PageOpen || !DualState.Confirmed || !DualDirector.RouteStoryFinished
-                || DualState.Flag("ending_card_shown") || Today < Due(DualState.SceneDay("dv13"), 6)) return false;
+                || DualState.Flag("ending_card_shown") || Today < Due(DualState.SceneDay("dv13"), 6)
+                || ModHelper.GetModDataInt(ModConstants.ModId, "er.cg.night", -1) == Today) return false;
             if (ShopFinished) { return EndingPageUI.ShowDualCompletion(resume); }
             return ChapterVisits.WindowTalk("dual_final_shop", new[] {
                 "莉迪亚　" + L.Get("er_cg_shop_inside"), "埃莉诺　" + L.Get("er_cg_shop_out")
             }, () =>
             {
                 DualState.Flag("cg.shop.finished", true);
+                DualState.LastDailyDay = Today;
                 if (!EndingPageUI.ShowDualCompletion(resume)) resume();
             }, "店主　" + L.Get("er_cg_shop_sign"));
         }
@@ -62,7 +64,7 @@ namespace EleanorRomance
             if (!LoveA2Closing.Enabled || !RomanceState.StoryActive) return true;
             if (sleepStarting || ChapterVisits.Talking || EndingPageUI.PageOpen || PlayerStore.Instance?.storeState != PlayerStore.StoreState.CLOSED) return false;
             Action sleep = __instance.OnEndDayButtonClick;
-            if (!LoveA2Closing.OwnsTonight && !MaidGalaClosing.OwnsTonight && (ChapterFinales.AtBedtime(sleep) || ChapterVisits.Bedtime(sleep)))
+            if (!LoveA2Closing.OwnsTonight && !MaidGalaClosing.OwnsTonight && (ChapterVisits.Bedtime(sleep) || ChapterFinales.AtBedtime(sleep)))
             {
                 if (__instance.IsOpen) __instance.CloseUI(false);
                 return false;

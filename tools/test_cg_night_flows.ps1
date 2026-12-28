@@ -343,11 +343,22 @@ Choose;$bed.OnEndDayButtonClick();CrossNight
 'PASS paid closure awards 2000 once and leaves one outing until the player sleeps.'
 foreach($outing in @($false,$true)) {
     Fresh 73;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67);$store.healthData.wentToAfterhoursLastNight=$outing
+    [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+    [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
+    [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_hotel',72)
     $bed.OnEndDayButtonClick()
     $line = [DialogUIManager]::TestInstance.currentDialog
     Assert ($line.title -ceq 'PLAYER' -and $line.plainText -ceq 'er_cg_shop_sign') 'The shopkeeper should remember the sign before supper.'
     FinishWindow;Reload;$bed.OnEndDayButtonClick();Assert ([EleanorRomance.EndingPageUI]::Text -eq 'er_cg_shop_caption') 'E4 card did not resume';Choose;$bed.OnEndDayButtonClick();CrossNight
 }
+# An unseen Harem bedtime CG on D+6 must play before dual_final_shop locks it out.
+Fresh 73;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+[ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+[ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
+$bed.OnEndDayButtonClick()
+$line = [DialogUIManager]::TestInstance.currentDialog
+Assert ($line.plainText -ceq 'er_cgchap_dual_night_hotel_bedtime') 'dual_final_shop preempted unseen dual_night_hotel on D+6.'
+FinishWindow;Choose;FinishCgStage 'dual_night_hotel' 0;CrossNight
 foreach($oldIntro in @($false,$true)) {
     Fresh 75 MORNING;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RomanceState]::RevComplete=$true
     if($oldIntro){[ModHelper]::SetModDataBool('eleanor_romance','revv2.cg.knock_intro',$true)}
@@ -393,6 +404,7 @@ foreach($n in 0,1,2) {
         Assert ([EleanorRomance.DualState]::PendingId -eq '' -and [EleanorRomance.RomanceState]::LastQueuedDay -ne 70) 'CG impersonated an outstanding daily visit.'
         Assert (!(Hook StoryDirector HasModClient @($store.storeClientManager,$false))) 'Scheduler still blocks a surviving CG.'
         for($j=1;$j -le 13;$j++){[EleanorRomance.DualState]::Complete(('dv{0:d2}' -f $j))};[EleanorRomance.DualState]::LastDailyDay=66
+        [EleanorRomance.DualState]::Flag('cg.shop.finished',$true)
         [EleanorRomance.DualState]::SetInt('reward.claimed',3)
         Assert ([EleanorRomance.DualDirector]::TryQueue($store.storeClientManager,70)) 'Lost visit could not be requeued.'
         Assert ($q.Contains($brooch) -and [EleanorRomance.DualState]::PendingId -eq 'daily') 'Wrong restored visit.'
@@ -554,12 +566,25 @@ $intro = [string[]]@('旁白　test','埃莉诺　test')
 $head = Hook ChapterVisits DialogueFor @('rev_night_departure','intro',$intro,$null)
 $tagArgs = @($head.nextDialogue,$null,$null)
 Assert ((Hook PortraitExpression TryGetTag $tagArgs) -and $tagArgs[1] -ceq 'soft') 'Missing er_cg_rev_night_departure_intro_02.'
-'PASS chapter expression cue on dialogue line 02.'
+$secPatch = [EleanorRomance.ModEntry].Assembly.GetType('EleanorRomance.Patch_DisplaySecText')
+Assert ($null -ne $secPatch -and $null -ne $secPatch.GetMethod('Prefix',[Reflection.BindingFlags]'Static,NonPublic')) 'Missing DisplaySecText expression patch for companion Eleanor scenes.'
+$dv01 = [EleanorRomance.DualStory]::CreateScene('dv01')
+$dv01Node = $dv01.mainDialogue
+$secExprCount = 0
+while ($dv01Node) {
+    if ($dv01Node.title -ceq [DialogUIManager]::SEC) {
+        $tArgs = @($dv01Node,$null,$null)
+        if ((Hook PortraitExpression TryGetTag $tArgs) -and $tArgs[1]) { $secExprCount++ }
+    }
+    $dv01Node = $dv01Node.nextDialogue
+}
+Assert ($secExprCount -ge 4) "Companion SEC Eleanor lines in dv01 lost expression tags ($secExprCount)."
+'PASS chapter expression cue on dialogue line 02 and DisplaySecText companion expression hook.'
 
 $visits=@{
     'love_night_book'=54;'love_night_supper'=61;'love_night_bathhouse'=67;
-    'dual_night_bath'=68;'dual_night_fireworks'=70;'dual_night_hotel'=72;
-    'maid_night_steps'=51;'maid_night_costume'=58;'maid_night_encore'=61;
+    'dual_night_bath'=69;'dual_night_fireworks'=71;'dual_night_hotel'=72;
+    'maid_night_steps'=55;'maid_night_costume'=58;'maid_night_encore'=61;
     'rev_ride'=58;'rev_night_departure'=62;'rev_night_jacket'=73;'rev_night_barracks'=74
 }
 foreach($id in $visits.Keys){
@@ -568,30 +593,30 @@ foreach($id in $visits.Keys){
         switch ($id) {
             'love_night_book' { Love;[EleanorRomance.LoveState]::T1Done=$true }
             'love_night_supper' { Love;[EleanorRomance.LoveState]::Act2Done=$true }
-            'love_night_bathhouse' { Love;[EleanorRomance.LoveState]::A3T3Done=$true }
+            'love_night_bathhouse' { Love;[EleanorRomance.LoveState]::A3T3Done=$true;[EleanorRomance.LoveState]::LastImportantDay=65 }
             'dual_night_bath' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
             'dual_night_fireworks' {
                 Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
-                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
             }
             'dual_night_hotel' {
                 Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
-                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
-                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',70)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
             }
-            'maid_night_steps' { Maid;[EleanorRomance.MaidState]::Progress=19;[EleanorRomance.MaidV2State]::Act2Done=$true }
+            'maid_night_steps' { Maid;[EleanorRomance.MaidState]::Progress=24;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true }
             'maid_night_costume' {
-                Maid;[EleanorRomance.MaidState]::Progress=26;[EleanorRomance.MaidState]::ProgressDay=57;[EleanorRomance.MaidV2State]::Act2Done=$true
-                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+                Maid;[EleanorRomance.MaidState]::Progress=26;[EleanorRomance.MaidState]::ProgressDay=57;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',55)
             }
             'maid_night_encore' {
-                Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidState]::ProgressDay=60;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
-                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+                Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidState]::ProgressDay=60;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',55)
                 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_costume',58)
             }
             'rev_ride' {
                 [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
-                [EleanorRomance.RevolutionV2State]::Progress=284
+                [EleanorRomance.RevolutionV2State]::Progress=284;[EleanorRomance.RevolutionV2State]::ProgressDay=57
             }
             'rev_night_departure' {
                 [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2
@@ -641,16 +666,16 @@ foreach ($b2Case in @(
     switch ($b2Case.route) {
         'encore' {
             Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidState]::ProgressDay=60
-            [EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
-            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51)
+            [EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true;[EleanorRomance.MaidV2State]::GalaInvited=$true
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',55)
             [ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_costume',58)
         }
-        'love' { Love;[EleanorRomance.LoveState]::A3T3Done=$true }
-        'maid' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',51) }
+        'love' { Love;[EleanorRomance.LoveState]::A3T3Done=$true;[EleanorRomance.LoveState]::LastImportantDay=65 }
+        'maid' { Maid;[EleanorRomance.MaidState]::Progress=27;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.maid_night_steps',55) }
         'dual' {
             Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
-            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',68)
-            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',70)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
         }
         'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
     }
@@ -676,7 +701,7 @@ Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPub
 
 # Regression for harem dual_night_bath deadlock: verify full multi-line advance through native
 # ContinueConversation, door/bedroll/map blocking during talk & CG, and recovery on external abort.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+Fresh 69;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 $ui=[DialogUIManager]::TestInstance
 Assert ((Hook ChapterVisits get_Talking) -and $ui.isSecMonologuePlaying) 'dual_night_bath did not enter monologue window talk.'
@@ -699,10 +724,10 @@ FinishWindow
 Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Door/bedroll/map stayed clickable while CG page was open.'
 Choose
 FinishCgStage 'dual_night_bath' 0
-Assert ((Mark dual_night_bath) -eq 68 -and (Mark night) -eq 68) 'dual_night_bath did not record completion.'
+Assert ((Mark dual_night_bath) -eq 69 -and (Mark night) -eq 69) 'dual_night_bath did not record completion.'
 $bed.OnEndDayButtonClick();CrossNight
 # Preserve an already-active native security monologue if WindowTalk + StartCgStageTalk starts/resets alongside it.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+Fresh 69;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $ui.isSecMonologuePlaying=$true
 $bed.OnEndDayButtonClick()
 FinishWindow $true
@@ -711,13 +736,13 @@ FinishCgStage 'dual_night_bath' 1 $true
 Assert ($ui.isSecMonologuePlaying) 'WindowTalk/StartCgStageTalk cleared a pre-existing native security monologue.'
 $ui.isSecMonologuePlaying=$false
 # Leaving the store mid-StartCgStageTalk must clear CgStageBackdrop and Talking cleanly.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+Fresh 69;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick();FinishWindow;Choose
 Assert ($stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'Expected active CgStageBackdrop before leave-store cleanup check.'
 Hook ChapterWindowLeaveStorePatch Prefix
 Assert (!(Hook ChapterVisits get_Talking) -and !$ui.isSecMonologuePlaying -and !$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'Leave-store cleanup did not clear CgStageBackdrop/Talking state.'
 # Premature EndConversation on a non-final line must clear WindowTalk so player can retry and sleep.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+Fresh 69;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $bed.OnEndDayButtonClick()
 Assert ((Hook ChapterVisits get_Talking) -and $null -ne $ui.currentDialog.nextDialogue) 'Expected non-final WindowTalk line before premature EndConversation.'
 $ui.EndConversation()
@@ -737,7 +762,7 @@ $bed.OnEndDayButtonClick()
 Assert ($counts.sleep -eq 1) 'Duplicate sleep click during active blackscreen was not guarded.'
 CrossNight
 # Also verify cross-mod sleep interception chained right after an Eleanor bedtime CG + PostCg theatre.
-Fresh 68;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+Fresh 69;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 $script:otherBlocked = $true
 $script:otherModSleepPrefix = { if ($script:otherBlocked) { $script:otherBlocked = $false; return $false }; return $true }
 $bed.OnEndDayButtonClick();FinishWindow;Choose;FinishCgStage 'dual_night_bath' 0

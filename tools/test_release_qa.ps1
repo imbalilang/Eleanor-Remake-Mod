@@ -518,8 +518,8 @@ $client=Modern-Client maid 12;Use-Client $client;$ui.currentDialog=$null
 Play-Path $client.mainDialogue '0'
 Assert ($null -ne $ui.currentDialog -and $ui.currentDialog.plainText -eq 'er_maid_v2_v2_a0c2_post_s0_01') 'v2_a0c2 signed path did not start hand-kiss PostCg dialogue'
 $postPaths=@(Graph-Paths $ui.currentDialog)
-Assert ($postPaths.Count -eq 2) 'v2_a0c2 PostCg should offer 2 teasing replies'
-Play-Path $ui.currentDialog '0'
+Assert ($postPaths.Count -eq 1) 'v2_a0c2 PostCg should flow linearly without filler choices'
+Play-Path $ui.currentDialog
 Reset-Modern maid 12
 $client=Modern-Client maid 12;Use-Client $client;$ui.currentDialog=$null
 Play-Path $client.mainDialogue '1'
@@ -559,7 +559,7 @@ $station.dayCounter=51;$store.storeClientManager.clientStack.Clear()
 [EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)
 Assert ($store.storeClientManager.clientStack.Count -eq 1 -and $store.storeClientManager.clientStack[0].identifier -eq 'er_story_dual_d01') 'd01 did not queue on Day 51'
 $d01=$store.storeClientManager.clientStack[0];$store.storeClientManager.clientStack.Clear();Use-Client $d01
-Play-Path $d01.mainDialogue '001'
+Play-Path $d01.mainDialogue '1'
 Assert ([EleanorRomance.DualState]::Entry -eq 3 -and ![EleanorRomance.DualState]::Active) 'd01 decline did not set Entry=3'
 $station.dayCounter=52;$store.currentClientInstance=$null
 [EleanorRomance.StoryDirector]::OnGenerateCustomerVeryEarly($store.storeClientManager)

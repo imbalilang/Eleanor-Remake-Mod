@@ -65,7 +65,8 @@
         {
           "speaker": "Eleanor",
           "text": "侦探明天开始查。他答应先找母亲的工作记录，不直接去公司问人。",
-          "source_line": 330
+          "source_line": 330,
+          "expr": "serious"
         },
         {
           "speaker": "Eleanor",
@@ -75,12 +76,14 @@
         {
           "speaker": "Eleanor",
           "text": "我连上层区的门都进不去，请不起律师。以前那些朋友，没一个肯接我的通讯。",
-          "source_line": 336
+          "source_line": 336,
+          "expr": "sad"
         },
         {
           "speaker": "Eleanor",
           "text": "我只知道先查。查清楚了，总会有下一步。",
-          "source_line": 339
+          "source_line": 339,
+          "expr": "determined"
         }
       ]
     },
@@ -92,7 +95,8 @@
         {
           "speaker": "Eleanor",
           "text": "差点忘了。母亲的复核材料，正式递进去了。",
-          "source_line": 2157
+          "source_line": 2157,
+          "expr": "smile"
         },
         {
           "speaker": "Eleanor",
@@ -102,12 +106,14 @@
         {
           "speaker": "Eleanor",
           "text": "日期我让他们当面写清楚，省得下回又说找不到。",
-          "source_line": 2163
+          "source_line": 2163,
+          "expr": "serious"
         },
         {
           "speaker": "Eleanor",
           "text": "母亲的清白，可不能只靠谁嘴上答应过的一句话。",
-          "source_line": 2166
+          "source_line": 2166,
+          "expr": "determined"
         }
       ]
     },

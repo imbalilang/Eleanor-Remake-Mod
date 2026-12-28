@@ -27,7 +27,18 @@
     },
     "dual_trade_dice": {
       "intro": {
+        "3": "smile",
+        "7": "tsun"
+      },
+      "sold": {
         "3": "smile"
+      },
+      "unsold": {
+        "2": "tsun",
+        "5": "smile"
+      },
+      "post": {
+        "2": "smile"
       }
     },
     "love_night_stay": {
@@ -52,9 +63,12 @@
     },
     "maid_night_encore": {
       "intro": {
+        "3": "neutral",
         "4": "soft",
+        "6": "serious",
         "8": "tsun",
         "10": "soft",
+        "13": "tsun",
         "15": "smile"
       }
     },
@@ -87,6 +101,10 @@
       },
       "after_trade": {
         "2": "smile"
+      },
+      "post": {
+        "2": "tsun",
+        "3": "smile"
       }
     },
     "maid_trade_shutters": {
@@ -103,6 +121,10 @@
       "after_trade": {
         "2": "soft",
         "7": "tsun"
+      },
+      "post": {
+        "2": "tsun",
+        "4": "angry"
       }
     },
     "rev_final_second_knock": {
@@ -139,6 +161,9 @@
       "unsold": {
         "1": "serious",
         "3": "soft"
+      },
+      "post": {
+        "2": "smile"
       }
     },
     "rev_trade_wrist": {
@@ -153,6 +178,10 @@
       },
       "unsold": {
         "1": "serious"
+      },
+      "post": {
+        "2": "tsun",
+        "3": "soft"
       }
     }
   }

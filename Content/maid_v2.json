@@ -50,73 +50,73 @@
             {
               "speaker": "Narrator",
               "text": "粗布袋搁在窗口台面上，里头的金属旧件发出闷响。",
-              "en": "The rough cloth bag sits on the window counter; the old metal pieces inside clink dully."
+              "en": "The rough cloth bag sits on the window counter; the old metal pieces inside knock dully."
             },
             {
               "speaker": "Eleanor",
               "text": "都在这儿了，你点点。",
-              "en": "That's all of it. Count it.",
-              "expr": "neutral"
+              "expr": "neutral",
+              "en": "That's all of it. Count it."
             },
             {
               "speaker": "Eleanor",
               "text": "左边的线材和接口成色完好，右边几样我拿不准。",
-              "en": "The wiring and connectors on the left are in good shape, but a few pieces on the right I can't vouch for."
+              "en": "The cables and connectors on the left are in good shape. A few on the right I can't vouch for."
             },
             {
               "speaker": "Eleanor",
               "text": "最底下用破布单独包着的两块，针脚弯了，是坏货。",
-              "en": "The two at the very bottom, wrapped separately in rags, have bent pins; they're bad.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "The two at the very bottom, wrapped separately in rags, have bent pins. They're junk."
             },
             {
               "speaker": "Eleanor",
               "text": "我没混在好料里蒙你，能折几个信用点你自己看着算。",
-              "en": "I didn't mix them in with the good stuff to cheat you. Figure out how many credits they're worth yourself."
+              "en": "I didn't mix them in with the good stock to cheat you. Figure out for yourself how many credits they're worth."
             },
             {
               "speaker": "Player",
               "text": "又去废料场翻了两晚？",
-              "en": "Went digging at the scrap yard for two more nights?"
+              "en": "Two more nights digging through the scrap yard?"
             },
             {
               "speaker": "Eleanor",
               "text": "少打听。我手脚干净，每一件都是我自己亲手翻出来的。",
-              "en": "Don't pry. My hands are clean; I dug out every piece myself.",
-              "expr": "angry"
+              "expr": "angry",
+              "en": "Don't pry. My hands are clean. I dug out every piece myself."
             },
             {
               "speaker": "Eleanor",
               "text": "我找了个下层区的私家侦探，去查母亲案子那天的交接底档。",
-              "en": "I hired a Lower Level private detective to look into the handover records from the day of my mother's case.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "I hired a Lower Level private detective to look into the handover records from the day of my mother's case."
             },
             {
               "speaker": "Eleanor",
               "text": "那人开口要八百信用点，少一个子儿都不肯动身。",
-              "en": "He asked for eight hundred credits up front and won't move for a single credit less."
+              "en": "He asked for eight hundred credits up front. Not a credit less, or he won't move."
             },
             {
               "speaker": "Eleanor",
               "text": "我眼下只攒了五百出头，还差一大截。",
-              "en": "I've only saved a little over five hundred so far. I'm still far short.",
-              "expr": "neutral"
+              "expr": "neutral",
+              "en": "I've only scraped together a little over five hundred so far. Still a long way short."
             },
             {
               "speaker": "Eleanor",
               "text": "可治安部那边的看守下周就要轮换，再拖下去，换班记录肯定会少页。",
-              "en": "But the guards at the Security Department rotate next week. If this drags on, pages from the shift records will definitely go missing."
+              "en": "But the guards at the Security Department rotate next week. Drag this out, and pages from the shift records will definitely go missing."
             },
             {
               "speaker": "Eleanor",
               "text": "我先把话搁在这儿，你按当铺的实价收。",
-              "en": "Let me say this up front: pay the shop's actual rate.",
-              "expr": "angry"
+              "expr": "angry",
+              "en": "Let me say this up front: pay the shop's real rate."
             },
             {
               "speaker": "Eleanor",
               "text": "要是敢看我落魄就故意抬高价钱可怜我，我扭头就走。",
-              "en": "If you raise the price just because I'm down on my luck and pity me, I walk."
+              "en": "If you jack the price up to pity me just because I'm down on my luck, I'm walking."
             }
           ]
         },
@@ -150,29 +150,29 @@
             {
               "speaker": "Narrator",
               "text": "她搭在窗沿上的手指蜷了一下，抬眼盯住你。",
-              "en": "Her fingers on the windowsill curl, and she looks up at you."
+              "en": "Her fingers on the windowsill curl once. She raises her eyes and fixes them on you."
             },
             {
               "speaker": "Eleanor",
               "text": "……你认真的？我刚才说了，我不收别人施舍的同情。",
-              "en": "...You're serious? I just said I don't take pity.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "...Are you serious? I just said I don't take pity handed out to me."
             },
             {
               "speaker": "Player",
-              "text": "算借你的，要还。",
-              "en": "Call it a loan. You'll repay it."
+              "text": "先估货。差额我先垫着。",
+              "en": "Appraise first. I'll front the difference."
             },
             {
               "speaker": "Eleanor",
               "text": "行，我接了，我不能拿母亲的案子赌气。",
-              "en": "Fine, I'll take it. I can't gamble my mother's case on pride.",
-              "expr": "determined"
+              "expr": "determined",
+              "en": "Fine, I'll take it. I can't gamble my mother's case on pride."
             },
             {
               "speaker": "Eleanor",
-              "text": "等把这袋旧料算完，差多少你记下来，我明天一早带手写借条过来。",
-              "en": "Once this bag of old material is tallied, write down the difference. I'll bring a handwritten IOU first thing tomorrow."
+              "text": "袋里能卖的都在这儿了，差多少你记好，这截钱我往后慢慢还你。",
+              "en": "Everything sellable in the bag is right here. Mark down the shortfall—I'll pay that part back little by little."
             }
           ]
         },
@@ -181,14 +181,13 @@
             {
               "speaker": "Eleanor",
               "text": "数目刚好，跟我在心里估的价差不多。",
-              "en": "The number's right—close to what I estimated.",
-              "expr": "serious"
+              "expr": "neutral",
+              "en": "The figure's exact. Pretty much what I estimated in my head."
             },
             {
               "speaker": "Eleanor",
-              "text": "连着补给我的那份，我一分都不会赖，等我明天过来立字据。",
-              "en": "And the part you're covering, I won't owe a cent of it. I'll come tomorrow to sign.",
-              "expr": "soft"
+              "text": "包袱都清干净了，差额我记着，先去付侦探钱，绝不赖你一分。",
+              "en": "The bundle's all cleared out. I'll remember the shortfall. First, paying the detective—I won't stiff you a single credit."
             }
           ]
         },
@@ -285,17 +284,17 @@
           "options": [
             {
               "id": "C2_o1",
-              "label": "[点头答应]",
+              "label": "你可以把自己当了",
               "mainline": true,
-              "label_en": "Nod and agree."
+              "label_en": "You can pawn yourself."
             },
             {
               "id": "C2_o2",
-              "label": "店里不缺人",
+              "label": "我会帮你",
               "mainline": false,
               "block": "v2_a0c2_c2_o2",
-              "result": "婉拒共事，回共同线；已垫款项仍用于调查",
-              "label_en": "I'm not short-handed."
+              "result": "帮她联系王尔德，回共同线；已垫款项仍用于调查",
+              "label_en": "I'll help you."
             }
           ],
           "attach_to_previous": true
@@ -309,118 +308,67 @@
         "v2_a0c2_s0": {
           "lines": [
             {
+              "speaker": "Narrator",
+              "text": "她双手扶着窗沿，眼神有些闪躲。",
+              "en": "Both hands on the windowsill, her eyes dart away."
+            },
+            {
               "speaker": "Eleanor",
               "text": "侦探已经去查农场旧账和值夜工人了。",
-              "en": "The detective's gone to look into the farm's old records and the night-shift workers.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "The detective's already looking into the farm's old records and the night-shift workers."
             },
             {
               "speaker": "Eleanor",
               "text": "他说现有的证据太完美，反倒像刻意做出来的。",
-              "en": "He says the evidence is too perfect. It looks staged."
+              "en": "He says the evidence is too perfect—it looks staged."
             },
             {
               "speaker": "Eleanor",
               "text": "接下来得想办法进母亲的旧实验室看一眼。",
-              "en": "Next, I need to find a way into my mother's old lab."
+              "en": "Next I need to find a way into my mother's old lab for a look."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "可他临时加价，说要打点上下。",
+              "en": "But he jacked up his fee at the last minute—said he has to grease palms up and down."
             },
             {
               "speaker": "Eleanor",
               "text": "你补给我的那截钱，全都花在查案上了。",
-              "en": "The money you covered for me all went into the investigation."
+              "en": "The money you covered me—all of it went into the case."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我还需要一笔钱，一笔很大的钱。",
+              "expr": "sad",
+              "en": "I need another sum of money. A very big sum."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你能再帮我一次吗？",
+              "en": "Can you help me one more time?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我真的很需要这笔钱，我一定要救出我母亲……",
+              "en": "I really need this money. I have to get my mother out..."
             },
             {
               "speaker": "Player",
-              "text": "我没催你。",
-              "en": "I didn't ask."
-            },
-            {
-              "speaker": "Narrator",
-              "text": "一张折过的手写纸按在窗口台面上。",
-              "en": "A folded handwritten note is pressed onto the counter."
+              "text": "这里是当铺，不是救助站，也不是贷款中心。",
+              "en": "This is a pawnshop. Not a relief station, not a loan office."
             },
             {
               "speaker": "Eleanor",
-              "text": "光靠翻垃圾场太慢，我想来你店里干活抵债。",
-              "en": "Scavenging the junkyard is too slow. I want to work off my debt in your shop."
+              "text": "……可是我已经没有什么东西可以当了。",
+              "expr": "hurt",
+              "en": "...But I've got nothing left to pawn."
             },
             {
               "speaker": "Eleanor",
-              "text": "认货、记账还有跑腿，我全都拿得下来。",
-              "en": "Appraising, bookkeeping, running errands. I can handle all of it."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "上层区的布料、表壳和瓷器根本骗不过我。",
-              "en": "Upper Level fabrics, watch cases, porcelain. None of it fools me."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这两天看过的线材和接口，我也全都记熟了。",
-              "en": "And I've memorized every cable and connector I've seen these past two days."
-            },
-            {
-              "speaker": "Player",
-              "text": "你还会记账？",
-              "en": "You keep ledgers too?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "小时候我常帮母亲抄农场的进出账目。",
-              "en": "As a child, I often copied the farm's ledgers for my mother."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "你按天算工钱，留够饭钱后剩下的全扣去抵债。",
-              "en": "Pay me by the day. After food money, the rest goes to my debt."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "但我拾荒淘来的货得另外算，不能混进工钱里。",
-              "en": "But what I scavenge gets counted separately. Don't mix it into my wages."
-            },
-            {
-              "speaker": "Player",
-              "text": "要干多久？",
-              "en": "For how long?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "一直干到我母亲的案子水落石出为止。",
-              "en": "Until my mother's case is solved.",
-              "expr": "determined"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "将来我要堂堂正正用自己的名字回上层区。",
-              "en": "Someday I'll return to the Upper Level under my own name, with my head held high."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "到那时候，我还得借你在下层区的门路帮衬。",
-              "en": "When that time comes, I'll still need your Lower Level connections."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "至于母亲和研究的事，全由我自己做主。",
-              "en": "As for my mother and her research, I make those calls myself."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "还有，我可只叫你店主。",
-              "en": "And I'll only ever call you shopkeeper.",
-              "expr": "tsun"
-            },
-            {
-              "speaker": "Player",
-              "text": "本来也没指望。",
-              "en": "Wasn't expecting otherwise."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "哼，你要是肯签，那张纸就归你收着。",
-              "en": "(Scoffs) If you'll sign, that note is yours to keep.",
-              "expr": "smile"
+              "text": "我也想再去拾荒攒钱，但时间已经不够了。",
+              "en": "I'd go scavenging again to save up, but there's no time left."
             }
           ]
         },
@@ -428,24 +376,48 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "店里不缺人。",
-              "en": "I'm not short-handed."
+              "text": "你母亲是个好人，我会帮你的。",
+              "en": "Your mother's a good woman. I'll help you."
             },
             {
               "speaker": "Eleanor",
-              "text": "行，那这张纸我自己收回去。",
-              "en": "Fine. Then I'll take the note back.",
-              "expr": "serious"
+              "text": "……真的吗？",
+              "expr": "soft",
+              "en": "...Really?"
+            },
+            {
+              "speaker": "Player",
+              "text": "你多半是被这个侦探要挟了，我打个电话给王尔德。",
+              "en": "You're probably being squeezed by this detective. I'll give Wilde a call."
             },
             {
               "speaker": "Eleanor",
-              "text": "欠你的钱我会按时还，案子我也自己想办法。",
-              "en": "I'll repay you on time, and I'll handle the case myself."
+              "text": "意思是，他是故意趁火打劫吗？",
+              "expr": "angry",
+              "en": "So he's deliberately cashing in on my desperation?"
+            },
+            {
+              "speaker": "Player",
+              "text": "下层区这种人专挑生面孔宰。王尔德打声招呼，他拿完原本那八百就得老实办事。",
+              "en": "Lower Level types like him only pick on new faces. Once Wilde puts in a word, he'll take his original eight hundred and do the job properly."
             },
             {
               "speaker": "Eleanor",
-              "text": "等我再去翻出好料子，照样拿来卖给你。",
-              "en": "When I dig up good materials again, I'll still bring them to you."
+              "text": "……原来是这样。",
+              "expr": "serious",
+              "en": "...So that's how it is."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "谢谢你。等他把实验室的东西弄出来，我第一时间过来找你。",
+              "expr": "soft",
+              "en": "Thank you. As soon as he gets the lab's contents out, I'll come find you first thing."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "先前你补给我的那截钱，我也一定会还清。",
+              "expr": "neutral",
+              "en": "The money you covered me before—I'll pay that back too, every credit."
             }
           ]
         },
@@ -453,45 +425,103 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "明天开门前来。带支笔。",
-              "en": "Come before opening tomorrow. Bring a pen."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "……先前补给我的钱，谢了。",
-              "en": "...Thanks for covering the shortfall earlier.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Player",
-              "text": "上层区签这种约，不该行个礼？",
-              "en": "In the Upper Level, don't you show proper homage when signing a contract like this?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "别拿这话激我——既然签字把人押给了你，认主的礼数我照样给得起。",
-              "en": "Don't dare me—if I signed myself over to you, I'm more than proud enough to pay a servant's homage.",
-              "expr": "determined"
+              "text": "东西当空了，不代表没得当。你可以把自己当了。",
+              "en": "Pawned out doesn't mean there's nothing left to pawn. You can pawn yourself."
             },
             {
               "speaker": "Narrator",
-              "text": "她左手捏着折纸，俯身托起你窗沿上的手，低头吻在你的手背上。",
-              "en": "Holding a folded paper in her left hand, she bends down, lifts your hand from the windowsill, and presses a light kiss to its back."
+              "text": "她猛地从窗沿缩回手退开半步，瞪着你。",
+              "en": "She jerks her hands off the windowsill and steps back half a pace, glaring at you."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你……你是在趁火打劫吗？",
+              "expr": "angry",
+              "en": "You... are you cashing in on my desperation?"
+            },
+            {
+              "speaker": "Player",
+              "text": "你不会以为我真是做慈善的吧？",
+              "en": "You didn't think I ran a charity, did you?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……我可是——",
+              "expr": "determined",
+              "en": "...I'm—"
+            },
+            {
+              "speaker": "Player",
+              "text": "你现在什么都不是，只是个急着用钱的女孩。",
+              "en": "Right now you're nobody. Just a girl who needs money fast."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她眼眶发红，最后还是把话咽了回去。",
+              "en": "Her eyes redden. In the end, she swallows the words."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……需要我怎么做？",
+              "expr": "sad",
+              "en": "...What do I have to do?"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "你从柜底抽出一张写好条款的契纸和笔推过窗沿。",
+              "en": "From under the counter you pull a pen and a sheet of contract paper with the terms already written, and push them across the sill."
+            },
+            {
+              "speaker": "Player",
+              "text": "签下这个。",
+              "en": "Sign this."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "这……这不就是卖身契吗？",
+              "expr": "hurt",
+              "en": "This... this is an indenture, isn't it?"
+            },
+            {
+              "speaker": "Player",
+              "text": "不然你以为这笔钱白拿？",
+              "en": "What, you thought this money was free?"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她扫过末尾那行小字，咬着牙上前抓起笔签下名字。",
+              "en": "She scans the small print at the end, grits her teeth, steps forward, snatches up the pen, and signs her name."
+            },
+            {
+              "speaker": "Player",
+              "text": "还差契尾最后一条。",
+              "en": "One last clause at the foot of the contract."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "你把右手手背朝上搁上铁沿。",
+              "en": "You lay your right hand on the iron rim, back of the hand facing up."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……我知道。",
+              "expr": "sad",
+              "en": "...I know."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她僵了一瞬，俯下身去。",
+              "en": "She freezes for a moment, then bends down."
             }
           ]
         },
         "v2_a0c2_post_s0": {
           "lines": [
             {
-              "speaker": "Narrator",
-              "text": "她松开手退后半步，脸颊发烫，却还梗着脖子瞪你。",
-              "en": "She lets go and steps back half a pace, cheeks burning, yet still juts her chin and glares at you."
-            },
-            {
               "speaker": "Eleanor",
-              "text": "看什么！……契都立了，认主的礼数我当然给足！",
-              "en": "What are you staring at! ...A deal's a deal—I paid my homage in full!",
-              "expr": "tsun"
+              "text": "……主人。",
+              "expr": "sad",
+              "en": "...Master."
             }
           ]
         },
@@ -529,14 +559,8 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "她飞快把折纸塞进怀里内袋，低着头不敢再看你。",
-              "en": "She quickly tucks the folded paper into an inner pocket, head down, not daring to look at you again."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "明早我准点到，迟到随你扣钱。走了！",
-              "en": "I'll be here on time tomorrow morning. If I'm late, dock my pay as you like. I'm off!",
-              "expr": "determined"
+              "text": "她没再抬头看你，转身快步走进巷子里。",
+              "en": "She doesn't look up at you again. She turns and hurries into the alley."
             }
           ]
         }
@@ -568,8 +592,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "巷子里没人。你过来一点，有件事我只跟你说。",
-              "en": "No one's in the alley. Come closer—there's something I'll only tell you.",
+              "text": "巷子里没人。虽说我恨透了你趁火打劫，可这片只有你嘴严。",
+              "en": "No one's in the alley. I hate you for cashing in on my desperation, but you're the only one in this area who keeps his mouth shut.",
               "expr": "serious"
             },
             {
@@ -652,8 +676,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "这事你也给我烂在肚子里，半个字都别往外漏。",
-              "en": "Keep this buried inside you. Not a single word gets out."
+              "text": "这事给我烂在肚子里，半个字都别往外漏……主人。",
+              "en": "Keep this buried inside you. Not a single word gets out... Master.",
+              "expr": "angry"
             },
             {
               "speaker": "Narrator",
@@ -751,8 +776,8 @@
             },
             {
               "speaker": "Player",
-              "text": "来路不明，不接。",
-              "en": "Dirty money. Not taking it."
+              "text": "她归我店里管。钱拿走。",
+              "en": "She's my shop's responsibility. Take the money."
             },
             {
               "speaker": "Thug",
@@ -864,29 +889,29 @@
             {
               "speaker": "Eleanor",
               "text": "柜台角上那沓钱是哪儿来的？",
-              "en": "Where did that stack of money on the counter come from?",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "Where did that stack on the corner of the counter come from?"
             },
             {
               "speaker": "Player",
               "text": "刚才有人过来留话。",
-              "en": "Someone came by and left a message."
+              "en": "Someone came by with a message."
             },
             {
               "speaker": "Player",
               "text": "让你交盘换你母亲出来。",
-              "en": "Hand over the drive, and your mother goes free."
+              "en": "Told you to hand over the drive to get your mother out."
             },
             {
               "speaker": "Eleanor",
               "text": "把那个人留下的原话再念一遍。",
-              "en": "Repeat exactly what that man said.",
-              "expr": "angry"
+              "expr": "angry",
+              "en": "Repeat his exact words. Word for word."
             },
             {
               "speaker": "Player",
               "text": "牢里伙食和台阶靠不住。",
-              "en": "Prison food and stairs can't be trusted."
+              "en": "Prison food and the stairs can't be trusted."
             },
             {
               "speaker": "Player",
@@ -895,55 +920,57 @@
             },
             {
               "speaker": "Player",
-              "text": "这三百是跑腿钱，限三天。",
-              "en": "This three hundred is for your trouble. You have three days."
+              "text": "他硬留了这三百跑腿钱，限三天。",
+              "en": "He dumped three hundred credits here as errand money. Three days."
             },
             {
               "speaker": "Eleanor",
               "text": "他们竟然拿三百块买我母亲一条命！",
-              "en": "They think three hundred buys my mother's life!",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "They seriously think three hundred buys my mother's life?!"
             },
             {
               "speaker": "Eleanor",
-              "text": "你先别插嘴，让我自己想清楚。",
-              "en": "Don't interrupt. Let me think this through.",
-              "expr": "serious"
+              "text": "你拿着我的卖身契，没收这三百块，也没逼我交盘？先别插嘴，我想想。",
+              "expr": "serious",
+              "en": "You hold my indenture, didn't take the three hundred, didn't force me to hand over the drive? Don't interrupt. Let me think."
             },
             {
               "speaker": "Eleanor",
               "text": "第一条路是交出数据盘去换人。",
-              "en": "Option one: hand over the data disk in exchange for her."
+              "en": "Option one: hand over the data drive to get her back."
             },
             {
               "speaker": "Eleanor",
               "text": "那样我母亲半辈子的研究就全废了。",
-              "en": "Then half a lifetime of my mother's research is gone."
+              "expr": "sad",
+              "en": "Then half a lifetime of my mother's research is wasted."
             },
             {
               "speaker": "Eleanor",
               "text": "第二条路是现在就把数据盘公开出去。",
-              "en": "Option two: make the data disk public right now."
+              "en": "Option two: make the data drive public right now."
             },
             {
               "speaker": "Eleanor",
               "text": "虽然痛快，可我母亲还在牢里关着呢。",
-              "en": "Satisfying, but my mother is still locked up."
+              "en": "Satisfying, sure. But my mother's still locked up."
             },
             {
               "speaker": "Eleanor",
               "text": "第三条路是把威胁递上去申请转监保护。",
-              "en": "Option three: report the threat and request a protective transfer."
+              "expr": "serious",
+              "en": "Option three: report the threat and apply for a protective transfer."
             },
             {
               "speaker": "Eleanor",
               "text": "数据盘先留着，但得找可靠的人去递话。",
-              "en": "Keep the disk for now, but find someone reliable to pass word along."
+              "en": "Keep the drive for now, but I need someone reliable to pass word along."
             },
             {
               "speaker": "Player",
               "text": "上次查箱子认识个警官。",
-              "en": "I met an officer during that crate inspection."
+              "en": "I know an officer from that crate inspection."
             },
             {
               "speaker": "Player",
@@ -951,10 +978,15 @@
               "en": "Skip the front desk. Go straight to him."
             },
             {
+              "speaker": "Narrator",
+              "text": "她盯着柜角那沓钱，没再开口。",
+              "en": "She stares at the stack of money on the corner of the counter and says nothing more."
+            },
+            {
               "speaker": "Eleanor",
-              "text": "（盯着那沓钱）……这件事我自己定。",
-              "en": "(Staring at the stack of cash) ...I'll decide this myself.",
-              "expr": "determined"
+              "text": "……这件事我自己定。",
+              "expr": "determined",
+              "en": "...I'll decide this myself."
             }
           ]
         },
@@ -1044,13 +1076,13 @@
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺从账本上撕下一页纸，低头迅速写完记录。",
-              "en": "Eleanor tears a page from the ledger and quickly writes out the record."
+              "text": "你从窗内递出便签纸和笔，她伏在窗沿迅速写完记录。",
+              "en": "You pass notepad paper and a pen out through the window. She leans on the sill and finishes the record in quick strokes."
             },
             {
               "speaker": "Eleanor",
-              "text": "出门前帮我核一遍上面有没有错字。",
-              "en": "Check it for typos before I go."
+              "text": "递上去前帮我核一遍上面有没有错字。",
+              "en": "Before we hand it in, check it over for typos."
             }
           ]
         }
@@ -1151,9 +1183,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "你帮我递记录跑腿这事，不算工钱，也不算我借你的债。",
-              "en": "You running the record over for me isn't wages, and it isn't a debt I owe you.",
-              "expr": "neutral"
+              "text": "你替我挡下这趟，不算在赎身账里。……谢了，主人。",
+              "en": "You stepping in for me on this one doesn't count against my redemption ledger. ...Thanks, Master.",
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -1438,66 +1470,69 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "埃莉诺停在窗口外，身前系着一条干净的白围裙。",
-              "en": "Eleanor stops outside the window, a clean white apron tied around her waist."
+              "text": "她站在窗口前，压箱底的旧酒红裙改短了一截，腰间系着干净白围裙。",
+              "en": "She stands at the window in a wine-red dress dug out of her trunk and hemmed shorter, a clean white apron tied around her waist."
             },
             {
               "speaker": "Eleanor",
-              "text": "……喂，你一直盯着我看什么？",
-              "en": "...Hey, what are you staring at me for?",
-              "expr": "tsun"
+              "text": "看够了没有？",
+              "expr": "tsun",
+              "en": "Done staring?"
             },
             {
               "speaker": "Eleanor",
-              "text": "这是我拿以前压箱底的旧裙子剪短改出来的。",
-              "en": "I cut down an old dress I had stashed away and remade it into this."
+              "text": "按契上写的穿给你看的……主人。",
+              "en": "I wore it as the contract says... Master."
             },
             {
               "speaker": "Eleanor",
-              "text": "店里那些旧货上全是灰，缝块白围裙挡着，干活才不会蹭脏衣服。",
-              "en": "Everything in the shop is covered in dust. This white apron keeps my clothes clean while I work."
+              "text": "这下称你的心了？",
+              "expr": "angry",
+              "en": "Satisfied now?"
             },
             {
               "speaker": "Player",
-              "text": "挺合身的。",
-              "en": "It fits you well."
+              "text": "裙边自己改的？",
+              "en": "You hemmed the skirt yourself?"
             },
             {
               "speaker": "Eleanor",
-              "text": "那是当然，我手工本来就不差。",
-              "en": "Of course. My sewing's never been shabby.",
-              "expr": "soft"
+              "text": "要你管。手都扎破好几处。",
+              "en": "None of your business. Pricked my fingers all over."
             },
             {
               "speaker": "Eleanor",
-              "text": "对了，母亲昨天带回去的杯碗和台灯，我都看过了。",
-              "en": "By the way, I've looked over the cups, bowls, and lamp Mother brought home yesterday."
+              "text": "……昨天母亲买回去的台灯，底座是你拧紧的吧。",
+              "expr": "neutral",
+              "en": "...The lamp my mother took home yesterday. You tightened the base, didn't you."
             },
             {
               "speaker": "Eleanor",
-              "text": "你连灯座松了都替她拧紧了，也没拿垫款的事给她脸色看。",
-              "en": "You even tightened the loose lamp base for her, and you didn't give her a hard time about the advance."
+              "text": "她还夸你店里东西便宜，人也和气。",
+              "en": "She even said your shop's prices are low and you're a decent man."
             },
             {
               "speaker": "Eleanor",
-              "text": "这阵子要是换了上面那些只认账面的人，我早就被逼得没路走了。",
-              "en": "If it had been one of those Upper Level types who only go by the books, I'd have been backed into a corner long ago."
+              "text": "明明拿着卖身契逼我穿成这样，对着我母亲倒装起好人来了。",
+              "expr": "sad",
+              "en": "You wave that indenture at me to make me dress like this, then turn into a saint in front of my mother."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "不过……还是谢了。比上层区那些满嘴体面的混账强。",
+              "expr": "soft",
+              "en": "Still... thanks. You're a cut above those fine-mouthed bastards from the Upper Level."
             },
             {
               "speaker": "Player",
-              "text": "一码归一码。",
-              "en": "Business is business."
+              "text": "顺手。买什么？",
+              "en": "No trouble. What do you need?"
             },
             {
               "speaker": "Eleanor",
-              "text": "我知道你这人嘴硬……总之，这话我记在心里了。",
-              "en": "I know you like to talk tough... Anyway, I'll remember that.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "围裙边角还得再缝两针，你这儿有针线和擦灰的日用品吗？",
-              "en": "I still need to stitch the apron's edges a bit more. Do you have needle and thread and dusting supplies?"
+              "text": "细针线，还有擦灰的抹布。干活把裙子弄脏了我可不依。",
+              "expr": "tsun",
+              "en": "Fine needles and thread, and a rag for the dust. I won't have this skirt getting dirty while I work."
             }
           ]
         },
@@ -1505,9 +1540,9 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "钱点清了。明天起我就穿这身来理货，干活肯定更顺手。",
-              "en": "The money's counted. Starting tomorrow, I'll wear this to sort stock—it'll make the work go smoother.",
-              "expr": "smile"
+              "text": "钱点清了。明天起我就穿这身来干活。",
+              "expr": "tsun",
+              "en": "Money's counted. Starting tomorrow, I'll be working in this."
             }
           ]
         },
@@ -1515,9 +1550,9 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "你又偷偷抹零头……说好了人情归人情，可不准混进工钱里。",
-              "en": "You shaved off the change again... We agreed: favors are favors. Don't mix them into my wages.",
-              "expr": "tsun"
+              "text": "又偷偷抹零头……说好了人情归人情，别混进欠账里。",
+              "expr": "soft",
+              "en": "Shaving the odd credit off again... We agreed favors are favors. Don't mix them into what I owe."
             }
           ]
         },
@@ -1590,35 +1625,8 @@
           "block": "v2_a2c1_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 2,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "讲得好",
-              "mainline": false,
-              "block": "v2_a2c1_c1_o1",
-              "merge": true,
-              "label_en": "Well told."
-            },
-            {
-              "id": "C1_o2",
-              "label": "第三道是那个儿子补的",
-              "mainline": false,
-              "label_en": "The son patched the third one.",
-              "block": "v2_a2c1_c1_o2"
-            },
-            {
-              "id": "C1_o3",
-              "label": "[点一下头]",
-              "mainline": false,
-              "block": "v2_a2c1_c1_o3",
-              "merge": true,
-              "label_en": "Just nod."
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_a2c1_c1_o1"
         },
         {
           "type": "lines",
@@ -1630,97 +1638,34 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "窗口后的旧货架照她的主意重排过，每格前都压着手写小纸条。",
-              "en": "The old shelves behind the window have been rearranged her way, a handwritten note tucked under each slot."
+              "text": "她穿戴着酒红裙和白围裙站在窗口前，怀里抱着件旧灰外套。",
+              "en": "She stands at the window in a wine-red dress and white apron, an old gray coat held to her chest."
             },
             {
               "speaker": "Eleanor",
-              "text": "你今天倒是看看后面那排架子，我已经全都重新理顺了。",
-              "en": "Take a look at that back row of shelves today. I've reorganized all of it.",
-              "expr": "smile"
+              "text": "外面那排寄卖的旧货，我全给你重摆了。",
+              "expr": "smile",
+              "en": "That row of consigned secondhand goods outside—I rearranged the whole lot for you."
             },
             {
               "speaker": "Eleanor",
-              "text": "以前把所有旧货混着堆，找件小东西都要翻上半天。",
-              "en": "Before, all the secondhand goods were piled together. Finding anything small took forever."
+              "text": "你以前按铁器、布料堆一块儿，乱糟糟的。",
+              "en": "Before, you had ironware and cloth heaped together. What a mess."
             },
             {
               "speaker": "Eleanor",
-              "text": "我现在改成按原来的主人放，谁送来的就归在同一格里。",
-              "en": "Now I sort by original owner. Whoever brought it in, it all goes in the same slot."
+              "text": "我按原本是谁的东西归了类。",
+              "en": "I sorted them by who they originally belonged to."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她把灰外套递到窗口，指了指右袖口叠着的三道补丁。",
+              "en": "She holds the gray coat out to the window and points at three patches layered on the right cuff."
             },
             {
               "speaker": "Eleanor",
-              "text": "最上面一格全是修船坞那位老伯退下来的旧铁器，手柄上还带着机油印。",
-              "en": "The top slot is all old ironware the old man from the dry dock retired. The handles still have oil stains."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "中间那排是几户搬家清出来的日用品，杯碗和灯具我都擦干净了。",
-              "en": "The middle row is household goods from a few families who moved. I wiped the cups, bowls, and lamps clean."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "底下那格全是我自己去捡来的货，还是照老规矩单独记账。",
-              "en": "The bottom slot is everything I scavenged myself. Still logged separately, same as always."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "每样东西的来历我都写在纸条上，客人问起也绝不会瞎编。",
-              "en": "Every item's history is on its note. If a customer asks, I never make things up."
-            },
-            {
-              "speaker": "Player",
-              "text": "刚才那人来看了灰外套。",
-              "en": "That customer just looked at the gray coat."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "……你那时候明明在里屋清点工具，怎么连这都听见了。",
-              "en": "...You were in the back counting tools. How did you even hear that?",
-              "expr": "tsun"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "既然你听见了，那我正好拿这件灰外套考考你。",
-              "en": "Since you heard it, I'll test you with this gray coat.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "你看它右袖手肘上有三道补丁，缝线的颜色一道比一道浅。",
-              "en": "Look. Three patches on the right elbow, each thread lighter than the last."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "前面两道针脚又密又匀，肯定是他家里那位常做针线的妻子补的。",
-              "en": "The first two have tight, even stitches. Must be his wife, who sews a lot."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "可最上面这道针脚突然变大了，收尾打结的手法也完全换了个人。",
-              "en": "But the top one's stitches suddenly get bigger, and the knot is tied by someone else entirely."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我就照实跟客人讲，这件衣服家里先后有两个人替原主缝补过。",
-              "en": "So I told the customer straight: two people in that household mended this for its owner."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我没替原主卖惨，也没故意把价钱往高里吹。",
-              "en": "I didn't spin a sob story for the owner, and I didn't inflate the price."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "那位客人摸了半天袖口，说下次带妻子一起来挑。",
-              "en": "He fingered the cuff for ages and said he'd bring his wife next time."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "喂，我刚才给人家讲的那些，你觉得对不对？",
-              "en": "Hey, what I just told him. Was I right?",
-              "expr": "soft"
+              "text": "喏，考考你。这件为什么要跟那双小号矿工靴摆一块儿？",
+              "en": "Here—a little test. Why is this one sitting next to that pair of small miner's boots?"
             }
           ]
         },
@@ -1728,24 +1673,13 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "讲得好。",
-              "en": "Well told."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "算你有眼光，那你猜第三道补丁是谁缝的？",
-              "en": "Good eye. Then guess who sewed the third patch.",
-              "expr": "smile"
+              "text": "前两道密，是他老婆补的。",
+              "en": "The first two are tight-stitched. His wife patched them."
             },
             {
               "speaker": "Player",
-              "text": "那个儿子，左手拿针。",
-              "en": "The son. Left-handed."
-            },
-            {
-              "speaker": "Player",
-              "text": "针脚往左斜，签字也用左手。",
-              "en": "The stitches slant left. He signs left-handed too."
+              "text": "顶上那道反手收线，他儿子左手缝的。",
+              "en": "The top one's finished backhand. His son sewed it left-handed."
             }
           ]
         },
@@ -1778,68 +1712,47 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "……你明明早就看出来了，刚才怎么不早点告诉我。",
-              "en": "...You saw it ages ago. Why didn't you tell me sooner?",
-              "expr": "serious"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "害我在账本背面画了个问号，我现在就把它改过来。",
-              "en": "I drew a question mark on the back of the ledger because of you. I'm fixing it now."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "一上午跟好几拨客人讲货，说得我嗓子都有点干了。",
-              "en": "Pitching goods to customers all morning. My throat's gone a little dry.",
-              "expr": "neutral"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "（坐回窗口外的凳子上，轻轻揉了下脖子）",
-              "en": "(Sits back on the stool outside the window, lightly rubbing her neck)"
-            },
-            {
-              "speaker": "Narrator",
-              "text": "午间的巷子渐渐静下来，窗口前没了旁人。",
-              "en": "The alley quiets at midday. No one else is at the window."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "现在整条巷子都没别人，只有我们两个。",
-              "en": "There's no one else in the whole alley now. Just the two of us.",
-              "expr": "neutral"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "母亲的事你不催我还，连店里这点杂活也处处护着我。",
-              "en": "You don't press me to repay Mother's debt, and you even look out for me in all these little chores around the shop.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "……主人。",
-              "en": "...Master."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "（举起账本挡住半张脸）客人跟前你可别应。",
-              "en": "(Raises the ledger to hide half her face) Don't answer to that in front of customers."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "要是让别人听见了，我以后绝对不会再叫第二次。",
-              "en": "If anyone else hears it, I'm never saying it again."
+              "text": "……你早看出来了？",
+              "expr": "neutral",
+              "en": "...You saw it from the start?"
             },
             {
               "speaker": "Player",
-              "text": "好。",
-              "en": "Okay."
+              "text": "收货时就看了。懒得挪。",
+              "en": "Saw it when it came in. Didn't bother moving it."
             },
             {
               "speaker": "Eleanor",
-              "text": "对了，屋里吃的和日用品快见底了，顺手挑两样省得绕路。",
-              "en": "By the way, food and daily supplies at home are running low. Let me pick up a couple of things here so I don't have to make a detour.",
-              "expr": "soft"
+              "text": "……真叫你看出来了，主人。",
+              "expr": "soft",
+              "en": "...So you really did see through it, Master."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "正午巷子里空荡荡的，她话音刚落猛地僵住，抓起账本挡住半张脸。",
+              "en": "The alley is empty at noon. She has barely finished speaking when she stiffens, snatches up the ledger, and hides half her face behind it."
+            },
+            {
+              "speaker": "Player",
+              "text": "今天倒不咬牙了？",
+              "en": "Not gritting your teeth today?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "闭嘴！刚才是顺嘴念错了！",
+              "expr": "angry",
+              "en": "Shut up! That just slipped out!"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "有客人在的时候你要是敢让我叫，我就把账本摔你脸上！",
+              "en": "If you dare make me say it in front of a customer, I'll throw this ledger in your face!"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……别盯着我看！屋里肥皂和干粮用完了，快点拿过来结账！",
+              "expr": "tsun",
+              "en": "...Stop staring at me! The soap and dry rations at home are gone. Hurry up and bring them over to check out!"
             }
           ]
         },
@@ -1848,14 +1761,13 @@
             {
               "speaker": "Eleanor",
               "text": "数目刚好，我自己记进账本里了。",
-              "en": "Right on the mark. I've logged it in the ledger myself.",
-              "expr": "smile"
+              "expr": "tsun",
+              "en": "The amount's exact. I've logged it in the ledger myself."
             },
             {
               "speaker": "Eleanor",
-              "text": "……那我先写今天的账了，主人。",
-              "en": "...I'll do today's ledger then, Master.",
-              "expr": "soft"
+              "text": "……少笑！我这就回去理货！",
+              "en": "...Quit grinning! I'm going back to sort stock!"
             }
           ]
         },
@@ -1863,15 +1775,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "喂，怎么又偷偷抹了零头？这回算我领你的情，下回不许再少算。",
-              "en": "Hey, did you knock the odd change off again? I'll accept it this once, but don't undercharge me next time.",
-              "expr": "soft"
+              "text": "喂，又偷偷抹零头？这回算我领情，下回不许再少算。",
+              "expr": "soft",
+              "en": "Hey, sneaking the odd change off again? I'll take it as a favor this once, but next time don't undercharge."
             },
             {
               "speaker": "Eleanor",
-              "text": "……那我先写今天的账了，主人。",
-              "en": "...I'll do today's ledger then, Master.",
-              "expr": "soft"
+              "text": "……行了，别盯着我看，我先写账去了。",
+              "en": "...All right, stop staring at me. I'll go write up the accounts."
             }
           ]
         },
@@ -1879,15 +1790,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "连自家店员都要多收一截，算了，懒得再跑一趟配给站，钱给你。",
-              "en": "Overcharging your own clerk... fine, I don't feel like hiking to the ration station. Take the money.",
-              "expr": "tsun"
+              "text": "价格压得够狠啊，真不愧是你。",
+              "expr": "angry",
+              "en": "You really know how to squeeze a price. Just like you."
             },
             {
               "speaker": "Eleanor",
-              "text": "先写今天的账吧，主人。",
-              "en": "Back to today's ledger, Master.",
-              "expr": "neutral"
+              "text": "货我收下了，今天的账照旧记清。",
+              "en": "I'll take the goods. Today's accounts get logged clean, as usual."
             }
           ]
         },
@@ -1895,15 +1805,14 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "今天架上正好缺顺手的吃的和日用品，算了，收工再去街口转转。",
-              "en": "Nothing suitable for food or daily supplies on the shelf today. Never mind, I'll check the corner after shift.",
-              "expr": "neutral"
+              "text": "不挑就不挑，省得你老盯着我看。",
+              "expr": "tsun",
+              "en": "No picking, then no picking. Saves you from staring at me all the time."
             },
             {
               "speaker": "Eleanor",
-              "text": "……那我先写今天的账了，主人。",
-              "en": "...I'll do today's ledger then, Master.",
-              "expr": "soft"
+              "text": "我回去把后头那排架子再核一遍。",
+              "en": "I'll go double-check the back row of shelves again."
             }
           ]
         },
@@ -1946,22 +1855,15 @@
         {
           "type": "choice",
           "id": "C2",
-          "mainline": 2,
+          "mainline": 1,
           "options": [
             {
               "id": "C2_o1",
-              "label": "我也是",
+              "label": "是你自己趴过来的。再哼两句。",
               "mainline": false,
               "block": "v2_a2c2_c2_o1",
               "merge": true,
-              "label_en": "Same here."
-            },
-            {
-              "id": "C2_o2",
-              "label": "两样都给你",
-              "mainline": false,
-              "label_en": "You can have both.",
-              "block": "v2_a2c2_c2_o2"
+              "label_en": "You leaned in here yourself. Hum a little more."
             },
             {
               "id": "C2_o3",
@@ -1969,7 +1871,7 @@
               "mainline": false,
               "block": "v2_a2c2_c2_o3",
               "merge": true,
-              "label_en": "Eleanor."
+              "label_en": "Eleanor"
             }
           ],
           "attach_to_previous": true
@@ -1984,100 +1886,88 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "她合上账本把笔别进侧边，顺着窗台推到你的手边。",
-              "en": "She closes the ledger, tucks the pen into its spine, and slides it along the sill to your hand."
+              "text": "她把当天的账册推进窗口，人却没走，小臂伏在窗沿上。",
+              "en": "She pushes the day's ledger through the window but doesn't leave, forearms resting on the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天的账目全都核对完了，连半个数字都没差。",
-              "en": "Today's accounts are all checked. Not a single figure off."
+              "text": "今天进出的货都对过了，店主。",
+              "expr": "neutral",
+              "en": "Today's goods in and out are all checked, shopkeeper."
+            },
+            {
+              "speaker": "Player",
+              "text": "嗯，辛苦。",
+              "en": "Mm. Good work."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "巷口没人经过，她托着腮，低声哼出两句很慢的旧调子。",
+              "en": "No one passes the alley mouth. She props her chin on one hand and hums a few slow bars of an old tune under her breath."
+            },
+            {
+              "speaker": "Player",
+              "text": "挺好听的。怎么停了？",
+              "en": "That's pretty. Why'd you stop?"
             },
             {
               "speaker": "Eleanor",
-              "text": "班我已经交了，现在待在这儿可不算工时。",
-              "en": "My shift's over. Staying here doesn't count as work hours."
+              "text": "……你还没去里面清货？",
+              "expr": "tsun",
+              "en": "...You haven't gone inside to sort stock yet?"
+            },
+            {
+              "speaker": "Player",
+              "text": "站在跟前还能不听见？",
+              "en": "Standing right here—how could I not hear?"
             },
             {
               "speaker": "Eleanor",
-              "text": "就算将来母亲的案子复核下来，我也还想来给你看店。",
-              "en": "Even after Mother's case is reviewed, I'd still want to mind the shop for you.",
-              "expr": "soft"
+              "text": "随口哼的。小时候在家里学过的一首慢歌。",
+              "en": "Just humming. A slow song I learned at home as a kid."
             },
             {
               "speaker": "Eleanor",
-              "text": "哪怕遇上没工的日子，我也想过来看看你。",
-              "en": "Even on days with no work, I'd want to come see you."
+              "text": "这两天在窗外给你理货，老调子总自己冒出来。",
+              "expr": "soft",
+              "en": "These two days sorting stock at your window, that old tune keeps slipping out on its own."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "账本往里收时，手背擦过她伏在窗沿的袖口。",
+              "en": "As you draw the ledger back inside, the back of your hand brushes the sleeve cuff she's resting on the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "你听好了，这话我可不打算说第二遍。",
-              "en": "Listen carefully. I'm not saying this twice."
+              "text": "……主人。",
+              "expr": "soft",
+              "en": "...Master."
             },
             {
               "speaker": "Eleanor",
-              "text": "我喜欢你。",
-              "en": "I like you.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我想跟你谈恋爱，可我还想私下叫你主人。",
-              "en": "I want to be with you. But I still want to call you Master in private."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这两样我都想要，你到底肯不肯？",
-              "en": "I want both. Will you agree or not?"
+              "text": "靠这么近干什么？",
+              "expr": "tsun",
+              "en": "What are you getting so close for?"
             }
           ]
         },
         "v2_a2c2_c2_o1": {
           "lines": [
             {
-              "speaker": "Player",
-              "text": "我也是。",
-              "en": "Same here."
-            },
-            {
-              "speaker": "Player",
-              "text": "从你咬着牙把这排货架理顺那天起，我就没把你当外人看过。",
-              "en": "Ever since the day you gritted your teeth and set those shelves in order, I've never looked at you as an outsider."
-            },
-            {
-              "speaker": "Player",
-              "text": "我也喜欢你。",
-              "en": "I like you too."
-            },
-            {
               "speaker": "Eleanor",
-              "text": "（偏开脸）……平时惜字如金，这会儿倒会挑好听的说，主人。",
-              "en": "(Looks away) ...So stingy with words most days, and now you suddenly know what to say, Master.",
-              "expr": "tsun"
+              "text": "美得你。这巷子里全是机油味。",
+              "expr": "soft",
+              "en": "Dream on. This alley reeks of engine oil."
             }
           ]
         },
         "v2_a2c2_c2_o3": {
           "lines": [
             {
-              "speaker": "Player",
-              "text": "埃莉诺。",
-              "en": "Eleanor."
-            },
-            {
-              "speaker": "Player",
-              "text": "以后在外面也这么喊你。",
-              "en": "That's what I'll call you in public."
-            },
-            {
               "speaker": "Eleanor",
-              "text": "……嗯，在外面就这么喊我。",
-              "en": "...Mm. Call me that in public.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "没人的时候，我就叫你主人。",
-              "en": "When no one's around, I'll call you Master."
+              "text": "……平时闷着不说话，这会儿倒会叫名字了。",
+              "expr": "soft",
+              "en": "...You never say a word most days. Now you know how to say my name."
             }
           ]
         },
@@ -2085,92 +1975,25 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "既然你亲口应了，账本就在手底下按着，不许反悔。",
-              "en": "You said yes yourself. The ledger's under my hand, so no taking it back.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Narrator",
-              "text": "她隔着账本伏近窗台边，伸手轻轻勾住你的袖口。",
-              "en": "She leans over the ledger toward the sill and lightly hooks your cuff."
+              "text": "等我母亲的案子了结，我要用真名重新上台。",
+              "expr": "determined",
+              "en": "Once my mother's case is closed, I'm going back onstage under my real name."
             },
             {
               "speaker": "Eleanor",
-              "text": "喂，刚才我说话的时候，你的眼神往哪儿看呢？",
-              "en": "Hey, where were your eyes while I was talking?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "既然现在是你的人了，有件事我只告诉你一个人。",
-              "en": "Now that I'm yours, there's something I'll tell only you.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "上次母亲过来买日用品，肯定把我小时候唱歌的事漏给你了。",
-              "en": "When Mother came for supplies, she surely let slip that I sang as a child."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "那时候确实跟着老师学过几年，后来嫌当众开口丢面子就停了。",
-              "en": "I did study with a teacher for a few years, then quit. Singing in public felt embarrassing."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "被赶到下层区的这段日子，连像样开回口的心思都没了。",
-              "en": "Since being driven to the Lower Level, I didn't even have the heart to sing properly."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "可这几天在窗前理那些旧货，以前的调子自己从嘴边冒出来了。",
-              "en": "But sorting old goods by the window these days, old tunes just slip out on their own."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "等案子彻底了结，我还是想重新站到台上去唱。",
-              "en": "Once the case is fully settled, I want to sing on stage again.",
-              "expr": "determined"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我要堂堂正正报我自己的名字，唱给台下的人听。",
-              "en": "Under my own name, openly, for the people in the audience."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "唱什么歌全都由我自己挑，谁也别想在背后指手画脚。",
-              "en": "I'll choose every song myself. No one gets to meddle behind my back."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "不过你今天可别指望我在这扇窗前唱头一句。",
-              "en": "But don't expect me to sing the first line at this window today.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "头一回正式开口，总得挑个像样点的地方。",
-              "en": "My first real performance deserves a proper venue."
+              "text": "头一场，你得坐最前面。不准迟到。",
+              "en": "First show, you sit in the front row. Don't be late."
             },
             {
               "speaker": "Player",
-              "text": "我等着。",
-              "en": "I'll wait."
+              "text": "好，一定去。",
+              "en": "All right. I'll be there."
             },
             {
               "speaker": "Eleanor",
-              "text": "（松开你的袖口）那可说定了，你到时候不许缺席。",
-              "en": "(Lets go of your cuff) Then it's settled. You'd better not miss it."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "天快黑透了，我先回配给站对面去。",
-              "en": "It's nearly dark. I'm heading back across from the ration station."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "明天我会早点过来，主人。",
-              "en": "I'll come early tomorrow, Master."
+              "text": "天黑透了，快拉卷帘吧。明天见，主人。",
+              "expr": "smile",
+              "en": "It's pitch dark out. Pull the shutter down. See you tomorrow, Master."
             }
           ]
         },
@@ -2193,50 +2016,68 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "她合上账本把笔别进侧边，顺着窗台推到你的手边。",
-              "en": "She closes the ledger, tucks the pen into its spine, and slides it along the sill to your hand."
+              "text": "她把当天的账册推进窗口，人却没走，小臂伏在窗沿上。",
+              "en": "She pushes the day's ledger into the window and doesn't walk off, forearm draped over the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天的账目全都核对完了，连半个数字都没差。",
-              "en": "Today's accounts are all checked. Not a single figure off."
+              "text": "今天进出的货都对过了，店主。",
+              "expr": "neutral",
+              "en": "Goods in and out today are all checked, shopkeeper."
+            },
+            {
+              "speaker": "Player",
+              "text": "嗯，辛苦。",
+              "en": "Mm. Good work."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "巷口没人经过，她托着腮，低声哼出两句很慢的旧调子。",
+              "en": "No one passes the alley mouth. Cheek in hand, she softly hums two lines of an old, slow tune."
+            },
+            {
+              "speaker": "Player",
+              "text": "挺好听的。怎么停了？",
+              "en": "That's nice. Why'd you stop?"
             },
             {
               "speaker": "Eleanor",
-              "text": "班我已经交了，现在待在这儿可不算工时。",
-              "en": "My shift's over. Staying here doesn't count as work hours."
+              "text": "……你还没去里面清货？",
+              "expr": "tsun",
+              "en": "...You still haven't gone inside to clear stock?"
+            },
+            {
+              "speaker": "Player",
+              "text": "站在跟前还能不听见？",
+              "en": "I'm right here. Think I wouldn't hear?"
             },
             {
               "speaker": "Eleanor",
-              "text": "就算将来日子彻底稳当下来，我也还想来给你看店。",
-              "en": "Even once life is truly stable, I'd still want to come mind the shop for you.",
-              "expr": "soft"
+              "text": "随口哼的。小时候在家里学过的一首慢歌。",
+              "en": "Just humming. A slow song I learned at home as a kid."
             },
             {
               "speaker": "Eleanor",
-              "text": "哪怕遇上没工的日子，我也想过来看看你。",
-              "en": "Even on days with no work, I'd want to come see you."
+              "text": "这两天在窗外给你理货，老调子总自己冒出来。",
+              "expr": "soft",
+              "en": "These past two days, sorting stock outside your window, that old tune keeps slipping out on its own."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "账本往里收时，手背擦过她伏在窗沿的袖口。",
+              "en": "As the ledger is pulled back in, the back of your hand brushes the cuff she rests on the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "你听好了，这话我可不打算说第二遍。",
-              "en": "Listen carefully. I'm not saying this twice."
+              "text": "……主人。",
+              "expr": "soft",
+              "en": "...Master."
             },
             {
               "speaker": "Eleanor",
-              "text": "我喜欢你。",
-              "en": "I like you.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我想跟你谈恋爱，可我还想私下叫你主人。",
-              "en": "I want to be with you. But I still want to call you Master in private."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这两样我都想要，你到底肯不肯？",
-              "en": "I want both. Will you agree or not?"
+              "text": "靠这么近干什么？",
+              "expr": "tsun",
+              "en": "What are you getting so close for?"
             }
           ]
         },
@@ -2244,92 +2085,25 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "既然你亲口应了，账本就在手底下按着，不许反悔。",
-              "en": "You said yes yourself. The ledger's under my hand, so no taking it back.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Narrator",
-              "text": "她隔着账本伏近窗台边，伸手轻轻勾住你的袖口。",
-              "en": "She leans over the ledger toward the sill and lightly hooks your cuff."
+              "text": "等手头彻底稳当下来，我要用真名重新上台。",
+              "expr": "determined",
+              "en": "Once everything's properly settled, I'm going back onstage under my real name."
             },
             {
               "speaker": "Eleanor",
-              "text": "喂，刚才我说话的时候，你的眼神往哪儿看呢？",
-              "en": "Hey, where were your eyes while I was talking?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "既然现在是你的人了，有件事我只告诉你一个人。",
-              "en": "Now that I'm yours, there's something I'll tell only you.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "上次母亲过来买日用品，肯定把我小时候唱歌的事漏给你了。",
-              "en": "When Mother came for supplies, she surely let slip that I sang as a child."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "那时候确实跟着老师学过几年，后来嫌当众开口丢面子就停了。",
-              "en": "I did study with a teacher for a few years, then quit. Singing in public felt embarrassing."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "被赶到下层区的这段日子，连像样开回口的心思都没了。",
-              "en": "Since being driven to the Lower Level, I didn't even have the heart to sing properly."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "可这几天在窗前理那些旧货，以前的调子自己从嘴边冒出来了。",
-              "en": "But sorting old goods by the window these days, old tunes just slip out on their own."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "等这阵子手头稳当下来，我还是想重新站到台上去唱。",
-              "en": "Once I'm on steadier footing, I still want to get back on stage and sing.",
-              "expr": "determined"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我要堂堂正正报我自己的名字，唱给台下的人听。",
-              "en": "Under my own name, openly, for the people in the audience."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "唱什么歌全都由我自己挑，谁也别想在背后指手画脚。",
-              "en": "I'll choose every song myself. No one gets to meddle behind my back."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "不过你今天可别指望我在这扇窗前唱头一句。",
-              "en": "But don't expect me to sing the first line at this window today.",
-              "expr": "smile"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "头一回正式开口，总得挑个像样点的地方。",
-              "en": "My first real performance deserves a proper venue."
+              "text": "头一场，你得坐最前面。不准迟到。",
+              "en": "First show, you sit in the front row. Don't be late."
             },
             {
               "speaker": "Player",
-              "text": "我等着。",
-              "en": "I'll wait."
+              "text": "好，一定去。",
+              "en": "All right. I'll be there."
             },
             {
               "speaker": "Eleanor",
-              "text": "（松开你的袖口）那可说定了，你到时候不许缺席。",
-              "en": "(Lets go of your cuff) Then it's settled. You'd better not miss it."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "天快黑透了，我先回配给站对面去。",
-              "en": "It's nearly dark. I'm heading back across from the ration station."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "明天我会早点过来，主人。",
-              "en": "I'll come early tomorrow, Master."
+              "text": "天黑透了，快拉卷帘吧。明天见，主人。",
+              "expr": "smile",
+              "en": "It's pitch dark out. Pull the shutter down. See you tomorrow, Master."
             }
           ]
         }
@@ -2351,36 +2125,8 @@
           "block": "v2_wilde_intro_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "只要路子干净，钱我出",
-              "label_en": "As long as the channels are clean, I'll pay.",
-              "mainline": true,
-              "block": "v2_wilde_intro_c1_o1",
-              "merge": true
-            },
-            {
-              "id": "C1_o2",
-              "label": "她只是替店里管账，报个价",
-              "label_en": "She just keeps the shop's books. Give me a price.",
-              "mainline": false,
-              "block": "v2_wilde_intro_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "你是闻着信用点的味儿来的吧",
-              "label_en": "You smelled the credits, didn't you.",
-              "mainline": false,
-              "block": "v2_wilde_intro_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_wilde_intro_c1_o1"
         },
         {
           "type": "lines",
@@ -2546,57 +2292,78 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "黄铜新钥匙扣轻轻磕在窗沿上，埃莉诺扶着窗框望向你。",
-              "en": "The new brass keychain clinks softly against the windowsill. Eleanor braces a hand on the frame and looks at you."
+              "text": "埃莉诺走到窗口前，把一把黄铜钥匙搁在台面上。",
+              "en": "Eleanor walks up to the window and sets a brass key on the counter."
             },
             {
               "speaker": "Eleanor",
-              "text": "整整一千信用点……你托王尔德办新住处的事，怎么半个字都不提？",
-              "en": "A full thousand credits... You had Wilde sort out the new place, and not a single word?",
-              "expr": "serious"
+              "text": "王尔德带我去看过地方了，一千信用点全交妥了。",
+              "expr": "neutral",
+              "en": "Wilde took me to see the place. All one thousand credits are paid."
             },
             {
               "speaker": "Eleanor",
-              "text": "要不是我追着问他，你是不是打算一直瞒着我？",
-              "en": "If I hadn't chased him down for answers, would you have kept hiding it from me?"
+              "text": "门上有两道锁，屋里带盏暖灯，还有张够宽的工作台。",
+              "en": "Two locks on the door, a warm lamp inside, and a worktable wide enough for the job."
             },
             {
               "speaker": "Eleanor",
-              "text": "新住处有两道新门锁，还配了暖灯和结实的工作台。",
-              "en": "The new place has two new door locks, plus a warm lamp and a sturdy workbench.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "母亲昨晚在台子边整理完笔记，总算睡了个踏实觉。",
-              "en": "Mother finished sorting her notes at the table last night and finally slept soundly."
-            },
-            {
-              "speaker": "Player",
-              "text": "旧屋门锁不稳，住那儿踏实。",
-              "en": "The old place had a flimsy lock—hardly a place to feel safe."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "你守着柜台攒这点钱有多难，我每天记账还不清楚吗……",
-              "en": "How hard you work to save this money at the counter—I do the books every day, don't you think I know...",
-              "expr": "soft"
+              "text": "以后母亲也能安心住下。",
+              "expr": "soft",
+              "en": "My mother can finally rest easy there too."
             },
             {
               "speaker": "Narrator",
-              "text": "她往巷口扫了一眼，趁无人经过，凑近窗沿压低了声音。",
-              "en": "She glances at the alley entrance, then leans close to the windowsill and lowers her voice while no one is passing."
+              "text": "她顺手拉过窗台上的账本摊开，捏起钢笔。",
+              "en": "She pulls the ledger on the sill over, opens it, and picks up the pen."
             },
             {
               "speaker": "Eleanor",
-              "text": "谢谢你，主人。这份情，可不是记几天账就能算清的。",
-              "en": "Thank you, Master. This isn't a favor a few days of bookkeeping can repay."
+              "text": "这一千点，店主打算记在哪一栏？",
+              "expr": "neutral",
+              "en": "These thousand credits—which column will the shopkeeper be putting them in?"
+            },
+            {
+              "speaker": "Player",
+              "text": "先记上。",
+              "en": "Put it down for now."
             },
             {
               "speaker": "Eleanor",
-              "text": "新住处还缺些日用品，今天按实价卖我，可不许再悄悄贴钱了。",
-              "en": "We still need some household goods for the new place. Charge me full price today—no more quietly covering the difference.",
-              "expr": "smile"
+              "text": "那就记在旧货整修栏里了。",
+              "en": "Then it goes in the secondhand repairs column."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "毕竟签了那张卖身契，我也算你手底下待修的物件，对吧？",
+              "expr": "tsun",
+              "en": "I did sign that indenture, after all. That makes me an item in your shop waiting to be repaired, doesn't it?"
+            },
+            {
+              "speaker": "Player",
+              "text": "字写清楚就行。",
+              "en": "Just write it legibly."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……行。",
+              "expr": "serious",
+              "en": "...Fine."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "屋里还空着，缺几样日用品。",
+              "en": "The place is still bare. I'm short a few household goods."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我从你店里挑，照当铺实价付。",
+              "en": "I'll pick them from your shop and pay the pawnshop's honest rate."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "把货拿出来算账吧。",
+              "en": "Bring the goods out and total them up."
             }
           ]
         },
@@ -2614,9 +2381,9 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "才刚欠了你一千信用点，怎么连日用品还让着我……谢谢你，主人。",
-              "en": "I already owe you a thousand credits—why are you still cutting me slack on supplies...? Thank you, Master.",
-              "expr": "soft"
+              "text": "才刚记了一千点，日用品就别让利了。",
+              "expr": "soft",
+              "en": "You just logged a thousand credits. Don't cut me a deal on daily goods too."
             }
           ]
         },
@@ -2689,36 +2456,6 @@
           "block": "v2_a3c1_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 2,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "去试",
-              "mainline": false,
-              "block": "v2_a3c1_c1_o1",
-              "merge": true,
-              "label_en": "Go try."
-            },
-            {
-              "id": "C1_o2",
-              "label": "[把王尔德的凭条推过去]",
-              "mainline": true,
-              "label_en": "Slide Wilde's slips across."
-            },
-            {
-              "id": "C1_o3",
-              "label": "歌练稳，别的我办",
-              "mainline": false,
-              "block": "v2_a3c1_c1_o3",
-              "merge": true,
-              "label_en": "Get the song steady. I'll handle the rest."
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_a3c1_s1"
         }
@@ -2728,66 +2465,24 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "柜台边靠着一只旧电线扎口的拾荒袋。",
-              "en": "A scavenger's bag tied shut with old wire leans against the counter."
+              "text": "埃莉诺拎着装旧电线的拾荒袋站在窗口前，比平时早了许多。",
+              "en": "Eleanor stands at the window with a scavenging sack of old wire, much earlier than usual."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天我特意早到了半个钟头，趁没客人跟你谈件正事。",
-              "en": "I came half an hour early today to talk business before customers show up.",
-              "expr": "serious"
+              "text": "店主，今天先不急着过秤。",
+              "expr": "serious",
+              "en": "Shopkeeper. No rush to weigh this today."
             },
             {
               "speaker": "Eleanor",
-              "text": "前天跟你说等母亲的案子了结再去唱歌，我改主意了。",
-              "en": "The other day I said I'd sing after Mother's case closed. I've changed my mind."
+              "text": "我母亲的案子还在拖，我不想在这儿干等着。",
+              "en": "My mother's case is still dragging on. I'm not going to stand here and wait."
             },
             {
               "speaker": "Eleanor",
-              "text": "复核程序还不知道要拖多久，我实在等不及那时候了。",
-              "en": "Who knows how long the review will drag on. I can't wait that long."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "再这么成天闷着不开口，我怕连起音都快找不准了。",
-              "en": "If I keep my mouth shut like this, I'm afraid I won't even find my opening pitch."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我想先去上层演艺中心的选拔场，哪怕只上台试唱一首也行。",
-              "en": "I want to try the audition stage at the Upper Level Performance Center, even for just one song."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "可真要想站上去，眼下光是拦路的坎就有三道。",
-              "en": "But to actually get up there, there are three hurdles in my way right now.",
-              "expr": "sad"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我的名字还在禁入名录里挂着，连张临时通行卡都办不下来。",
-              "en": "My name's still on the banned list. I can't even get a temporary pass."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "手头更没有能登演艺中心舞台的体面衣服，总不能穿成这样上台。",
-              "en": "And I have nothing decent enough for the Performance Center stage. I can't go up there dressed like this."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算能混进场子里，演出的排班名单也没人给我留空位。",
-              "en": "Even if I sneak in, nobody's saving me a slot on the performance list."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "明明连大门都进不去，却还在这儿挑剔上台的规矩。",
-              "en": "I can't even get through the door, and here I am fussing over stage rules.",
-              "expr": "hurt"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "听着是挺寒碜的，可我还是想上去试一回。",
-              "en": "Sounds pathetic, I know. But I still want to try it once."
+              "text": "我想去上层演艺中心试唱。不过眼下，我连张临时通行卡都没有。",
+              "en": "I want to audition at the Upper Level Performance Center. But right now, I don't even have a temporary pass."
             }
           ]
         },
@@ -2824,79 +2519,69 @@
         "v2_a3c1_s1": {
           "lines": [
             {
-              "speaker": "Player",
-              "text": "通行卡和试唱场次，王尔德办妥了。",
-              "en": "Wilde got the pass and the audition slot sorted."
+              "speaker": "Narrator",
+              "text": "一叠凭条从窗内推出来：通行卡、试唱排班单，还有正装取件条。",
+              "en": "A stack of slips slides out through the window: a transit pass, an audition schedule slip, and a pickup slip for the formal outfit."
             },
             {
               "speaker": "Player",
-              "text": "试唱那身衣服的取件条也在里头。",
-              "en": "The claim ticket for your audition outfit is in there too."
+              "text": "托王尔德办的。",
+              "en": "Had Wilde take care of it."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……你早就算准我会来开这个口了？",
+              "expr": "hurt",
+              "en": "...You already knew I'd come asking for this?"
             },
             {
               "speaker": "Narrator",
-              "text": "三张盖着印戳的单据平推到窗台上，她的呼吸猛地顿住。",
-              "en": "Three stamped slips are slid flat onto the windowsill. Her breath catches."
+              "text": "她冷笑一声，翻开窗台上的账本，提笔把花销续记进旧货整修栏。",
+              "en": "She lets out a short, cold laugh, opens the ledger on the sill, and adds the expense to the secondhand repairs column."
             },
             {
               "speaker": "Eleanor",
-              "text": "……你什么时候去找他的？",
-              "en": "...When did you go see him?",
-              "expr": "hurt"
+              "text": "那张卖身契还在你柜底压着，我这件旧货，修起来可不便宜。",
+              "expr": "serious",
+              "en": "That indenture's still buried at the bottom of your cabinet. I'm a piece of old stock—fixing me up won't come cheap."
+            },
+            {
+              "speaker": "Player",
+              "text": "随便记。报幕名填什么？",
+              "en": "Log it however. What name do I put down for the announcement?"
             },
             {
               "speaker": "Eleanor",
-              "text": "前头刚花了不少钱替我和母亲安顿新住处，",
-              "en": "You just spent a fortune settling my mother and me into the new place,"
+              "text": "只写埃莉诺。",
+              "expr": "determined",
+              "en": "Just Eleanor."
             },
             {
               "speaker": "Eleanor",
-              "text": "现在连回上层的路子和试唱的行头，你也一声不吭全替我铺平了？",
-              "en": "and now you've quietly sorted out my way back to the Upper Level, right down to what I'll wear to the audition?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这得花多少信用点……你这家伙，到底背着我盘算了多久。",
-              "en": "How many credits did this cost... Just how long have you been scheming behind my back?",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "听好了，这些开销我一分不少全记在账上，算我借你的。",
-              "en": "Listen. I'm putting every last credit on the books. Consider it a loan from you."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "还有，到了上面绝不许拿我母亲的旧案当噱头，报幕只准写埃莉诺。",
-              "en": "And another thing—when we get up there, don't you dare use my mother's old case as a gimmick. The billing lists only Eleanor.",
-              "expr": "determined"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "歌我也挑好了，就唱以前老师逼我练熟的那首，节奏快、高音也高。",
-              "en": "I've picked the song too—the one my old teacher drilled into me. Fast tempo, high notes."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我只上去唱这一首，唱完就下来，绝不让人看轻了去。",
-              "en": "I'll go up and sing that one song, then come straight down. I won't let anyone look down on me."
+              "text": "我就挑以前老师逼着练熟的那首高音快歌，一开嗓就能把场子镇住。",
+              "en": "I'll pick the high, fast song my old teacher made me drill until I knew it cold. The second I open my mouth, the room will sit up and listen."
             },
             {
               "speaker": "Narrator",
-              "text": "她把单据拢进怀里按紧，确认巷口无人，才隔着窗框微微倾身。",
-              "en": "She gathered the receipts to her chest and pressed them tight. Only after checking that the alley mouth was empty did she lean slightly toward the window frame."
+              "text": "她把凭条贴身收好，偏头看了眼空荡荡的巷口。",
+              "en": "She tucks the slips away against her chest and tilts her head toward the empty alley mouth."
             },
             {
               "speaker": "Eleanor",
-              "text": "……谢谢你，主人。等我唱完下来，第一趟就回这扇窗前找你。",
-              "en": "...Thank you, Master. When I come down after singing, this window is the first place I'll come to find you.",
-              "expr": "soft"
+              "text": "……谢了，主人。",
+              "expr": "soft",
+              "en": "...Thanks, Master."
             },
             {
               "speaker": "Eleanor",
-              "text": "先办正事，今天捡的旧电线都在袋子里，你照实价清点吧。",
-              "en": "Business first. All the old wiring I picked up today is in the bag. Count it at the honest rate.",
-              "expr": "neutral"
+              "text": "行了，看货吧。这袋旧电线你照实价清点。",
+              "expr": "neutral",
+              "en": "All right, look at the goods. Count this sack of old wire at a fair price."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她把拾荒袋拎起来，稳稳搁上了窗台。",
+              "en": "She lifts the scavenging sack and sets it firmly on the windowsill."
             }
           ]
         },
@@ -2920,15 +2605,15 @@
           "lines": [
             {
               "speaker": "Eleanor",
-              "text": "这两样成色也就一般，你故意多给的钱我可记在账上了。",
-              "en": "These pieces were only average—I've logged the extra you slipped in.",
-              "expr": "tsun"
+              "text": "这两样成色一般，多给的钱我也记账上了。",
+              "expr": "tsun",
+              "en": "These two are only so-so. I've logged the extra you paid, too."
             },
             {
               "speaker": "Eleanor",
-              "text": "连着新住处和上层的开销，等唱完这趟一并跟主人算清。",
-              "en": "Once this singing engagement is done, I'll settle the costs for the new place and the Upper Level trip with you all at once.",
-              "expr": "soft"
+              "text": "连着整修栏的开销，唱完这趟一并跟主人算清。",
+              "expr": "soft",
+              "en": "With the repairs column on top, I'll settle the whole bill with Master once this show's over."
             }
           ]
         },
@@ -2968,66 +2653,24 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "柜台边靠着一只旧电线扎口的拾荒袋。",
-              "en": "A scavenger's bag tied shut with old wire leans against the counter."
+              "text": "埃莉诺拎着装旧电线的拾荒袋站在窗口前，比平时早了许多。",
+              "en": "Eleanor stands at the window with a scavenging sack of old wire, much earlier than usual."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天我特意早到了半个钟头，趁没客人跟你谈件正事。",
-              "en": "I came half an hour early today to talk business before customers show up.",
-              "expr": "serious"
+              "text": "店主，今天先不急着过秤。",
+              "expr": "serious",
+              "en": "Shopkeeper. No rush to weigh this today."
             },
             {
               "speaker": "Eleanor",
-              "text": "前天跟你说等母亲彻底安顿稳再去唱歌，我改主意了。",
-              "en": "Two days ago I told you I'd wait until my mother was fully settled before singing again. I've changed my mind."
+              "text": "不想再这么一直等下去了。",
+              "en": "I don't want to keep waiting like this."
             },
             {
               "speaker": "Eleanor",
-              "text": "再这么拖下去，我实在等不及那时候了。",
-              "en": "If I keep dragging it out like this, I really can't wait that long."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "再这么成天闷着不开口，我怕连起音都快找不准了。",
-              "en": "If I keep my mouth shut like this, I'm afraid I won't even find my opening pitch."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我想先去上层演艺中心的选拔场，哪怕只上台试唱一首也行。",
-              "en": "I want to try the audition stage at the Upper Level Performance Center, even for just one song."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "可真要想站上去，眼下光是拦路的坎就有三道。",
-              "en": "But to actually get up there, there are three hurdles in my way right now.",
-              "expr": "sad"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我的名字还在禁入名录里挂着，连张临时通行卡都办不下来。",
-              "en": "My name's still on the banned list. I can't even get a temporary pass."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "手头更没有能登演艺中心舞台的体面衣服，总不能穿成这样上台。",
-              "en": "And I have nothing decent enough for the Performance Center stage. I can't go up there dressed like this."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算能混进场子里，演出的排班名单也没人给我留空位。",
-              "en": "Even if I sneak in, nobody's saving me a slot on the performance list."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "明明连大门都进不去，却还在这儿挑剔上台的规矩。",
-              "en": "I can't even get through the door, and here I am fussing over stage rules.",
-              "expr": "hurt"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "听着是挺寒碜的，可我还是想上去试一回。",
-              "en": "Sounds pathetic, I know. But I still want to try it once."
+              "text": "我想去上层演艺中心试唱。不过眼下，我连张临时通行卡都没有。",
+              "en": "I want to audition at the Upper Level Performance Center. But right now, I don't even have a temporary pass."
             }
           ]
         }
@@ -3049,36 +2692,8 @@
           "block": "v2_a3c2_s0"
         },
         {
-          "type": "choice",
-          "id": "C2",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C2_o1",
-              "label": "不看手，你能撑到谢幕已经很稳了",
-              "mainline": true,
-              "label_en": "No hands. You held on to curtain call. That's steady.",
-              "block": "v2_a3c2_c2_o1",
-              "merge": true
-            },
-            {
-              "id": "C2_o2",
-              "label": "今晚学到什么了？",
-              "mainline": false,
-              "block": "v2_a3c2_c2_o2",
-              "merge": true,
-              "label_en": "So what did you learn tonight?"
-            },
-            {
-              "id": "C2_o3",
-              "label": "下次换首稳一点的歌",
-              "mainline": false,
-              "block": "v2_a3c2_c2_o3",
-              "merge": true,
-              "label_en": "Pick a steadier song next time."
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_a3c2_c2_o1"
         },
         {
           "type": "lines",
@@ -3406,8 +3021,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "等最后一个音落下去，全场静得连呼吸声都听不见，掌声过了好久都没停！",
-              "en": "When the last note fell, the hall was so quiet you couldn't hear anyone breathe—and the applause went on and on!"
+              "text": "等最后一个音落下，全场静得连呼吸都听不见，掌声过了好久才停！",
+              "en": "When the last note landed, the whole hall went so silent you couldn't hear anyone breathing. The applause went on and on before it stopped!"
             },
             {
               "speaker": "Eleanor",
@@ -3459,8 +3074,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "她凑近窗沿压低嗓子，在安静的廊道里轻哼了两句慢调，又在第三句前轻轻收住。",
-              "en": "She leans close to the windowsill, lowers her voice, hums two slow bars into the quiet corridor, and stops softly before the third."
+              "text": "她往窗沿靠了半步，压低嗓子轻哼了两句慢调，到第三句前轻轻收住。",
+              "en": "She leans half a step toward the sill, drops her voice, and softly hums two lines of the slow tune, stopping just before the third."
             },
             {
               "speaker": "Eleanor",
@@ -3502,36 +3117,8 @@
           "block": "v2_salon_buzz_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "她唱得怎么样？",
-              "label_en": "How did she sing?",
-              "mainline": true,
-              "block": "v2_salon_buzz_c1_o1",
-              "merge": true
-            },
-            {
-              "id": "C1_o2",
-              "label": "我认识她",
-              "label_en": "I know her.",
-              "mainline": false,
-              "block": "v2_salon_buzz_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "先看货吧",
-              "label_en": "Let's see the goods first.",
-              "mainline": false,
-              "block": "v2_salon_buzz_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_salon_buzz_c1_o1"
         },
         {
           "type": "lines",
@@ -3726,36 +3313,6 @@
         {
           "type": "lines",
           "block": "v2_a4c1_s0"
-        },
-        {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "划得对，歌本来就够听",
-              "mainline": true,
-              "label_en": "You were right to cross it out. The singing alone was enough."
-            },
-            {
-              "id": "C1_o2",
-              "label": "现在后悔了？",
-              "mainline": false,
-              "block": "v2_a4c1_c1_o2",
-              "merge": true,
-              "label_en": "Regretting it now?"
-            },
-            {
-              "id": "C1_o3",
-              "label": "窗外有凳子，先坐着",
-              "mainline": false,
-              "block": "v2_a4c1_c1_o3",
-              "merge": true,
-              "label_en": "There's a stool outside the window. Sit for a bit."
-            }
-          ],
-          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -4029,36 +3586,6 @@
           "block": "v2_a4c2_s0"
         },
         {
-          "type": "choice",
-          "id": "C2",
-          "mainline": 3,
-          "options": [
-            {
-              "id": "C2_o1",
-              "label": "照你说的算",
-              "mainline": false,
-              "block": "v2_a4c2_c2_o1",
-              "merge": true,
-              "label_en": "Your call."
-            },
-            {
-              "id": "C2_o2",
-              "label": "哪两晚请假？",
-              "mainline": false,
-              "block": "v2_a4c2_c2_o2",
-              "merge": true,
-              "label_en": "Which two nights off?"
-            },
-            {
-              "id": "C2_o3",
-              "label": "旧约结清了，新页你写",
-              "mainline": true,
-              "label_en": "The old contract's settled. You write the new page."
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_a4c2_s1"
         }
@@ -4068,62 +3595,34 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "埃莉诺穿着酒红女仆装站在窗前，把翻开的旧账本推上窗台。",
-              "en": "Eleanor stands at the window in her wine-red maid dress and pushes the open old ledger onto the sill."
+              "text": "她站在窗口外，把正式出道合约和复核落章回执摊上台面。",
+              "en": "She stands outside the window and lays out the official debut contract and the stamped review receipt."
             },
             {
               "speaker": "Eleanor",
-              "text": "看这一页。最早给你打工抵债的那笔。",
+              "text": "母亲的案子结了。",
               "expr": "serious",
-              "en": "Look at this page. The very first entry—working off my debt to you."
+              "en": "My mother's case is closed."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天跟演艺中心签完正式出道合约了。",
-              "expr": "smile",
-              "en": "I signed my formal debut contract with the Performance Center today."
+              "text": "演艺中心给了每月两晚专场，票房和音源单算，海报印我真名。",
+              "en": "The Performance Center gave me two solo nights a month, box office and broadcast royalties tallied separately, my real name on the posters."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她翻开店里的账本，指着旧货整修栏下合计出的数字。",
+              "en": "She opens the shop ledger and points to the total under the secondhand repairs column."
             },
             {
               "speaker": "Eleanor",
-              "text": "每月两晚个人专场，海报上只印我的全名。",
-              "en": "Two solo nights a month, and the posters print nothing but my full name."
+              "text": "安顿住处、上层通行卡，还有置装，前前后后都在这儿。",
+              "en": "The new place, the Upper Level pass, the outfits—it's all here, every last credit."
             },
             {
               "speaker": "Eleanor",
-              "text": "案子复核刚拿到回执，演艺中心的通行备案也都落定了。",
-              "expr": "serious",
-              "en": "The case review just came back with a receipt, and the Performance Center's transit registration is all settled."
-            },
-            {
-              "speaker": "Player",
-              "text": "那这页旧账，今晚就能划掉了。",
-              "en": "Then this old page can be crossed off tonight."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "前面安顿我、替我跑关系的本钱，我可不白拿。",
-              "en": "The capital you fronted to settle me in and work your connections—I won't take it for free."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "专场票房和音源分成里算你一股，按天记在账上。",
-              "en": "You get a share of the solo box office and the broadcast royalties, entered in the ledger by the day."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "还有，把旧账划了，后头得留张空页给我。",
-              "expr": "soft",
-              "en": "And once the old page's crossed off, leave a blank page after it for me."
-            },
-            {
-              "speaker": "Player",
-              "text": "都是大歌星了，还上我这儿擦柜台？",
-              "en": "A big singing star now, and you're still coming to wipe my counter?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "别拿我打趣了。除了上台那两晚，其余日子照样归你管。",
-              "en": "Stop teasing me. Apart from those two nights onstage, the rest of my days are still yours to run."
+              "text": "店主，按规矩开个价吧。你要抽几成？",
+              "en": "Shopkeeper. Name your rate, by the rules. What's your cut?"
             }
           ]
         },
@@ -4166,57 +3665,76 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "旧约结清了，新页你写。",
-              "en": "Old contract's settled. New page is yours to write."
+              "text": "等一下。",
+              "en": "Hold on."
             },
             {
               "speaker": "Narrator",
-              "text": "她拿过柜台上的笔，翻到空白页低头写了一行字。",
-              "en": "She takes the pen from the counter, turns to a blank page, and writes a line with her head down."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "店员：埃莉诺。按天记工，唱歌那两晚除外。",
-              "expr": "determined",
-              "en": "Clerk: Eleanor. Paid by the day, except the two nights I sing."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "……行了。这下连拿债务当借口都赖不掉了。",
-              "expr": "smile",
-              "en": "...Done. Now even the debt excuse can't get me out of it."
+              "text": "你从柜底抽出当初那张卖身契，黑水笔一笔划穿，顺手勾销账本合计。",
+              "en": "You pull the old indenture from the bottom of the cabinet and strike it through with one stroke of a black pen, crossing out the ledger total as well."
             },
             {
               "speaker": "Player",
-              "text": "就写店员？平时私底下叫的那声呢？",
-              "en": "Just 'clerk'? What about what you call me in private?"
+              "text": "账平了。",
+              "en": "Books are square."
+            },
+            {
+              "speaker": "Player",
+              "text": "合约拿回去，签你自己的名字。",
+              "en": "Take the contract back. Sign your own name."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……你什么时候起这么好心了？",
+              "expr": "hurt",
+              "en": "...Since when did you get so kind-hearted?"
+            },
+            {
+              "speaker": "Player",
+              "text": "那栏本来就记错了。",
+              "en": "That column was booked wrong to begin with."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "呵，精明一世的当铺老板也会记错账。",
+              "en": "Heh. The shrewdest pawnshop owner on the street, and he still gets his books wrong."
             },
             {
               "speaker": "Narrator",
-              "text": "她往巷口扫了一眼，凑近窗口。",
-              "en": "She glances toward the mouth of the alley and leans close to the window."
+              "text": "她盯着划废的单页卖身契看了很久，提笔在出道合约上签下真名。",
+              "en": "She stares for a long while at the crossed-out single-page indenture, then picks up the pen and signs her real name on the debut contract."
             },
             {
               "speaker": "Eleanor",
-              "text": "……主人。",
+              "text": "字签好了。这张废纸我收着。",
+              "expr": "neutral",
+              "en": "Signed. I'm keeping this scrap of paper."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她把废契折好塞进白围裙口袋，反手把今天的日常流水账拉到面前。",
+              "en": "She folds the voided contract, tucks it into her white apron pocket, and pulls the day's running ledger in front of her."
+            },
+            {
+              "speaker": "Player",
+              "text": "不去演艺中心交差？",
+              "en": "Not going to report to the Performance Center?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "急什么，下午才去。",
+              "en": "What's the hurry? I'm going this afternoon."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她往巷口扫了一眼，确认没人，才抬眼看过来。",
+              "en": "She scans the alley mouth, confirms no one's there, and only then raises her eyes to you."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……今天这页账我还没替你核完呢，主人。",
               "expr": "soft",
-              "en": "...Master."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这声本来就没写在纸上。",
-              "en": "That one was never written on paper to begin with."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "往后不管台底下坐多少人，唱完了，我都回这扇窗口来。",
-              "expr": "smile",
-              "en": "From now on, no matter how many people sit out there, when I finish singing, I'll come back to this window."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "记得给我留着灯。",
-              "en": "Remember to leave the light on for me."
+              "en": "...I haven't finished checking today's page of the ledger for you yet, Master."
             }
           ]
         },
@@ -4224,62 +3742,34 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "埃莉诺穿着酒红女仆装站在窗前，把翻开的旧账本推上窗台。",
-              "en": "Eleanor stands at the window in her wine-red maid dress and pushes the open old ledger onto the sill."
+              "text": "她站在窗口外，把正式出道合约摊上台面。",
+              "en": "She stands outside the window and lays the official debut contract on the counter."
             },
             {
               "speaker": "Eleanor",
-              "text": "看这一页。最早给你打工抵债的那笔。",
+              "text": "母亲那边彻底稳当了，通行备案也都落了章。",
               "expr": "serious",
-              "en": "Look at this page. The very first entry—working off my debt to you."
+              "en": "My mother's side is fully settled, and the transit registration is stamped and filed."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天跟演艺中心签完正式出道合约了。",
-              "expr": "smile",
-              "en": "I signed my formal debut contract with the Performance Center today."
+              "text": "演艺中心给了每月两晚专场，票房和音源单算，海报印我真名。",
+              "en": "The Performance Center gave me two solo nights a month, box office and broadcast royalties tallied separately, my real name on the posters."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她翻开店里的账本，指着旧货整修栏下合计出的数字。",
+              "en": "She opens the shop ledger and points to the total under the secondhand repairs column."
             },
             {
               "speaker": "Eleanor",
-              "text": "每月两晚个人专场，海报上只印我的全名。",
-              "en": "Two solo nights a month, and the posters print nothing but my full name."
+              "text": "安顿住处、上层通行卡，还有置装，前前后后都在这儿。",
+              "en": "The new place, the Upper Level pass, the outfits—it's all here, every last credit."
             },
             {
               "speaker": "Eleanor",
-              "text": "母亲的案子已经了结，演艺中心的通行备案也都落定了。",
-              "expr": "serious",
-              "en": "My mother's case is closed, and the Performance Center's transit registration is all settled."
-            },
-            {
-              "speaker": "Player",
-              "text": "那这页旧账，今晚就能划掉了。",
-              "en": "Then this old page can be crossed off tonight."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "前面安顿我、替我跑关系的本钱，我可不白拿。",
-              "en": "The capital you fronted to settle me in and work your connections—I won't take it for free."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "专场票房和音源分成里算你一股，按天记在账上。",
-              "en": "You get a share of the solo box office and the broadcast royalties, entered in the ledger by the day."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "还有，把旧账划了，后头得留张空页给我。",
-              "expr": "soft",
-              "en": "And once the old page's crossed off, leave a blank page after it for me."
-            },
-            {
-              "speaker": "Player",
-              "text": "都是大歌星了，还上我这儿擦柜台？",
-              "en": "A big singing star now, and you're still coming to wipe my counter?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "别拿我打趣了。除了上台那两晚，其余日子照样归你管。",
-              "en": "Stop teasing me. Apart from those two nights onstage, the rest of my days are still yours to run."
+              "text": "店主，按规矩开个价吧。你要抽几成？",
+              "en": "Shopkeeper. Name your rate, by the rules. What's your cut?"
             }
           ]
         }
@@ -4303,36 +3793,6 @@
         {
           "type": "lines",
           "block": "v2_a4c3_s0"
-        },
-        {
-          "type": "choice",
-          "id": "C3",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C3_o1",
-              "label": "好，我跟你去",
-              "mainline": true,
-              "label_en": "All right. I'll go with you."
-            },
-            {
-              "id": "C3_o2",
-              "label": "为什么是我？",
-              "mainline": false,
-              "block": "v2_a4c3_c3_o2",
-              "merge": true,
-              "label_en": "Why me?"
-            },
-            {
-              "id": "C3_o3",
-              "label": "上面酒会我懒得沾边，只冲你去",
-              "mainline": false,
-              "block": "v2_a4c3_c3_o3",
-              "merge": true,
-              "label_en": "I don't bother with Upper Level galas. I'm going only for you."
-            }
-          ],
-          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -4531,25 +3991,25 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "柜台灯还亮着，换回女仆装的埃莉诺站在窗外，指尖轻轻搭上柜沿。",
-              "en": "The counter lamp is still on. Back in her maid's uniform, Eleanor stands outside the window, fingertips resting lightly on the counter's edge."
+              "text": "柜台灯还亮着，换回女仆装的埃莉诺站在窗外，手搭在柜沿上。",
+              "en": "The counter lamp is still on. Back in her maid outfit, Eleanor stands outside the window with one hand on the counter's edge."
             },
             {
               "speaker": "Eleanor",
               "text": "晚会那身礼服早收进箱子了，那双磨脚的鞋总算不用再穿。",
-              "en": "That gown from the gala's long since packed away in its box. At least I never have to wear those blistering shoes again.",
-              "expr": "soft"
+              "expr": "soft",
+              "en": "That gala gown's already back in its box, and those shoes that rubbed my feet raw are finally done with."
             },
             {
               "speaker": "Eleanor",
               "text": "楼上的酒杯和客套话，我可是一件都没给你带下来。",
-              "en": "I didn't bring a single wine glass or pleasantry down from upstairs for you."
+              "en": "The glasses and the pleasantries upstairs—I didn't bring a single one down for you."
             },
             {
               "speaker": "Eleanor",
               "text": "……主人。",
-              "en": "...Master.",
-              "expr": "soft"
+              "expr": "soft",
+              "en": "...Master."
             },
             {
               "speaker": "Player",
@@ -4559,35 +4019,35 @@
             {
               "speaker": "Eleanor",
               "text": "我倒还好，反而是你，第二首歌我往台下看时你肩膀就没松开过。",
-              "en": "I'm fine. You're the one whose shoulders never relaxed when I looked down during the second song.",
-              "expr": "smile"
+              "expr": "smile",
+              "en": "I'm fine. You, though—during the second song, when I looked down at the hall, your shoulders never once came down."
             },
             {
               "speaker": "Eleanor",
               "text": "快坐下把手放到柜面上来，今晚店里什么活都不许你再碰了。",
-              "en": "Sit down and put your hands on the counter. No more shop work for you tonight."
+              "en": "Sit down and put your hands on the counter. You're not laying a finger on any shop work tonight."
             },
             {
               "speaker": "Narrator",
               "text": "她隔着窗口双手捧住你的手，拇指顺着你僵硬的腕子一点点揉开。",
-              "en": "Through the window, she cups your hand in both of hers, her thumb slowly working the stiffness out of your wrist."
+              "en": "She cups your hand in both of hers across the window, her thumbs slowly working the stiffness out of your wrist."
             },
             {
               "speaker": "Player",
               "text": "换这身衣服了。",
-              "en": "You changed clothes."
+              "en": "Back in this outfit."
             },
             {
               "speaker": "Eleanor",
               "text": "看够了没有，反正这么晚巷子里也没旁人，你想看就看吧。",
-              "en": "Done staring? Well, there's no one else in the alley this late. Look all you want.",
-              "expr": "tsun"
+              "expr": "tsun",
+              "en": "Had enough staring? There's nobody else in the alley this late—look all you want."
             },
             {
               "speaker": "Eleanor",
               "text": "这个力道行不行？我是自己愿意才给你揉的，不乐意我早直说了。",
-              "en": "Is this pressure all right? I'm doing this because I want to. If I didn't, I'd have said so.",
-              "expr": "soft"
+              "expr": "soft",
+              "en": "Is this pressure all right? I'm doing this because I want to. If I didn't, I'd have said so already."
             },
             {
               "speaker": "Player",
@@ -4597,51 +4057,50 @@
             {
               "speaker": "Eleanor",
               "text": "那就好，给你做这些事的时候，我自己心里也高兴。",
-              "en": "Good. Doing these things for you makes me happy too."
+              "en": "Good. Doing this for you makes me happy too."
             },
             {
               "speaker": "Eleanor",
               "text": "对了，前阵子在这个窗口哼过的那首老调，是不是还欠你后半截？",
-              "en": "Oh, that old tune I hummed at this window a while back... I still owe you the second half, don't I?",
-              "expr": "smile"
+              "expr": "smile",
+              "en": "Oh, right—that old tune I hummed at this window a while back. I still owe you the second half, don't I?"
             },
             {
               "speaker": "Eleanor",
               "text": "那天唱到第三句就收住了，今晚正好给你补齐。",
-              "en": "I stopped at the third line that day. Tonight's a good time to finish it."
+              "en": "I stopped at the third line that day. Tonight I'll finish the rest for you."
             },
             {
-              "speaker": "Eleanor",
-              "text": "（隔窗压低嗓子，从第三句起把剩下的半首老调轻轻哼完）",
-              "en": "(Lowering her voice through the window, she softly hums the rest of the old tune from the third line on)",
-              "expr": "soft"
+              "speaker": "Narrator",
+              "text": "她隔窗压低嗓子，从第三句起把剩下的半首老调轻轻哼完。",
+              "en": "She lowers her voice across the window and softly hums the rest of the old tune from the third line on."
             },
             {
               "speaker": "Player",
               "text": "很好听。",
-              "en": "Beautiful."
+              "en": "That was lovely."
             },
             {
               "speaker": "Eleanor",
               "text": "那是自然，也不看是谁专程留到半夜唱给你一个人听的。",
-              "en": "Naturally. Look who saved it till midnight just to sing for you alone.",
-              "expr": "smile"
+              "expr": "smile",
+              "en": "Of course. Remember who stayed up till midnight to sing for you alone."
             },
             {
               "speaker": "Eleanor",
               "text": "欠你的这半首歌，今晚可算是连本带利全都还清了。",
-              "en": "That half a song I owed you? Paid back tonight, with interest."
+              "en": "That half song I owed you—tonight it's paid back in full, principal and interest."
             },
             {
               "speaker": "Eleanor",
               "text": "我把柜台灯调暗一点，看你眼皮都快抬不起来了。",
-              "en": "I'll dim the counter lamp. You can barely keep your eyes open.",
-              "expr": "soft"
+              "expr": "soft",
+              "en": "Let me dim the counter lamp. Your eyelids are barely staying up."
             },
             {
               "speaker": "Eleanor",
               "text": "这杯热茶给你递到窗沿边了，端的时候当心烫手。",
-              "en": "I've set a cup of hot tea on the windowsill for you. Careful, it's hot."
+              "en": "I've set a cup of hot tea by the sill for you. Mind your fingers—it's hot."
             },
             {
               "speaker": "Player",
@@ -4651,8 +4110,8 @@
             {
               "speaker": "Eleanor",
               "text": "主人，别的账都等明天再记。",
-              "en": "Master, the rest of the accounts can wait till tomorrow.",
-              "expr": "smile"
+              "expr": "smile",
+              "en": "Master, the rest of the books can wait till tomorrow."
             }
           ]
         }

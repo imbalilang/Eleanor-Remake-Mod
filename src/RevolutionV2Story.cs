@@ -236,6 +236,7 @@ namespace EleanorRomance
         private static void CompleteScene(RevolutionV2Content.Scene scene)
         {
             RevolutionV2State.Progress = scene.Code;
+            RevolutionV2State.ProgressDay = DualState.Today;
             switch (scene.Code)
             {
                 case 284: RevolutionV2State.TeamLoss = true; break;

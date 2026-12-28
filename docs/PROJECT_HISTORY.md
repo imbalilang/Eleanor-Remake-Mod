@@ -37,7 +37,7 @@
 1. 正文真源为 `Content/*.json`（共同线、恋爱线三卷、后宫线、侍从共用/v2、革命军 v2、结局后日常）与 `Content/CG章节/E*.md`（24 场独立 CG 章节 + 12 场主线/结局接图说明）。
 2. 角色基准卡为 `docs/埃利诺-角色设定.txt`、`docs/莉迪亚-角色设定.txt`、`docs/索菲娅-角色设定.txt`（冻结只读）。
 3. 改文本流程：改 `Content/` 中英文真源 → `python tools/build_content.py`（编译 `.g.cs`、`Localization/zh.csv`、`Localization/en.csv` 与 `src/ExpressionContent.g.cs`）→ 同步日文（`tools/ja_translations.json` + `tools/apply_ja_translations.py`）与韩文（`Localization/ko.csv`）→ `python tools/check_project.py` → `dotnet build EleanorRomance.csproj -c Release`。
-4. 当前四语键集完全一致：**4,258 键**（ZH / EN / JA / KO）。
+4. 当前四语键集完全一致：**4,109 键**（ZH / EN / JA / KO）。
 
 ### 4.2 美术与 CG
 
@@ -52,8 +52,8 @@
 
 ## 5. 版本节奏
 
-- `docs/archive/releases/` 现保存 **93 份**发布记录（0.67–1.59，覆盖 2026-11-08 至 2026-12-11）。
-- 1.59（2026-12-11）为当前最新版本：全线路、CG 章节与结局后日常文本整修，后宫/恋爱选项说明与结局衔接补全，第 9 章回礼显示修复，侍从线营养果种子释放与 `DriveState=4` 旧存档自愈；四语 3,701 键。
+- `docs/archive/releases/` 现保存 **103 份**发布记录（0.67–1.69，覆盖 2026-11-08 至 2026-12-28）。
+- 1.69（2026-12-28）为当前最新版本：侍从线主从卖身契核心章节重构、对话流程与选项精简、CG 章节台词与表情修订、部分 CG/路线触发节奏修正；四语 4,109 键。
 
 ## 6. 文档与资产整理记录
 

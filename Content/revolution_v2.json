@@ -18,36 +18,6 @@
           "block": "v2_r1c1_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "包解开，先看货",
-              "mainline": true,
-              "label_en": "Open the bag. Let me see the goods first."
-            },
-            {
-              "id": "C1_o2",
-              "label": "队里现在缺什么？",
-              "mainline": false,
-              "label_en": "What's the unit short on?",
-              "block": "v2_r1c1_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "窗边有椅子，坐会儿",
-              "mainline": false,
-              "label_en": "There's a chair by the window. Sit for a while.",
-              "block": "v2_r1c1_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_r1c1_s1"
         }
@@ -100,12 +70,14 @@
             {
               "speaker": "Eleanor",
               "text": "队里发的衣服，肩线直接宽出两指。",
-              "en": "Unit-issue. The shoulders are two fingers too wide."
+              "en": "Unit-issue. The shoulders are two fingers too wide.",
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
               "text": "以前在上面做衣服，裁缝总要反复量好几次。",
-              "en": "When I had clothes made on the Upper Level, the tailor measured me over and over."
+              "en": "When I had clothes made on the Upper Level, the tailor measured me over and over.",
+              "expr": "sad"
             },
             {
               "speaker": "Eleanor",
@@ -120,7 +92,8 @@
             {
               "speaker": "Eleanor",
               "text": "也有人趁我不注意，往我兜里塞了半颗营养果。",
-              "en": "Someone else slipped half a Nutrifruit into my pocket when I wasn't looking."
+              "en": "Someone else slipped half a Nutrifruit into my pocket when I wasn't looking.",
+              "expr": "soft"
             },
             {
               "speaker": "Player",
@@ -130,7 +103,8 @@
             {
               "speaker": "Eleanor",
               "text": "今天手头上的钱不够，单子上的货先不买。",
-              "en": "I don't have enough money today. I'm not buying anything on the list yet."
+              "en": "I don't have enough money today. I'm not buying anything on the list yet.",
+              "expr": "serious"
             },
             {
               "speaker": "Eleanor",
@@ -154,7 +128,8 @@
             {
               "speaker": "Eleanor",
               "text": "（拉开帆布包）里面都是旧货，有两件边口还带着缺口。",
-              "en": "(Opening the canvas bag) It's all old stuff. Two pieces have chipped edges."
+              "en": "(Opening the canvas bag) It's all old stuff. Two pieces have chipped edges.",
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -180,7 +155,8 @@
             {
               "speaker": "Eleanor",
               "text": "那明明是我母亲攒了半辈子的东西。",
-              "en": "That was half a lifetime of my mother's work."
+              "en": "That was half a lifetime of my mother's work.",
+              "expr": "hurt"
             },
             {
               "speaker": "Player",
@@ -190,7 +166,8 @@
             {
               "speaker": "Eleanor",
               "text": "你没跟我说什么节哀，这样反倒让我松口气。",
-              "en": "You didn't tell me you're sorry for my loss. Honestly, that's a relief."
+              "en": "You didn't tell me you're sorry for my loss. Honestly, that's a relief.",
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -359,36 +336,6 @@
         {
           "type": "lines",
           "block": "v2_r1c2_s0"
-        },
-        {
-          "type": "choice",
-          "id": "C2",
-          "mainline": 2,
-          "options": [
-            {
-              "id": "C2_o1",
-              "label": "照单给你结",
-              "mainline": false,
-              "label_en": "I'll settle it by the list.",
-              "block": "v2_r1c2_c2_o1",
-              "merge": true
-            },
-            {
-              "id": "C2_o2",
-              "label": "[把药和绷带摆出来让她挑]",
-              "mainline": true,
-              "label_en": "Lay out the medicine and bandages for her to choose."
-            },
-            {
-              "id": "C2_o3",
-              "label": "下半截什么时候拿？",
-              "mainline": false,
-              "label_en": "When will you get the second half?",
-              "block": "v2_r1c2_c2_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
         },
         {
           "type": "lines",
@@ -810,36 +757,6 @@
           "block": "v2_r2c2_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "窗下椅子空着，坐吧",
-              "mainline": true,
-              "label_en": "The chair by the window's free. Sit."
-            },
-            {
-              "id": "C1_o2",
-              "label": "队里出事了？",
-              "mainline": false,
-              "label_en": "Trouble in the unit?",
-              "block": "v2_r2c2_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "随你，我先理货",
-              "mainline": false,
-              "label_en": "Suit yourself. I'll sort stock.",
-              "block": "v2_r2c2_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_r2c2_s1"
         }
@@ -1018,36 +935,6 @@
           "block": "v2_r2c3_s0"
         },
         {
-          "type": "choice",
-          "id": "C2",
-          "mainline": 3,
-          "options": [
-            {
-              "id": "C2_o1",
-              "label": "第七行是那个人？",
-              "mainline": false,
-              "label_en": "Line seven is him?",
-              "block": "v2_r2c3_c2_o1",
-              "merge": true
-            },
-            {
-              "id": "C2_o2",
-              "label": "今天要什么？",
-              "mainline": false,
-              "label_en": "What do you need today?",
-              "block": "v2_r2c3_c2_o2",
-              "merge": true
-            },
-            {
-              "id": "C2_o3",
-              "label": "[递半杯热水，不逼她说]",
-              "mainline": true,
-              "label_en": "Hand her half a cup of hot water. Don't push her."
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_r2c3_s1"
         }
@@ -1099,7 +986,8 @@
             {
               "speaker": "Eleanor",
               "text": "（她手指拢住温热的杯壁）那个人左膝一直不太好。",
-              "en": "(Her fingers close around the warm cup) His left knee was always bad."
+              "en": "(Her fingers close around the warm cup) His left knee was always bad.",
+              "expr": "neutral"
             },
             {
               "speaker": "Eleanor",
@@ -1114,7 +1002,8 @@
             {
               "speaker": "Eleanor",
               "text": "他平时难得能分到一颗糖，吃完了也舍不得扔。",
-              "en": "He rarely got a piece of candy, and even after eating it he wouldn't toss the wrapper."
+              "en": "He rarely got a piece of candy, and even after eating it he wouldn't toss the wrapper.",
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -1134,7 +1023,8 @@
             {
               "speaker": "Eleanor",
               "text": "他听完也不恼，就挠着头冲我笑。",
-              "en": "He didn't get mad when he heard that. He just scratched his head and grinned at me."
+              "en": "He didn't get mad when he heard that. He just scratched his head and grinned at me.",
+              "expr": "smile"
             },
             {
               "speaker": "Eleanor",
@@ -1144,7 +1034,8 @@
             {
               "speaker": "Eleanor",
               "text": "上午打开盒子看的时候，其实还差一点才装满。",
-              "en": "When I opened the box this morning, it actually wasn't quite full yet."
+              "en": "When I opened the box this morning, it actually wasn't quite full yet.",
+              "expr": "hurt"
             },
             {
               "speaker": "Eleanor",
@@ -1177,7 +1068,8 @@
             {
               "speaker": "Eleanor",
               "text": "有时候我真不知道，除了跑物资和点子弹，我还剩什么。",
-              "en": "Sometimes I honestly don't know what's left of me besides running lists and counting bullets."
+              "en": "Sometimes I honestly don't know what's left of me besides running lists and counting bullets.",
+              "expr": "hurt"
             },
             {
               "speaker": "Eleanor",
@@ -1284,36 +1176,8 @@
           "block": "v2_r3c1_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 3,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "[把椅子推到她手边]",
-              "mainline": false,
-              "label_en": "Push the chair over to her.",
-              "block": "v2_r3c1_c1_o1",
-              "merge": true
-            },
-            {
-              "id": "C1_o2",
-              "label": "[倒杯温水推过去]",
-              "mainline": false,
-              "label_en": "Pour a cup of warm water and slide it over.",
-              "block": "v2_r3c1_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "[接过她胳膊上的外套]",
-              "mainline": true,
-              "label_en": "Take the coat off her arm.",
-              "block": "v2_r3c1_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_r3c1_c1_o3"
         },
         {
           "type": "lines",
@@ -1928,35 +1792,8 @@
           "block": "v2_r4c2_s0"
         },
         {
-          "type": "choice",
-          "id": "C1",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C1_o1",
-              "label": "她人怎么样？",
-              "mainline": true,
-              "label_en": "How is she?",
-              "block": "v2_r4c2_c1_o1"
-            },
-            {
-              "id": "C1_o2",
-              "label": "先把货拿出来看看",
-              "mainline": false,
-              "label_en": "Let's see the goods first.",
-              "block": "v2_r4c2_c1_o2",
-              "merge": true
-            },
-            {
-              "id": "C1_o3",
-              "label": "她会带人回来的",
-              "mainline": false,
-              "label_en": "She'll bring them back.",
-              "block": "v2_r4c2_c1_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
+          "type": "lines",
+          "block": "v2_r4c2_c1_o1"
         },
         {
           "type": "lines",
@@ -2447,36 +2284,6 @@
           "block": "v2_r4c4_s0"
         },
         {
-          "type": "choice",
-          "id": "C2",
-          "mainline": 1,
-          "options": [
-            {
-              "id": "C2_o1",
-              "label": "不耽误，再待会儿",
-              "mainline": true,
-              "label_en": "You're not. Stay a while."
-            },
-            {
-              "id": "C2_o2",
-              "label": "你走这十来天，椅子没收",
-              "mainline": false,
-              "label_en": "In the ten days you were gone, I never put the chair away.",
-              "block": "v2_r4c4_c2_o2",
-              "merge": true
-            },
-            {
-              "id": "C2_o3",
-              "label": "胳膊上的伤没事？",
-              "mainline": false,
-              "label_en": "Your arm okay?",
-              "block": "v2_r4c4_c2_o3",
-              "merge": true
-            }
-          ],
-          "attach_to_previous": true
-        },
-        {
           "type": "lines",
           "block": "v2_r4c4_s1"
         }
@@ -2556,9 +2363,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "点完名回屋躺下了，翻来覆去怎么也睡不着。",
+              "text": "后半夜才点完名，怕吵醒你就没敢来敲窗，回屋又怎么都睡不着。",
               "expr": "soft",
-              "en": "Lay down after roll call. Tossed and turned, couldn't sleep."
+              "en": "Roll call ran past midnight. I didn't dare knock for fear of waking you, and back in my room I couldn't sleep a wink."
             },
             {
               "speaker": "Eleanor",
@@ -2572,8 +2379,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "你这儿刚开门，我是不是耽误你整理货架了？",
-              "en": "You just opened up. Am I keeping you from stocking the shelves?"
+              "text": "刚开门就堵在你窗口，没耽误你整理货架吧？",
+              "en": "Here I am blocking your window the moment you open. I'm not holding up your shelf-stocking, am I?"
             }
           ]
         },
@@ -2586,9 +2393,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "（手指轻轻摩挲着椅背）既然你都这么说了，那我就再占你一点时间。",
+              "text": "（手指轻轻摩挲着椅背）算你识趣。出发前那笔账还没算完呢，我先在这儿歇口气。",
               "expr": "soft",
-              "en": "(Fingers lightly tracing the chair back) Well, since you put it that way, I'll take a little more of your time."
+              "en": "(Fingers lightly tracing the chair back) Smart of you. That account from before I set out isn't settled yet—I'll catch my breath here first."
             },
             {
               "speaker": "Eleanor",

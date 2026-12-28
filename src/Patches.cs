@@ -188,4 +188,35 @@ namespace EleanorRomance
             PortraitCompat.EnforceCooperativeClientPortrait(dialogue);
         }
     }
+
+    [HarmonyPatch(typeof(DialogUIManager), nameof(DialogUIManager.DisplaySecText))]
+    internal static class Patch_DisplaySecText
+    {
+        private static void Prefix(Dialogue dialogue)
+        {
+            try
+            {
+                if (dialogue != null && StoryPresentation.IsShown)
+                    StoryPresentation.ApplyExpression(dialogue);
+            }
+            catch (Exception ex)
+            {
+                ModEntry.LogError("Companion expression portrait failed: " + ex);
+            }
+        }
+
+        [HarmonyPriority(Priority.Last)]
+        private static void Postfix(Dialogue dialogue)
+        {
+            try
+            {
+                if (dialogue != null && StoryPresentation.IsShown)
+                    StoryPresentation.ApplyExpression(dialogue);
+            }
+            catch (Exception ex)
+            {
+                ModEntry.LogError("Companion expression portrait postfix failed: " + ex);
+            }
+        }
+    }
 }

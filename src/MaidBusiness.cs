@@ -14,7 +14,20 @@ namespace EleanorRomance
         public static int Number(string key,int fallback=0)=>MaidState.Int(K(key),fallback);
         public static bool Done(string key)=>MaidState.Flag(K(key));
         private static void Set(string key,int value)=>MaidState.SetInt(K(key),value);
-        public static Dialogue Say(string key,params object[] args)=>StoryEngine.Text(L.Eleanor,L.Get("er_biz_"+key,args));
+        public static Dialogue Say(string key,params object[] args)
+        {
+            Dialogue node=StoryEngine.Text(L.Eleanor,L.Get("er_biz_"+key,args));
+            string expr=key switch
+            {
+                "order_offer" or "order_collect" or "routine_buy" => "serious",
+                "order_done" => "smile",
+                "order_budget" or "routine_end" => "soft",
+                "routine_sell" => "determined",
+                _ => null
+            };
+            if(expr!=null)PortraitExpression.ApplyDirect(node,expr,L.Eleanor);
+            return node;
+        }
         private static bool SafeItem(GameItem item)=>item!=null && !item.IsTag("IMPORTANT_TAG") &&
             !StolenHelper.IsStolenItem(item);
         public static bool RefusesBusinessItem(StoreClient client,GameItem item)=>
@@ -131,7 +144,8 @@ namespace EleanorRomance
             if(id==CollectVisit)return Collect();
             if(id<SellVisit || id>BuyVisit)return null;
             int serial=Number("routine.serial");
-            var client=EleanorStory.NewEleanorClient("biz_routine_"+serial,"eleanor_scav",StoreClient.ClientIntent.SELL);
+            string portrait = MaidState.Flag("v2.apron_prep_done") ? PortraitCompat.MaidKey : "eleanor_scav";
+            var client=EleanorStory.NewEleanorClient("biz_routine_"+serial,portrait,StoreClient.ClientIntent.SELL);
             Action done=()=>
             {Set("routine.next",MaidState.Today+4);Set("routine.cycle",Number("routine.cycle")+1);Complete(id);};
             client.mainDialogue=Say(id==SellVisit?"routine_sell":"routine_buy");

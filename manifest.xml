@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.68</ModVersion>
-  <Description>1.68 fixes the Eleanor Album rebuild tint so route buttons no longer fade in from white, and expands the dev-only F9 test tools (available only with dev.txt) with direct playback for all 24 CG chapters plus the missing harem, attendant and revolution v2 chapters. 1.67's CG stage dialogue layer and hidden-dialogue fixes, 1.66's 61-slot album and Princess-Carry Date redraw and all earlier content remain (4,261 keys). 1.68 修复埃莉诺相册重建时按钮从白色淡入的问题，并扩充仅在 dev.txt 启用时出现的 F9 调试工具：24 个 CG 章节直达，以及补全后宫、侍从、革命军 v2 章节按钮。保留 1.67 的 CG 舞台对白层与隐藏对白修正、1.66 的 61 格相册与《公主抱约会》重绘等全部内容（4,261 键）。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.69</ModVersion>
+  <Description>1.69 rewrites the attendant route's core chapters around the single-page indenture in the counter drawer, the ledger's old-goods refurbishment column and signing with her own name; trims redundant dialogue choices across the common, romance, harem and prelude/threat chapters; revises CG chapter dialogue and expressions (including eleanor2/eleanor3 mappings, companion dialogue expressions and the post-apron business/dividend portraits); and adjusts several CG and route trigger gaps. All four languages are updated (4,109 keys); 1.68's album and debug tools and all earlier content remain. 1.69 重构侍从线核心章节：以柜底单页卖身契、账本“旧货整修栏”与“用我自己的名字”为主线，改写立契、安顿新住处、想试一次与旧约那一页等章节；精简共同线、恋爱线、后宫线及前奏/威胁章节的冗余选项；修订多场 CG 章节台词与表情（含 eleanor2/eleanor3 映射、同伴对白表情及白围裙后的经营/分红立绘）；调整部分 CG 与路线事件触发间隔。四语言同步，键集 4,109；保留 1.68 相册、调试工具及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

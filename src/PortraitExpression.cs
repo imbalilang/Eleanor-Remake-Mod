@@ -117,6 +117,24 @@ namespace EleanorRomance
                     _ => expression
                 };
             }
+            else if (baseKey == "eleanor2")
+            {
+                expression = expression switch
+                {
+                    "smile" => "soft",
+                    "hurt" => "sad",
+                    _ => expression
+                };
+            }
+            else if (baseKey == "eleanor3")
+            {
+                expression = expression switch
+                {
+                    "angry" or "determined" or "tsun" => "serious",
+                    "hurt" or "soft" => "sad",
+                    _ => expression
+                };
+            }
 
             return PortraitCompat.GetLocalSprite($"er_expr_{baseKey}_{expression}");
         }

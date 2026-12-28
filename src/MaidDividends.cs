@@ -28,7 +28,18 @@ namespace EleanorRomance
                 return MaidProjects.Paid(4) && MaidProjects.ResultShown(4) && MaidState.Progress>=27?EstablishedRate:FirstOrderRate;
             }
         }
-        public static Dialogue Say(string key,params object[] args)=>StoryEngine.Text(L.Eleanor,L.Get("er_div_"+key,args));
+        public static Dialogue Say(string key,params object[] args)
+        {
+            Dialogue node=StoryEngine.Text(L.Eleanor,L.Get("er_div_"+key,args));
+            string expr=key switch
+            {
+                "visit" or "receipt_end" => "smile",
+                "receipt" => "soft",
+                _ => null
+            };
+            if(expr!=null)PortraitExpression.ApplyDirect(node,expr,L.Eleanor);
+            return node;
+        }
 
         public static void Accrue()
         {
@@ -111,7 +122,8 @@ namespace EleanorRomance
         }
         public static StoreClient CreateVisit()
         {
-            var c=EleanorStory.NewEleanorClient("dividend_"+MaidState.Today,"eleanor_scav",StoreClient.ClientIntent.DIALOGUE);
+            string portrait = MaidState.Flag("v2.apron_prep_done") ? PortraitCompat.MaidKey : "eleanor_scav";
+            var c=EleanorStory.NewEleanorClient("dividend_"+MaidState.Today,portrait,StoreClient.ClientIntent.DIALOGUE);
             var root=WithReceipt(Say("visit"));
             MaidText.Finish(root,()=>
             {

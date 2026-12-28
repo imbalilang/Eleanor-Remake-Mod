@@ -138,12 +138,8 @@ namespace EleanorRomance
             client.onItemBought = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: false);
 
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C01_N001);
-            Dialogue askMother = StoryEngine.Build(StoryV06Content.B_C01_N002);
             Dialogue goods = StoryEngine.BuildSelected(StoryV06Content.B_C01_N003, index => index != 3);
-            StoryEngine.Tail(askMother).SetNextDialogue(goods);
-            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
-                new StoryEngine.Choice(L.Get("er_op55_c01_opt1"), "", askMother, null),
-                new StoryEngine.Choice(L.Get("er_op55_c01_opt2"), "", goods, null));
+            StoryEngine.Tail(root).SetNextDialogue(goods);
             client.mainDialogue = root;
 
             FinishWhenLeaving(client, 1, 2, () =>
@@ -231,13 +227,9 @@ namespace EleanorRomance
                 StoryEngine.Tail(dialogue).SetNextDialogue(
                     StoryEngine.BuildSelected(StoryV06Content.B_C03_N002, index => index < 4));
                 Dialogue keepScale = StoryEngine.Build(StoryV06Content.B_C03_N003);
-                Dialogue quotePrice = StoryEngine.Build(StoryV06Content.B_C03_N004);
                 Dialogue shared = StoryEngine.Build(StoryV06Content.B_C03_N005);
+                StoryEngine.Tail(dialogue).SetNextDialogue(keepScale);
                 StoryEngine.Tail(keepScale).SetNextDialogue(shared);
-                StoryEngine.Tail(quotePrice).SetNextDialogue(shared);
-                StoryEngine.AddChoicesOn(StoryEngine.Tail(dialogue),
-                    new StoryEngine.Choice(L.Get("er_op55_c03_opt1"), "", keepScale, null),
-                    new StoryEngine.Choice(L.Get("er_op55_c03_opt2"), "", quotePrice, null));
                 return Head(dialogue);
             }, () => RecordDeal(tracker, noSaleIsVisit: true));
 
@@ -1213,13 +1205,7 @@ namespace EleanorRomance
                     return head;
                 }
 
-                Dialogue menu = StoryEngine.Text(L.Get("er_name_narrator"), L.Get("er_prelude_c1_no_buy"));
-                Dialogue asked = StoryEngine.Build(StoryV06Content.B_C09_N103);
-                Dialogue refused = StoryEngine.Build(StoryV06Content.B_C09_N104);
-                StoryEngine.AddChoicesOn(menu,
-                    new StoryEngine.Choice(L.Get("er_prelude_c1_opt2"), "", asked, null),
-                    new StoryEngine.Choice(L.Get("er_prelude_c1_opt3"), "", refused, null));
-                return menu;
+                return StoryEngine.Build(StoryV06Content.B_C09_N104);
             }, () =>
             {
                 if (RomanceState.DPreludeState == 1)
@@ -1253,8 +1239,6 @@ namespace EleanorRomance
             client.SetWholesale(25);
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C10_N201);
             Dialogue told = StoryEngine.Build(StoryV06Content.B_C10_N202);
-            Dialogue onlyCame = StoryEngine.Build(StoryV06Content.B_C10_N203);
-            Dialogue askKnown = StoryEngine.Build(StoryV06Content.B_C10_N204);
             bool held = HasPreludeBracelet();
             Dialogue trade = StoryEngine.BuildSelected(StoryV06Content.B_C10_N205,
                 index => held || index < 9 || index > 13);
@@ -1264,8 +1248,8 @@ namespace EleanorRomance
                 StoreClientList.AddScavGeneralStock();
                 client.dismissable = true;
             });
-            foreach (Dialogue branch in new[] { told, onlyCame, askKnown })
-                StoryEngine.Tail(branch).SetNextDialogue(trade);
+            StoryEngine.Tail(root).SetNextDialogue(told);
+            StoryEngine.Tail(told).SetNextDialogue(trade);
 
             // A successful handover reserves the next prelude visit. All other
             // outcomes resume the common story after this visit.
@@ -1282,11 +1266,6 @@ namespace EleanorRomance
                 }
             });
             client.dismissable = false;
-
-            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
-                new StoryEngine.Choice(L.Get("er_prelude_c2_opt1"), "", told, null),
-                new StoryEngine.Choice(L.Get("er_prelude_c2_opt2"), "", onlyCame, null),
-                new StoryEngine.Choice(L.Get("er_prelude_c2_opt3"), "", askKnown, null));
 
             client.mainDialogue = root;
             client.CompleteClientCreation();
@@ -1430,18 +1409,10 @@ namespace EleanorRomance
         {
             StoreClient client = NewEleanorClient("ch13", "eleanor2", StoreClient.ClientIntent.DIALOGUE);
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C12_B001);
-            Dialogue ask = StoryEngine.Build(StoryV06Content.B_C12_B002);
-            StoryEngine.Tail(ask).SetNextDialogue(StoryEngine.Build(StoryV06Content.B_C12_B003));
             Dialogue keep = StoryEngine.Build(StoryV06Content.B_C12_B003);
-            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
-                new StoryEngine.Choice(L.Get("er_choice_drive_keep"),
-                    L.Get("er_choice_drive_keep_desc"), keep, null),
-                new StoryEngine.Choice(L.Get("er_choice_drive_ask"),
-                    L.Get("er_choice_drive_ask_desc"), ask, null));
+            StoryEngine.Tail(root).SetNextDialogue(keep);
             StoryEngine.OnDialogueFinished(root, () =>
             {
-                // Both answers leave the drive in the shop drawer; only the
-                // attitude toward her report differs.
                 RomanceState.DriveState = 1;
                 Advance(13, 14);
                 StoryEngine.Dismiss();
@@ -1459,15 +1430,8 @@ namespace EleanorRomance
         {
             StoreClient client = NewNpcClient("threat", L.Get("er_name_thug"), "maleBM5", FactionKind.BlackMarket);
             Dialogue root = StoryEngine.Build(StoryV06Content.B_C13_B001);
-            // Throwing him out is a terminal response: he leaves and the
-            // player still carries the warning to Eleanor in the next visit.
-            Dialogue throwOut = StoryEngine.Build(StoryV06Content.B_C13_B002);
             Dialogue refuse = StoryEngine.Build(StoryV06Content.B_C13_B003);
-            StoryEngine.AddChoicesOn(StoryEngine.Tail(root),
-                new StoryEngine.Choice(L.Get("er_choice_threat_refuse"),
-                    L.Get("er_choice_threat_refuse_desc"), refuse, null),
-                new StoryEngine.Choice(L.Get("er_choice_threat_throw"),
-                    L.Get("er_choice_threat_throw_desc"), throwOut, null));
+            StoryEngine.Tail(root).SetNextDialogue(refuse);
             StoryEngine.OnDialogueFinished(root, () =>
             {
                 Advance(14, 15);
@@ -1507,14 +1471,8 @@ namespace EleanorRomance
                 index => index != 4 || RomanceState.Rescued);
             Dialogue aftermath = StoryEngine.Build(StoryV06Content.B_C14_B005);
             StoryEngine.Tail(protectPlan).SetNextDialogue(aftermath);
-            Dialogue askAfter = StoryEngine.Build(StoryV06Content.B_C14_B006);
-            StoryEngine.Tail(askAfter).SetNextDialogue(StoryEngine.Build(StoryV06Content.B_C14_B007));
             Dialogue sitAfter = StoryEngine.Build(StoryV06Content.B_C14_B007);
-            StoryEngine.AddChoicesOn(StoryEngine.Tail(aftermath),
-                new StoryEngine.Choice(L.Get("er_choice_post_sit"),
-                    L.Get("er_choice_post_sit_desc"), sitAfter, null),
-                new StoryEngine.Choice(L.Get("er_choice_post_ask"),
-                    L.Get("er_choice_post_ask_desc"), askAfter, null));
+            StoryEngine.Tail(aftermath).SetNextDialogue(sitAfter);
 
             Dialogue publishNow = StoryEngine.Build(StoryV06Content.B_C14_B004);
             StoryEngine.Tail(publishNow).SetEndAction(() =>
