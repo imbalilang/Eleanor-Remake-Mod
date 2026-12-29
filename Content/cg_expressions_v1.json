@@ -109,8 +109,9 @@
     },
     "maid_trade_shutters": {
       "intro": {
-        "4": "serious",
-        "7": "tsun"
+        "2": "neutral",
+        "3": "serious",
+        "6": "tsun"
       },
       "sold": {
         "1": "smile"
@@ -119,12 +120,12 @@
         "1": "serious"
       },
       "after_trade": {
-        "2": "soft",
-        "7": "tsun"
+        "2": "angry",
+        "6": "tsun"
       },
       "post": {
-        "2": "tsun",
-        "4": "angry"
+        "2": "angry",
+        "5": "tsun"
       }
     },
     "rev_final_second_knock": {

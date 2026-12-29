@@ -1227,74 +1227,109 @@
         "v2_a1c5_s0": {
           "lines": [
             {
-              "speaker": "Sophia",
-              "text": "你好。埃莉诺说，在这儿买东西，老板会先把毛病告诉你。",
-              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first."
+              "speaker": "Narrator",
+              "text": "一位衣着整洁的妇人停在窗口外，目光扫过架子上的杂物。",
+              "en": "A neatly dressed woman stops outside the window, her gaze sweeping over the odds and ends on the shelves."
             },
             {
               "speaker": "Sophia",
-              "text": "监管员准我出来买东西，给了一小时，人还在街口等着。",
-              "en": "My caretaker let me out to shop for an hour. She's waiting at the corner."
+              "text": "您好。监管员只批了我一个钟头出来置办东西。",
+              "en": "Hello. The supervisor only approved one hour for me to come out and pick up things."
             },
             {
               "speaker": "Sophia",
-              "text": "新换的住处缺两只结实的杯子、一盏夜里不闪的灯，再拿套擦洗用具。",
-              "en": "The new place needs two sturdy cups, a lamp that doesn't flicker at night, and a cleaning kit."
+              "text": "我想挑两只结实的杯子、一盏不闪的台灯，再拿套擦洗用具。",
+              "en": "I'd like two sturdy cups, a lamp that doesn't flicker, and a cleaning set."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "埃莉诺跟我提过您这儿。说您卖货实在，有什么毛病都先挑明。",
+              "en": "Eleanor mentioned your shop. Said you sell honestly and point out any flaw upfront."
             },
             {
               "speaker": "Player",
-              "text": "杯底有个小磕口，不漏水。",
-              "en": "There's a small chip on the cup base. It doesn't leak."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "行，摆得稳就行。比上面那些只写好话的报告实在多了。",
-              "en": "Fine, as long as it sits steady. More honest than those reports upstairs that only say good things."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "数据盘还在她手里，她这几天往你这儿跑得勤，没少给你添乱吧？",
-              "en": "The data drive is still in her hands. She's been running over here a lot lately. I hope she hasn't been too much trouble."
+              "text": "左边那对搪瓷杯挺厚实，就是其中一只底座磕掉了一小块瓷。",
+              "en": "That pair of enamel cups on the left is solid, though one has a small chip off the base."
             },
             {
               "speaker": "Player",
-              "text": "她干活很认真，账也算得清。",
-              "en": "She works hard and keeps the accounts clear."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "她就那个脾气，心里越有事，嘴上越不肯让人看出来。",
-              "en": "That's her temper. The more she's worrying, the less she'll let it show."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "小时候也是，闷着不说话的时候，一个人待在屋里就爱哼歌。",
-              "en": "Even as a child, when she was quiet, she'd hum to herself alone in her room."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "那时候特意请老师教过几年，老师都夸她嗓子好，天生适合登台。",
-              "en": "We hired a teacher for a few years then. They all praised her voice—said she was born for the stage."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "后来长大了，怕人笑话，倒把嗓子藏起来不唱了。",
-              "en": "Then she grew up, afraid of being laughed at, and hid her voice away."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "你可别去问她，不然她准得怪我一出来就多嘴。",
-              "en": "Don't go asking her. She'll blame me for blabbing the moment I get out."
+              "text": "平时盛水用不碍事。台灯是刚换过旧镇流器的，亮得很稳。",
+              "en": "Won't affect daily use. The lamp just got its old ballast swapped—burns steady."
             },
             {
               "speaker": "Narrator",
-              "text": "索菲娅隔着窗口把挑好的杯子和灯拢到手边，手指在台面上轻轻叩了一下。",
-              "en": "Sophia gathers the chosen cups and lamp to her at the window and taps the counter once."
+              "text": "杯子、台灯和擦洗用具摆上窗台，她拿起磕了底的杯子端详了两眼。",
+              "en": "With the cups, lamp, and cleaning set laid on the sill, she picks up the chipped cup and examines it a moment."
             },
             {
               "speaker": "Sophia",
-              "text": "就这些。按平常的实价算，别因为我是她母亲就少收。",
-              "en": "That's all. Charge your usual rate. Don't charge me less because I'm her mother."
+              "text": "这点小磕碰不算什么，就拿这对吧。",
+              "en": "A tiny chip like this is nothing. I'll take the pair."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "把疵处摆在明面上讲，买东西的人心里才踏实。",
+              "en": "Putting the flaws out in the open is what puts a buyer at ease."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "这几天埃莉诺常往您这儿跑，那孩子没给您添什么乱吧？",
+              "en": "Eleanor's been coming by here a lot these past few days. She hasn't caused you any trouble, has she?"
+            },
+            {
+              "speaker": "Player",
+              "text": "她干活很踏实，店里的账目和零碎杂物都理得清清楚楚。",
+              "en": "She's dependable. Keeps the shop's ledgers and all the odds and ends sorted neat and clear."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "那就好。家里的数据盘还在她手上，她心里其实一直绷着根弦。",
+              "en": "That's a relief. The family's data disk is still in her hands, so she's been wound tight inside this whole time."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "那孩子我最清楚，越是心里压着事，嘴上就越硬，半句软话不肯说。",
+              "en": "I know her best—the heavier the weight on her mind, the stiffer she talks, refusing to let a single soft word slip."
+            },
+            {
+              "speaker": "Player",
+              "text": "她是挺要强的，累了也自己扛着。",
+              "en": "She's proud like that. Even when she's worn out, she shoulders it herself."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "打小就这样。以前她一闷着不吭声，就会自己躲在屋里小声哼歌。",
+              "en": "Been that way since she was small. Whenever she bottled things up, she'd hide in her room and hum quietly."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "早年教声乐的老师还夸她，说她那副好嗓子天生适合登台。",
+              "en": "Her old vocal teacher even praised her—said a voice like hers was born for the stage."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "可长大了反倒脸皮薄，怕被人笑话，严严实实地藏着再也不唱了。",
+              "en": "But as she grew up she turned self-conscious instead, afraid of being laughed at, and kept it hidden away—she never sang again."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "这事您听听就算了，可千万别去问她，不然她又要怪我多嘴。",
+              "en": "Please just let this go in one ear and out the other—whatever you do, don't ask her, or she'll scold me for talking too much."
+            },
+            {
+              "speaker": "Player",
+              "text": "我明白，不会跟她提的。",
+              "en": "Understood. I won't bring it up with her."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "索菲娅把窗台上的杯子、台灯和擦洗用具拢到一块儿。",
+              "en": "Sophia gathers the cups, lamp, and cleaning set together on the windowsill."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "就这些了。您照平时的实价算就行，千万别看在埃莉诺份上少收。",
+              "en": "That's all. Just charge your usual honest price—please don't discount anything for Eleanor's sake."
             }
           ]
         },
@@ -1357,74 +1392,109 @@
         "v2_a1c5_exchange": {
           "lines": [
             {
-              "speaker": "Sophia",
-              "text": "你好。埃莉诺说，在这儿买东西，老板会先把毛病告诉你。",
-              "en": "Hello. Eleanor says the shopkeeper here tells you the flaws first."
+              "speaker": "Narrator",
+              "text": "一位衣着整洁的妇人停在窗口外，目光扫过架子上的杂物。",
+              "en": "A neatly dressed woman stops outside the window, her gaze sweeping over the odds and ends on the shelves."
             },
             {
               "speaker": "Sophia",
-              "text": "数据盘交回去了，我也刚出来，跟她搬到配给站对面的小屋一起住。",
-              "en": "The data disk has been handed back. I just got out too, and I've moved with her into the little room across from the ration station."
+              "text": "您好。数据盘交回去了，我也刚出来，跟她搬到配给站对面的小屋住。",
+              "en": "Hello. I've returned the data disk, and I only just got out myself—I moved with her into the little house across from the ration station."
             },
             {
               "speaker": "Sophia",
-              "text": "屋里缺两只结实的杯子、一盏夜里不闪的灯，再拿套擦洗用具。",
-              "en": "The room needs two sturdy cups, a lamp that doesn't flicker at night, and a cleaning set."
+              "text": "我想挑两只结实的杯子、一盏不闪的台灯，再拿套擦洗用具。",
+              "en": "I'd like two sturdy cups, a lamp that doesn't flicker, and a cleaning set."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "埃莉诺跟我提过您这儿。说您卖货实在，有什么毛病都先挑明。",
+              "en": "Eleanor mentioned your shop. Said you sell honestly and point out any flaw upfront."
             },
             {
               "speaker": "Player",
-              "text": "杯底有个小磕口，不漏水。",
-              "en": "There's a small chip on the bottom of the cup. It doesn't leak."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "行，摆得稳就行。比上面那些只写好话的报告实在多了。",
-              "en": "Fine, as long as it sits steady. Far more honest than those Upper Level reports that only say good things."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "前阵子她在下面一个人撑着，往你这儿跑得勤，没少给你添乱吧？",
-              "en": "She was holding things together alone in the Lower Level for a while and kept running over here. She must have caused you plenty of trouble?"
+              "text": "左边那对搪瓷杯挺厚实，就是其中一只底座磕掉了一小块瓷。",
+              "en": "That pair of enamel cups on the left is solid, though one has a small chip off the base."
             },
             {
               "speaker": "Player",
-              "text": "她干活很认真，账也算得清。",
-              "en": "She's very serious about her work, and her accounts are clear."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "她就那个脾气，心里越有事，嘴上越不肯让人看出来。",
-              "en": "That's her temper. The more she has on her mind, the less she'll let it show."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "小时候也是，闷着不说话的时候，一个人待在屋里就爱哼歌。",
-              "en": "It was the same when she was little. When she went quiet, she'd hum to herself alone in her room."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "那时候特意请老师教过几年，老师都夸她嗓子好，天生适合登台。",
-              "en": "We hired a teacher for her for a few years then. The teacher praised her voice and said she was born for the stage."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "后来长大了，怕人笑话，倒把嗓子藏起来不唱了。",
-              "en": "Then she grew up, afraid of being laughed at, and hid her voice and stopped singing."
-            },
-            {
-              "speaker": "Sophia",
-              "text": "你可别去问她，不然她准得怪我刚搬过来就多嘴。",
-              "en": "Don't go ask her. She'll blame me for running my mouth right after I moved in."
+              "text": "平时盛水用不碍事。台灯是刚换过旧镇流器的，亮得很稳。",
+              "en": "Won't affect daily use. The lamp just got its old ballast swapped—burns steady."
             },
             {
               "speaker": "Narrator",
-              "text": "索菲娅隔着窗口把挑好的杯子和灯拢到手边，手指在台面上轻轻叩了一下。",
-              "en": "Sophia drew the chosen cups and lamp to her side through the window and tapped the counter lightly with one finger."
+              "text": "杯子、台灯和擦洗用具摆上窗台，她拿起磕了底的杯子端详了两眼。",
+              "en": "With the cups, lamp, and cleaning set laid on the sill, she picks up the chipped cup and examines it a moment."
             },
             {
               "speaker": "Sophia",
-              "text": "就这些。按平常的实价算，别因为我是她母亲就少收。",
-              "en": "That's all. Charge the usual real price. Don't take less just because I'm her mother."
+              "text": "这点小磕碰不算什么，就拿这对吧。",
+              "en": "A tiny chip like this is nothing. I'll take the pair."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "把疵处摆在明面上讲，买东西的人心里才踏实。",
+              "en": "Putting the flaws out in the open is what puts a buyer at ease."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "这几天埃莉诺常往您这儿跑，那孩子没给您添什么乱吧？",
+              "en": "Eleanor's been coming by here a lot these past few days. She hasn't caused you any trouble, has she?"
+            },
+            {
+              "speaker": "Player",
+              "text": "她干活很踏实，店里的账目和零碎杂物都理得清清楚楚。",
+              "en": "She's dependable. Keeps the shop's ledgers and all the odds and ends sorted neat and clear."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "那就好。前阵子她在下面一个人撑着，心里其实一直绷着根弦。",
+              "en": "That's a relief. Holding everything together down there on her own, she's been wound tight inside this whole time."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "那孩子我最清楚，越是心里压着事，嘴上就越硬，半句软话不肯说。",
+              "en": "I know her best—the heavier the weight on her mind, the stiffer she talks, refusing to let a single soft word slip."
+            },
+            {
+              "speaker": "Player",
+              "text": "她是挺要强的，累了也自己扛着。",
+              "en": "She's proud like that. Even when she's worn out, she shoulders it herself."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "打小就这样。以前她一闷着不吭声，就会自己躲在屋里小声哼歌。",
+              "en": "Been that way since she was small. Whenever she bottled things up, she'd hide in her room and hum quietly."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "早年教声乐的老师还夸她，说她那副好嗓子天生适合登台。",
+              "en": "Her old vocal teacher even praised her—said a voice like hers was born for the stage."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "可长大了反倒脸皮薄，怕被人笑话，严严实实地藏着再也不唱了。",
+              "en": "Yet growing up she got shy, afraid of being laughed at, and hid it away without ever singing again."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "这事您听听就算了，可千万别去问她，不然她又要怪我多嘴。",
+              "en": "Just hear this and let it go—please don't ask her about it, or she'll scold me for talking too much."
+            },
+            {
+              "speaker": "Player",
+              "text": "我明白，不会跟她提的。",
+              "en": "Understood. I won't bring it up with her."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "索菲娅把窗台上的杯子、台灯和擦洗用具拢到一块儿。",
+              "en": "Sophia gathers the cups, lamp, and cleaning set together on the windowsill."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "就这些了。您照平时的实价算就行，千万别看在埃莉诺份上少收。",
+              "en": "That's all. Charge your usual fair price—please don't take any less on Eleanor's account."
             }
           ]
         }
@@ -2291,79 +2361,82 @@
         "v2_p1_settled_s0": {
           "lines": [
             {
-              "speaker": "Narrator",
-              "text": "埃莉诺走到窗口前，把一把黄铜钥匙搁在台面上。",
-              "en": "Eleanor walks up to the window and sets a brass key on the counter."
-            },
-            {
               "speaker": "Eleanor",
-              "text": "王尔德带我去看过地方了，一千信用点全交妥了。",
+              "text": "我搬过去了。东西刚归置完。",
               "expr": "neutral",
-              "en": "Wilde took me to see the place. All one thousand credits are paid."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "门上有两道锁，屋里带盏暖灯，还有张够宽的工作台。",
-              "en": "Two locks on the door, a warm lamp inside, and a worktable wide enough for the job."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "以后母亲也能安心住下。",
-              "expr": "soft",
-              "en": "My mother can finally rest easy there too."
-            },
-            {
-              "speaker": "Narrator",
-              "text": "她顺手拉过窗台上的账本摊开，捏起钢笔。",
-              "en": "She pulls the ledger on the sill over, opens it, and picks up the pen."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这一千点，店主打算记在哪一栏？",
-              "expr": "neutral",
-              "en": "These thousand credits—which column will the shopkeeper be putting them in?"
+              "en": "I moved in. Just finished getting everything in order."
             },
             {
               "speaker": "Player",
-              "text": "先记上。",
-              "en": "Put it down for now."
+              "text": "嗯。屋里还干爽？",
+              "en": "Mm. Is it dry in there?"
             },
             {
               "speaker": "Eleanor",
-              "text": "那就记在旧货整修栏里了。",
-              "en": "Then it goes in the secondhand repairs column."
+              "text": "管道有点吵，不过窗户能锁死。",
+              "en": "The pipes rattle a bit, but the window locks tight."
             },
             {
               "speaker": "Eleanor",
-              "text": "毕竟签了那张卖身契，我也算你手底下待修的物件，对吧？",
-              "expr": "tsun",
-              "en": "I did sign that indenture, after all. That makes me an item in your shop waiting to be repaired, doesn't it?"
-            },
-            {
-              "speaker": "Player",
-              "text": "字写清楚就行。",
-              "en": "Just write it legibly."
+              "text": "等我母亲出来……",
+              "en": "Once my mother gets out..."
             },
             {
               "speaker": "Eleanor",
-              "text": "……行。",
+              "text": "算了，反正比之前那个地方强。",
               "expr": "serious",
-              "en": "...Fine."
+              "en": "Never mind. Either way, it beats the last place."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她从衣袋里摸出一张租约回执，按在窗台上。",
+              "en": "She fishes a lease receipt out of her coat pocket and presses it onto the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "屋里还空着，缺几样日用品。",
-              "en": "The place is still bare. I'm short a few household goods."
+              "text": "王尔德那边交的一千信用点，我记了账。",
+              "en": "The thousand credits handed over to Wilde—I've entered it in the ledger."
             },
             {
               "speaker": "Eleanor",
-              "text": "我从你店里挑，照当铺实价付。",
-              "en": "I'll pick them from your shop and pay the pawnshop's honest rate."
+              "text": "这笔不在契约里。你想怎么扣，按月还是折工时？",
+              "en": "This isn't in the contract. How do you want to deduct it—by the month, or against work hours?"
+            },
+            {
+              "speaker": "Player",
+              "text": "下午后台有批旧零件要分拣。",
+              "en": "There's a batch of old parts in back to sort this afternoon."
             },
             {
               "speaker": "Eleanor",
-              "text": "把货拿出来算账吧。",
-              "en": "Bring the goods out and total them up."
+              "text": "我在问你钱的事。",
+              "en": "I'm asking you about the money."
+            },
+            {
+              "speaker": "Player",
+              "text": "先住着。回执自己收好，别丢在我这儿。",
+              "en": "Just live there for now. Keep your receipt yourself—don't leave it with me."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺盯着窗内看了两秒，把纸折好塞回口袋。",
+              "en": "Eleanor stares into the window for two seconds, then folds the paper up and stuffs it back in her pocket."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……随便你。我自己记着就是了。",
+              "expr": "neutral",
+              "en": "...Suit yourself. I'll keep track of it myself."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "新屋还缺盏台灯，外加几件杂物。",
+              "en": "The new place still needs a desk lamp and a few odds and ends."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "把你架子上成色过得去的拿出来看看，我按实价买。",
+              "en": "Bring out whatever's in decent shape on your shelves and let me see it. I'll pay the honest price."
             }
           ]
         },

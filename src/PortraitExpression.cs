@@ -112,7 +112,7 @@ namespace EleanorRomance
             {
                 expression = expression switch
                 {
-                    "angry" or "determined" => "serious",
+                    "angry" or "determined" or "tsun" => "serious",
                     "sad" => "hurt",
                     _ => expression
                 };

@@ -904,62 +904,77 @@
           "source_line": 2585,
           "lines": [
             {
+              "speaker": "Narrator",
+              "text": "莉迪亚趴在窗口台面上，埃莉诺紧挨着她站着。",
+              "en": "Lydia leans over the windowsill with Eleanor standing right at her shoulder."
+            },
+            {
               "speaker": "Eleanor",
-              "text": "你真该听听，莉迪亚现在回上面都在聊些什么。",
-              "en": "You really ought to hear what Lydia's been going on about up there lately.",
+              "text": "你昨天没去上层区的茶会，真是可惜了。",
+              "en": "Shame you missed yesterday's tea gathering up in the Upper Level.",
               "expr": "smile"
             },
             {
               "speaker": "Eleanor",
-              "text": "提起你这铺子里的旧物件，比聊她的新裙子还起劲。",
-              "en": "She gets more worked up over the old trinkets in your shop than over her new dresses."
+              "text": "莉迪亚跟人聊起这铺子里的破铜烂铁，比聊新裙子还来劲。",
+              "en": "Lydia got more worked up talking about the scrap in this shop than about her new dresses."
             },
             {
               "speaker": "Lydia",
-              "text": "哎呀，那是因为别人先问起我手上的镯子嘛！",
-              "en": "Oh, come on—that's only because people kept asking about the bracelet on my wrist!"
+              "text": "胡说，明明是她们先问我手腕上这只旧镯子的。",
+              "en": "Nonsense! They're the ones who asked about this old bracelet on my wrist first."
             },
             {
               "speaker": "Eleanor",
-              "text": "是吗？那没人问的时候，又是谁主动提了三次？",
-              "en": "Is that so? And when nobody asks, who brings it up three times unprompted?"
-            },
-            {
-              "speaker": "Narrator",
-              "text": "莉迪亚被戳穿，拿肩膀轻轻撞了下埃莉诺，转头冲你笑。",
-              "en": "Caught out, Lydia bumps Eleanor's shoulder lightly and turns to smile at you."
+              "text": "是吗？那没人问的时候，是谁主动把话题往这儿引了三次？",
+              "en": "Oh? Then when nobody asked, who steered the talk back here three times on her own?"
             },
             {
               "speaker": "Lydia",
-              "text": "你好意思说我？每次嘴上说着下来办正事，往窗边一靠就不挪步了。",
-              "en": "You're one to talk! Every time you come down claiming it's for business, you lean on that window and don't budge."
+              "text": "你还说我呢。",
+              "en": "Look who's talking."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "也不知道是谁，每次出门都说下来办正事，往这窗边一靠就不挪步了。",
+              "en": "Wonder who it is that claims she's coming down on business every time, then leans on this window and never moves."
             },
             {
               "speaker": "Eleanor",
-              "text": "我那是顺路过来看看货。",
-              "en": "I come by to check the merchandise. That's all.",
+              "text": "我那是顺路过来看看有没有新收的好货。",
+              "en": "I stop by on the way to see if any good stock came in.",
               "expr": "tsun"
             },
             {
               "speaker": "Player",
-              "text": "今天店里清闲，都不急。",
-              "en": "It's quiet today. No rush on anything."
+              "text": "今天店里清闲，不急着赶你们走。",
+              "en": "Shop's quiet today. Not chasing either of you off."
             },
             {
               "speaker": "Narrator",
-              "text": "两人在窗前对视了一眼，埃莉诺松开手里的袋子，脸色柔和下来。",
-              "en": "The two exchange a glance at the window; Eleanor lets go of her bag, her expression softening."
+              "text": "窗外的两人对视了一眼，莉迪亚扑哧笑了出来。",
+              "en": "The two outside exchange a look, and Lydia bursts out laughing."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "听见没，人家都看穿咱们了。",
+              "en": "Hear that? He's seen right through us."
             },
             {
               "speaker": "Eleanor",
-              "text": "嗯，别的事早办完了。今天剩下的时间，本来就是留给你的。",
-              "en": "Mm. Everything else is long since handled. The rest of today was always meant for you.",
+              "text": "看穿就看穿吧。反正该办的事早上就办完了。",
+              "en": "Let him. Everything that needed doing got finished this morning anyway.",
               "expr": "soft"
             },
             {
               "speaker": "Lydia",
-              "text": "那可说好了，整个下午我们都赖在这儿，谁也不许赶人。",
-              "en": "Then it's settled—we're camped out here all afternoon, and nobody's allowed to shoo us off."
+              "text": "今天整个下午都是留给你的，嫌我们吵也别想赶人。",
+              "en": "Our whole afternoon is yours today—even if we're noisy, you're not chasing us off."
+            },
+            {
+              "speaker": "Player",
+              "text": "不嫌吵。去给你们倒杯水。",
+              "en": "Don't mind the noise. Let me pour you two some water."
             }
           ]
         }
@@ -978,51 +993,96 @@
           "source_line": 2605,
           "lines": [
             {
-              "speaker": "Narrator",
-              "text": "窗台边新放了一尊金漆配大红花的旧摆件。",
-              "en": "A new old ornament has taken up residence on the windowsill — gold lacquer with a big red flower slapped on."
+              "speaker": "Lydia",
+              "text": "等等，窗台边上这朵大红花是什么时候收的？",
+              "en": "Wait a minute — when did you take in that giant red flower on the sill?"
             },
             {
               "speaker": "Lydia",
-              "text": "哎呀，这金漆配红花也太扎眼了，让我夸好看可夸不出口。",
-              "en": "Ohh, gold paint and a giant red flower? That's way too loud. I can't even pretend to call it pretty."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "做生意又不是办茶会，放货堆里一眼就能抓人，说不定好卖。",
-              "en": "Running a shop isn't hosting a tea party. Stuck in the middle of the goods, it grabs the eye — might just sell.",
-              "expr": "serious"
-            },
-            {
-              "speaker": "Lydia",
-              "text": "那也不能摆正中间呀，看着跟暴发户的客厅似的！",
-              "en": "Even so, you can't put it dead center! It looks like some nouveau riche's living room!"
+              "text": "金漆都掉了一半，红得人眼睛疼。",
+              "en": "Half the gold paint is peeling off, and that red hurts to look at."
             },
             {
               "speaker": "Player",
-              "text": "听你的，上次你摆得都有客夸。",
-              "en": "Your call. Last time you arranged the display, customers complimented it."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "那当然！快往左挪半寸，借一点侧面的光，对，就放这儿。",
-              "en": "Of course they did! Now nudge it half an inch left — catch a little side light — yes, right there."
-            },
-            {
-              "speaker": "Narrator",
-              "text": "她趴在窗台边指挥，埃莉诺顺手帮着把底座拨正。",
-              "en": "She leaned over the windowsill calling out directions, and Eleanor obligingly straightened the base for her."
+              "text": "早上一位老太太典当的。",
+              "en": "An old lady pawned it this morning."
             },
             {
               "speaker": "Eleanor",
-              "text": "……别说，空出半边再借点光，确实比刚塞在一堆里顺眼。",
-              "en": "...I'll admit it. Clearing half the space and letting the light hit it — it does look better than jammed in with everything else.",
-              "expr": "smile"
+              "text": "挺好的啊，隔着半条街都能看见。",
+              "expr": "neutral",
+              "en": "Looks fine to me. You can spot it from half a street away."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "下层区那些跑船的回来，就认这种红红火火的玩意儿。",
+              "en": "Freighter crews coming back to the Lower Level love flashy red stuff like that."
             },
             {
               "speaker": "Lydia",
-              "text": "哼，东西俗点没关系，咱们店的排面可绝不能俗。",
-              "en": "Hmph. Tacky's fine — but our shop's presentation must never be tacky."
+              "text": "这不叫红火，这叫把路过的人全吓跑。",
+              "en": "That's not flashy — that's enough to scare every passerby off."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你那套素净摆法在这儿可卖不动货。",
+              "en": "Your plain, tidy way of arranging things won't sell stock down here."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "好看的东西在哪儿都好卖！",
+              "en": "Good-looking things sell anywhere!"
+            },
+            {
+              "speaker": "Player",
+              "text": "那你说搁哪儿。",
+              "en": "Then you tell me where it goes."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "听见没，让我拿主意呢。",
+              "en": "Hear that? He's letting me decide."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "往右边挪一点，别正对着灯管，借点窗框这边的阴影。",
+              "en": "Slide it a little to the right, out from under the lamp tube, and borrow some shadow from the window frame."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺伸手探过窗口，把底座往阴影里推了半寸。",
+              "en": "Eleanor reaches through the window and nudges the base half an inch into the shadow."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "这样？底座有点歪，我拿张折好的废纸垫一下。",
+              "en": "Like this? The base is a bit off—let me slip a folded scrap of paper under it."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "再往里转一点……对，就停在这儿！",
+              "en": "Turn it inward just a touch... yes, stop right there!"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "行吧，没那么晃眼了。",
+              "expr": "soft",
+              "en": "All right, it's not so glaring now."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "看着还真像贵了两成。",
+              "en": "Actually looks about twenty percent pricier."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那是自然，也不看看是谁挑的位置。",
+              "en": "Naturally. Look who picked the spot."
+            },
+            {
+              "speaker": "Player",
+              "text": "卖出去分你们糖吃。",
+              "en": "When it sells, I'll split the candy money with you two."
             }
           ]
         }
@@ -1863,63 +1923,68 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一只手背带疤的粗手按住窗台，左耳缺了一块的男人堵在窗口前。",
-              "en": "A man with a rough, scarred hand pressed on the windowsill and a chunk missing from his left ear blocked the window."
+              "text": "一只带疤的手按住窗台，左耳缺了一块的男人堵在窗口前。",
+              "en": "A scarred hand plants itself on the sill as a man with a notch missing from his left ear blocks the window."
             },
             {
               "speaker": "Thug",
-              "text": "向你打听个人。",
-              "en": "I'm looking for information on someone."
+              "text": "跟上层那两位挺熟啊，老板。",
+              "en": "Pretty cozy with those two from the Upper Level, huh, boss."
             },
             {
               "speaker": "Thug",
-              "text": "最近总往你这儿跑的那两个上层区女人，平时几点过来、走哪条路？",
-              "en": "Those two Upper District women who keep coming around—what time do they usually show, and which route do they take?"
+              "text": "她们平时几点过来？走哪条通道？",
+              "en": "What time do they usually drop by? Which corridor do they take?"
             },
             {
               "speaker": "Player",
-              "text": "这儿只做买卖，不打听客人的底细。",
-              "en": "We only do business here. I don't ask about customers' backgrounds."
+              "text": "这儿只做买卖，不记客人的脚踪。",
+              "en": "I just run a shop here. I don't track where customers go."
             },
             {
               "speaker": "Thug",
-              "text": "少拿生意话搪塞我，尤其是手腕上戴镯子那个，我盯她两天了。",
-              "en": "Don't brush me off with shop talk. Especially the one with the bracelet on her wrist—I've had my eye on her for two days."
+              "text": "少跟我装糊涂，戴手镯那个我已经盯了两天了。",
+              "en": "Don't play dumb with me. I've been watching the one with the bracelet for two days."
             },
             {
               "speaker": "Thug",
-              "text": "上个月那只差点换了主的镯子，被她自己赎回去了吧？",
-              "en": "That bracelet last month that almost changed hands—she redeemed it herself, didn't she?"
+              "text": "上个月你柜里那只镯子，最后还是被她自己赎回去了吧？",
+              "en": "That bracelet in your case last month—she ended up redeeming it herself, didn't she?"
             },
             {
               "speaker": "Thug",
-              "text": "本来出钱想买的那位心里堵着气呢，镯子既然拿不到，就想请她本人过去坐坐。",
-              "en": "The one who meant to buy it is still stewing. Since he can't get the bracelet, he wants her to come over for a visit."
+              "text": "原先出钱想买的那位心里窝着火呢，咽不下这口气。",
+              "en": "The buyer who wanted it first is still burning over it. Won't let it slide."
             },
             {
               "speaker": "Thug",
-              "text": "上层区家里有的是钱，扣下个人，总比死物更好开价。",
-              "en": "Upper Level families have money to burn. Detaining a person is easier to price than a dead object."
+              "text": "既然东西没拿到，我们寻思着干脆把活人请过去坐坐。",
+              "en": "Since he didn't get the piece, we figured we'd invite the girl herself over for a sit-down."
+            },
+            {
+              "speaker": "Thug",
+              "text": "反正上层家里有钱，开口要多少都好商量。",
+              "en": "Upper Level families have plenty to spare—whatever price we name, they'll talk."
             },
             {
               "speaker": "Player",
               "text": "不买东西就让开窗口。",
-              "en": "If you're not buying, get away from the window."
-            },
-            {
-              "speaker": "Thug",
-              "text": "脾气还挺硬，你这破窗口摆的都是些什么玩意儿？",
-              "en": "Stubborn, huh? What kind of junk are you displaying in this shabby window?"
+              "en": "If you're not buying, clear the window."
             },
             {
               "speaker": "Narrator",
-              "text": "他顺手抓起柜台角那块带矿灰的矿石，在掌心里上下抛着。",
-              "en": "He grabs the ore from the counter corner, flecked with ore dust, and tosses it up and down in his palm."
+              "text": "他顺手抓起窗台角那块带灰的矿石，在掌心里抛了一下。",
+              "en": "He snatches a dusty chunk of ore off the corner of the sill and tosses it once in his palm."
+            },
+            {
+              "speaker": "Thug",
+              "text": "你这破铺子开在下层，最好想清楚该帮谁说话。",
+              "en": "Running a hole-in-the-wall down here, you'd better think hard about whose side you're on."
             },
             {
               "speaker": "Player",
-              "text": "客人的押品，放下。",
-              "en": "Customer's collateral. Put it down."
+              "text": "那是客人的押品。",
+              "en": "That's a customer's pawn."
             }
           ]
         },
@@ -1974,43 +2039,53 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "东西放下，马上走人。",
-              "en": "Put it down and get out. Now."
+              "text": "放下，走人。",
+              "en": "Put it down and get lost."
             },
             {
               "speaker": "Narrator",
-              "text": "那块矿石砸回柜台角，发出一声闷响，恰好停在旧铜怀表旁边。",
-              "en": "The ore slams back onto the counter corner with a dull thud and stops right beside the old copper pocket watch."
+              "text": "矿石砸回窗台，擦着旁边的旧铜怀表滚了一圈。",
+              "en": "The ore drops back onto the sill and rolls once right past an old copper pocket watch."
             },
             {
               "speaker": "Thug",
-              "text": "行，放下了。",
-              "en": "Fine. It's down."
+              "text": "脾气还挺硬。",
+              "en": "Got a stiff spine, huh."
             },
             {
               "speaker": "Thug",
-              "text": "不过你这扇挡风玻璃看着挺薄，那块破铜表摆在边上也容易摔。",
-              "en": "But your window glass looks thin, and that beat-up copper pocket watch at the edge could easily fall."
+              "text": "你这层玻璃可不厚，那块铜表摔地上也容易碎。",
+              "en": "That glass of yours isn't thick, and that copper watch won't survive a fall."
             },
             {
               "speaker": "Thug",
-              "text": "为了两个外人把整间铺子搭进去，你算算值不值？",
-              "en": "Risk your whole shop for two outsiders—ask yourself if it's worth it."
+              "text": "为了两个外人把铺子搭进去，你自己掂量值不值。",
+              "en": "Weigh it yourself—whether two outsiders are worth losing your whole shop over."
             },
             {
               "speaker": "Player",
-              "text": "到窗口的都是客，玻璃碎了我自己换。",
-              "en": "Everyone at the window is a customer. If the glass breaks, I'll replace it myself."
+              "text": "站到这扇窗前的都是客。",
+              "en": "Anyone who stands at this window is a customer."
+            },
+            {
+              "speaker": "Player",
+              "text": "玻璃碎了，我自己换。",
+              "en": "Glass breaks, I replace it myself."
             },
             {
               "speaker": "Thug",
-              "text": "有种，咱们走着瞧。",
-              "en": "Got nerve. We'll see about that."
+              "text": "行，这话我记下了。",
+              "en": "Fine. I'll remember that."
+            },
+            {
+              "speaker": "Thug",
+              "text": "等我们在巷子里堵着人，再来找你算这笔账。",
+              "en": "Once we corner them in the alley, we'll be back to settle up with you."
             },
             {
               "speaker": "Narrator",
-              "text": "他用指骨重重敲了两下铁窗框，转身混进了巷子暗处。",
-              "en": "He raps his knuckles hard twice on the iron window frame, then turns and melts into the alley shadows."
+              "text": "他用指节重重敲了两下窗框，转身混进了巷子暗处。",
+              "en": "He raps his knuckles hard twice against the window frame, then turns and melts into the dark alley."
             }
           ],
           "cursor_revision": 2
@@ -2901,68 +2976,63 @@
           "lines": [
             {
               "speaker": "Lydia",
-              "text": "把左胳膊伸过来，你单手系的布条又散了。",
-              "en": "Give me your left arm. The strip you tied one-handed came loose again."
+              "text": "把胳膊伸出来。",
+              "en": "Hold out your arm."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "看你这纱布松得，跟挂了条破布条似的。",
+              "en": "Look how loose that gauze is—hanging off you like a torn strip of rag."
+            },
+            {
+              "speaker": "Player",
+              "text": "干活蹭松了。今天怎么换了身这么体面的衣服下来？",
+              "en": "Worked itself loose while hauling stock. Why so dressed up coming down today?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "家里闷死个人，换身新裙子下来透透气不行啊？",
+              "en": "It was suffocating at home. Can't I put on a new dress and come down for air?"
             },
             {
               "speaker": "Narrator",
-              "text": "她隔着窗口低头，替你把松开的纱布重新绕紧。",
-              "en": "She bends through the window and rewraps your loose bandage tight."
+              "text": "她隔着窗口低头拆开旧纱布，换上新卷一圈圈绕紧。",
+              "en": "Leaning through the window, she unwraps the old gauze and winds a fresh roll tightly around your arm."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "治安部今天给家里回话了，那三个混混以后绝不敢再露面。",
+              "en": "Security got back to my family today. Those three thugs won't dare show their faces again."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "还有埃莉诺和伯母的上层住籍，我爸也帮着重新落好了。",
+              "en": "And my father got Eleanor and her mother's Upper Level residency sorted back out too."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "通行卡刚送过去，这下彻底没人敢找她们麻烦了。",
+              "en": "Their transit cards just got delivered. Nobody will dare give them trouble now."
             },
             {
               "speaker": "Player",
-              "text": "今天换了新衣服。",
-              "en": "New clothes today."
+              "text": "替我谢谢你家里人。",
+              "en": "Thank your family for me."
             },
             {
               "speaker": "Lydia",
-              "text": "哟，我还当你眼里只有货和账本呢。",
-              "en": "Oh? I thought you only had eyes for stock and the ledger."
+              "text": "谢他们干嘛，我是来办我自己的事的。",
+              "en": "Why thank them? I came down on my own business."
             },
             {
               "speaker": "Lydia",
-              "text": "家里那顿饭吃得闷死了，我特意回去换了一身才下楼。",
-              "en": "Dinner at home was so stifling. I went back to change before coming down."
+              "text": "喂，我想把你买下来。",
+              "en": "Hey, I want to buy you."
             },
             {
               "speaker": "Lydia",
-              "text": "对了，治安部上午刚给我回过话。",
-              "en": "Oh, and Security got back to me this morning."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "那三个家伙连着几天都没敢在配给站露面。",
-              "en": "Those three haven't dared show up at the ration station for days."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "顺带也托家里帮埃莉诺和伯母把上层的住籍和通行卡重新落好了，过两天她们就能搬回上层住。",
-              "en": "While I was at it, I had my family restore Eleanor and her mother's Upper Level residency and passes—they can move back up in a couple of days."
-            },
-            {
-              "speaker": "Player",
-              "text": "她肯搬回去？",
-              "en": "She agreed to move back?"
-            },
-            {
-              "speaker": "Lydia",
-              "text": "嘴上硬着说不欠我人情，可为了伯母还是松口了——不过放心，她才舍不得离你这扇窗太远。",
-              "en": "She acted stubborn about not owing me favors, though she gave in for her mother's sake—don't worry though, she'd never bear to stay far from your window."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "（深吸一口气）不过我今天过来，其实有件正事要谈。",
-              "en": "(Takes a deep breath) But I actually came today on serious business."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "我想把你整个人买下来。",
-              "en": "I want to buy you. All of you."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "……你先别笑。",
-              "en": "...Don't laugh yet."
+              "text": "整个人买下来那种！你先别笑，我是认真的。",
+              "en": "Like, buy all of you! Don't laugh—I'm serious."
             }
           ]
         },
@@ -3009,53 +3079,53 @@
           "lines": [
             {
               "speaker": "Player",
-              "text": "我不卖。",
-              "en": "I'm not for sale."
+              "text": "人和铺子都是非卖品，大小姐。",
+              "en": "Neither I nor the shop are for sale, my lady."
             },
             {
               "speaker": "Lydia",
-              "text": "不卖就不卖嘛，那你明天能不能关门歇一天？",
-              "en": "Fine, fine. Then could you close up for a day tomorrow?"
+              "text": "不卖就不卖，那租一天总行吧？",
+              "en": "Fine, not for sale. Then renting you for a day works, right?"
             },
             {
               "speaker": "Lydia",
-              "text": "我出两千信用点，补你明天少做的生意。",
-              "en": "I'll pay two thousand credits to cover tomorrow's lost business."
+              "text": "明天你把卷帘拉下来歇一天，别看店了。",
+              "en": "Tomorrow you pull the shutter down and take a day off. No watching the shop."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她把一张储值卡啪地拍在柜面上，手掌压着没挪开。",
+              "en": "She slaps a stored-value card onto the counter and keeps her palm pressed over it."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "两千信用点，我自己攒的零花钱，包你明天一整天的营业额。",
+              "en": "Two thousand credits—my own saved allowance. Covers your whole day's take tomorrow."
             },
             {
               "speaker": "Player",
-              "text": "钱哪儿来的？",
-              "en": "Where'd the money come from?"
+              "text": "一下出这么多，倒真舍得。",
+              "en": "Dropping that much at once—you really are willing to part with it."
             },
             {
               "speaker": "Lydia",
-              "text": "我自己攒的零花钱，没动家里的账。",
-              "en": "My own saved-up allowance. I didn't touch the family accounts."
+              "text": "从下电梯开始我就在背这几句话，路上差点走错巷子。",
+              "en": "I've been rehearsing those lines since I stepped off the lift. Almost took the wrong alley."
             },
             {
               "speaker": "Lydia",
-              "text": "两千够抵你一天的进账吗，要是不够——",
-              "en": "Is two thousand enough for a day's earnings? If not—"
-            },
-            {
-              "speaker": "Lydia",
-              "text": "不对，我就攒了这么多，按两千算。",
-              "en": "No, wait, that's all I saved. Two thousand it is."
-            },
-            {
-              "speaker": "Lydia",
-              "text": "刚才那句我从下电梯练到现在，差点拐错巷子。",
-              "en": "I practiced that line all the way from the elevator. Nearly took the wrong alley."
+              "text": "你就说接不接这单生意吧。",
+              "en": "Just say whether you're taking this deal or not."
             },
             {
               "speaker": "Player",
-              "text": "明天，早上开门的点。",
-              "en": "Tomorrow. Opening time."
+              "text": "接了。明早平时开窗的点，在外面等我。",
+              "en": "Deal. Wait outside tomorrow at the usual opening time."
             },
             {
               "speaker": "Lydia",
-              "text": "那可说定了，明早我在窗前等你！",
-              "en": "It's a deal, then! I'll be waiting at the window tomorrow morning!"
+              "text": "这可是你说的，敢赖账我就天天来堵你窗口。",
+              "en": "You said it. Try backing out and I'll be blocking your window every single day."
             }
           ],
           "cursor_revision": 2

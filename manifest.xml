@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.69</ModVersion>
-  <Description>1.69 rewrites the attendant route's core chapters around the single-page indenture in the counter drawer, the ledger's old-goods refurbishment column and signing with her own name; trims redundant dialogue choices across the common, romance, harem and prelude/threat chapters; revises CG chapter dialogue and expressions (including eleanor2/eleanor3 mappings, companion dialogue expressions and the post-apron business/dividend portraits); and adjusts several CG and route trigger gaps. All four languages are updated (4,109 keys); 1.68's album and debug tools and all earlier content remain. 1.69 重构侍从线核心章节：以柜底单页卖身契、账本“旧货整修栏”与“用我自己的名字”为主线，改写立契、安顿新住处、想试一次与旧约那一页等章节；精简共同线、恋爱线、后宫线及前奏/威胁章节的冗余选项；修订多场 CG 章节台词与表情（含 eleanor2/eleanor3 映射、同伴对白表情及白围裙后的经营/分红立绘）；调整部分 CG 与路线事件触发间隔。四语言同步，键集 4,109；保留 1.68 相册、调试工具及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.70</ModVersion>
+  <Description>1.70 rebuilds the revolution route's 11 chapters so the shopkeeper takes an active part with pawnshop skills (inspecting goods, testing guns, keeping accounts, taking risks and sharing underground codes) instead of acting as a passive listener, and aligns supplies and codes with the base game while keeping the restrained no-confession tone; it also refines CG, harem and attendant dialogue and expressions, trims the romance post-ending dailies to three scenes, and updates all four languages (4,147 keys). 1.69's attendant rewrite and all earlier content remain. 1.70 重构革命军线 11 章：店主以看货、验枪、算账、担险与暗号参与，让主角不再只是被动倾听；道具与暗号对齐《深空当铺》原版设定，保留极度克制、不捅破名分的路线基调；同时修订 CG/后宫/侍从线对白与表情，恋爱线结局后日常精简为 3 场；四语言同步，键集 4,147。保留 1.69 侍从线重构及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

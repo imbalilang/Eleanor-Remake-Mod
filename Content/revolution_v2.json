@@ -28,7 +28,7 @@
             {
               "speaker": "Narrator",
               "text": "埃莉诺提着帆布包站在窗口前，把一张叠好的手写单子拍在柜台上。",
-              "en": "Eleanor stands at the window with a canvas bag and slaps a folded handwritten list on the counter."
+              "en": "Eleanor stands at the window with a canvas bag and slaps a folded handwritten list onto the counter."
             },
             {
               "speaker": "Eleanor",
@@ -39,82 +39,72 @@
             {
               "speaker": "Player",
               "text": "止血、退烧、消毒，底下是枪。",
-              "en": "Hemostatics, fever meds, antiseptic. Guns at the bottom."
+              "en": "Hemostatics, fever meds, disinfectant—and guns at the bottom."
             },
             {
               "speaker": "Player",
-              "text": "你写的。",
-              "en": "You wrote this."
+              "text": "你真进那支队伍了？",
+              "en": "You really joined that unit?"
             },
             {
               "speaker": "Eleanor",
-              "text": "资料贴满全站第二天，上头替帕斯泰尔捂盖子，直接叫治安部封街搜人，是同查营养果案的队伍带我脱了身。",
-              "en": "The day after the research hit the walls, the Upper Level covered for Pastel and had Security lock down the street for me. The crew digging into the Nutrifruit case pulled me out."
+              "text": "资料贴满全站第二天，治安部就封街搜人。",
+              "en": "The day after the files were plastered all over the station, the Security Department sealed off the streets and searched for people."
             },
             {
               "speaker": "Eleanor",
-              "text": "他们正缺认得上层货号和账目的人。我留下来接手清点单子和管补给了。",
-              "en": "They were short on people who knew Upper Level stock codes and ledgers, so I stayed to handle order checks and shipments."
+              "text": "是同查营养果案的队伍带我脱的身。他们缺懂货号和账目的人。",
+              "en": "It was the unit investigating the Nutrifruit case that got me out. They were short on people who knew item numbers and ledgers."
             },
             {
               "speaker": "Eleanor",
-              "text": "难道缩在暗处等上面摸上门？母亲这笔账，还有上面这套吃人的规矩，我得亲手算清。",
-              "en": "Was I supposed to hide in the dark and wait for the Upper Level to come knocking? My mother's score—and the whole rotten system up there—I'm settling it myself.",
-              "expr": "determined"
+              "text": "我留下来清点单子、管补给。母亲这笔账，我得亲手算清。",
+              "expr": "determined",
+              "en": "I stayed on to check the lists and manage supplies. My mother's account—I'll settle it with my own hands."
+            },
+            {
+              "speaker": "Player",
+              "text": "单子上别写上层货号。换下层叫法，省得去别家惹麻烦。",
+              "en": "Don't put Upper Level item numbers on the list. Use Lower Level names—saves you trouble at other shops."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……行，记下了。",
+              "expr": "neutral",
+              "en": "...All right. Noted."
             },
             {
               "speaker": "Player",
               "text": "衣服大了一号。",
-              "en": "Your clothes are a size too big."
+              "en": "The clothes are a size too big."
             },
             {
               "speaker": "Eleanor",
-              "text": "队里发的衣服，肩线直接宽出两指。",
-              "en": "Unit-issue. The shoulders are two fingers too wide.",
-              "expr": "neutral"
+              "text": "队里发的，肩线宽出两指。以前裁缝反复量，现在能套上就行。",
+              "expr": "sad",
+              "en": "Issued by the unit. The shoulder seams are two fingers too wide. Before, the tailor measured me over and over—now, as long as I can get it on, it's fine."
             },
             {
               "speaker": "Eleanor",
-              "text": "以前在上面做衣服，裁缝总要反复量好几次。",
-              "en": "When I had clothes made on the Upper Level, the tailor measured me over and over.",
-              "expr": "sad"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "现在只要能套在身上就行了。",
-              "en": "Now anything I can pull on will do."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "刚才我穿这身走过街口，有人冲地上吐口水。",
-              "en": "I walked past the corner in this just now, and someone spat on the ground."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "也有人趁我不注意，往我兜里塞了半颗营养果。",
-              "en": "Someone else slipped half a Nutrifruit into my pocket when I wasn't looking.",
-              "expr": "soft"
+              "text": "刚才过街口，有人冲地上吐口水。也有人往我兜里塞了半颗营养果。",
+              "expr": "soft",
+              "en": "Just passed the street corner—someone spat on the ground. Someone else slipped half a Nutrifruit into my pocket."
             },
             {
               "speaker": "Player",
               "text": "今天就要拿药？",
-              "en": "You need the meds today?"
+              "en": "You need the medicine today?"
             },
             {
               "speaker": "Eleanor",
-              "text": "今天手头上的钱不够，单子上的货先不买。",
-              "en": "I don't have enough money today. I'm not buying anything on the list yet.",
-              "expr": "serious"
+              "text": "手头钱不够，先不买。先把这包旧工具卖成信用点，别问来路。",
+              "expr": "serious",
+              "en": "I don't have enough on me, so I'm not buying yet. First I'm turning this bag of old tools into credits—don't ask where they came from."
             },
             {
               "speaker": "Eleanor",
-              "text": "我先把这包旧工具卖成信用点，你别问来路。",
-              "en": "First I'm selling this bag of old tools for credits. Don't ask where they came from."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "等过两天凑够了数，我再拿单子过来买药。",
-              "en": "In a couple of days, once I've scraped enough together, I'll bring the list back for the meds."
+              "text": "过两天凑够了数，我再拿单子过来买药。",
+              "en": "Once I scrape together enough in a couple of days, I'll bring the list back for medicine."
             }
           ]
         },
@@ -123,19 +113,24 @@
             {
               "speaker": "Player",
               "text": "包解开，先看货。",
-              "en": "Open the bag. Let's see the goods."
+              "en": "Open the bag. Let's look at the goods first."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她拉开帆布包，把里面的旧工具一件件挪到柜台木面上。",
+              "en": "She opens the canvas bag and moves the old tools inside, one by one, onto the wooden counter."
             },
             {
               "speaker": "Eleanor",
-              "text": "（拉开帆布包）里面都是旧货，有两件边口还带着缺口。",
-              "en": "(Opening the canvas bag) It's all old stuff. Two pieces have chipped edges.",
-              "expr": "neutral"
+              "text": "里面都是旧货，有两件边口还带着缺口。",
+              "expr": "neutral",
+              "en": "It's all old stock. Two pieces have chipped edges."
             },
             {
               "speaker": "Eleanor",
-              "text": "头天夜里，治安部通知我去认尸。",
+              "text": "资料见报前一晚，治安部通知我去认尸。",
               "expr": "sad",
-              "en": "That first night, the Security Department called me in to identify a body."
+              "en": "The night before the files hit the papers, the Security Department called me in to identify a body."
             },
             {
               "speaker": "Eleanor",
@@ -144,19 +139,19 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "她的头发被人剪短了，我在那张纸底下签了字。",
-              "en": "Someone had cut her hair short. I signed at the bottom of the form."
+              "text": "她的头发被剪短了，我在纸底下签了字。",
+              "en": "Her hair had been cut short. I signed at the bottom of the form."
             },
             {
               "speaker": "Eleanor",
-              "text": "签完字走出来，外头已经满站贴着母亲的营养果研究资料。",
-              "en": "When I walked out after signing, my mother's Nutrifruit research was already plastered all over the station."
+              "text": "走出来时，外面已经满站贴着母亲的营养果研究资料。",
+              "en": "When I walked out, my mother's Nutrifruit research was already plastered all over the station."
             },
             {
               "speaker": "Eleanor",
               "text": "那明明是我母亲攒了半辈子的东西。",
-              "en": "That was half a lifetime of my mother's work.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "That was half a lifetime of my mother's work."
             },
             {
               "speaker": "Player",
@@ -165,51 +160,30 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "你没跟我说什么节哀，这样反倒让我松口气。",
-              "en": "You didn't tell me you're sorry for my loss. Honestly, that's a relief.",
-              "expr": "soft"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这几天那些空话我已经听够了。",
-              "en": "I've heard enough empty words these past few days."
+              "text": "你没说什么节哀，反倒让我松口气。这几天空话听够了。",
+              "expr": "soft",
+              "en": "You didn't tell me 'sorry for your loss.' Honestly, that's a relief. I've had enough empty words these past few days."
             },
             {
               "speaker": "Narrator",
-              "text": "她低下头，把包里的旧工具一件接一件挪到柜台木面上。",
-              "en": "She lowers her head and moves the old tools from the bag onto the wooden counter, one by one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "出发前队里有人劝我，让我把上面带下来的旧衣服也拿来。",
-              "expr": "serious",
-              "en": "Before I left, someone in the unit told me to bring the old clothes I brought down from the Upper Level too."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "他们说多换点信用点，就能给队里多拿几盒药。",
-              "en": "They said more credits would mean a few more boxes of meds for the unit."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我没把那些衣服带出来，怎么处置得由我自己定。",
-              "en": "I didn't bring those clothes. What happens to them is my call."
+              "text": "你拿起那把焊枪翻看底面，拿锉刀顺手磨平了一道上层编号。",
+              "en": "You pick up the welding torch, flip it over to check the underside, and casually file off an Upper Level serial number."
             },
             {
               "speaker": "Player",
-              "text": "成色看清了。",
-              "en": "I've checked the condition."
+              "text": "带编号的货别家不敢收。以后先拿来我这儿过手。",
+              "en": "Other shops won't dare take numbered goods. Bring them to me first from now on."
             },
             {
               "speaker": "Eleanor",
-              "text": "你按成色老老实实开价，不准凑整也不准多给。",
+              "text": "……少多管闲事。按成色老实开价，不准凑整也不准多给。",
               "expr": "determined",
-              "en": "Price it honestly by condition. No rounding up, no extra."
+              "en": "...Quit meddling. Price it honestly by condition. No rounding up, no overpaying."
             },
             {
               "speaker": "Eleanor",
-              "text": "我来这里是为了换钱办事，不是来让你可怜的。",
-              "en": "I'm here to get money and get things done, not to be pitied."
+              "text": "我来这儿是换钱办事，不是让你可怜的。",
+              "en": "I came here to get money and get things done, not to be pitied."
             }
           ]
         },
@@ -348,13 +322,13 @@
             {
               "speaker": "Narrator",
               "text": "一张涂改过的手写补给单被按在窗口台面上。",
-              "en": "A handwritten supply list covered in corrections is pressed onto the counter."
+              "en": "A handwritten supply list covered in corrections is pressed onto the window counter."
             },
             {
               "speaker": "Eleanor",
               "text": "前天卖旧工具换的信用点都在这儿了。",
-              "en": "All the credits from selling old tools the day before yesterday are here.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "All the credits from selling the old tools the day before yesterday are here."
             },
             {
               "speaker": "Eleanor",
@@ -364,13 +338,13 @@
             {
               "speaker": "Eleanor",
               "text": "队里年纪最小的那个队员三天前胳膊划了道口子。",
-              "en": "The youngest member of our team got a gash on his arm three days ago.",
-              "expr": "sad"
+              "expr": "sad",
+              "en": "The youngest member of the unit got a gash on his arm three days ago."
             },
             {
               "speaker": "Eleanor",
               "text": "谁知道昨晚突然烧得直说胡话。",
-              "en": "Then last night he spiked a fever and started raving."
+              "en": "Then last night he suddenly spiked a fever and started raving."
             },
             {
               "speaker": "Eleanor",
@@ -380,8 +354,8 @@
             {
               "speaker": "Eleanor",
               "text": "领队本来把底下的枪弹也画了圈，可手头的钱只够买一半。",
-              "en": "The team leader had circled the guns and ammo below too, but the money on hand only covers half.",
-              "expr": "determined"
+              "expr": "determined",
+              "en": "The leader had circled the guns and ammo at the bottom too, but the money on hand only covers half."
             },
             {
               "speaker": "Eleanor",
@@ -389,41 +363,61 @@
               "en": "Since I'm in charge of supplies, lifesaving medicine comes first. Guns and ammo can wait till next time."
             },
             {
-              "speaker": "Player",
-              "text": "绷带受过潮。",
-              "en": "The bandages are damp."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "（叹气）泛黄就泛黄吧。拿回去用开水煮过照样能用。",
-              "en": "(sighs) Yellowed is yellowed. Boil them when I get back and they'll still work.",
-              "expr": "neutral"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "要是搁在以前……算了，以前在上面我早把杯子摔了。",
-              "en": "If this were before... forget it. Back when I was up above, I'd have smashed a cup already.",
-              "expr": "soft"
-            }
-          ]
-        },
-        "v2_r1c2_s1": {
-          "lines": [
-            {
               "speaker": "Narrator",
               "text": "几盒药剂、血袋和泛黄的绷带一字排开摆在窗口内侧。",
               "en": "A row of medicine boxes, blood bags, and yellowed bandages is laid out inside the window."
             },
             {
               "speaker": "Player",
-              "text": "都在这，自己挑。",
-              "en": "It's all here. Pick what you need."
+              "text": "绷带受过潮。",
+              "en": "The bandages are damp."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她轻叹了口气，手指按在单子边缘。",
+              "en": "She sighs softly, fingers pressed to the edge of the list."
             },
             {
               "speaker": "Eleanor",
-              "text": "这袋血浆的日子还行。退烧药两盒，消毒剂三瓶，封口都没动过。",
-              "en": "The date on this blood bag is fine. Two boxes of fever medicine, three bottles of disinfectant. All seals unbroken.",
-              "expr": "serious"
+              "text": "泛黄就泛黄吧。拿回去用开水煮过照样能用。",
+              "expr": "neutral",
+              "en": "Yellowed is yellowed. Boil them when I get back and they'll still work."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "要是搁在以前……算了，以前在上面我早把杯子摔了。",
+              "expr": "soft",
+              "en": "If this were before... forget it. Back when I was up above, I'd have smashed a cup already."
+            }
+          ]
+        },
+        "v2_r1c2_s1": {
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "都在这，自己挑。",
+              "en": "It's all here. Pick what you want."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "你顺手把边上一盒退烧消炎药拨到后头，另换了一盒推过去。",
+              "en": "You casually slide the box of fever and anti-inflammatory medicine at the side to the back, and push a different box over instead."
+            },
+            {
+              "speaker": "Player",
+              "text": "那盒没批号，地下私造的药效不稳。看封口，拿这盒。",
+              "en": "That box has no lot number. Underground knockoffs have unreliable potency. Check the seal. Take this box."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……记住了。",
+              "expr": "serious",
+              "en": "...Noted."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "血浆日子还行。退烧药两盒、消毒剂三瓶，封口都没动过。",
+              "en": "The plasma's still in date. Two boxes of fever medicine, three bottles of disinfectant. Seals all unbroken."
             },
             {
               "speaker": "Eleanor",
@@ -433,19 +427,19 @@
             {
               "speaker": "Player",
               "text": "绷带算你便宜点。",
-              "en": "I'll discount the bandages."
+              "en": "I'll give you a discount on the bandages."
             },
             {
               "speaker": "Eleanor",
               "text": "不用你让。该多少信用点就按多少算！",
-              "en": "No discount. Charge exactly what the credits should be!",
-              "expr": "angry"
+              "expr": "angry",
+              "en": "No discount. Charge exactly what the credits should be!"
             },
             {
               "speaker": "Eleanor",
               "text": "我花的是队里的公账，没道理在这儿欠你一份私情。",
-              "en": "I'm spending the team's funds. No reason to owe you a personal favor.",
-              "expr": "determined"
+              "expr": "determined",
+              "en": "I'm spending the unit's funds. No reason to owe you a personal favor here."
             },
             {
               "speaker": "Eleanor",
@@ -455,8 +449,8 @@
             {
               "speaker": "Eleanor",
               "text": "往后队里的补给还是固定来你这儿拿。",
-              "en": "The team's supplies will keep coming from you from now on.",
-              "expr": "soft"
+              "expr": "soft",
+              "en": "The unit's supplies will keep coming from you from now on."
             },
             {
               "speaker": "Eleanor",
@@ -584,81 +578,92 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一张对折过的纸单拍在窗台上，最上面一行被铅笔涂黑了。",
-              "en": "A folded paper list slaps down on the counter, its top line blacked out in pencil."
+              "text": "一张折叠纸单从窗口推了进来，最顶上一行被铅笔涂得漆黑。",
+              "en": "A folded paper list is pushed in through the window, its top line blacked out in pencil."
             },
             {
               "speaker": "Eleanor",
-              "text": "今天拿上次留下的下半截单子。枪，还有配套的子弹。",
+              "text": "上次划掉的枪和子弹，今天拿。",
               "expr": "serious",
-              "en": "Today it's the bottom half of the list I left last time. A gun, and the ammunition that goes with it."
+              "en": "The gun and ammo crossed off last time—I'm taking them today."
             },
             {
               "speaker": "Player",
-              "text": "上次发烧的那个人退烧了？",
-              "en": "Did the one with the fever pull through?"
+              "text": "涂掉的那行是什么？",
+              "en": "What's the crossed-out line?"
             },
             {
               "speaker": "Eleanor",
-              "text": "早退了。昨晚还有力气嫌配发的营养果难吃。",
-              "expr": "neutral",
-              "en": "It broke days ago. Last night he had the strength to complain the ration Nutrifruit tasted awful."
-            },
-            {
-              "speaker": "Player",
-              "text": "单子最上面那行涂掉的是什么？",
-              "en": "What's blacked out on the top line?"
+              "text": "防弹衬垫。队里一个有旧伤的老手要的。",
+              "en": "A ballistic pad. For a veteran in the unit with an old injury."
             },
             {
               "speaker": "Eleanor",
-              "text": "护膝带。给队里那个膝盖有旧伤的人写的。",
+              "text": "前天晚上出去中了枪，人没回来。省了。",
               "expr": "sad",
-              "en": "A knee brace. I wrote it in for the one in the unit with the old knee injury."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "不用拿了。两晚前出去四个，天亮走回来三个。",
-              "en": "You don't need to bring it. Four went out two nights ago. Three walked back at dawn."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "他让人抬回来的时候，已经没气了。",
-              "expr": "hurt",
-              "en": "By the time they carried him back, he was already gone."
+              "en": "The night before last he went out, caught a bullet, and didn't come back. One less thing to buy."
             },
             {
               "speaker": "Player",
-              "text": "那晚你也去了？",
-              "en": "Were you out there that night too?"
+              "text": "这次谁用？",
+              "en": "Who's it for this time?"
             },
             {
               "speaker": "Eleanor",
-              "text": "没有，我留在据点核对账目。天亮去搭手的时候才看见。",
-              "expr": "sad",
-              "en": "No. I stayed at the base checking the accounts. I only saw it at dawn when I went out to help."
+              "text": "我。",
+              "expr": "serious",
+              "en": "Me."
             },
             {
               "speaker": "Eleanor",
-              "text": "领队说得对，不把家伙补齐，下次名单上划掉的人更多。",
+              "text": "提前说好，我以前没碰过真家伙，前几天压子弹还塞反了两次。",
+              "en": "Fair warning. I've never handled a real one, and a few days ago I loaded the rounds backwards twice."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我不会拆开看毛病。别给我拿半路卡壳的破烂。",
+              "en": "I can't strip a gun down to check for problems. Don't give me junk that jams halfway through."
+            },
+            {
+              "speaker": "Player",
+              "text": "那种便宜打印货别要了。等一下。",
+              "en": "Skip that cheap printed junk. Hold on."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "一把换好硬弹簧的重型手枪搁上窗台，枪柄朝外。",
+              "en": "A heavy pistol fitted with a stiff new spring is laid on the windowsill, grip facing out."
+            },
+            {
+              "speaker": "Player",
+              "text": "拉到底松手听回弹，再推弹匣、晃晃底座。自己试。",
+              "en": "Pull it all the way back and let go—listen for the snap. Then push the magazine in and wiggle the base. Try it yourself."
+            },
+            {
+              "speaker": "Player",
+              "text": "回弹发脆、底座不晃，就能带出去。",
+              "en": "Crisp return, no wobble in the base—then it's ready to take out."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她握住枪身拉到底松手，金属撞出一声脆响，又推紧弹匣晃了晃底座。",
+              "en": "She grips the pistol, pulls it all the way back and lets go—metal rings out a crisp snap. Then she seats the magazine and wiggles the base."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "手感很稳。记住了。",
               "expr": "determined",
-              "en": "The leader is right. If we don't fill out our gear, more names get crossed off the list next time."
+              "en": "Feels steady. I'll remember that."
             },
             {
               "speaker": "Eleanor",
-              "text": "我把丑话说在前头，我以前没碰过枪，前几天压子弹还塞反过两次。",
-              "expr": "tsun",
-              "en": "I'll say this up front: I've never handled a gun. A few days ago I loaded bullets backwards. Twice."
+              "text": "这笔走公账。弹簧和枪照实价算，不准抹零。",
+              "en": "This goes on the unit's account. Charge the spring and the gun at the real price. No rounding down."
             },
             {
-              "speaker": "Eleanor",
-              "text": "枪机要是发涩、有卡壳的毛病，你现在就直说，我不懂拆检。",
-              "expr": "serious",
-              "en": "If the actions are stiff, if they jam, tell me now. I don't know how to strip them down and check."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "弹药只要整盒没拆封的。价钱照实报，别因为刚才的话给我抹零。",
-              "en": "Ammunition only in unopened boxes. Quote the real price. Don't knock anything off because of what I just said."
+              "speaker": "Player",
+              "text": "好。看货吧。",
+              "en": "Good. Let's see the goods."
             }
           ]
         },
@@ -766,126 +771,96 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "埃莉诺穿了件战术背心站在窗口前，两手空空。",
-              "en": "Eleanor stands at the window in a tactical vest, empty-handed."
+              "text": "埃莉诺两手空空停在窗前，手肘抵上窗台。",
+              "en": "Eleanor stops at the window empty-handed, elbows propped on the sill."
             },
             {
               "speaker": "Eleanor",
-              "text": "别找账本了，我今天没带单子也没带货。",
-              "en": "Don't bother with the ledger. No list, no goods today."
+              "text": "今天不买也不卖。没客人吧？我就站一会儿。",
+              "expr": "neutral",
+              "en": "No buying or selling today. No customers, right? I'll just stand here a while."
             },
             {
               "speaker": "Player",
-              "text": "有事？",
-              "en": "Need something?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我就是顺路走过来，在外面待一会儿。",
-              "expr": "neutral",
-              "en": "I was passing by. I'll just stay out here a while."
+              "text": "站着吧。",
+              "en": "Stand, then."
             }
           ]
         },
         "v2_r2c2_s1": {
           "lines": [
             {
-              "speaker": "Player",
-              "text": "窗下椅子空着，坐吧。",
-              "en": "Chair under the window's free. Sit."
+              "speaker": "Eleanor",
+              "text": "上午队里清了趟屋子，把老队员落下的东西拢在一块儿。",
+              "en": "This morning the unit cleaned out a room and gathered up what an old member had left behind."
             },
             {
               "speaker": "Eleanor",
-              "text": "（她走过去坐下，椅子晃了一下）啧，有条腿短了一截。",
-              "en": "(She sits; the chair wobbles) Tch. One leg's short."
+              "text": "一件厚外套，一双旧鞋，还有个小铁皮盒。",
+              "en": "A heavy coat, a pair of old shoes, and a little tin box."
             },
             {
               "speaker": "Eleanor",
-              "text": "你这店里连把能安稳坐人的椅子都凑不出来吗？",
-              "en": "Can't this shop manage one chair a person can actually sit on?"
-            },
-            {
-              "speaker": "Player",
-              "text": "没回配给站对面？",
-              "en": "Not going back across from the ration station?"
+              "text": "有人说外套还能换点药，说完一屋子人都转过头看着我。",
+              "en": "Someone said the coat could still fetch some medicine. The moment they said it, everyone in the room turned to look at me."
             },
             {
               "speaker": "Eleanor",
-              "text": "那间小房子我前两天就已经退掉了。",
-              "en": "I gave up that little room a few days ago."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "既然每天都在队里忙活，干脆就搬进驻地住了。",
-              "en": "I'm with the unit every day anyway, so I moved into the base."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "搬走那天，同屋那个人还非要塞给我一条旧毯子。",
-              "en": "The day I left, my roommate insisted I take an old blanket."
-            },
-            {
-              "speaker": "Player",
-              "text": "驻地不忙？",
-              "en": "Base not busy?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "今天上午，队里把前阵子没回来的那个人留下的东西拢了拢。",
+              "text": "我以前哪儿拍过这种板。",
               "expr": "hurt",
-              "en": "This morning the unit gathered up what the one who didn't come back left behind."
+              "en": "I've never had to make that kind of call before."
             },
             {
               "speaker": "Eleanor",
-              "text": "就一件厚外套和一双鞋，外加一个小铁皮盒。",
-              "en": "Just a heavy coat, a pair of shoes, and a little tin box."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "有人提了一嘴，问要不要把那件外套拿去换点药回来。",
-              "en": "Someone suggested trading the coat for some medicine."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "话刚说完，屋里所有人就都转过头看着我，等我拿主意。",
-              "en": "The moment they said it, everyone in the room turned to me to decide."
-            },
-            {
-              "speaker": "Player",
-              "text": "那你怎么说的？",
-              "en": "What did you say?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "还能怎么说，我只丢下一句明天再议，自己先走出来了。",
-              "en": "What could I say? I told them we'd discuss it tomorrow, and walked out."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "以前在上面心里烦的时候，我还能躲进母亲的温室里待着。",
-              "expr": "soft",
-              "en": "Up above, when things got to me, I could hide in Mother's greenhouse."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "现在驻地里走两步就是人，连个能清静喘口气的地方都没有。",
-              "en": "At the base there are people every two steps. Nowhere quiet to breathe."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "比起来，反倒是你这破当铺的窗口外面更暖和清静一点。",
-              "en": "By comparison, outside your shabby pawnshop window is warmer. Quieter."
+              "text": "丢下一句明天再议，我就自己跑出来了。挺没出息的吧。",
+              "en": "I threw out a 'let's discuss it tomorrow' and walked out on my own. Pretty pathetic, huh."
             },
             {
               "speaker": "Narrator",
-              "text": "远处的街区响起了换班的铃声，她扶着窗台站起身。",
-              "en": "A shift bell rings in a distant block. She steadies herself on the sill and stands."
+              "text": "柜面上的旧账本摊开着，页脚压着一支笔。",
+              "en": "An old ledger lies open on the counter, a pen pinning down the bottom of the page."
+            },
+            {
+              "speaker": "Player",
+              "text": "当铺收死人的东西，物件留给活人撑下去。",
+              "en": "A pawnshop takes the dead's things. The goods stay with the living to keep them going."
+            },
+            {
+              "speaker": "Player",
+              "text": "人名另开一行记。两笔账不混。",
+              "en": "Names go on a separate line. Two accounts, never mixed."
+            },
+            {
+              "speaker": "Player",
+              "text": "怎么处分，你自己定。",
+              "en": "What to do with them is your call."
             },
             {
               "speaker": "Eleanor",
-              "text": "椅子我给你推回原位了，下次来之前记得把那条短腿垫平。",
+              "text": "……铁皮盒留着。明天让人把外套送去换消毒水。",
               "expr": "serious",
-              "en": "I pushed the chair back. Shim that short leg before I come again."
+              "en": "...Keep the tin box. Tomorrow I'll have someone take the coat to trade for antiseptic."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "鞋太破了，先收着。",
+              "en": "The shoes are too worn. Keep them for now."
+            },
+            {
+              "speaker": "Player",
+              "text": "嗯。",
+              "en": "Yeah."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "远处街区传来傍晚的换班铃声。",
+              "en": "An evening shift-change bell rings from a distant block."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "到点了，我得回去交底了。走了。",
+              "expr": "neutral",
+              "en": "Time's up. I need to get back and report. I'm heading out."
             }
           ]
         },
@@ -946,7 +921,7 @@
               "speaker": "Eleanor",
               "text": "我又来了，今天还是不买东西。",
               "expr": "neutral",
-              "en": "Me again. Still not buying anything."
+              "en": "Me again. Still not buying anything today."
             },
             {
               "speaker": "Player",
@@ -955,8 +930,8 @@
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺坐下后，把四折的纸和一张压平的糖纸放上柜台沿。",
-              "en": "Eleanor sits and sets a paper folded in four and a flattened candy wrapper on the counter's edge."
+              "text": "埃莉诺坐下后，把四折的纸和一张压平的巧克力糖纸放上柜台沿。",
+              "en": "Eleanor sits down and sets a paper folded in four and a flattened chocolate wrapper on the edge of the counter."
             },
             {
               "speaker": "Eleanor",
@@ -966,7 +941,7 @@
             {
               "speaker": "Eleanor",
               "text": "驻地墙上贴着的那份，第七行已经用黑墨划掉了。",
-              "en": "On the one posted at the base, line seven is struck out in black ink."
+              "en": "The copy posted on the wall at quarters already has line seven struck out in black ink."
             },
             {
               "speaker": "Eleanor",
@@ -980,19 +955,19 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "半杯热水搁在窗口柜台沿上，店里一时安静下来。",
-              "en": "Half a cup of hot water rests on the counter by the window, and the shop falls quiet."
+              "text": "半杯热水搁在窗口柜台沿上，她手指拢住温热的杯壁。",
+              "en": "Half a cup of hot water rests on the edge of the window counter; her fingers curl around the warm cup."
             },
             {
               "speaker": "Eleanor",
-              "text": "（她手指拢住温热的杯壁）那个人左膝一直不太好。",
-              "en": "(Her fingers close around the warm cup) His left knee was always bad.",
-              "expr": "neutral"
+              "text": "那个人身体一直不太好。",
+              "expr": "neutral",
+              "en": "That man was never in good health."
             },
             {
               "speaker": "Eleanor",
               "text": "一遇上管道返潮就疼，连爬楼梯都比别人慢半拍。",
-              "en": "It hurt whenever the pipes got damp. He was a beat slower on stairs than everyone."
+              "en": "It hurt whenever the pipes got damp, and he was a beat slower on stairs than everyone else."
             },
             {
               "speaker": "Eleanor",
@@ -1001,9 +976,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "他平时难得能分到一颗糖，吃完了也舍不得扔。",
-              "en": "He rarely got a piece of candy, and even after eating it he wouldn't toss the wrapper.",
-              "expr": "soft"
+              "text": "他平时难得能分到一块巧克力棒，吃完了也舍不得扔。",
+              "expr": "soft",
+              "en": "He rarely got a chocolate bar, and once he'd eaten it he couldn't bear to throw the wrapper away."
             },
             {
               "speaker": "Eleanor",
@@ -1023,8 +998,8 @@
             {
               "speaker": "Eleanor",
               "text": "他听完也不恼，就挠着头冲我笑。",
-              "en": "He didn't get mad when he heard that. He just scratched his head and grinned at me.",
-              "expr": "smile"
+              "expr": "smile",
+              "en": "He didn't get mad. He just scratched his head and grinned at me."
             },
             {
               "speaker": "Eleanor",
@@ -1033,43 +1008,42 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "上午打开盒子看的时候，其实还差一点才装满。",
-              "en": "When I opened the box this morning, it actually wasn't quite full yet.",
-              "expr": "hurt"
+              "text": "今早打开盒子看的时候，其实还差一点才装满。",
+              "expr": "hurt",
+              "en": "When I opened the box this morning, it actually wasn't quite full yet."
             },
             {
               "speaker": "Eleanor",
-              "text": "单子上那条护膝带，每次都被我排在药和子弹后面。",
-              "expr": "hurt",
-              "en": "That knee strap on the list, I always put it after meds and ammo."
+              "text": "单子上那块防弹衬垫，每次都被我排在药和子弹后面。",
+              "en": "That ballistic pad on the list—I always put it after the medicine and bullets."
             },
             {
               "speaker": "Eleanor",
               "text": "买东西的先后顺序，明明都是我亲手定的。",
-              "en": "And I'm the one who set the order we buy things in."
+              "en": "I'm the one who set the order we buy things in."
             },
             {
               "speaker": "Player",
-              "text": "护膝带救不了那天晚上。",
-              "en": "A knee strap couldn't have saved that night."
+              "text": "防弹衬垫救不了那天晚上。",
+              "en": "A ballistic pad couldn't have saved that night."
             },
             {
               "speaker": "Eleanor",
               "text": "那也轮不到你来替我开脱！",
-              "expr": "serious",
+              "expr": "angry",
               "en": "That doesn't mean you get to make excuses for me!"
             },
             {
               "speaker": "Eleanor",
               "text": "……算了，你说得对，是我自己在钻牛角尖。",
-              "expr": "neutral",
+              "expr": "serious",
               "en": "...Forget it. You're right. I'm just tying myself in knots."
             },
             {
               "speaker": "Eleanor",
               "text": "有时候我真不知道，除了跑物资和点子弹，我还剩什么。",
-              "en": "Sometimes I honestly don't know what's left of me besides running lists and counting bullets.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "Sometimes I honestly don't know what's left of me besides hauling supplies and counting bullets."
             },
             {
               "speaker": "Eleanor",
@@ -1083,9 +1057,9 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "（她低头看着那行空白）你眼神倒是一如既往地毒。",
+              "text": "你倒是什么都看在眼里。",
               "expr": "soft",
-              "en": "(She looks down at the blank line) Sharp-eyed as ever, aren't you."
+              "en": "You see everything, don't you."
             },
             {
               "speaker": "Eleanor",
@@ -1098,14 +1072,20 @@
               "en": "As for the coat he left behind, I'm still trading it for antiseptic tomorrow."
             },
             {
+              "speaker": "Narrator",
+              "text": "一块没卖掉的防弹衬垫从窗内推到了柜台沿上。",
+              "en": "An unsold ballistic pad is pushed out from inside the window to the edge of the counter."
+            },
+            {
               "speaker": "Eleanor",
-              "text": "咦，这把破椅子今天怎么一点都不晃了？",
-              "en": "Huh. Why isn't this junk chair wobbling at all today?"
+              "text": "怎么，今天我可一点钱都没带。",
+              "expr": "neutral",
+              "en": "What? I didn't bring any money today."
             },
             {
               "speaker": "Player",
-              "text": "拿硬纸片垫了。",
-              "en": "Shimmed it with cardboard."
+              "text": "放着也是积灰，给队里用吧。",
+              "en": "It'll just gather dust sitting here. Let the unit have it."
             },
             {
               "speaker": "Eleanor",
@@ -1115,8 +1095,8 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "我得回驻地赶早清点药品了，以后没单子我也照样来坐。",
-              "en": "I need to get back to base early to count meds. Even without a list, I'll still come sit here."
+              "text": "我得回驻地清点药品了，以后没单子我也照样来坐。",
+              "en": "I need to get back to quarters and count the medicine. Even without a list, I'll still come sit here."
             }
           ]
         },
@@ -1189,14 +1169,14 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "天还没亮，半拉开的卷帘窗外响起两下很轻的敲击声。",
-              "en": "Before dawn, two soft knocks sound outside the half-raised shutter window."
+              "text": "天还没亮，拉下的卷帘外响起两下很轻的敲击声。",
+              "en": "Before dawn, two very soft knocks come from outside the lowered shutter."
             },
             {
               "speaker": "Eleanor",
-              "text": "吵醒你了？我看里面还亮着灯。",
-              "en": "Did I wake you? I saw the light was still on.",
-              "expr": "soft"
+              "text": "吵醒你了？我看门缝还透着灯。",
+              "expr": "soft",
+              "en": "Did I wake you? I saw light leaking through the door crack."
             },
             {
               "speaker": "Player",
@@ -1210,25 +1190,25 @@
             },
             {
               "speaker": "Player",
-              "text": "那就站窗口喘口气。",
-              "en": "Then stand at the window and catch your breath."
+              "text": "卷帘半拉着。先站这儿喘口气。",
+              "en": "The shutter's half down. Stand here and catch your breath first."
             },
             {
               "speaker": "Eleanor",
               "text": "我杀了人。",
-              "en": "I killed someone.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "I killed someone."
             },
             {
               "speaker": "Eleanor",
               "text": "就在后半夜那场行动里。",
-              "en": "In the operation late last night."
+              "en": "In that operation late last night."
             },
             {
               "speaker": "Eleanor",
               "text": "驻地那边一屋子都是人，这话我没法跟他们提。",
-              "en": "Back at base the room's full of people. I can't bring this up with them.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "Back at quarters the room's full of people. I can't bring this up with them."
             }
           ]
         },
@@ -1278,8 +1258,8 @@
             {
               "speaker": "Eleanor",
               "text": "领队这次让我带着队里年纪最小的那个一起走。",
-              "en": "This time the squad leader had me take the youngest in the unit with me.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "This time the leader had me take the youngest in the unit along."
             },
             {
               "speaker": "Eleanor",
@@ -1293,24 +1273,19 @@
             },
             {
               "speaker": "Eleanor",
-              "text": "枪口正对着他，我脑子里什么都没来得及想。",
-              "en": "His gun was pointed right at him. I didn't have time to think."
+              "text": "枪口正对着他，我脑子里什么都没来得及想。手指自己就扣下去了。",
+              "en": "The muzzle was pointed right at him. I had no time to think. My finger pulled the trigger on its own."
             },
             {
               "speaker": "Eleanor",
-              "text": "手指自己就扣下去了。",
-              "en": "My finger just pulled the trigger on its own."
+              "text": "你挑的那把枪，半点没卡壳。连让我犹豫的空当都没给。",
+              "expr": "hurt",
+              "en": "The gun you picked didn't jam once. It didn't even give me a moment to hesitate."
             },
             {
               "speaker": "Eleanor",
-              "text": "可笑吧，前阵子我还是个连子弹都会装反的人。",
-              "en": "Funny, right? Not long ago I'd load bullets in backwards.",
-              "expr": "hurt"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "结果刚才那一枪稳得离谱。",
-              "en": "And that shot just now was absurdly steady."
+              "text": "可笑吧，前阵子我还是个连子弹都会装反的人，那一枪居然稳得离谱。",
+              "en": "Funny, right? Not long ago I was still loading bullets backwards, and that shot was absurdly steady."
             },
             {
               "speaker": "Player",
@@ -1320,40 +1295,40 @@
             {
               "speaker": "Eleanor",
               "text": "没事，刚回驻地那会儿还有精神嫌早饭凉了。",
-              "en": "Fine. Back at base he had energy to complain breakfast was cold."
+              "en": "He's fine. When we got back to quarters, he still had the energy to complain his breakfast was cold."
             },
             {
               "speaker": "Eleanor",
               "text": "所以我一点也不后悔开那一枪。",
-              "en": "So I don't regret that shot one bit.",
-              "expr": "serious"
+              "expr": "serious",
+              "en": "So I don't regret firing that shot one bit."
             },
             {
               "speaker": "Eleanor",
               "text": "可对面倒下不动的时候，枪口还笔直飘着一缕细烟。",
-              "en": "But when the other guy went down and stayed down, a thin wisp of smoke rose straight from the muzzle.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "But when the one across from me dropped and stopped moving, a thin wisp of smoke was still drifting straight up from the muzzle."
             },
             {
               "speaker": "Eleanor",
               "text": "我现在只要一闭上眼，满脑子就全是那缕散不掉的烟。",
-              "en": "Now every time I close my eyes, that smoke is all I see. It won't clear."
+              "en": "Now whenever I close my eyes, all I can see is that wisp of smoke that won't fade."
             },
             {
               "speaker": "Player",
               "text": "天还没亮，不急着走。",
-              "en": "It's not dawn yet. No rush to go."
+              "en": "Not light out yet. No rush."
             },
             {
               "speaker": "Eleanor",
               "text": "……我眼睛有点酸，吹了太多冷风。",
-              "en": "...My eyes are stinging. Too much cold wind.",
-              "expr": "hurt"
+              "expr": "hurt",
+              "en": "...My eyes are stinging a little. Too much cold wind."
             },
             {
               "speaker": "Narrator",
-              "text": "清晨冷风掠过空巷，她绷了一夜的肩膀微颤着一点点沉向你的肩头。",
-              "en": "Cold morning wind sweeps the empty alley. The shoulders she held tense all night tremble and slowly sink against yours."
+              "text": "你推开侧门走到冷风里，她绷了一夜的肩膀一松，慢慢沉向你肩头。",
+              "en": "You push the side door open and step into the cold wind. The shoulders she held braced all night loosen, and she slowly sinks against your shoulder."
             }
           ]
         },
@@ -1445,23 +1420,23 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "天刚蒙蒙亮，店里留着盏暗灯，窗外那把旧椅子昨晚就没收回去。",
-              "en": "Barely dawn. A dim lamp is still on in the shop. The old chair outside the window never got brought in last night."
+              "text": "天刚蒙蒙亮，店里留着盏暗灯，窗外那把椅子昨晚就没收回去。",
+              "en": "First gray of dawn. A dim lamp still burns in the shop, and the chair outside the window was never taken in last night."
             },
             {
               "speaker": "Eleanor",
               "text": "你这椅子昨晚干脆就没往里搬吧？",
-              "en": "You didn't even bother bringing this chair in last night, did you?"
+              "en": "You never even brought this chair in last night, did you?"
             },
             {
               "speaker": "Eleanor",
               "text": "你倒是挺会算计我什么时候过来，今天也没带单子。",
-              "en": "You've got my schedule figured out. No list today, by the way."
+              "en": "You sure know how to figure out when I'll drop by. No list today, either."
             },
             {
               "speaker": "Player",
               "text": "热水。这半块是我早饭。",
-              "en": "Hot water. This half is my breakfast."
+              "en": "Hot water. This half's my breakfast."
             },
             {
               "speaker": "Player",
@@ -1469,104 +1444,106 @@
               "en": "Not supplies. Not on the books."
             },
             {
+              "speaker": "Narrator",
+              "text": "她接过面包咬了一小口，皱了皱眉。",
+              "en": "She takes the bread, bites off a little, and frowns."
+            },
+            {
               "speaker": "Eleanor",
-              "text": "（接过面包咬了一小口）干得简直能噎死人。",
+              "text": "干得简直能噎死人。",
               "expr": "neutral",
-              "en": "(Takes the bread and bites off a little.) Dry enough to choke on."
+              "en": "Dry enough to choke someone to death."
             },
             {
               "speaker": "Eleanor",
               "text": "不过比营养果强多了，这话你可别让队里听见。",
               "expr": "soft",
-              "en": "Still beats Nutrifruit. Don't let the unit hear I said that."
+              "en": "Still way better than Nutrifruit. Don't let the unit hear me say that."
             },
             {
               "speaker": "Player",
               "text": "手比前两天稳了。",
-              "en": "Your hands are steadier than a couple days ago."
+              "en": "Hands are steadier than a couple of days ago."
             },
             {
               "speaker": "Eleanor",
               "text": "还是有一点抖，但总算不像那天似的控制不住了。",
-              "en": "Still shaking a little, but at least not like that day, when I couldn't stop it."
+              "en": "Still a bit shaky. But at least it's not out of control like that day."
             },
             {
               "speaker": "Eleanor",
               "text": "昨晚闭上眼，枪口那缕细烟散了一半，天亮前勉强睡了一会儿。",
-              "en": "Last night when I closed my eyes, half that smoke was gone. I managed some sleep before dawn."
+              "en": "Last night when I closed my eyes, that wisp of smoke from the muzzle faded by half. I managed to sleep a little before dawn."
             },
             {
               "speaker": "Eleanor",
               "text": "喂，我大清早跑来这儿坐着的事，你千万别往队里说。",
               "expr": "serious",
-              "en": "Hey. Don't you dare tell the unit I come sit here at the crack of dawn."
+              "en": "Hey. Don't you dare tell the unit I came here to sit this early in the morning."
             },
             {
               "speaker": "Eleanor",
               "text": "驻地那边现在都觉得我稳得像块石头，连领队都打算让我带人了。",
-              "en": "Everyone at base thinks I'm steady as a rock. The squad leader even wants me leading people."
+              "en": "Back at quarters they all think I'm steady as a rock now. Even the leader's planning to put people under me."
             },
             {
               "speaker": "Eleanor",
               "text": "这时候要是露了怯，底下的人心里该没底了。",
-              "en": "If I show nerves now, the ones under me will lose their footing."
+              "en": "If I show weakness now, the people under me won't have anything solid to stand on."
             },
             {
               "speaker": "Player",
               "text": "那个年轻队员呢？",
-              "en": "And the young squad member?"
+              "en": "What about the young one?"
             },
             {
               "speaker": "Eleanor",
               "text": "别提了，那小子昨天居然跑来问我眼睛怎么红了。",
-              "en": "Don't get me started. Yesterday the kid actually asked why my eyes were red."
+              "en": "Don't get me started. Yesterday that kid actually asked me why my eyes were red."
             },
             {
               "speaker": "Eleanor",
               "text": "我没好气地把他训了一顿，让他先把散开的鞋带系紧。",
-              "en": "I snapped at him and told him to tie his loose shoelaces first."
+              "en": "So I chewed him out, testy as anything, and told him to tie his loose laces first."
             },
             {
               "speaker": "Eleanor",
               "text": "结果他现在一看见我，第一件事就是低头检查鞋带。",
               "expr": "smile",
-              "en": "Now the first thing he does when he sees me is check his shoelaces."
+              "en": "Now the first thing he does whenever he sees me is look down and check his laces."
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺把剩下的一小角面包用纸包好，仔细揣进衣兜里。",
-              "en": "Eleanor wraps the last corner of bread in paper and tucks it carefully into her pocket."
+              "text": "她包好剩下的面包揣进兜里。你顺手往她包侧塞进一卷封口止血绷带。",
+              "en": "She wraps up the rest of the bread and tucks it in her pocket. You slip a sealed roll of hemostatic bandage into the side of her bag."
             },
             {
               "speaker": "Eleanor",
-              "text": "留着路上垫肚子吧，我得赶回去点算弹药了。",
-              "en": "I'll save it for the road. I need to get back and count ammo."
+              "text": "……什么东西？",
+              "expr": "neutral",
+              "en": "...What's that?"
+            },
+            {
+              "speaker": "Player",
+              "text": "多出来的一卷，不走公账。",
+              "en": "A spare roll. Off the books."
             },
             {
               "speaker": "Eleanor",
-              "text": "对了，队里明早要进外环封锁区跑一趟，这几天大概不过来。",
-              "en": "Oh, right—the squad's heading into the outer sealed sector tomorrow morning. I probably won't come by for a few days."
+              "text": "……算我记着了。对了，队里明早进外环，这几天不过来。",
+              "expr": "soft",
+              "en": "...I'll remember that. Oh, and the unit moves into the outer ring tomorrow morning. I won't be by for a few days."
             },
             {
               "speaker": "Player",
               "text": "下次不用等到开门。",
-              "en": "Next time, don't wait for opening."
+              "en": "Next time, no need to wait for opening."
             },
             {
               "speaker": "Eleanor",
-              "text": "谁答应过你还有下次了？",
-              "expr": "neutral",
-              "en": "Who said there'd be a next time?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "这窗下冷风嗖嗖的，冷得要命。",
-              "en": "The wind under this window cuts right through you. It's freezing."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "你要是愿意留着椅子吹冷风，那也随你的便。",
-              "en": "If you want to leave the chair out in the cold, suit yourself."
+              "text": "谁答应过你还有下次？你爱留着椅子吹冷风，随你的便。",
+              "expr": "serious",
+              "en": "Who ever promised you a next time? If you want to leave the chair out in the cold wind, suit yourself."
             }
           ]
         }
@@ -1593,113 +1570,98 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一只扎紧的帆布袋搁上窗口台面，里头金属碰撞发出闷响。",
-              "en": "A tied canvas sack lands on the counter, metal clanking dully inside."
+              "text": "一只沉甸甸的帆布袋搁上窗口台面。",
+              "en": "A heavy canvas bag lands on the window counter."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "你就是这家店的老板吧？",
-              "en": "You're the shopkeeper here?"
+              "text": "老板，出批废料。",
+              "en": "Boss. Selling a batch of scrap."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "埃莉诺昨早天还没亮就跟着队伍进外环封锁区了，这一趟少说得十天。",
-              "en": "Eleanor headed into the outer sealed sector with the squad before dawn yesterday. This run'll take ten days at least."
-            },
-            {
-              "speaker": "RevQuartermaster",
-              "text": "她临走前特意交代我，仓库里多出来的材料只管往你这儿送。",
-              "en": "Before she left she told me to bring any surplus materials from the depot straight to you."
-            },
-            {
-              "speaker": "RevQuartermaster",
-              "text": "说是你这儿给价痛快，不爱磨嘴皮子。",
-              "en": "Said you give a straight price and don't haggle."
+              "text": "折现换点肉罐头，留守的人得补补体力。",
+              "en": "Turning it into cash for some canned meat. The ones staying behind need to get their strength up."
             },
             {
               "speaker": "Player",
-              "text": "她走之前还顺利吗？",
-              "en": "Was everything smooth before she left?"
+              "text": "外环有信吗？",
+              "en": "Any word from the outer ring?"
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "那姑娘办事，比我们这帮老油条还较真。",
-              "en": "That girl takes things more seriously than us old hands."
+              "text": "没那么快，这一趟要断联十天。",
+              "en": "Not that soon. This trip means ten days of radio silence."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "出发头一晚，她攥着张手写单子，挨个查全队的背包。",
-              "en": "The night before they left, she went through every pack in the squad with a handwritten list."
+              "text": "他们才刚进去两天。",
+              "en": "They've only been in for two days."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "有个老队员嫌烦不乐意，她也不吵，就抱起胳膊在旁边站着盯。",
-              "en": "One old-timer got annoyed. She didn't argue, just crossed her arms and stood there staring."
+              "text": "不过出发前，埃莉诺把全队的装备和公账对得一清二楚。",
+              "en": "Still, before they set out, Eleanor had the whole unit's gear and accounts squared away down to the last item."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "盯到那老小子自己发毛，解开包一翻，还真漏了一卷绷带。",
-              "en": "Stared until he got nervous, opened his pack, and sure enough, a roll of bandages was missing."
+              "text": "连一颗备用螺丝都没差，省了我不少事。",
+              "en": "Not a single spare screw off. Saved me plenty of trouble."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "队里最年轻那毛头小子，鞋带松了她一眼就瞅见。",
-              "en": "The youngest kid's bootlace came loose and she spotted it right away."
+              "text": "就是有件事挺怪。",
+              "en": "Only one thing was odd."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "硬是站在跟前催了三遍，看着人打成死结才肯挪步。",
-              "en": "Stood there and made him retie it three times, wouldn't move until it was double-knotted."
+              "text": "清点的时候，她自己包里多出一卷没走公账的止血绷带。",
+              "en": "During the count, an extra roll of hemostatic bandage turned up in her own bag, not on the books."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "她自己那个包本来就塞得最沉。",
-              "en": "Her own pack was already the heaviest."
+              "text": "我随口问了一句。",
+              "en": "I asked her offhand."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "临出发前，她愣是把全队大半的急救药全揽过去塞进了自己包里。",
-              "en": "Right before they set off, she took most of the squad's first-aid supplies and stuffed them in her own pack."
-            },
-            {
-              "speaker": "Player",
-              "text": "很像她会干的事。",
-              "en": "Sounds like her."
-            },
-            {
-              "speaker": "RevQuartermaster",
-              "text": "谁说不是呢，刚来那会儿我们还当是个娇生惯养的大小姐。",
-              "en": "Tell me about it. When she first came we figured she was some pampered rich girl."
-            },
-            {
-              "speaker": "RevQuartermaster",
-              "text": "现在队里上下，没人敢拿她当外人看。",
-              "en": "Now nobody in the squad treats her as an outsider."
+              "text": "她冷着脸说是自己备的，不让我多打听。",
+              "en": "She turned cold and said she'd brought it herself, and told me not to pry."
             },
             {
               "speaker": "Narrator",
-              "text": "军需官解开帆布袋口的麻绳，露出里头擦拭干燥的废金属与金属锭。",
-              "en": "The Quartermaster unties the sack, revealing scrap and ingots wiped dry."
+              "text": "帆布袋口解开，露出分类捆好的铜线与铁件。",
+              "en": "The canvas bag is opened, revealing sorted bundles of copper wire and iron fittings."
+            },
+            {
+              "speaker": "Player",
+              "text": "铜线成色还行，铁件有点锈。",
+              "en": "Copper wire's decent. Iron's a bit rusty."
+            },
+            {
+              "speaker": "Player",
+              "text": "街尾老马那儿昨天刚进了一批肉罐头。",
+              "en": "Old Ma at the end of the street just got a batch of canned meat in yesterday."
+            },
+            {
+              "speaker": "Player",
+              "text": "过去报我名字，他按进价给你。",
+              "en": "Go tell him my name. He'll give you cost price."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "行了，不扯闲话了，说正事。",
-              "en": "All right, enough talk. Down to business."
+              "text": "行，省得我再去黑市挨家问价了。",
+              "en": "Good. Saves me going door to door at the black market."
             },
             {
               "speaker": "RevQuartermaster",
-              "text": "这袋子废金属和金属锭都是提前晾干的，她走前亲自点过数、封好口。",
-              "en": "This scrap and these ingots were dried in advance. She counted and sealed them herself before leaving."
+              "text": "那你先看看这袋能折多少。",
+              "en": "Then see what this bag will fetch."
             },
             {
-              "speaker": "RevQuartermaster",
-              "text": "我们留守的人手头紧，急着折现买批口粮。",
-              "en": "Those of us left behind are short on funds and need to cash out for rations."
-            },
-            {
-              "speaker": "RevQuartermaster",
-              "text": "我按市面折个价出给你，你给掌掌眼，看看能出多少？",
-              "en": "I'll go by market rate. Take a look and tell me what you can offer."
+              "speaker": "Player",
+              "text": "把袋子往里推一点，过秤。",
+              "en": "Push the bag in a little. On the scale."
             }
           ]
         },
@@ -1793,10 +1755,6 @@
         },
         {
           "type": "lines",
-          "block": "v2_r4c2_c1_o1"
-        },
-        {
-          "type": "lines",
           "block": "v2_r4c2_s1"
         }
       ],
@@ -1805,78 +1763,53 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "一名裤腿沾满机油和锈灰的革命军战士一瘸一拐地走到营业窗口前。",
-              "en": "A Revolutionary Fighter, pants streaked with grease and rust dust, limps up to the service window."
+              "text": "一个一瘸一拐的身影走到窗外，把沉重的帆布包托上窗台。",
+              "en": "A limping figure comes up to the window and heaves a heavy canvas bag onto the sill."
             },
             {
               "speaker": "RevFighter",
-              "text": "老板，埃莉诺让我顺路过来找你。",
-              "en": "Eleanor told me to stop by on my way back."
+              "text": "老板，收货吗？",
+              "en": "Boss, buying?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "我脚崴了，只能先撤下来。",
+              "en": "Sprained my ankle. Had to pull out early."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "顺便把我们缴获的一批左轮、手枪和子弹拿来换点钱。",
+              "en": "Figured I'd bring back the revolvers, pistols, and ammo we captured and turn them into some cash."
             },
             {
               "speaker": "Player",
-              "text": "脚怎么了？他们人呢？",
-              "en": "What happened to your foot? Where are the others?"
+              "text": "外环那边怎么样？",
+              "en": "How's it look out in the outer ring?"
             },
             {
               "speaker": "RevFighter",
-              "text": "前面那拨人还在外环，我走到第三天夜里踩空铁栅崴了脚。",
-              "en": "The rest of the squad's still in the outer ring. On the third night I missed a grating and twisted my ankle."
+              "text": "不太顺，我们钻旧维修管廊的时候正好赶上断电。",
+              "en": "Not great. A blackout hit just as we were crawling through the old maintenance tunnels."
             },
             {
               "speaker": "RevFighter",
-              "text": "领队嫌我留着拖慢脚程，就派我先折返回来了。",
-              "en": "The squad leader said I'd slow them down, so he sent me back early."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "半道上我们端了上面派来的安保哨卡，缴获了点手枪和弹药。",
-              "en": "On the way we hit an Upper Level security checkpoint and seized some pistols and ammo."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "埃莉诺交代我把这批货直接拿来你店里变现。",
-              "en": "Eleanor told me to bring the haul straight here and cash it in."
+              "text": "好在埃莉诺在后头压着，才把我们全带了出来。",
+              "en": "If Eleanor hadn't held the rear, we'd never have gotten out."
             },
             {
               "speaker": "Player",
-              "text": "前头的路不好走？",
-              "en": "Rough road ahead?"
+              "text": "她人呢？",
+              "en": "Where is she?"
             },
             {
               "speaker": "RevFighter",
-              "text": "可不是嘛，前两天钻了一段震塌的旧维修管道。",
-              "en": "You said it. A couple days back we crawled through a collapsed maintenance duct."
+              "text": "还在外面盯着，那边通讯一直断着。",
+              "en": "Still out there keeping watch. Comms have been down the whole time."
             },
             {
               "speaker": "RevFighter",
-              "text": "里头黑得伸手不见五指，领队只能在最前头探路。",
-              "en": "Pitch black in there. The squad leader had to scout up front."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "埃莉诺断后带着我们五个人，每走几步就低声点一遍名。",
-              "en": "Eleanor took the rear with the five of us, calling roll under her breath every few steps."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "她还拿绳子把队里最年轻那小子拴在自己左手边。",
-              "en": "She even roped the youngest kid in the unit to her left hand."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "那么黑的断电管廊，硬是一个没落地全让她带出来了。",
-              "en": "That blacked-out duct was pitch dark, and she got every one of us through."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "后来我脚崴了走不动，也是她二话没说拽过我半个背包。",
-              "en": "Later I twisted my ankle and couldn't keep up. She took half my pack without a word."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "她把那半个包甩自己肩上，就冷着脸丢给我一句闭嘴跟紧。",
-              "en": "Slung it over her shoulder, gave me a cold look, and said, \"Shut up and keep up.\""
+              "text": "按计划，她们过两天会走西口回来。",
+              "en": "If all goes to plan, they'll come back through the West Gate in a couple of days."
             }
           ]
         },
@@ -1903,38 +1836,48 @@
           "lines": [
             {
               "speaker": "RevFighter",
-              "text": "（拍了下脑门）差点把她私下交代的正事给忘了。",
-              "en": "(Slaps forehead) Almost forgot what she told me in private."
+              "text": "对了，我走之前她还私下嘱咐了我两句。",
+              "en": "Oh, right—before I left, she pulled me aside and told me a couple of things."
             },
             {
               "speaker": "RevFighter",
-              "text": "临分头前她把我拉到一边，压低嗓门嘱咐了我三句话。",
-              "en": "Before we split up, she pulled me aside and gave me three things, real quiet."
+              "text": "让我顺路看看你这店还开着没，还说别把她的杯子收起来。",
+              "en": "She wanted me to check on the way whether your shop's still open, and said not to put her cup away."
             },
             {
-              "speaker": "RevFighter",
-              "text": "第一句是让我顺道帮她瞅一眼，看你这店还正常开着没。",
-              "en": "First, swing by and check if your shop's still open."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "第二句是让你千万别把她的杯子收起来。",
-              "en": "Second, tell you not to put her cup away."
-            },
-            {
-              "speaker": "RevFighter",
-              "text": "第三句是让你见到货照常给价，别在那儿磨叽发愣。",
-              "en": "Third, when you see the goods, give a normal price. No dawdling or spacing out."
+              "speaker": "Player",
+              "text": "……西口？",
+              "en": "...The West Gate?"
             },
             {
               "speaker": "Narrator",
-              "text": "战士解开帆布包，把缴获的左轮手枪和几盒弹药放到柜台上。",
-              "en": "The fighter opens a canvas bag and sets a captured revolver and a few boxes of ammo on the counter."
+              "text": "柜台边落笔写下一行，折好的便签从窗口递了出去。",
+              "en": "You write a line at the counter and pass the folded note out through the window."
+            },
+            {
+              "speaker": "Player",
+              "text": "西口那座花园年久失修，叫接应的换地方度假。",
+              "en": "The garden at the West Gate has fallen into disrepair. Tell the pickup team to vacation somewhere else."
+            },
+            {
+              "speaker": "Player",
+              "text": "把这张条子带回据点，交给你们接应队。",
+              "en": "Take this note back to the hideout and give it to your pickup team."
             },
             {
               "speaker": "RevFighter",
-              "text": "话我可一字不落带到了，老板你给看看这些枪弹能出多少。",
-              "en": "That's every word, delivered. Now, what'll you give me for these guns and rounds?"
+              "text": "西口出什么事了？",
+              "en": "What happened at the West Gate?"
+            },
+            {
+              "speaker": "Player",
+              "text": "照办就行。",
+              "en": "Just do as it says."
+            },
+            {
+              "speaker": "Player",
+              "text": "把包打开吧，我先看看货。",
+              "en": "Open the bag. Let me see the goods first."
             }
           ]
         },
@@ -2003,8 +1946,8 @@
           "lines": [
             {
               "speaker": "RevFighter",
-              "text": "（皱起眉头）老板你这价压得也太狠了点。",
-              "en": "(Frowns) That's a pretty brutal lowball."
+              "text": "老板，你这价压得也太狠了点。",
+              "en": "Boss, you're cutting this price way too hard."
             },
             {
               "speaker": "RevFighter",
@@ -2058,140 +2001,118 @@
         {
           "type": "lines",
           "block": "v2_r4c3_s0"
+        },
+        {
+          "type": "choice",
+          "id": "C1",
+          "mainline": 1,
+          "attach_to_previous": true,
+          "options": [
+            {
+              "id": "C1_o1",
+              "label": "直接收好，店里风声我兜着。",
+              "mainline": true,
+              "block": "v2_r4c3_c1_o1",
+              "merge": true,
+              "label_en": "Store it here. I'll handle any heat on the shop."
+            },
+            {
+              "id": "C1_o2",
+              "label": "标签撕了，混你包里旧货带走。",
+              "mainline": false,
+              "block": "v2_r4c3_c1_o2",
+              "merge": true,
+              "label_en": "Tear off the labels. Mix it in with the old goods in your bag."
+            }
+          ]
+        },
+        {
+          "type": "lines",
+          "block": "v2_r4c3_s1"
         }
       ],
       "blocks": {
         "v2_r4c3_s0": {
           "lines": [
             {
-              "speaker": "Narrator",
-              "text": "一名风尘仆仆的革命军游击队员大步走到营业窗口前。",
-              "en": "A travel-worn Revolutionary Guerrilla strides up to the service window."
+              "speaker": "RevGuerrilla",
+              "text": "老板，我先回来给你报个信。",
+              "en": "Boss, I came back ahead of the others to bring you word."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "老板，队里已经撤出外环封锁线，正往下层区赶呢！",
-              "en": "Boss, the crew's pulled clear of the outer blockade and is heading back to the Lower Level!"
+              "text": "你上次捎去的那张字条真是救了急。",
+              "en": "That note you sent last time really saved us."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "我是前哨侦察兵，先一步摸回来的，人马明后天就能回据点！",
-              "en": "I'm the advance scout—slipped back ahead of them. The rest'll make the hideout tomorrow or the day after!"
+              "text": "接应的人一看到花园年久失修，就马上换了撤离点。",
+              "en": "The pickup team saw the garden was in disrepair and switched extraction points right away."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "埃莉诺让我先替她报个平安，省得你干惦记着。",
-              "en": "Eleanor asked me to let you know she's safe, so you wouldn't keep worrying."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "这一路紧赶慢赶，可算能歇口气了。",
-              "en": "We rushed the whole way. Finally I can catch my breath."
-            },
-            {
-              "speaker": "Player",
-              "text": "别坐那把椅子。",
-              "en": "Not that chair."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "（刚弯下腰又猛地站直）哟，是我没眼力见了。",
-              "en": "(Starts to sit, then straightens up fast) Whoa, my bad."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "早听说你这窗外专门给人留着座，果然名不虚传。",
-              "en": "Heard you keep a seat by this window for someone. Guess it's true."
-            },
-            {
-              "speaker": "Player",
-              "text": "返程路上还顺利吗？",
-              "en": "How was the trip back?"
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "后半程人人体力见底，走起来最磨人。",
-              "en": "Second half, everyone was running on empty. That's the worst stretch."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "埃莉诺硬是主动揽了殿后的活，一路替大伙断后盯脚程。",
-              "en": "Eleanor insisted on taking the rear guard herself, covering everyone and keeping an eye on their pace the whole way."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "我先一步赶回来报信，具体人数还得等她回来清点完才准。",
-              "en": "I raced back ahead to bring word. The exact headcount won't be certain until she gets back and finishes the count."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "不过有件事我悄悄透给你，你可别说是从我嘴里漏的。",
-              "en": "But here's something on the quiet. Don't say you heard it from me."
-            },
-            {
-              "speaker": "Player",
-              "text": "她怎么了？",
-              "en": "What happened to her?"
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "前天翻一道断了一半的旧隔舱板，她拿左手托了别人一把。",
-              "en": "Day before yesterday, climbing over a sheared bulkhead partition, she gave someone a boost with her left hand."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "结果左胳膊让板边翘起的铁皮划了一道口子。",
-              "en": "A jagged edge of sheet metal sticking up sliced her left arm open."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "好在伤口不算深，就是看着有点渗人。",
-              "en": "Luckily it's not deep. Just looks nasty."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "她愣是没舍得动队里的急救药，自己撕了布条勒紧缠上了。",
-              "en": "She wouldn't touch the squad's first-aid supplies. Tore up some cloth and bound it tight herself."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "缠完还板着脸下令，叫大伙谁也别拿这点小伤瞎操心。",
-              "en": "Then she ordered, straight-faced, that nobody waste worry on a scratch like that."
-            },
-            {
-              "speaker": "Player",
-              "text": "她还交代别的没有？",
-              "en": "She say anything else?"
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "她确实私下塞给我一句口信，让我一定带到。",
-              "en": "She did slip me a message in private. Said I had to deliver it."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "她让你在店里替她留一根能量棒。",
-              "en": "She wants you to save her an energy bar at the shop."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "依我看，等她回来你可千万别一照面就问胳膊的伤。",
-              "en": "If you ask me, when she's back, don't bring up the arm the second you see her."
-            },
-            {
-              "speaker": "RevGuerrilla",
-              "text": "她那脾气你最清楚，最烦别人盯着她的伤口看。",
-              "en": "You know her temper. She hates people staring at her wounds."
+              "text": "我们全都平安出封锁线了，大伙儿再有一两天就能回据点。",
+              "en": "We're all out of the blockade line safe and sound. The crew will be back at the hideout in a day or two."
             },
             {
               "speaker": "Narrator",
-              "text": "游击队员解下背上的帆布袋，把几把格斗刀和重铁管放上柜台。",
-              "en": "The guerrilla unslings a canvas bag and sets several combat knives and heavy iron pipes on the counter."
+              "text": "窗外的年轻队员喘了口气，伸手去拉墙角那把空椅子。",
+              "en": "The young fighter outside the window lets out a breath and reaches for the empty chair by the wall."
+            },
+            {
+              "speaker": "Player",
+              "text": "那把椅子别动。",
+              "en": "Leave that chair alone."
             },
             {
               "speaker": "RevGuerrilla",
-              "text": "这些是路上缴获的近战家伙，老板你给估个价吧。",
-              "en": "Melee gear we seized on the road. Give me a price on these."
+              "text": "行，我不坐，我站着缓口气就好。",
+              "en": "All right, I won't sit. I'll just stand here and catch my breath."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "对了，埃莉诺让我先给你带句话。",
+              "en": "Oh, right—Eleanor asked me to pass along a message."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "她让你帮她留一根能量棒。",
+              "en": "She asked you to save her an energy bar."
+            },
+            {
+              "speaker": "Player",
+              "text": "她自己怎么没回来？出事了？",
+              "en": "Why isn't she back herself? Something happen?"
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "也没出什么大事，她跟着后队护送伤员呢。",
+              "en": "Nothing serious. She's with the rear guard, escorting the wounded."
+            },
+            {
+              "speaker": "Player",
+              "text": "说实话。",
+              "en": "Give it to me straight."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "真是小伤，就是钻通道的时候左小臂被铁皮划了一道。",
+              "en": "It really is a small wound. Just a gash on her left forearm from a sheet of tin while crawling through the tunnel."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "队里的急救药全让她分给重伤员了，她自己就随便缠了块布。",
+              "en": "She gave all the unit's emergency medicine to the seriously wounded. All she did was tie a scrap of cloth around her own arm."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "柜台下方的暗格弹开，一管软膏和两卷药膏绷带推到了窗口。",
+              "en": "A hidden compartment under the counter pops open, and a tube of salve and two rolls of medicated bandage slide out to the window."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "这种紧俏药你都拿出来？被查到可是要封店的。",
+              "en": "You'd give out medicine this scarce? If they catch you, your shop gets shut down."
             }
           ]
         },
@@ -2227,8 +2148,8 @@
           "lines": [
             {
               "speaker": "RevGuerrilla",
-              "text": "（撇了下嘴）这价压得实在有点低了。",
-              "en": "(Purses lips) That's a pretty lowball price."
+              "text": "这价压得实在有点低了。",
+              "en": "That price is really too low."
             },
             {
               "speaker": "RevGuerrilla",
@@ -2248,6 +2169,48 @@
               "speaker": "RevGuerrilla",
               "text": "买卖不成仁义在，那根能量棒你可千万别忘了留。",
               "en": "No deal, no hard feelings. Just don't forget to save that energy bar."
+            }
+          ]
+        },
+        "v2_r4c3_c1_o1": {
+          "lines": [
+            {
+              "speaker": "RevGuerrilla",
+              "text": "你胆子倒是够大。",
+              "en": "You've got guts, I'll give you that."
+            }
+          ]
+        },
+        "v2_r4c3_c1_o2": {
+          "lines": [
+            {
+              "speaker": "RevGuerrilla",
+              "text": "稳妥，碰上巡逻也查不出什么。",
+              "en": "Safe. Even a patrol won't find a thing."
+            }
+          ]
+        },
+        "v2_r4c3_s1": {
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "赶在回据点前直接交到她手上，盯着她自己用。",
+              "en": "Get it into her hands before you're back at the hideout, and see that she uses it herself."
+            },
+            {
+              "speaker": "Player",
+              "text": "能量棒我也给她留着了。",
+              "en": "I've got an energy bar saved for her too."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "我一定给你办妥。",
+              "en": "I'll see it done."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "正好我还背了一捆刀和铁管回来换钱，你先帮我看看货。",
+              "en": "Good timing—I also carried back a bundle of knives and iron pipes to sell. Take a look at my goods first."
             }
           ]
         }
@@ -2293,127 +2256,96 @@
           "lines": [
             {
               "speaker": "Narrator",
-              "text": "清晨卷帘门刚拉起，埃莉诺已经坐在窗外那把垫稳的椅子上。",
-              "en": "Early morning. As the shutter rolls up, Eleanor is already sitting outside the window in the steadied chair."
+              "text": "清晨卷帘刚拉起一半，她已经坐在窗外的椅子上了。",
+              "en": "Early morning, the shutter barely half raised, she's already sitting on the chair outside the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "你今天倒是起得挺早。",
+              "text": "早。没吵着你吧。",
               "expr": "neutral",
-              "en": "You're up early today."
+              "en": "Morning. Didn't wake you, did I?"
             },
             {
               "speaker": "Player",
-              "text": "你什么时候来的？",
+              "text": "什么时候到的？",
               "en": "When did you get here?"
             },
             {
               "speaker": "Eleanor",
-              "text": "也就刚坐下没多久，刚才听见你在里面响动，就没敲窗。",
-              "en": "Not long ago. Heard you moving around inside, so I didn't knock."
+              "text": "刚坐下没多久。后半夜才点完名。",
+              "en": "Just sat down a little while ago. Roll call didn't finish till the small hours."
             },
             {
               "speaker": "Eleanor",
-              "text": "这把椅子，你居然还真的一直替我留着。",
+              "text": "带出去的人一个没少，名单上还是只有第七行空着。",
+              "en": "Not one of the people I took out is missing. On the list, line seven's still the only one left blank."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "接应口改得及时。",
               "expr": "soft",
-              "en": "You actually kept this chair for me the whole time."
+              "en": "Good timing changing the pickup point."
             },
             {
               "speaker": "Player",
-              "text": "能量棒也给你留着。",
-              "en": "Kept the energy bar too."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "（拿起能量棒捏了捏）算你守信，这顿算我先欠着。",
-              "expr": "smile",
-              "en": "(Picks up the energy bar and squeezes it) Good, you kept your word. I'll owe you for this one."
-            },
-            {
-              "speaker": "Player",
-              "text": "昨晚回来的？",
-              "en": "Got back last night?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "嗯，后半夜刚进的驻地，我挨个清点了一遍人数。",
-              "expr": "serious",
-              "en": "Yeah. Reached the camp after midnight. I did a headcount, one by one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "带出去的人全都平平安安带回来了，一个都没少。",
-              "en": "Everyone I took out came back safe. Not one missing."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "最年轻的那个小子也全须全尾地跟着队伍走到了最后。",
-              "en": "Even the youngest kid made it to the end with the squad, all in one piece."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "口袋里那张名单，还是只有第七行空着。",
-              "expr": "hurt",
-              "en": "The list in my pocket still has only the seventh line blank."
-            },
-            {
-              "speaker": "Player",
-              "text": "怎么不多睡会儿？",
-              "en": "Why not sleep in?"
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "后半夜才点完名，怕吵醒你就没敢来敲窗，回屋又怎么都睡不着。",
-              "expr": "soft",
-              "en": "Roll call ran past midnight. I didn't dare knock for fear of waking you, and back in my room I couldn't sleep a wink."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "索性趁着天还没亮透，顺着路走过来透透气。",
-              "en": "So before it got fully light, I walked over for some air."
+              "text": "给你留了吃的。",
+              "en": "I saved you something to eat."
             },
             {
               "speaker": "Narrator",
-              "text": "埃莉诺站起身，缠着干净绷带的左臂搭在椅背上，没有迈步离开。",
-              "en": "Eleanor stands, her left arm in clean bandages resting on the chair back. She doesn't walk away."
+              "text": "她伸手接过能量棒，左小臂缠着干净绷带，结藏在里侧。",
+              "en": "She reaches out and takes the energy bar. Her left forearm is wrapped in clean bandage, the knot tucked on the inside."
+            },
+            {
+              "speaker": "Player",
+              "text": "手还能动？",
+              "en": "Can you still use your arm?"
             },
             {
               "speaker": "Eleanor",
-              "text": "刚开门就堵在你窗口，没耽误你整理货架吧？",
-              "en": "Here I am blocking your window the moment you open. I'm not holding up your shelf-stocking, am I?"
+              "text": "擦破点皮，不耽误事。",
+              "en": "Just a scrape. Won't get in the way."
             }
           ]
         },
         "v2_r4c4_s1": {
           "lines": [
             {
+              "speaker": "Eleanor",
+              "text": "捏着这根东西，倒想起出发前那笔账还没跟你算完。",
+              "expr": "smile",
+              "en": "Holding this thing, I'm reminded that account from before I left is still unsettled between us."
+            },
+            {
               "speaker": "Player",
-              "text": "不耽误，再待会儿。",
-              "en": "You're not. Stay a while."
+              "text": "不急在今天。",
+              "en": "It doesn't have to be today."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她站起身没走，巷口还空着，清晨的冷风贴着卷帘往里灌。",
+              "en": "She stands up but doesn't leave. The alley mouth is still empty, and the cold morning wind pours in along the shutter."
             },
             {
               "speaker": "Eleanor",
-              "text": "（手指轻轻摩挲着椅背）算你识趣。出发前那笔账还没算完呢，我先在这儿歇口气。",
+              "text": "今天太早了，街上也没人。",
               "expr": "soft",
-              "en": "(Fingers lightly tracing the chair back) Smart of you. That account from before I set out isn't settled yet—I'll catch my breath here first."
+              "en": "It's too early. There's no one on the street."
             },
             {
               "speaker": "Eleanor",
-              "text": "反正驻地那边上午也没什么急事，我就站在这儿歇口气。",
-              "expr": "soft",
-              "en": "Nothing urgent at the base this morning anyway. I'll just stand here and catch my breath."
+              "text": "外面起冷风了，你别老缩在窗里。",
+              "en": "The wind's picking up out here. Stop hiding behind the window."
             },
             {
-              "speaker": "Eleanor",
-              "expr": "soft",
-              "text": "喂，你缩在里面干嘛，巷子里冷风直往这儿灌。",
-              "en": "Hey, what are you holed up in there for? The cold wind's blowing straight in from the alley."
+              "speaker": "Player",
+              "text": "等我一下。",
+              "en": "Give me a second."
             },
             {
-              "speaker": "Eleanor",
-              "expr": "soft",
-              "text": "趁这会儿街上没人……你往窗边靠过来一点。",
-              "en": "While there's no one on the street... come a little closer to the window."
+              "speaker": "Narrator",
+              "text": "账本合上，侧门推开一声轻响，你走到半开的卷帘外停在她身旁。",
+              "en": "The ledger shuts. The side door opens with a soft click, and you step outside the half-raised shutter to stand beside her."
             }
           ]
         },
@@ -2477,26 +2409,31 @@
         "v2_r4c4_post_cg": {
           "lines": [
             {
+              "speaker": "Narrator",
+              "text": "她轻咳一声退开半步，抬手把袖口理了理。",
+              "en": "She clears her throat softly and steps back half a pace, lifting a hand to straighten her cuff."
+            },
+            {
               "speaker": "Eleanor",
+              "text": "……行了，站太久腿都麻了。",
               "expr": "neutral",
-              "text": "（轻咳一声退开半步）……行了，站太久腿都麻了。",
-              "en": "(clears throat and steps back half a pace) ...All right, my legs have gone numb from standing."
+              "en": "...That's enough. My legs have gone numb from standing so long."
             },
             {
               "speaker": "Eleanor",
               "text": "要是叫据点那帮家伙撞见，我以后还怎么带队。",
-              "en": "If that lot back at the hideout caught us, how would I ever lead them again?"
+              "en": "If that bunch at the hideout saw this, how would I ever lead them again."
             },
             {
               "speaker": "Player",
               "text": "椅子给你留着，下午见。",
-              "en": "The chair's yours. See you this afternoon."
+              "en": "I'll keep the chair out for you. See you this afternoon."
             },
             {
               "speaker": "Eleanor",
+              "text": "下午换完班我再过来，走了。",
               "expr": "smile",
-              "text": "算你识相。下午换完班我再过来，走了。",
-              "en": "Smart of you. I'll come by after the shift change this afternoon. Heading out."
+              "en": "I'll come by after the shift change this afternoon. See you."
             }
           ]
         }
