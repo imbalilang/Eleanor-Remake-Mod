@@ -281,6 +281,54 @@ def main() -> int:
     if check_revolution_v2(Path(ROOT)) != 0:
         errors.append("revolution v2 scene graph check failed")
 
+    # P1-01 continuity regression checks (ST-01/02/03 anti-regressions + 2 positive callbacks)
+    maid_v2_data = json.load(open(os.path.join(ROOT, "Content", "maid_v2.json"), encoding="utf-8"))
+    maid_by_id = {sc["id"]: sc for sc in maid_v2_data.get("scenes", [])}
+    p1_lines = "\n".join(ln.get("text", "") for ln in maid_by_id["v2_p1_settled"]["blocks"]["v2_p1_settled_s0"]["lines"])
+    if "等我母亲出来" in p1_lines:
+        errors.append("ST-01 regression: v2_p1_settled_s0 assumes mother is still imprisoned across Route 1 exchange branch.")
+    apron_lines = "\n".join(ln.get("text", "") for ln in maid_by_id["v2_apron_prep"]["blocks"]["v2_apron_prep_s0"]["lines"])
+    if "买回去的台灯" in apron_lines:
+        errors.append("ST-02 regression: v2_apron_prep_s0 assumes v2_a1c5 lamp trade succeeded even after unsold branch.")
+    if "整修栏" in json.dumps(maid_v2_data, ensure_ascii=False):
+        errors.append("Orphaned prop regression: '整修栏' still referenced in Content/maid_v2.json.")
+
+    rev_v2_data = json.load(open(os.path.join(ROOT, "Content", "revolution_v2.json"), encoding="utf-8"))
+    rev_raw = json.dumps(rev_v2_data, ensure_ascii=False)
+    rev_by_id = {sc["id"]: sc for sc in rev_v2_data.get("scenes", [])}
+    r4c3_opts = [opt.get("label", "") for seg in rev_by_id["v2_r4c3"].get("segments", []) if seg.get("type") == "choice" for opt in seg.get("options", [])]
+    if any("直接收好" in lb for lb in r4c3_opts):
+        errors.append("ST-03 regression: v2_r4c3 choice 1 uses ambiguous '直接收好' instead of explicit take-away wording.")
+    if "花园年久失修" not in rev_raw or "绷带" not in rev_raw:
+        errors.append("P1-01 positive callback missing: expected revolution_v2 west-gate codeword & arm-bandage payoff intact.")
+
+    # Cross-chapter story_state_facts.json integrity check (schema, DAG acyclicity, scene ID alignment)
+    sf_path = os.path.join(ROOT, "docs", "story_state_facts.json")
+    if not os.path.exists(sf_path):
+        errors.append("Missing docs/story_state_facts.json cross-chapter continuity ledger.")
+    else:
+        import sys as _sys
+        _skill_scripts = os.path.join(ROOT, "skills", "game-dialogue-pipeline", "scripts")
+        if _skill_scripts not in _sys.path:
+            _sys.path.insert(0, _skill_scripts)
+        import story_state_facts as _sf_mod
+        sf_data = json.load(open(sf_path, encoding="utf-8-sig"))
+        sf_errs = _sf_mod.validate_state_facts(sf_data)
+        for se in sf_errs:
+            errors.append(f"story_state_facts.json invalid: {se}")
+        if not sf_errs:
+            for r_req in ("maid", "rev", "love", "dual"):
+                if r_req not in sf_data.get("routes", {}):
+                    errors.append(f"story_state_facts.json missing route: {r_req}")
+            maid_sf_ids = set(sf_data.get("routes", {}).get("maid", {}).get("scenes", {}).keys())
+            rev_sf_ids = set(sf_data.get("routes", {}).get("rev", {}).get("scenes", {}).keys())
+            missing_maid = sorted(set(maid_by_id.keys()) - maid_sf_ids)
+            missing_rev = sorted(set(rev_by_id.keys()) - rev_sf_ids)
+            if missing_maid:
+                errors.append(f"story_state_facts.json missing maid scenes: {missing_maid}")
+            if missing_rev:
+                errors.append(f"story_state_facts.json missing rev scenes: {missing_rev}")
+
     if errors:
         for e in errors:
             print("ERROR:", e)

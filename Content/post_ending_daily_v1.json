@@ -3,6 +3,114 @@
   "description": "Post-ending rotating daily window visits (every 4 days) for Love, Maid, and Revolution routes.",
   "scenes": [
     {
+      "id": "love_daily_1",
+      "route": "love",
+      "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "title_zh": "上层旧识",
+      "title_en": "An Old Acquaintance Upstairs",
+      "lines": [
+        {
+          "speaker": "Eleanor",
+          "text": "你在上层区也是真有本事。",
+          "expr": "angry",
+          "en": "You've really made a name for yourself in the Upper Level."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我刚从上面办完事下来，半道上撞见个以前认识的人。",
+          "en": "I just came down after running an errand upstairs and ran into someone I used to know."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "一听说我嫁给你，张嘴就是可惜，说你只认信用点，半点人情都不讲。",
+          "en": "The second she heard I married you, she started going on about what a pity it was—said you only care about credits and don't have a shred of warmth."
+        },
+        {
+          "speaker": "Player",
+          "text": "开当铺的，名声太好要亏本。",
+          "en": "Run a pawnshop with too good a reputation and you lose money."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "你还挺拿这当本事？",
+          "en": "And you actually sound proud of that?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "害得我站在升降梯口跟她理论了半天！",
+          "en": "I ended up standing by the lift arguing with her for ages!"
+        },
+        {
+          "speaker": "Player",
+          "text": "你跟她理论什么了？",
+          "en": "What did you argue about?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我……我就说她根本没见过你。",
+          "expr": "tsun",
+          "en": "I... I told her she's never even met you."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "外面传的那些，跟你私底下完全是两码事。",
+          "en": "What people say outside is nothing like how you are in private."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她手指扣住金属窗沿，把脸往旁边偏了偏。",
+          "en": "Her fingers grip the metal sill as she turns her face slightly aside."
+        },
+        {
+          "speaker": "Player",
+          "text": "私底下什么样，确实只有你知道。",
+          "en": "How I am in private really is something only you know."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我那是不想让人看扁了我挑人的眼光。",
+          "en": "I just didn't want anyone looking down on my taste."
+        },
+        {
+          "speaker": "Player",
+          "text": "那她现在知道了。",
+          "en": "Then she knows now."
+        },
+        {
+          "speaker": "Player",
+          "text": "你挑了我，就是我的人。",
+          "en": "You picked me, so you're mine."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "……说得倒轻巧。",
+          "expr": "neutral",
+          "en": "...You say that easily enough."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "谁是谁的人还不一定呢，连句好听的都不会讲。",
+          "en": "Who belongs to whom is still up for debate—you can't even manage one sweet word."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她松开窗沿，抬手理了理领口。",
+          "en": "She lets go of the sill and raises a hand to smooth her collar."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "不过这句勉强还能听，以后不准对别人讲。",
+          "expr": "smile",
+          "en": "Still, that line's passable enough. Don't you dare say it to anyone else."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我先回去了，你看着店吧。",
+          "en": "I'm heading back first. Mind the shop."
+        }
+      ]
+    },
+    {
       "id": "love_daily_2",
       "route": "love",
       "sprite": "er_portrait_eleanor_love_intimate_female_beauty",

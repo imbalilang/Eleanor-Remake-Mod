@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "project": "YOUR_PROJECT_NAME",
+  "routes": {
+    "route_a": {
+      "label": "示例路线 A",
+      "global_facts": [
+        "填写该路线全程不可违背的世界观与空间边界（例如：日常交易仅隔窗进行）"
+      ],
+      "scenes": {
+        "scene_01": {
+          "title": "开场交易",
+          "order": 1,
+          "depends_on": [],
+          "allowed_speakers": ["Heroine", "Player", "Narrator"],
+          "must_be_true": [
+            "角色初次到访窗口"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {bought_target, bought_other, no_sale}"
+          ],
+          "forbidden_assumptions": [],
+          "active_callbacks": [
+            "留下的具体动作细节（如帮忙拧紧物件底座）"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD) — 未成交亦合法"
+        },
+        "scene_02": {
+          "title": "次日回访",
+          "order": 2,
+          "depends_on": ["scene_01"],
+          "must_be_true": [
+            "角色前一天来过窗口"
+          ],
+          "possible_branch_states": [
+            "upstream_scene_01 ∈ {bought_target, bought_other, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得默认前一天已成交买走具体某件物品"
+          ],
+          "active_callbacks": [
+            "可自然呼应拧紧底座等动作，不必强行解释"
+          ]
+        }
+      }
+    }
+  }
+}

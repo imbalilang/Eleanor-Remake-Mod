@@ -113,6 +113,7 @@ def run_stage_draws(
     min_ax2: float = 0.55,
     max_draws: int = 4,
 ) -> Dict[str, dict]:
+    """[DEPRECATED legacy adapter] Use skills/game-dialogue-pipeline/scripts/run_writer.py (v8.1.1) for production."""
     stage_dir = out / stage
     system, user = inputs
     api_style = os.getenv("WRITER_API_STYLE", "responses")
@@ -120,7 +121,14 @@ def run_stage_draws(
     eng = ep.get_frozen_p4_engine()
     mode = "window" if stage == "window" else "cg-theatre"
     scores: Dict[str, dict] = {}
-    slot_names = [chr(ord("A") + i) for i in range(max(2, max_draws))]
+    capped_draws = max(1, min(2, max_draws))
+    slot_names = [chr(ord("A") + i) for i in range(capped_draws)]
+    print(
+        "[DEPRECATED] tools/cg_writer/run_decoupled.py is a legacy adapter; "
+        "prefer skills/game-dialogue-pipeline/scripts/run_writer.py (--preset-mode dual, L0 gate, ledger & L2 QA). "
+        f"Enforcing v8.1 2-draw round cap ({capped_draws} draw(s)).",
+        flush=True,
+    )
 
     for idx, slot in enumerate(slot_names):
         slot_dir = stage_dir / slot
@@ -136,25 +144,33 @@ def run_stage_draws(
             eng, recs, route=cfg["route"], mode=mode,
             forbidden_words=cfg.get("forbidden", []),
             max_total_lines=48, choice_labels=meta["choice_labels"],
+            unparsed_lines=meta.get("unparsed_lines"),
         )
         gate = ep.check_static_production_gate(
             m, min_p4_dlg=min_p4, gold_p4_dlg=gold_p4, min_p5=min_p5, min_ax2=min_ax2
         )
         scores[slot] = {"elapsed_s": elapsed, "metrics": m, "static_gate": gate}
+        p4_disp = f"{m['p4_dlg']:.3f}" if m.get("p4_dlg") is not None else "REFUSED"
         print(
             f"  <- [{slot}] {elapsed}s | {gate['verdict']} | P5={m['p5']:.3f} Ax2={m['axis2_rhythm']:.3f} "
-            f"P4_dlg={m['p4_dlg']:.3f} dx={m['dx_dlg']:+.3f} | "
+            f"P4_dlg={p4_disp} dx={m['dx_dlg']:+.3f} | "
             f"L={m['lines']} AIb={m['aibot_hits']} o32={m['over32']} blk={gate['block_reasons']}",
             flush=True,
         )
-        # Always run at least 2 draws (A, B) for pick-best; stop immediately once >=2 draws done and any passed
         if idx >= 1 and any(v["static_gate"]["passed"] for v in scores.values()):
             break
 
-    (stage_dir / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    any_passed = any(v["static_gate"]["passed"] for v in scores.values())
+    (stage_dir / "scores.json").write_text(
+        json.dumps({"passed": any_passed, "verdict": "PASS" if any_passed else "NO_PASS", "slots": scores}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     if stage == "theatre":
-        print("NEXT: Cold-read the winning clean.txt, then inject **切图** directives with:")
-        print(f"  python \"{SKILL / 'scripts' / 'insert_cg_cuts.py'}\" --in <clean.txt> --out <final.txt> --after ... --before ...")
+        if any_passed:
+            print("NEXT: Run Layer-2 eval_macro_qa.py + cold-read the passing clean.txt, then inject **切图** directives with:")
+            print(f"  python \"{SKILL / 'scripts' / 'insert_cg_cuts.py'}\" --in <clean.txt> --out <final.txt> --after ... --before ...")
+        else:
+            print("VERDICT: NO_PASS — all draws failed static gate; DO NOT inject **切图** or ship any draft.")
     return scores
 
 

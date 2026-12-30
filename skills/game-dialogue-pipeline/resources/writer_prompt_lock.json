@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "files": {
+    "prompts/writer_system_prompt_window_steady_v81.md": "4e34c94a19a6818b",
+    "prompts/writer_system_prompt_window_coldcut_v81.md": "d3e9f8ff28591805",
+    "prompts/writer_system_prompt_cg_steady_v81.md": "77a3ce5097a1fd25",
+    "prompts/writer_system_prompt_cg_coldcut_v81.md": "aaf254ecf9c308e8",
+    "prompts/writer_system_prompt_window_npc_v1.md": "3583f36147dd23ac",
+    "prompts/human_fewshot_pack_v54.md": "599c113dcfc33ea9",
+    "prompts/human_fewshot_pack_senior_friend_v1.md": "53b8be322c4611ef",
+    "prompts/human_fewshot_pack_npc_vanilla_v1.md": "573e3786770c789f"
+  },
+  "composer_sha256": "cd671266c6385e87",
+  "updated_at": "2026-12-30T07:18:50+00:00",
+  "pipeline_version": "8.2.1"
+}

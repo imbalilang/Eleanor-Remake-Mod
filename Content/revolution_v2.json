@@ -2010,11 +2010,11 @@
           "options": [
             {
               "id": "C1_o1",
-              "label": "直接收好，店里风声我兜着。",
+              "label": "直接揣走，店里风声我兜着。",
               "mainline": true,
               "block": "v2_r4c3_c1_o1",
               "merge": true,
-              "label_en": "Store it here. I'll handle any heat on the shop."
+              "label_en": "Just pocket it. I'll handle any talk around the shop."
             },
             {
               "id": "C1_o2",

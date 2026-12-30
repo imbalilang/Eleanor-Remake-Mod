@@ -1,0 +1,1109 @@
+{
+  "schema_version": "1.0",
+  "project": "EleanorRomance",
+  "description": "《深空当铺》Eleanor Story Expand 四条路线 54 场运行时跨章状态事实表（对齐 src/MaidV2Story.cs, RevolutionV2Story.cs, LoveStory.cs, DualV2Story.cs）。供 Architect / Writer / Layer-2 QA / Surgical Fix 自动加载，防止 ST-01/02/03 类跨章与分支穿帮。",
+  "routes": {
+    "maid": {
+      "label": "侍从线 (maid_v2)",
+      "global_facts": [
+        "空间边界：主线白昼交互一律隔当铺窗口进行，角色不会翻柜台或随意进出后屋。",
+        "世界观器物边界：仅使用游戏原生空间站/当铺生活概念与道具，严禁凭空发明纸质账本、钢笔、虚构「旧货整修栏」等栏目。",
+        "双路径并存：v2_a1c3 之后玩家可能走 Route==1（交盘换人，索菲娅当即获释）或 Route==2（拒交并录证自保，经 v2_a1c4 才解决），所有共用段必须同时兼容两路。"
+      ],
+      "scenes": {
+        "v2_a0c1": {
+          "title": "补差额前夜",
+          "order": 1,
+          "depends_on": [],
+          "must_be_true": [
+            "埃莉诺仍处拾荒筹钱阶段，尚未签下侍从契约",
+            "玩家在本场可决定是否垫付凑足 800 存款差额"
+          ],
+          "possible_branch_states": [
+            "gap_choice ∈ {1(同意补差额), 2(拒绝补差额)}",
+            "trade_outcome ∈ {sold_lowball, sold_fair, sold_markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得提前称呼店主为「主人」"
+          ],
+          "active_callbacks": [
+            "800 存款差额垫付条件"
+          ],
+          "trade_contract": "SELL(MATERIAL, wholesale=30) + C1 选项；未成交或钱不够会落回普通拾荒结算"
+        },
+        "v2_a0c2": {
+          "title": "签下典身契",
+          "order": 2,
+          "depends_on": [
+            "v2_a0c1"
+          ],
+          "must_be_true": [
+            "店主已帮她补齐侦探费差额（MaidV2State.GapPaid==true）",
+            "C2 选项同意后正式进入侍从线并展示签字 CG"
+          ],
+          "possible_branch_states": [
+            "gap_amount > 0（具体金额随前场存款动态变化）"
+          ],
+          "forbidden_assumptions": [
+            "不得写死固定垫付数字（如写死刚好差多少信用点）",
+            "不得由店主事后忏悔背叛玩家选择"
+          ],
+          "active_callbacks": [
+            "签字契约（er_event_maid_signature_cg）"
+          ],
+          "trade_contract": "DIALOGUE + C2 签约选项 + 中段签字 CG + 战后签字续段"
+        },
+        "v2_a1c1": {
+          "title": "暗查 U 盘",
+          "order": 3,
+          "depends_on": [
+            "v2_a0c2"
+          ],
+          "must_be_true": [
+            "埃莉诺已入职当铺做侍从，开始拿到与母亲旧案相关的加密 U 盘线索"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得提前剧透母亲已获释或恶棍已来威胁"
+          ],
+          "active_callbacks": [
+            "加密 U 盘（DriveState=2）"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_a1c2": {
+          "title": "黑市恶棍上门",
+          "order": 4,
+          "depends_on": [
+            "v2_a1c1"
+          ],
+          "must_be_true": [
+            "黑市打手（maleBM5）上门逼索 U 盘并威胁母女"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得让打手翻入柜台或使用超出原版设定的黑帮律法"
+          ],
+          "active_callbacks": [
+            "威胁施压（铺垫 v2_a1c3 抉择）"
+          ],
+          "trade_contract": "DIALOGUE（客户为黑市打手）"
+        },
+        "v2_a1c3": {
+          "title": "三岔抉择",
+          "order": 5,
+          "depends_on": [
+            "v2_a1c2"
+          ],
+          "must_be_true": [
+            "恶棍威胁刚发生，U 盘仍在手，需决定交盘换人、硬扛录证或公开泄密"
+          ],
+          "possible_branch_states": [
+            "C1_option ∈ {1(Route=1 交盘换人直接跳 v2_a1c5), 2(Route=2 留证硬扛进 v2_a1c4), 3(Route=3 泄密转革命军线)}"
+          ],
+          "forbidden_assumptions": [
+            "不得在选项前预设玩家会选哪一条"
+          ],
+          "active_callbacks": [
+            "U 盘去向与母亲状态分叉点"
+          ],
+          "trade_contract": "DIALOGUE + C1 三选一（Route 1/2/3 分叉）"
+        },
+        "v2_a1c4": {
+          "title": "录证脱险",
+          "order": 6,
+          "depends_on": [
+            "v2_a1c3"
+          ],
+          "must_be_true": [
+            "玩家在 v2_a1c3 选择 Route==2（未交盘，留证自保）",
+            "通过反制录像解除即时威胁，母亲转为受保护/放行状态"
+          ],
+          "possible_branch_states": [
+            "仅 Route==2 经过本场（Route==1 跳过本场直达 v2_a1c5）"
+          ],
+          "forbidden_assumptions": [
+            "不得写成已把 U 盘交出去换人"
+          ],
+          "active_callbacks": [
+            "录像自保反制"
+          ],
+          "trade_contract": "DIALOGUE（仅 Route==2）"
+        },
+        "v2_a1c5": {
+          "title": "母亲首访窗口",
+          "order": 7,
+          "depends_on": [
+            "v2_a1c3",
+            "v2_a1c4"
+          ],
+          "must_be_true": [
+            "来客为母亲索菲娅（Sophia），隔窗采购日用品并试探店主为人"
+          ],
+          "possible_branch_states": [
+            "Route==1(v2_a1c5_exchange：交盘换人，索菲娅明言「我也刚出来」)",
+            "Route==2(v2_a1c5_s0：经 v2_a1c4 反制脱险后来访)",
+            "trade_outcome ∈ {bought_lamp, bought_other_household, no_sale(未成交)}"
+          ],
+          "forbidden_assumptions": [
+            "不得在交易前的台词里默认已成交"
+          ],
+          "active_callbacks": [
+            "挑看台灯并拧紧底座（不等于必定买走）"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=220) — 玩家可能未成交或买其他日用品，绝不保底买走台灯"
+        },
+        "v2_apron_prep": {
+          "title": "换上围裙",
+          "order": 8,
+          "depends_on": [
+            "v2_a1c5"
+          ],
+          "must_be_true": [
+            "索菲娅上次来过当铺窗口（排期最早次日，也可能延迟）",
+            "本场结束后触发围裙阶梯 CG（er_event_maid_steps_cg）"
+          ],
+          "possible_branch_states": [
+            "upstream_v2_a1c5_trade ∈ {bought_lamp, bought_other, no_sale(未成交)}",
+            "Route ∈ {1(交盘换人), 2(留证反制)}"
+          ],
+          "forbidden_assumptions": [
+            "【ST-02 硬禁】不得默认索菲娅上次买走了台灯（禁写「买回去的台灯」「东西便宜」等依赖成交与让利前提的台词）"
+          ],
+          "active_callbacks": [
+            "可承接母亲上次来看过台灯、店主顺手拧紧底座、赞货实在与人和气"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=220) + 离场后围裙 CG；共用段须兼容前场未成交"
+        },
+        "v2_a2c1": {
+          "title": "日常备货",
+          "order": 9,
+          "depends_on": [
+            "v2_a1c5",
+            "v2_apron_prep"
+          ],
+          "must_be_true": [
+            "埃莉诺已稳定在当铺做侍从并负责采买日常物资"
+          ],
+          "possible_branch_states": [
+            "v2.apron_prep_done ∈ {true, false}",
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得假设前场必定交易成交或特定路线独有细节"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(FOOD|HOUSEHOLD_GOOD, budget=240)"
+        },
+        "v2_a2c2": {
+          "title": "交完班",
+          "order": 10,
+          "depends_on": [
+            "v2_a2c1"
+          ],
+          "must_be_true": [
+            "第二幕收束，C2 确立恋人关系（Romance=1, MaidState.Confession=1）"
+          ],
+          "possible_branch_states": [
+            "Route==1(v2_a2c2_s0_exchange / s1_exchange) vs Route==2(v2_a2c2_s0 / s1)"
+          ],
+          "forbidden_assumptions": [
+            "不得过早喊破「就算没卖身契我也不走了」之类终局宣言"
+          ],
+          "active_callbacks": [
+            "契约悬而不破，为第三幕投资与终局划契留白"
+          ],
+          "trade_contract": "DIALOGUE + C2 定情选项（分 Route==1/2 块）"
+        },
+        "v2_wilde_intro": {
+          "title": "怀尔德牵线投资",
+          "order": 11,
+          "depends_on": [
+            "v2_a2c2"
+          ],
+          "must_be_true": [
+            "第二幕完成，怀尔德（Wilde）介绍首笔侍从培育投资项目 P1"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得凭空编造「旧货整修栏」或未实装的项目编号"
+          ],
+          "active_callbacks": [
+            "项目 P1 投资入口"
+          ],
+          "trade_contract": "DIALOGUE（客户为怀尔德）"
+        },
+        "v2_p1_settled": {
+          "title": "安顿新住处",
+          "order": 12,
+          "depends_on": [
+            "v2_a1c5",
+            "v2_a2c2",
+            "v2_wilde_intro"
+          ],
+          "must_be_true": [
+            "玩家已支付项目 P1 且进入结算（MaidProjects.Paid(1)==true）",
+            "埃莉诺已靠分成搬进条件更好的新住处，并询问这笔钱如何归还"
+          ],
+          "possible_branch_states": [
+            "Route==1（交盘换人，索菲娅在 v2_a1c5 已获释出来）",
+            "Route==2（经 v2_a1c4 脱险，母亲仍处后续安顿/受看护状态）"
+          ],
+          "forbidden_assumptions": [
+            "【ST-01 硬禁】本场为两路共用段，严禁假设母亲尚未获释（禁写「等我母亲出来」「把母亲接出来」）",
+            "严禁写入「旧货整修栏」及前任草稿的验房装饰清单（黄铜钥匙/两道门锁/暖灯/大工作台）"
+          ],
+          "active_callbacks": [
+            "已搬进新住处、以后母亲也能安生住下；询问还钱而店主不接话"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=220) — 两路共用，不可依赖单路前情"
+        },
+        "v2_a3c1": {
+          "title": "P2 结算与回馈",
+          "order": 13,
+          "depends_on": [
+            "v2_p1_settled"
+          ],
+          "must_be_true": [
+            "项目 P2 落地结算，埃莉诺带材料来窗口交账"
+          ],
+          "possible_branch_states": [
+            "Route==1(v2_a3c1_s0_exchange) vs Route==2(v2_a3c1_s0)",
+            "trade_outcome ∈ {lowball, fair, markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "严禁提及已废弃的「旧货整修栏」"
+          ],
+          "active_callbacks": [
+            "重金投入持续累积，关系进一步拉近"
+          ],
+          "trade_contract": "SELL(MATERIAL, wholesale=20)"
+        },
+        "v2_a3c2": {
+          "title": "第三幕中段",
+          "order": 14,
+          "depends_on": [
+            "v2_a3c1"
+          ],
+          "must_be_true": [
+            "第三幕推进中，两人已确立侍从恋人关系且投资已见成效"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得提及「旧货整修栏」",
+            "不得假设母亲尚未获释"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_a3c3": {
+          "title": "第三幕收官",
+          "order": 15,
+          "depends_on": [
+            "v2_a3c2"
+          ],
+          "must_be_true": [
+            "基础主线收官（Act3Done=true），赠送自补香水"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得提前划掉终局契约（划契留至第四幕）"
+          ],
+          "active_callbacks": [
+            "自补香水（SelfRefillingPerfume）"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_salon_buzz": {
+          "title": "上层风声",
+          "order": 16,
+          "depends_on": [
+            "v2_a3c3"
+          ],
+          "must_be_true": [
+            "主线后日谈开启，上层熟客（UpperBuyer）来窗口买高档品并带出埃莉诺演出名气"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {overcharge, fair, discount, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得提前剧透第四幕终局晚宴结果"
+          ],
+          "active_callbacks": [
+            "上层驻唱/沙龙名声"
+          ],
+          "trade_contract": "BUY(LUXURY_ITEM|ART|HIGHEND|HOUSEHOLD_GOOD, budget=400)"
+        },
+        "v2_a4c1": {
+          "title": "驻场落地",
+          "order": 17,
+          "depends_on": [
+            "v2_salon_buzz"
+          ],
+          "must_be_true": [
+            "埃莉诺拿到稳定驻场资格（Residency=true）"
+          ],
+          "possible_branch_states": [
+            "Route==1(v2_a4c1_s0_exchange) vs Route==2(v2_a4c1_s0)"
+          ],
+          "forbidden_assumptions": [
+            "不得提及「旧货整修栏」"
+          ],
+          "active_callbacks": [
+            "驻场成功与契约余波"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_a4c2": {
+          "title": "旧约那一页",
+          "order": 18,
+          "depends_on": [
+            "v2_a4c1"
+          ],
+          "must_be_true": [
+            "第四幕高潮前夕，两人正视当年契约与至今的投入"
+          ],
+          "possible_branch_states": [
+            "Route==1(v2_a4c2_exchange) vs Route==2(v2_a4c2_s0)"
+          ],
+          "forbidden_assumptions": [
+            "严禁提及已废弃的「旧货整修栏」",
+            "严禁让店主说出「那天我不该让你签」等背叛玩家选择的忏悔台词"
+          ],
+          "active_callbacks": [
+            "晚宴邀约铺垫"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_a4c3": {
+          "title": "打烊晚宴邀约",
+          "order": 19,
+          "depends_on": [
+            "v2_a4c2"
+          ],
+          "must_be_true": [
+            "打烊拉卷帘时触发晚宴 CG 链路（MaidGalaClosing）"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得抢跑 v2_a4c4 终局划契"
+          ],
+          "active_callbacks": [
+            "晚宴登台（GalaInvited=true）"
+          ],
+          "trade_contract": "DIALOGUE（打烊触发）"
+        },
+        "v2_a4c4": {
+          "title": "划契终局",
+          "order": 20,
+          "depends_on": [
+            "v2_a4c3"
+          ],
+          "must_be_true": [
+            "侍从线终局（Contract=3），契约形式解除但两人心照不宣继续相守"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "严禁店主洗白道歉；升华靠心照不宣留白而非直白宣言"
+          ],
+          "active_callbacks": [
+            "契约结清后依然心照不宣的称呼"
+          ],
+          "trade_contract": "DIALOGUE + 侍从线结局页"
+        }
+      }
+    },
+    "rev": {
+      "label": "革命军线 (revolution_v2)",
+      "global_facts": [
+        "关系基调：极度克制的极致暧昧，绝不捅破告白，严禁出现「主人」等侍从线称呼。",
+        "去树洞原则：店主通过具体物资/药品/情报窗口动作参与埃莉诺的成长，绝不沦为纯被动听众。",
+        "道具表述：台词中只用自然口语指代药品/软膏/绷带，不念书面化完整道具全称。"
+      ],
+      "scenes": {
+        "v2_r1c1": {
+          "title": "投身前夜",
+          "order": 1,
+          "depends_on": [],
+          "must_be_true": [
+            "公开泄密后埃莉诺转向革命军线，来窗口交售工具筹备"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {lowball, fair, markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "严禁出现「主人」或恋人告白口吻"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "SELL(TOOL, wholesale=25)"
+        },
+        "v2_r1c2": {
+          "title": "采买药品",
+          "order": 2,
+          "depends_on": [
+            "v2_r1c1"
+          ],
+          "must_be_true": [
+            "埃莉诺开始为队伍采买医疗物资"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {overcharge, fair, discount, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得在台词里念书面化完整药名"
+          ],
+          "active_callbacks": [
+            "窗口药品补给默契"
+          ],
+          "trade_contract": "BUY(MEDICAL)"
+        },
+        "v2_r2c1": {
+          "title": "武装采买",
+          "order": 3,
+          "depends_on": [
+            "v2_r1c2"
+          ],
+          "must_be_true": [
+            "冲突升级，埃莉诺来窗口寻购武器"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {overcharge, fair, discount, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得说教式展开革命军政治大纲"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(WEAPON)"
+        },
+        "v2_r2c2": {
+          "title": "前线磨砺",
+          "order": 4,
+          "depends_on": [
+            "v2_r2c1"
+          ],
+          "must_be_true": [
+            "埃莉诺已有实战历练，短暂停留窗口"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得把店主写成毫无行动的纯树洞"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_r2c3": {
+          "title": "减员与风声",
+          "order": 5,
+          "depends_on": [
+            "v2_r2c2"
+          ],
+          "must_be_true": [
+            "小队出现减员（TeamLoss=true），局势骤紧"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得提前剧透远征胜利"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE"
+        },
+        "v2_r3c1": {
+          "title": "染血归来与拥抱",
+          "order": 6,
+          "depends_on": [
+            "v2_r2c3"
+          ],
+          "must_be_true": [
+            "埃莉诺首次击杀敌人（FirstKill=true），晨间队列触发拥抱 CG（er_event_revolution_embrace_cg）"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得捅破明确恋人表白"
+          ],
+          "active_callbacks": [
+            "克制拥抱余温"
+          ],
+          "trade_contract": "DIALOGUE（晨间队列 + 中段拥抱 CG + post_cg）"
+        },
+        "v2_r3c2": {
+          "title": "远征前夕",
+          "order": 7,
+          "depends_on": [
+            "v2_r3c1"
+          ],
+          "must_be_true": [
+            "埃莉诺即将随队远征，之后三章改由革命军战友代访窗口"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得承诺远征中随时回来见面"
+          ],
+          "active_callbacks": [
+            "远征离别寄托"
+          ],
+          "trade_contract": "DIALOGUE（晨间队列）"
+        },
+        "v2_r4c1": {
+          "title": "军需官代访",
+          "order": 8,
+          "depends_on": [
+            "v2_r3c2"
+          ],
+          "must_be_true": [
+            "埃莉诺在外远征（Expedition=true），革命军军需官来窗口交售材料"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {lowball, fair, markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "军需官须保持下层硬派口吻，不得像文青或侍从女角色说话"
+          ],
+          "active_callbacks": [
+            "带回埃莉诺前线简讯"
+          ],
+          "trade_contract": "SELL(MATERIAL, wholesale=20)（NPC：革命军军需官）"
+        },
+        "v2_r4c2": {
+          "title": "战士代访",
+          "order": 9,
+          "depends_on": [
+            "v2_r4c1"
+          ],
+          "must_be_true": [
+            "革命军战士代访交售枪械弹药，带来战事吃紧风声",
+            "店主落笔递出「西口那座花园年久失修，叫接应的换地方度假」撤离暗号字条"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {lowball, fair, markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "不得提前剧透远征脱险结果"
+          ],
+          "active_callbacks": [
+            "【正例埋点】西口花园年久失修暗号字条（供 v2_r4c3 撤离脱险自然回收）"
+          ],
+          "trade_contract": "SELL(WEAPON, wholesale=20)（NPC：革命军战士）"
+        },
+        "v2_r4c3": {
+          "title": "游击队员带药",
+          "order": 10,
+          "depends_on": [
+            "v2_r4c2"
+          ],
+          "must_be_true": [
+            "革命军游击队员来交售近战武器，反馈上次西口暗号字条生效全队平安撤出封锁线，并告知埃莉诺左臂受伤",
+            "店主递出软膏和绷带，两选项合流后均由来客带走转交埃莉诺"
+          ],
+          "possible_branch_states": [
+            "C1_option ∈ {1(直接揣走), 2(包进货里带走)} — 两路合流均由来客携带转交",
+            "trade_outcome ∈ {lowball, fair, markup, no_sale}"
+          ],
+          "forbidden_assumptions": [
+            "【ST-03 硬禁】选项 1 绝不得写成把药「留店/收好在店里」，必须明确由来客带走，与合流段转交埃莉诺一致",
+            "台词不得念书面化完整药名（只用软膏/绷带/药品）"
+          ],
+          "active_callbacks": [
+            "【正例回收】西口暗号字条生效、接应队换撤离点脱险（承接 v2_r4c2，勿画蛇添足解释）",
+            "【正例埋点】获知左臂受伤、托游击队员带去软膏与绷带（供 v2_r4c4 绷带结藏在里侧自然回收）"
+          ],
+          "trade_contract": "SELL(MELEE_WEAPON, wholesale=20) + C1 两选一（均带走）"
+        },
+        "v2_r4c4": {
+          "title": "归来重逢",
+          "order": 11,
+          "depends_on": [
+            "v2_r4c3"
+          ],
+          "must_be_true": [
+            "远征归来，革命军线收官，触发重逢结局 CG（er_ending_revolution_cg）并赠自补香水"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得写成直白告白或侍从式称呼；勿对绷带结补说明书式台词"
+          ],
+          "active_callbacks": [
+            "【正例回收】左臂绷带结藏在里侧（承接 v2_r4c3 托带药品，靠动作细节成立，勿误杀）"
+          ],
+          "trade_contract": "DIALOGUE（晨间队列 + 重逢结局 CG + post_cg）"
+        }
+      }
+    },
+    "love": {
+      "label": "纯爱线 (love_romance)",
+      "global_facts": [
+        "纯爱线严禁出现「主人」等侍从线称呼；索菲娅与莉迪亚场次严禁情色暗示。",
+        "所有交易访客（T1–T9）均允许未成交（no_sale），后续章共用段不得假设前场必定成交某件具体物品。",
+        "Route==1（交盘换人）与非 Route==1 在 la1_s2 / la3_s2 / la3_s4 存在专用块分叉，共用段须兼容两路。"
+      ],
+      "scenes": {
+        "love_a1_01": {
+          "title": "第一幕首访",
+          "order": 1,
+          "depends_on": [],
+          "must_be_true": [
+            "索菲娅首次在纯爱线到窗口采购日用品"
+          ],
+          "possible_branch_states": [
+            "T1Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得在交易前默认已成交"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=200)（客户：索菲娅）"
+        },
+        "love_a1_02": {
+          "title": "水果采买与旧案线",
+          "order": 2,
+          "depends_on": [
+            "love_a1_01"
+          ],
+          "must_be_true": [
+            "索菲娅来窗口买食物，谈及后续研究/安顿进展"
+          ],
+          "possible_branch_states": [
+            "RomanceState.Route==1(la1_s2_research_e1) vs 其他(la1_s2_research)",
+            "T2Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "共用段不得假定单一 Route 结局"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(FOOD, budget=120)（客户：索菲娅）"
+        },
+        "love_a1_03": {
+          "title": "第一幕打烊重聚",
+          "order": 3,
+          "depends_on": [
+            "love_a1_02"
+          ],
+          "must_be_true": [
+            "第一幕收束，埃莉诺便装来访"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}"
+          ],
+          "forbidden_assumptions": [
+            "不得默认前两场必定让利成交"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE（客户：埃莉诺）"
+        },
+        "love_a2_01": {
+          "title": "缺水风波与劫案",
+          "order": 4,
+          "depends_on": [
+            "love_a1_03"
+          ],
+          "must_be_true": [
+            "第二幕缺水事件启动，离场交易反应后接入劫案共用段（la2_s1_common）"
+          ],
+          "possible_branch_states": [
+            "A2T1Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得在劫案发生前剧透缺水解决"
+          ],
+          "active_callbacks": [
+            "缺水危机与打烊护店"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=150) + 离场后接 la2_s1_common"
+        },
+        "love_a2_02": {
+          "title": "缺水中段补给",
+          "order": 5,
+          "depends_on": [
+            "love_a2_01"
+          ],
+          "must_be_true": [
+            "索菲娅（居家立绘）来访采买食物，承接缺水风波"
+          ],
+          "possible_branch_states": [
+            "A2T2Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得假设前场必定成交具体某物件"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(FOOD, budget=120)（客户：索菲娅居家）"
+        },
+        "love_a2_03": {
+          "title": "第二幕尾声",
+          "order": 6,
+          "depends_on": [
+            "love_a2_02"
+          ],
+          "must_be_true": [
+            "索菲娅来访采购点心，缺水危机缓和"
+          ],
+          "possible_branch_states": [
+            "A2T3Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得提前剧透第三幕婚事筹备"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(TREAT, budget=100)（客户：索菲娅居家）"
+        },
+        "love_a3_01": {
+          "title": "莉迪亚来访",
+          "order": 7,
+          "depends_on": [
+            "love_a2_03"
+          ],
+          "must_be_true": [
+            "第三幕开启，莉迪亚作为闺蜜/熟人来窗口采购点心"
+          ],
+          "possible_branch_states": [
+            "A3T1Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "纯爱线严禁把莉迪亚写成后宫暧昧关系"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(TREAT, budget=150)（客户：莉迪亚）"
+        },
+        "love_a3_02": {
+          "title": "婚前日常与选择",
+          "order": 8,
+          "depends_on": [
+            "love_a3_01"
+          ],
+          "must_be_true": [
+            "埃莉诺便装采购食物，进入两选一合流"
+          ],
+          "possible_branch_states": [
+            "RomanceState.Route==1(la3_s2_pre_e1) vs 其他(la3_s2_pre)",
+            "A3T2Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "共用段须同时兼容两选项与两 Route"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(FOOD, budget=150) + C1 两选一"
+        },
+        "love_a3_03": {
+          "title": "婚礼规模拍板",
+          "order": 9,
+          "depends_on": [
+            "love_a3_02"
+          ],
+          "must_be_true": [
+            "索菲娅来访敲定婚礼规模"
+          ],
+          "possible_branch_states": [
+            "LoveState.A3SmallWedding ∈ {true(C2选2小型婚礼), false(C2选1或3常规婚礼)}",
+            "A3T3Outcome ∈ {none, fair, discount, over}"
+          ],
+          "forbidden_assumptions": [
+            "选小型婚礼路径走 smallHandoff，不经 common 常规大操办台词"
+          ],
+          "active_callbacks": [
+            "婚礼规模标记（直接决定 love_a3_04 块选择）"
+          ],
+          "trade_contract": "BUY(HOUSEHOLD_GOOD, budget=200) + C2 三选一"
+        },
+        "love_a3_04": {
+          "title": "婚礼终局",
+          "order": 10,
+          "depends_on": [
+            "love_a3_03"
+          ],
+          "must_be_true": [
+            "纯爱线终局，索菲娅作陪衬立绘，赠自补香水并展示纯爱结局页"
+          ],
+          "possible_branch_states": [
+            "A3SmallWedding × (Route==1) 四组合专用块（la3_s4 / _e1 / _small / _small_e1）"
+          ],
+          "forbidden_assumptions": [
+            "小型婚礼块不得出现大办酒席细节，常规块不得说没办仪式"
+          ],
+          "active_callbacks": [
+            "婚礼规模与 Route 对应一致"
+          ],
+          "trade_contract": "DIALOGUE + 纯爱结局页"
+        },
+        "love_daily_1": {
+          "title": "上层旧识",
+          "order": 11,
+          "depends_on": [
+            "love_a3_04"
+          ],
+          "allowed_speakers": [
+            "Eleanor",
+            "Player",
+            "Narrator"
+          ],
+          "must_be_true": [
+            "纯爱线结局已完成，两人已婚同居，母亲索菲娅安稳生活"
+          ],
+          "possible_branch_states": [
+            "Route ∈ {1, 2}",
+            "A3SmallWedding ∈ {true, false}"
+          ],
+          "forbidden_assumptions": [
+            "不得写死旧案单一路径、婚礼具体规模或侍从线「主人」称呼",
+            "纯对话访客不得在窗台凭空摆货或演出未实际扣款的假交易"
+          ],
+          "active_callbacks": [
+            "上层旧识惋惜下嫁引发的护短偏心与婚后直球占有欲"
+          ],
+          "trade_contract": "DIALOGUE（纯线性结局后窗口日常，无交易界面与余额变动，结束后客人直接离场）"
+        }
+      }
+    },
+    "dual": {
+      "label": "双女主线 (dual_romance_v04)",
+      "global_facts": [
+        "双女主线严禁出现「主人」等侍从线称呼；必须保持埃莉诺与莉迪亚各自独立性格与对等张力，不得写扁平工具人。",
+        "多场使用双人同框（主客+陪衬立绘），空间动作须与窗口站位一致。"
+      ],
+      "scenes": {
+        "dv01": {
+          "title": "窗口重逢采购",
+          "order": 1,
+          "depends_on": [],
+          "must_be_true": [
+            "莉迪亚为主客、埃莉诺陪衬同框，进行上层高档品采购"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {none, fair, disc, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得默认玩家已确立双人关系"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(LUXURY_ITEM|ART|HIGHEND, budget=500)"
+        },
+        "dv02": {
+          "title": "隐秘试探",
+          "order": 2,
+          "depends_on": [
+            "dv01"
+          ],
+          "must_be_true": [
+            "莉迪亚与埃莉诺同框，包含 C2 两选一（选 2 置 dv02.c2_hidden=true）"
+          ],
+          "possible_branch_states": [
+            "dv02.c2_hidden ∈ {true, false}"
+          ],
+          "forbidden_assumptions": [
+            "后续章不得强制依赖 dv02.c2_hidden 唯一路径"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE + C2 两选一"
+        },
+        "dv03": {
+          "title": "零食日常",
+          "order": 3,
+          "depends_on": [
+            "dv02"
+          ],
+          "must_be_true": [
+            "莉迪亚与埃莉诺同框采购食物"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {none, fair, disc, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得假设前场必定交易成交"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "BUY(FOOD, budget=120)"
+        },
+        "dv04": {
+          "title": "黑市打手挑衅",
+          "order": 4,
+          "depends_on": [
+            "dv03"
+          ],
+          "must_be_true": [
+            "黑市打手（maleBM5）上门挑事，保护篇开启"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得提前写店铺已被砸或店主已负伤"
+          ],
+          "active_callbacks": [
+            "黑市威胁铺垫"
+          ],
+          "trade_contract": "DIALOGUE（客户：黑市打手）"
+        },
+        "dv05": {
+          "title": "风声紧绷",
+          "order": 5,
+          "depends_on": [
+            "dv04"
+          ],
+          "must_be_true": [
+            "打手挑衅后，莉迪亚与埃莉诺同框商议应对"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得提前剧透 dv06 受伤砸店结果"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE"
+        },
+        "dv06": {
+          "title": "冲突负伤与砸店",
+          "order": 6,
+          "depends_on": [
+            "dv05"
+          ],
+          "must_be_true": [
+            "冲突爆发，置位 dv06.injured=true 与 dv06.store_damaged=true"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得轻描淡写成毫发无伤"
+          ],
+          "active_callbacks": [
+            "店主负伤与店铺受损（dv07–dv08 必承接）"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "dv07": {
+          "title": "伤后照料",
+          "order": 7,
+          "depends_on": [
+            "dv06"
+          ],
+          "must_be_true": [
+            "承接 dv06 负伤与砸店，埃莉诺为主客、莉迪亚陪衬探望"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得无视 dv06 已受伤与店铺受损事实"
+          ],
+          "active_callbacks": [
+            "共患难后关系破冰"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "dv08": {
+          "title": "补货与初吻",
+          "order": 8,
+          "depends_on": [
+            "dv07"
+          ],
+          "must_be_true": [
+            "埃莉诺带补给货上门交售，触发初吻 CG（er_event_harem_first_kiss_cg），置 Relation=1"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {none, fair, over, low}"
+          ],
+          "forbidden_assumptions": [
+            "此时尚未完成莉迪亚单独线推进（d.act3b 尚未达成）"
+          ],
+          "active_callbacks": [
+            "初吻确立关系（Relation=1）"
+          ],
+          "trade_contract": "SELL(FOOD|FABRIC, wholesale=20) + 中段初吻 CG + post_cg"
+        },
+        "dv09": {
+          "title": "莉迪亚邀约",
+          "order": 9,
+          "depends_on": [
+            "dv08"
+          ],
+          "must_be_true": [
+            "莉迪亚约会立绘登场，达成约定（dv09.agreed=true）"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得写得像三人已经摊牌共识（摊牌在 dv11–dv13）"
+          ],
+          "active_callbacks": [
+            "约定外出/打烊约会"
+          ],
+          "trade_contract": "DIALOGUE"
+        },
+        "dv10": {
+          "title": "打烊约会",
+          "order": 10,
+          "depends_on": [
+            "dv09"
+          ],
+          "must_be_true": [
+            "打烊后衔接 DualClosingDay 约会流程"
+          ],
+          "possible_branch_states": [],
+          "forbidden_assumptions": [
+            "不得抢跑 dv13 终局点头"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE（衔接打烊约会）"
+        },
+        "dv11": {
+          "title": "心照不宣摊牌",
+          "order": 11,
+          "depends_on": [
+            "dv10"
+          ],
+          "must_be_true": [
+            "莉迪亚采购高档品并挑明心意（dv11.told=true, d.act3b=true）"
+          ],
+          "possible_branch_states": [
+            "trade_outcome ∈ {none, fair, disc, over}"
+          ],
+          "forbidden_assumptions": [
+            "不得跳过 dv08–dv10 已建立的双线情感递进"
+          ],
+          "active_callbacks": [
+            "双螺旋合流铺垫"
+          ],
+          "trade_contract": "BUY(LUXURY_ITEM|ART|HIGHEND, budget=500)"
+        },
+        "dv12": {
+          "title": "终局前夜三选一",
+          "order": 12,
+          "depends_on": [
+            "dv11"
+          ],
+          "must_be_true": [
+            "终局前序（d.act4a=true），三选项均汇入 dv12_b004 共用段"
+          ],
+          "possible_branch_states": [
+            "C1_option ∈ {1, 2, 3}（全部合流至 dv12_b004）"
+          ],
+          "forbidden_assumptions": [
+            "共用段 dv12_b004 不得只成立在某一个选项下"
+          ],
+          "active_callbacks": [],
+          "trade_contract": "DIALOGUE + C1 三选一"
+        },
+        "dv13": {
+          "title": "三人点头终局",
+          "order": 13,
+          "depends_on": [
+            "dv12"
+          ],
+          "must_be_true": [
+            "埃莉诺主客、莉迪亚陪衬，C2 三选一合流后触发点头 CG（er_event_harem_nod_cg），置 Relation=2 完成主线"
+          ],
+          "possible_branch_states": [
+            "C2_option ∈ {1, 2, 3}（全部合流至 dv13_b004）"
+          ],
+          "forbidden_assumptions": [
+            "不得在终局弱化任一女主的自主立场"
+          ],
+          "active_callbacks": [
+            "双女主对等默契（er_event_harem_nod_cg）"
+          ],
+          "trade_contract": "DIALOGUE + C2 三选一 + 终局 CG + post_cg"
+        }
+      }
+    }
+  }
+}
