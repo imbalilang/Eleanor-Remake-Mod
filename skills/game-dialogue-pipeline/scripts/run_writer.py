@@ -311,6 +311,51 @@ def build_draw_plan(
     return plan
 
 
+DIALOGUE_DUAL_PROMPT_FILES: Tuple[Path, Path] = (
+    PROMPTS_DIR / "writer_system_prompt_cg_dialogue_steady_v1.md",
+    PROMPTS_DIR / "writer_system_prompt_cg_dialogue_coldcut_v1.md",
+)
+
+
+def build_effective_draw_plan(
+    *,
+    mode: str,
+    preset_mode: str,
+    draws: int,
+    wb_text: Optional[str],
+    fs_text: Optional[str],
+    brief_text: str,
+    custom_system_prompt: Optional[Path] = None,
+    custom_system_prompt_b: Optional[Path] = None,
+    temp_a: float = DEFAULT_TEMP_A,
+    temp_b: float = DEFAULT_TEMP_B,
+) -> List[Dict[str, object]]:
+    """Wrapper over locked build_draw_plan supporting paired non-R18 CG dialogue dual-lane (P0-04)
+    in a single 2-draw round without altering the frozen build_draw_plan surface hash."""
+    if preset_mode == "dual-dialogue" or (preset_mode == "dual" and custom_system_prompt_b is not None):
+        sp_a = custom_system_prompt or DIALOGUE_DUAL_PROMPT_FILES[0]
+        sp_b = custom_system_prompt_b or DIALOGUE_DUAL_PROMPT_FILES[1]
+        p1 = build_draw_plan(
+            mode=mode, preset_mode="steady", draws=1,
+            wb_text=wb_text, fs_text=fs_text, brief_text=brief_text,
+            custom_system_prompt=sp_a, temp_a=temp_a, temp_b=temp_b,
+        )
+        if draws < 2:
+            return p1
+        p2 = build_draw_plan(
+            mode=mode, preset_mode="coldcut", draws=1,
+            wb_text=wb_text, fs_text=fs_text, brief_text=brief_text,
+            custom_system_prompt=sp_b, temp_a=temp_a, temp_b=temp_b,
+        )
+        p2[0]["draw"] = 2
+        return [p1[0], p2[0]]
+    return build_draw_plan(
+        mode=mode, preset_mode=preset_mode, draws=draws,
+        wb_text=wb_text, fs_text=fs_text, brief_text=brief_text,
+        custom_system_prompt=custom_system_prompt, temp_a=temp_a, temp_b=temp_b,
+    )
+
+
 def compute_cross_lane_jaccard(results: List[dict], out_dir: Path) -> Optional[float]:
     """Compute dialogue-only 4-gram Jaccard overlap between D1 and D2 to monitor real diversity."""
     if len(results) < 2:
@@ -733,6 +778,26 @@ def build_failure_diagnosis(
         if r.get("macro_qa") and r["macro_qa"].get("verdict") != "PASS":
             tot_f = r["macro_qa"].get("total_flags", 6)
             lines.append(f"- Layer-2 Macro QA: {r['macro_qa'].get('verdict')} (red={r['macro_qa'].get('red_count')}/{tot_f})")
+        if not g.get("replace_allowed") and raw_txt and not r.get("truncated") and r.get("finish_reason") != "length":
+            try:
+                import apply_surgical_fix as sfix_mod  # noqa: E402
+                r_ok, r_code, r_msg, _ = sfix_mod.check_l1_rescue_eligibility(
+                    eng,
+                    raw_txt,
+                    mode=str(m.get("mode", "window")),
+                    route=route,
+                    forbidden=list(m.get("forb_hits") or []),
+                    min_p4=float((g.get("thresholds") or {}).get("min_p4_dlg", 0.45)),
+                    min_ax2=float((g.get("thresholds") or {}).get("min_ax2", 0.50)),
+                    truncated=bool(r.get("truncated", False)),
+                )
+                if r_ok:
+                    lines.append(
+                        f"- **[L1_RESCUE_ELIGIBLE]** {r_msg} → 建议优先用 "
+                        f"`apply_surgical_fix.py --draft {cf} --allow-l1-rescue` 纯删词/1–2 字微剪后直通 L2，勿盲目重抽！"
+                    )
+            except Exception:
+                pass
         lines.append("")
 
     if round_num >= max_rounds or total_draws_after >= max_draws:
@@ -821,6 +886,16 @@ def offline_self_test() -> None:
             assert plan[0]["sys_prompt"] != plan[1]["sys_prompt"], f"{m_name} lanes must have distinct system prompts"
             assert plan[0]["user_prompt"] != plan[1]["user_prompt"], f"{m_name} Lane B must include cold-cut wrapper"
 
+        # 6b. P0-04: dual-dialogue pairs non-R18 cg_dialogue steady + coldcut into ONE 2-draw round (D1 + D2)
+        dplan = build_effective_draw_plan(
+            mode="cg-theatre", preset_mode="dual-dialogue", draws=2,
+            wb_text="wb", fs_text="fs", brief_text="brief",
+        )
+        assert len(dplan) == 2 and dplan[0]["draw"] == 1 and dplan[1]["draw"] == 2
+        assert dplan[0]["temperature"] == DEFAULT_TEMP_A and dplan[1]["temperature"] == DEFAULT_TEMP_B
+        assert dplan[0]["sys_prompt"] != dplan[1]["sys_prompt"]
+        assert dplan[0]["user_prompt"] != dplan[1]["user_prompt"]
+
         # 7. Cross-lane Jaccard computes 0.0 for disjoint valid dialogue, and None when no valid 4-grams exist
         (out1 / "D1_clean.txt").write_text("[埃莉诺|对白|傍晚风大我顺手披出来的。]\n", encoding="utf-8")
         (out1 / "D2_clean.txt").write_text("[埃莉诺|对白|杯底磕掉一块瓷但盛热水没问题。]\n", encoding="utf-8")
@@ -905,9 +980,10 @@ def main() -> int:
     ap.add_argument("--base-url", default=None, help="Override WRITER_BASE_URL / OPENROUTER_BASE_URL")
     ap.add_argument("--model", default=None, help="Override WRITER_MODEL")
     ap.add_argument("--api-style", choices=("responses", "chat"), default=None, help="Override WRITER_API_STYLE")
-    ap.add_argument("--system-prompt", type=Path, default=None, help="Override default system prompt file")
-    ap.add_argument("--preset-mode", choices=("dual", "steady", "coldcut", "legacy"), default="dual",
-                    help="Dual-lane engine mode: dual (default: D1=steady@0.85, D2=coldcut@1.0) | steady | coldcut | legacy")
+    ap.add_argument("--system-prompt", type=Path, default=None, help="Override default system prompt file (Lane A when paired)")
+    ap.add_argument("--system-prompt-b", type=Path, default=None, help="Optional Lane B system prompt file for paired dual-lane (P0-04)")
+    ap.add_argument("--preset-mode", choices=("dual", "dual-dialogue", "steady", "coldcut", "legacy"), default="dual",
+                    help="Dual-lane engine mode: dual (D1=steady@0.85, D2=coldcut@1.0) | dual-dialogue (non-R18 CG dialogue paired D1/D2 in 1 round) | steady | coldcut | legacy")
     ap.add_argument("--temp-a", type=float, default=DEFAULT_TEMP_A,
                     help=f"Temperature for Lane A steady draw (default: {DEFAULT_TEMP_A})")
     ap.add_argument("--temp-b", type=float, default=DEFAULT_TEMP_B,
@@ -923,6 +999,10 @@ def main() -> int:
                     help="Objective character/worldview/premise file for Layer-2 QA (NEVER feeds Writer brief beats)")
     ap.add_argument("--qa-premise", default="",
                     help="One-sentence objective scene premise for Layer-2 QA (replaces leaking Writer brief)")
+    ap.add_argument("--intro-file", type=Path, default=None,
+                    help="Verbatim upstream intro & locked CG caption file (fed to Layer-2 QA ONLY; never injected into Writer)")
+    ap.add_argument("--cg-image", type=Path, action="append", default=[],
+                    help="Real CG image path for native Multimodal Layer-2 QA (repeatable in playback order; QA ONLY)")
     ap.add_argument("--allow-minor-fix", action="store_true",
                     help="Allow MINOR_FIX to stop fallthrough for manual inspection (default: require strict PASS 0/6)")
     ap.add_argument("--out", type=Path, required=True, help="Output directory for draws and summary JSON")
@@ -1023,7 +1103,7 @@ def main() -> int:
     old_check_path = args.old or args.source_old
     old_check_text = old_check_path.read_text(encoding="utf-8-sig") if old_check_path else None
 
-    draw_plan = build_draw_plan(
+    draw_plan = build_effective_draw_plan(
         mode=args.mode,
         preset_mode=args.preset_mode,
         draws=args.draws,
@@ -1031,6 +1111,7 @@ def main() -> int:
         fs_text=fs_text,
         brief_text=brief_text,
         custom_system_prompt=args.system_prompt,
+        custom_system_prompt_b=args.system_prompt_b,
         temp_a=args.temp_a,
         temp_b=args.temp_b,
     )
@@ -1085,6 +1166,16 @@ def main() -> int:
         return 2
     for it, sz in zip(draw_plan, payload_sizes):
         it["request_bytes"] = sz
+
+    # P0-02: pre-flight validate --intro-file and --cg-image BEFORE reserving ledger budget or firing Writer API calls!
+    if args.intro_file or args.cg_image:
+        mm_ok, mm_msg, _ = macro_qa_mod.preflight_multimodal_inputs(
+            intro_file=args.intro_file,
+            cg_images=args.cg_image,
+        )
+        if not mm_ok:
+            print(f"[PREFLIGHT] {mm_msg}", file=sys.stderr, flush=True)
+            return 2
 
     scene_key = derive_scene_key(args.out, args.scene_id)
     ledger_path = resolve_ledger_path(args.out, scene_key, args.ledger)
@@ -1307,18 +1398,33 @@ def main() -> int:
                 if hdr:
                     ctx_parts.append(hdr)
             qa_ctx = "\n\n".join(ctx_parts)
-            # Only share writer client with Layer-2 QA when neither has a dedicated provider endpoint
+            qa_intro_txt = ""
+            if args.intro_file:
+                try:
+                    qa_intro_txt = args.intro_file.read_text(encoding="utf-8-sig")
+                except Exception as intro_ex:
+                    with ledger_lock(ledger_path):
+                        finalize_ledger_round(
+                            ledger_path, ledger, ledger_entry,
+                            status="ERROR_ABORTED", draws_completed=len(results), passed=False,
+                            best_p4=best["metrics"].get("p4_dlg"),
+                            failure_summary=f"intro_file_read_error: {intro_ex}",
+                        )
+                    raise
+            qa_cg_imgs = list(args.cg_image or [])
+            # Only share writer client with Layer-2 QA when neither has a dedicated provider endpoint and no images attached
             qa_client = (
                 None
-                if (macro_qa_mod.has_dedicated_macro_qa_endpoint() or has_dedicated_writer_endpoint() or writer_cfg["is_opencode"])
+                if (qa_cg_imgs or macro_qa_mod.has_dedicated_macro_qa_endpoint() or has_dedicated_writer_endpoint() or writer_cfg["is_opencode"])
                 else client
             )
 
             selected = None
             for idx, cand in enumerate(l1_passed):
                 cand_clean = args.out / f"D{cand['draw']}_clean.txt"
+                mm_tag = f" [MULTIMODAL:{len(qa_cg_imgs)} CG(s)]" if qa_cg_imgs else ""
                 print(
-                    f"\n  -> [LAYER-2 MACRO QA v2] auditing L1-passing draft D{cand['draw']} "
+                    f"\n  -> [LAYER-2 MACRO QA v2{mm_tag}] auditing L1-passing draft D{cand['draw']} "
                     f"({idx + 1}/{len(l1_passed)}) via {args.macro_qa_model} (isolated from Writer brief)...",
                     flush=True,
                 )
@@ -1326,6 +1432,8 @@ def main() -> int:
                     qa_res = macro_qa_mod.run_macro_qa(
                         cand_clean.read_text(encoding="utf-8"),
                         qa_ctx,
+                        intro_text=qa_intro_txt,
+                        cg_images=qa_cg_imgs,
                         model=args.macro_qa_model,
                         client=qa_client,
                     )

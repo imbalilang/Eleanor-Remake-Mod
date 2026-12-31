@@ -1,4 +1,4 @@
-# 安装与迁移指南（Antigravity / Agy · v8.2.2）
+# 安装与迁移指南（Antigravity / Agy · v8.2.5）
 
 `game-dialogue-pipeline/` 是一个**完全自包含、零密钥、零本机路径依赖**的 Antigravity Skill 包。拷到新电脑后按 4 步即可开箱使用。
 
@@ -47,13 +47,13 @@ python scripts/probe_writer.py --live-ping   # 可选：极短连通测试
 ## 日常命令速查
 
 ```bash
-# 1. 上游架构师（存量重构 refactor / 全新规划 blueprint / 展开单章 brief）
+# 1. 上游架构师（存量重构 refactor / 全新规划 blueprint / 单章 brief / 批量 brief-batch）
 python scripts/run_architect.py --task refactor \
   --principles ./PROJECT_PRINCIPLES.md --worldbook ./world.md --route-doc ./route_1line_map.md \
   --out ./refactor_plan.md
-python scripts/run_architect.py --task brief \
-  --input examples/architect_input_sample.md --blueprint ./refactor_approved.md --scene scene_03 \
-  --out ./brief_scene_03.md
+python scripts/run_architect.py --task brief-batch \
+  --input examples/architect_input_sample.md --blueprint ./refactor_approved.md \
+  --out ./briefs_batch.md
 
 # 2. 单独跑 Layer-0 提示词自检（run_writer.py 发请求前也会自动强检）
 python scripts/eval_prompt_gate.py --mode window --brief ./brief.md --fewshot heroine --source-old ./old.txt
@@ -65,31 +65,33 @@ python scripts/run_writer.py \
   --worldbook ./wb.md --brief ./brief.md --source-old ./old.txt --fewshot heroine \
   --draws 2 --macro-qa --qa-premise "一句话客观场次前提" --out ./out_r1
 
-# 3.5 L2 报 MINOR_FIX 时的受控定点手术复验闭环（≤2 行 + L1 零退化 + L2 翻绿 PASS）
+# 3.5 L2 报 MINOR_FIX 或 L1 准过线微剪时的受控定点手术复验闭环（≤2 行 + L1 零退化 + L2 翻绿 PASS）
 python scripts/apply_surgical_fix.py \
   --draft ./out_r1/D1_clean.txt --qa-report ./out_r1/D1_macro_qa.txt \
   --replace "原局部穿帮句=>修正后句" --mode window --route maid \
   --state-facts ./story_state_facts.json --scene-id v2_p1_settled \
   --qa-premise "一句话客观场次前提" --out ./out_r1/fix_1
+# 若为 L1 ≤2 处孤立红线微剪，追加 --allow-l1-rescue（仍硬锁既有 L2 REJECT 拦截与复审翻绿）
 
 # 3.6 校验跨章状态事实表与查看改章波及的下游场次
 python scripts/story_state_facts.py --file ./story_state_facts.json --validate --impact v2_a1c5 --route maid
 
-# 4. 亲密 CG 剧场（纯线性 + 防黑屏 + 动情 ♥）+ 后置零改写插切图
+# 4. 多图 CG 剧场（亲密 CG 默认 dual / 非 R18 对话 CG 用 --preset-mode dual-dialogue）+ 多模态直审 + 后置零改写插切图
 python scripts/run_writer.py \
   --mode cg-theatre --route love --scene-id my_cg \
   --brief examples/brief_cg_theatre_sample.md --draws 2 --macro-qa \
+  --cg-image ./cg1.png --cg-image ./cg2.png --intro-file ./intro.txt \
   --qa-premise "一句话客观场次前提" --out ./out_cg_r1
 python scripts/insert_cg_cuts.py --in ./out_cg_r1/D1_clean.txt --out ./out_cg_r1/D1_cuts.txt --before "锚点句=er_event_cg_2"
 
-# 5. 单独机检 / 对比 / 第 2 层独立严审
+# 5. 单独机检 / 对比 / 第 2 层独立严审（支持原生多图 --cg-image + --intro-file）
 python scripts/eval_p5.py --compare ./old.txt ./new.txt --mode window --route love
-python scripts/eval_macro_qa.py --file ./new.txt --character-card examples/qa_character_card_eleanor.md --premise "一句话客观场次前提"
+python scripts/eval_macro_qa.py --file ./new.txt --character-card examples/qa_character_card_eleanor.md --cg-image ./cg1.png --premise "一句话客观场次前提"
 ```
 
 ---
 
-## 目录清单（v8.2.2）
+## 目录清单（v8.2.5）
 
 ```text
 game-dialogue-pipeline/
@@ -102,13 +104,17 @@ game-dialogue-pipeline/
 │   ├── writer_system_prompt_window_coldcut_v81.md # 中游窗口 Lane B：异构冷切冲金轨（@1.0）
 │   ├── writer_system_prompt_cg_steady_v81.md      # 中游亲密 CG Lane A：正向稳态主轴轨（@0.85）
 │   ├── writer_system_prompt_cg_coldcut_v81.md     # 中游亲密 CG Lane B：异构冷切冲金轨（@1.0）
+│   ├── writer_system_prompt_cg_dialogue_steady_v1.md  # 非 R18 对话 CG Lane A（--preset-mode dual-dialogue）
+│   ├── writer_system_prompt_cg_dialogue_coldcut_v1.md # 非 R18 对话 CG Lane B（--preset-mode dual-dialogue）
 │   ├── writer_system_prompt_window_npc_v1.md      # 中游：下层/革命军 NPC 专职主笔底座
 │   ├── writer_system_prompt_window_v54.md         # 兼容存档：旧版 v5.4 窗口底座（--preset-mode legacy）
 │   ├── writer_system_prompt_cg_theatre_v61.md     # 兼容存档：旧版 v6.3 剧场底座（--preset-mode legacy）
 │   ├── human_fewshot_pack_v54.md                # 范本预设 heroine（P4=0.914, Ax2=0.945）
+│   ├── human_fewshot_pack_cg_indoor_v1.md       # 范本预设 cg_indoor（室内亲密 CG 专用真人范本）
 │   ├── human_fewshot_pack_senior_friend_v1.md   # 范本预设 senior_friend（P4=0.951, Ax2=0.795）
 │   ├── human_fewshot_pack_npc_vanilla_v1.md     # 范本预设 npc_vanilla（P4=0.929, Ax2=0.821）
-│   ├── qa_macro_v2.md                           # 下游：第 2 层独立 6 红灯严审提示词（v2.1）
+│   ├── qa_macro_v2.md                           # 下游：第 2 层独立 6 红灯严审提示词（支持多模态）
+│   ├── adversarial_multimodal_critic_v1.md      # 下游：多图盲多模态对抗终审提示词（硬/软分层）
 │   ├── qa_character_card_template.md            # 跨项目空白角色底色卡模板
 │   └── state_facts_template.json                # 跨项目空白跨章状态事实表模板
 ├── references/

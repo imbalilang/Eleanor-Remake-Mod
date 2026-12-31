@@ -78,37 +78,57 @@ def default_headers_for(url: str, *, session_id: Optional[str] = None, user_agen
     return headers
 
 
-def _chat_once(client, model_name: str, sys_prompt: str, user_prompt: str, max_tokens: int):
+def _fold_system_into_user(sys_prompt: str, user_prompt: Any) -> Any:
+    prefix = f"【系统指令（严格遵守）】\n{sys_prompt}\n\n---\n\n"
+    if isinstance(user_prompt, list):
+        return [{"type": "text", "text": prefix}] + list(user_prompt)
+    return f"{prefix}{user_prompt}"
+
+
+def _chat_once(
+    client,
+    model_name: str,
+    sys_prompt: str,
+    user_prompt: Any,
+    max_tokens: int,
+    temperature: Optional[float] = None,
+):
+    def _create(messages, temp):
+        kw: Dict[str, Any] = dict(model=model_name, messages=messages, max_tokens=max_tokens)
+        if temp is not None:
+            kw["temperature"] = temp
+        return client.chat.completions.create(**kw)
+
+    msgs = [
+        {"role": "system", "content": sys_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
     try:
-        return client.chat.completions.create(
-            model=model_name,
-            messages=[
-                {"role": "system", "content": sys_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            max_tokens=max_tokens,
-        )
+        return _create(msgs, temperature)
     except Exception as ex:
+        if temperature is not None and is_temperature_unsupported_error(ex):
+            return _chat_once(client, model_name, sys_prompt, user_prompt, max_tokens, temperature=None)
         msg = str(ex)
         if "top-level 'system'" in msg or ("system" in msg.lower() and "400" in msg):
-            return client.chat.completions.create(
-                model=model_name,
-                messages=[
-                    {"role": "user", "content": f"【系统指令（严格遵守）】\n{sys_prompt}\n\n---\n\n{user_prompt}"},
-                ],
-                max_tokens=max_tokens,
-            )
+            folded = [{"role": "user", "content": _fold_system_into_user(sys_prompt, user_prompt)}]
+            try:
+                return _create(folded, temperature)
+            except Exception as ex2:
+                if temperature is not None and is_temperature_unsupported_error(ex2):
+                    return _create(folded, None)
+                raise
         raise
 
 
 def chat_complete_with_fallback(
     *,
     sys_prompt: str,
-    user_prompt: str,
+    user_prompt: Any,
     model: str,
     base_url: str,
     api_key: str,
     max_tokens: int,
+    temperature: Optional[float] = None,
     timeout: int = 180,
     fallback_base_url: Optional[str] = None,
     fallback_api_key: Optional[str] = None,
@@ -143,7 +163,10 @@ def chat_complete_with_fallback(
     t0 = time.time()
     try:
         try:
-            resp = _chat_once(client, used_model, sys_prompt, user_prompt, max_tokens)
+            resp = _chat_once(client, used_model, sys_prompt, user_prompt, max_tokens, temperature=temperature)
+            raw_primary = (resp.choices[0].message.content or "").strip() if resp.choices else ""
+            if not raw_primary:
+                raise RuntimeError(f"Empty response from {label} model {used_model}.")
         except Exception as primary_err:
             can_fallback = bool(fb_key) and (fb_base.rstrip("/") != resolved_base.rstrip("/"))
             if not can_fallback:
@@ -164,7 +187,7 @@ def chat_complete_with_fallback(
                 max_retries=1,
                 default_headers=default_headers_for(fb_base) or None,
             ) as fb_client:
-                resp = _chat_once(fb_client, fb_model, sys_prompt, user_prompt, max_tokens)
+                resp = _chat_once(fb_client, fb_model, sys_prompt, user_prompt, max_tokens, temperature=temperature)
     finally:
         if own_client:
             client.close()

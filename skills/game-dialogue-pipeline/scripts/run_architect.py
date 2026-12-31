@@ -244,6 +244,7 @@ def lint_architect_output(task: str, text: str, *, expected_scenes: Optional[Lis
     blueprint_chapters = 0
     missing_fields: Dict[str, List[str]] = {}
     batch_scenes: List[str] = []
+    structural_errors: List[str] = []
     if task in ("blueprint", "refactor"):
         sections = re.split(r"(?m)^###\s+", text)
         for sec in sections[1:]:
@@ -263,26 +264,38 @@ def lint_architect_output(task: str, text: str, *, expected_scenes: Optional[Lis
         parsed = {sid: body for sid, body in items if body}
         batch_scenes = [sid for sid, _ in items]
         if not items:
-            warnings.append("brief-batch 未检测到任何 `=== SCENE: <scene_id> ===` 分隔块")
+            msg = "brief-batch 未检测到任何 `=== SCENE: <scene_id> ===` 分隔块"
+            warnings.append(msg)
+            structural_errors.append(msg)
         if dup_ids:
-            warnings.append(f"brief-batch 存在重复章节 ID（禁止覆盖）: {dup_ids}")
+            msg = f"brief-batch 存在重复章节 ID（禁止覆盖）: {dup_ids}"
+            warnings.append(msg)
+            structural_errors.append(msg)
         if empty_ids:
-            warnings.append(f"brief-batch 存在空内容章节块: {empty_ids}")
+            msg = f"brief-batch 存在空内容章节块: {empty_ids}"
+            warnings.append(msg)
+            structural_errors.append(msg)
         if expected_scenes:
             exp_set = set(expected_scenes)
             got_set = set(parsed.keys())
             missing = [s for s in expected_scenes if s not in got_set]
             extra = sorted(got_set - exp_set)
             if missing:
-                warnings.append(f"brief-batch 缺少目标章节: {missing}")
+                msg = f"brief-batch 缺少目标章节: {missing}"
+                warnings.append(msg)
+                structural_errors.append(msg)
             if extra:
-                warnings.append(f"brief-batch 包含多余未请求章节: {extra}")
+                msg = f"brief-batch 包含多余未请求章节: {extra}"
+                warnings.append(msg)
+                structural_errors.append(msg)
         for sid, body in items:
             if body:
                 warnings.extend(_lint_single_brief_l0(sid, body))
 
     return {
         "ok": len(warnings) == 0,
+        "structural_ok": len(structural_errors) == 0,
+        "structural_errors": structural_errors,
         "task": task,
         "cjk_len": cjk_len,
         "quoted_dialogue_hits": quoted_hits,
@@ -514,19 +527,21 @@ def main() -> int:
             json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     if args.task == "brief-batch" and args.out_dir:
-        if (lint["ok"] or args.allow_warn) and res.get("finish_reason") != "length":
+        structural_ok = bool(lint.get("structural_ok", lint["ok"]))
+        if structural_ok and (lint["ok"] or args.allow_warn) and res.get("finish_reason") != "length":
             args.out_dir.mkdir(parents=True, exist_ok=True)
             split_map = parse_brief_batch(res["text"])
             for sid, body in split_map.items():
                 (args.out_dir / f"brief_{sid}.md").write_text(body.strip() + "\n", encoding="utf-8")
             print(f"Split {len(split_map)} brief(s) -> {args.out_dir}: {sorted(split_map.keys())}")
         else:
-            print("[WARN] brief-batch lint failed or output truncated; skipped writing split brief files to --out-dir.", flush=True)
+            print("[WARN] brief-batch structural/lint failed or output truncated; skipped writing split brief files to --out-dir.", flush=True)
 
     print(f"=== Architect [{res['task']} | {res['model']}] ({res['elapsed_s']}s) ===")
     print(f"LINT: {'PASS' if lint['ok'] else 'WARN'} | approved={lint['ok']} | cjk={lint['cjk_len']} | warnings={lint['warnings']}")
     print(res["text"])
-    return 0 if (lint["ok"] or args.allow_warn) else 1
+    structural_ok = bool(lint.get("structural_ok", True))
+    return 0 if (structural_ok and (lint["ok"] or args.allow_warn)) else 1
 
 
 if __name__ == "__main__":

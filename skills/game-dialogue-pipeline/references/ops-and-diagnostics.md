@@ -1,4 +1,4 @@
-# API 运维配置与管线工程化排查进化手册（v8.2.2）
+# API 运维配置与管线工程化排查进化手册（v8.2.3）
 
 ---
 
@@ -23,6 +23,7 @@
 - **`403 / 第三方中转敏感词拦截`**：配置 `OPENROUTER_API_KEY` 后自动回退至 OpenRouter。
 - **`finish_reason=length` 截断**：调大 `--max-tokens` 或 `*_MAX_TOKENS` 环境变量。
 - **`400 / temperature is not supported`**：`_llm_client.py` 已内置温度自动降级，遇不支持 `temperature` 的模型/中转自动回退默认温度并在 `SUMMARY.json` 记为 `fallback_default`。
+- **第三方中转 L2 偶发 `QA_INVALID`（丢系统提示漂移）**：若平价中转（如 `ccodezh`）偶发丢弃 `qa_macro_v2.md` 系统提示词、输出自由 Markdown 报告（如自创“黄灯/完成度 60/100”甚至建议补加被禁的 `唇角微翘` 旁白），Fail-Closed 门禁会自动判 `QA_INVALID` 拦截，**绝不采纳其越界修改建议**；常规无图窗口场切回 OpenRouter 补跑标准 L2，多图 CG 场在已有盲多模态对抗终审（`adversarial_multimodal_critic_v1.md`）覆盖时不必反复空刷中转站文本 L2。
 - **并发红线、预占锁账本与双轨可观测**：默认且硬锁 `--concurrency 2`；发前通过跨进程排他锁预占抽位并检查单次请求体 `≤16 MB`；每轮在控制台与 `SUMMARY.json` 显式输出每抽 `lane / preset_id / temp_note / request_bytes / finish_reason / cost_usd / macro_qa_status` 以及 `cross_lane_jaccard_4gram`（若长期 `>20%` 说明 Brief 过细或未开启 `--preset-mode dual`；两稿无有效 4-gram 时记为 `null`）；未获批/失败轮次一律返回非零退出码 `6`。
 
 ---

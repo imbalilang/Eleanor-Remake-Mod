@@ -149,12 +149,22 @@ def run_live_canary(*, out_root: Path, baseline_p4: float = 0.42) -> Tuple[bool,
         s = json.loads(sp.read_text(encoding="utf-8"))
         draws = s.get("draws") or []
         lanes = {d.get("lane") for d in draws if d.get("lane")}
-        if len(draws) != 2 or len(lanes) < 2 or s.get("draw_errors"):
+        valid_lanes = {"lane_a_steady", "lane_b_coldcut"}
+        bad_lanes = sorted(lanes - valid_lanes)
+        trunc_or_bad = [
+            f"D{d.get('draw')}:{d.get('finish_reason')}"
+            for d in draws
+            if d.get("truncated") or str(d.get("finish_reason") or "").strip().lower() not in ("", "stop", "completed", "end_turn")
+        ]
+        if len(draws) != 2 or lanes != valid_lanes or bad_lanes or trunc_or_bad or s.get("draw_errors"):
             per_case.append({
                 "case": cid,
                 "ok": False,
                 "valid_exec": False,
-                "reason": f"INCOMPLETE_DRAWS(draws={len(draws)}, lanes={sorted(lanes)}, errors={len(s.get('draw_errors') or [])})",
+                "reason": (
+                    f"INCOMPLETE_DRAWS(draws={len(draws)}, lanes={sorted(lanes)}, "
+                    f"bad_lanes={bad_lanes}, bad_finish={trunc_or_bad}, errors={len(s.get('draw_errors') or [])})"
+                ),
             })
             continue
         best = max(draws, key=lambda d: (d["metrics"].get("p4_dlg") or -1.0))
@@ -225,6 +235,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Frozen Writer Surface Lock & 3-Scene Canary Regression Gate (v8.2.1)")
     ap.add_argument("--verify-lock", action="store_true", help="Verify frozen Writer prompts & composer match lock file")
     ap.add_argument("--init-lock", action="store_true", help="Initialize lock file from current verified Writer surface")
+    ap.add_argument("--force", action="store_true", help="Allow --init-lock to overwrite an existing lock file")
     ap.add_argument("--run-canary", action="store_true", help="Run live 3-scene Canary regression (6 draws)")
     ap.add_argument("--update-lock", action="store_true", help="Update lock file ONLY if --run-canary passes")
     ap.add_argument("--out", type=Path, default=None, help="Output directory for live canary runs")
@@ -236,6 +247,12 @@ def main() -> int:
         print("OK run_canary offline self-test passed.")
         return 0
     if args.init_lock:
+        if LOCK_FILE.exists() and not args.force:
+            print(
+                f"REFUSED: {LOCK_FILE} already exists. Use --run-canary --update-lock (or pass --force explicitly).",
+                file=sys.stderr,
+            )
+            return 2
         fp = write_lock_file()
         print(f"OK initialized {LOCK_FILE} (files={len(fp['files'])}, composer={fp['composer_sha256']})")
         return 0

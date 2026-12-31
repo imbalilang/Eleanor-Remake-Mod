@@ -22,13 +22,14 @@ Environment variables (never hardcoded):
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
@@ -65,22 +66,162 @@ def load_qa_system_prompt(override: Optional[Path] = None) -> str:
     return path.read_text(encoding="utf-8-sig").strip()
 
 
+NORMAL_FINISH_REASONS = {"", "stop", "completed", "end_turn"}
+DEFAULT_MULTIMODAL_WORKING_MAX_BYTES = 16_000_000
+DEFAULT_MULTIMODAL_HARD_MAX_BYTES = 19_999_999
+_HEADER_LINE_RE = re.compile(r"^#{1,4}\s+(.+)$")
+
+
 def extract_one_line_premise_from_brief(brief_text: str) -> str:
-    """Extract ONLY the top 1-line scene header from a brief (NEVER leak numbered Writer beats to QA)."""
+    """Extract ONLY an explicit short markdown title header (`# ...`, <=45 CJK) from a brief.
+
+    Unheaded plain/single-line briefs return empty string so Writer plot beats NEVER leak into blind L2 QA.
+    """
     for ln in brief_text.splitlines():
         s = ln.strip()
         if not s:
             continue
-        cleaned = re.sub(r"^#+\s*", "", s).strip()
+        m = _HEADER_LINE_RE.match(s)
+        if not m:
+            return ""
+        cleaned = m.group(1).strip()
+        cjk_len = len(re.findall(r"[\u4e00-\u9fff]", cleaned))
+        if not cleaned or cjk_len > 45 or "。" in cleaned:
+            return ""
         return f"场次定位：{cleaned}"
     return ""
 
 
-def build_qa_user_prompt(script_text: str, context_text: str = "") -> str:
+def _has_valid_image_magic(head: bytes) -> bool:
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return True
+    if head.startswith(b"\xff\xd8\xff"):
+        return True
+    if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return True
+    return False
+
+
+def preflight_multimodal_inputs(
+    *,
+    intro_file: Optional[Path] = None,
+    cg_images: Optional[Sequence[Path]] = None,
+    text_overhead_bytes: int = 0,
+    working_max_bytes: int = DEFAULT_MULTIMODAL_WORKING_MAX_BYTES,
+    hard_max_bytes: int = DEFAULT_MULTIMODAL_HARD_MAX_BYTES,
+    validate_magic: bool = True,
+) -> Tuple[bool, str, Dict[str, Any]]:
+    """Pre-flight validate intro_file + cg_images BEFORE reserving budget or calling Writer/QA APIs (P0-02)."""
+    imgs = [Path(p) for p in (cg_images or []) if p]
+    info: Dict[str, Any] = {
+        "intro_file": str(intro_file) if intro_file else None,
+        "cg_count": len(imgs),
+        "raw_image_bytes": 0,
+        "estimated_payload_bytes": int(text_overhead_bytes),
+    }
+    if intro_file is not None:
+        p = Path(intro_file)
+        if not p.exists() or not p.is_file():
+            return False, f"INTRO_FILE_NOT_FOUND: {p}", info
+        try:
+            intro_txt = p.read_text(encoding="utf-8-sig")
+            info["estimated_payload_bytes"] += len(intro_txt.encode("utf-8"))
+        except Exception as ex:
+            return False, f"INTRO_FILE_UNREADABLE: {p} ({ex})", info
+
+    est_bytes = info["estimated_payload_bytes"] + 2048
+    raw_total = 0
+    for idx, img_path in enumerate(imgs, 1):
+        if not img_path.exists() or not img_path.is_file():
+            return False, f"CG_IMAGE_NOT_FOUND(#{idx}): {img_path}", info
+        sz = img_path.stat().st_size
+        if sz <= 0:
+            return False, f"CG_IMAGE_EMPTY(#{idx}): {img_path}", info
+        raw_total += sz
+        b64_len = 4 * ((sz + 2) // 3)
+        est_bytes += b64_len + 256
+        if est_bytes > hard_max_bytes or est_bytes > working_max_bytes:
+            info["raw_image_bytes"] = raw_total
+            info["estimated_payload_bytes"] = est_bytes
+            return (
+                False,
+                f"MULTIMODAL_PAYLOAD_TOO_LARGE: estimated {est_bytes:,} bytes exceeds limit "
+                f"(working<={working_max_bytes:,}, hard<{hard_max_bytes + 1:,}); compress CG copies before dispatch.",
+                info,
+            )
+        if validate_magic:
+            try:
+                with img_path.open("rb") as fh:
+                    head = fh.read(16)
+            except Exception as ex:
+                return False, f"CG_IMAGE_UNREADABLE(#{idx}): {img_path} ({ex})", info
+            if not _has_valid_image_magic(head):
+                return False, f"CG_IMAGE_INVALID_FORMAT(#{idx}): {img_path} (expected PNG/JPEG/WEBP)", info
+
+    info["raw_image_bytes"] = raw_total
+    info["estimated_payload_bytes"] = est_bytes
+    return True, "OK", info
+
+
+def build_qa_user_prompt(script_text: str, context_text: str = "", intro_text: str = "") -> str:
+    parts: List[str] = []
     ctx = context_text.strip()
     if ctx:
-        return f"【客观世界观、角色底色与场次前提】\n{ctx}\n\n请以真实玩家冷读视角，对下面这份单篇成品剧本做独立严格质检：\n\n{script_text.strip()}"
-    return f"请以真实玩家冷读视角，对下面这份单篇成品剧本做独立严格质检：\n\n{script_text.strip()}"
+        parts.append(f"【客观世界观、角色底色与场次前提】\n{ctx}")
+    intro = intro_text.strip()
+    if intro:
+        parts.append(
+            "【前场已播原文与锁定图上配文（既定真源：里面已出现的道具、事实、称呼与图上配文均已建立，"
+            "绝不可误报为“前文未出现”；同时严查待审正文是否与前场冲突或把前场已说清的事当新情报复读）】\n"
+            + intro
+        )
+    parts.append(f"请以真实玩家冷读视角，对下面这份单篇成品剧本做独立严格质检：\n\n{script_text.strip()}")
+    return "\n\n".join(parts)
+
+
+def build_multimodal_user_content(user_text: str, cg_images: Optional[Sequence[Path]] = None) -> Any:
+    """Return plain str when no images are attached, or OpenAI-compatible vision content list when CG PNGs are provided."""
+    imgs = [Path(p) for p in (cg_images or []) if p]
+    if not imgs:
+        return user_text
+    multi_cg_note = ""
+    if len(imgs) > 1 and "**切图**" not in user_text:
+        later_labels = "、".join(f"CG 实图 {i}" for i in range(2, len(imgs) + 1))
+        last_n = len(imgs)
+        span_desc = f"图 {last_n}" if last_n == 2 else f"图 2–图 {last_n}"
+        multi_cg_note = (
+            f"【多图剧场播放时序说明】：标题「**CG后**」不是“全部 CG 播完之后”，而是从 CG 实图 1（图上配文结束）"
+            f"开场、随正文依次推进到 {later_labels} 的整段伴随剧本（正式「**切图**」标记会在过审后按锚点后置插入）。"
+            f"因此正文从图 1 状态起步并逐步演进到 {span_desc} 属于正常时序，严禁误判为“图 {last_n} 结束后的姿势倒带”。\n"
+        )
+    blocks: List[Dict[str, Any]] = [
+        {
+            "type": "text",
+            "text": (
+                "【附带本场真实 CG 实图（按播放顺序）】\n"
+                + multi_cg_note
+                + "请直接对照下列真实画面像素核查红灯 2/4/6（衣物结构如无肩带/平滑无拉链/领口扣位置、真实道具与空桌/出入口、"
+                "第二人称视角是否看得见、以及切图前后是否有多余静态 alt-text 播报旁白）；"
+                "严禁做尺度审查（亲密 CG 完好衣物属正常表现，绝不因未脱光而拒稿）。"
+            ),
+        }
+    ]
+    for i, img_path in enumerate(imgs, 1):
+        if not img_path.exists():
+            raise FileNotFoundError(f"CG image not found: {img_path}")
+        ext = img_path.suffix.lower().lstrip(".")
+        mime = "image/jpeg" if ext in ("jpg", "jpeg") else ("image/webp" if ext == "webp" else "image/png")
+        b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+        blocks.append({"type": "text", "text": f"--- CG 实图 {i}：{img_path.name} ---"})
+        blocks.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
+    blocks.append({"type": "text", "text": user_text})
+    serialized_bytes = len(json.dumps(blocks, ensure_ascii=False).encode("utf-8"))
+    if serialized_bytes > DEFAULT_MULTIMODAL_HARD_MAX_BYTES:
+        raise ValueError(
+            f"MULTIMODAL_PAYLOAD_TOO_LARGE: serialized multimodal user content is {serialized_bytes:,} bytes "
+            f"(hard ceiling < {DEFAULT_MULTIMODAL_HARD_MAX_BYTES + 1:,} bytes); compress CG attachments first."
+        )
+    return blocks
 
 
 def parse_macro_qa_report(raw_text: str, *, finish_reason: Optional[str] = None) -> Dict[str, Any]:
@@ -144,8 +285,11 @@ def parse_macro_qa_report(raw_text: str, *, finish_reason: Optional[str] = None)
     summary = sm.group(1).strip().strip("*") if sm else ""
 
     invalid_reasons: List[str] = []
-    if finish_reason == "length":
+    norm_finish = str(finish_reason).strip().lower() if finish_reason is not None else ""
+    if norm_finish == "length":
         invalid_reasons.append("truncated(finish_reason=length)")
+    elif finish_reason is not None and norm_finish not in NORMAL_FINISH_REASONS:
+        invalid_reasons.append(f"abnormal_finish_reason={finish_reason}")
     if missing_flags:
         invalid_reasons.append(f"missing_flags={missing_flags}")
     if duplicate_flags:
@@ -158,7 +302,7 @@ def parse_macro_qa_report(raw_text: str, *, finish_reason: Optional[str] = None)
     critical_hits = [k for k in CRITICAL_FLAG_KEYS if flags.get(k, {}).get("hit")]
     valid_report = len(invalid_reasons) == 0
 
-    if finish_reason == "length":
+    if norm_finish == "length":
         enforced_verdict = "QA_INCOMPLETE"
         verdict_escalated = True
     elif not valid_report:
@@ -274,6 +418,8 @@ def run_macro_qa(
     script_text: str,
     context_text: str = "",
     *,
+    intro_text: str = "",
+    cg_images: Optional[Sequence[Path]] = None,
     model: Optional[str] = None,
     base_url: Optional[str] = None,
     api_key: Optional[str] = None,
@@ -281,9 +427,11 @@ def run_macro_qa(
     system_prompt_path: Optional[Path] = None,
     client=None,
 ) -> Dict[str, Any]:
+    imgs = [Path(p) for p in (cg_images or []) if p]
     model_name = (model or os.environ.get("MACRO_QA_MODEL") or DEFAULT_MACRO_QA_MODEL).strip()
     sys_prompt = load_qa_system_prompt(system_prompt_path)
-    user_prompt = build_qa_user_prompt(script_text, context_text)
+    user_text = build_qa_user_prompt(script_text, context_text, intro_text=intro_text)
+    user_payload = build_multimodal_user_content(user_text, imgs)
     token_budget = max_tokens or int(os.environ.get("MACRO_QA_MAX_TOKENS", str(DEFAULT_MACRO_QA_MAX_TOKENS)))
 
     resolved_base = (
@@ -297,6 +445,15 @@ def run_macro_qa(
         or os.environ.get("MACRO_QA_API_KEY", "").strip()
         or os.environ.get("OPENROUTER_API_KEY", "").strip()
     )
+    # Multimodal vision reliability: third-party text relays often drop/fail base64 vision or R18 prompts;
+    # prefer OpenRouter directly when CG images are attached and caller did not pin an explicit --base-url.
+    if imgs and not base_url and "openrouter.ai" not in resolved_base.lower() and os.environ.get("OPENROUTER_API_KEY", "").strip():
+        resolved_base = (os.environ.get("OPENROUTER_BASE_URL", "").strip() or DEFAULT_BASE_URL).rstrip("/")
+        resolved_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+        if "/" not in model_name:
+            model_name = DEFAULT_MACRO_QA_MODEL
+        client = None
+
     if client is None and not resolved_key:
         raise RuntimeError(
             "Neither MACRO_QA_API_KEY nor OPENROUTER_API_KEY is set. Export one before running eval_macro_qa.py."
@@ -313,22 +470,28 @@ def run_macro_qa(
     )
     fb_model = os.environ.get("MACRO_QA_FALLBACK_MODEL", "").strip() or None
 
+    qa_temp_env = os.environ.get("MACRO_QA_TEMPERATURE", "0.0").strip()
+    qa_temperature: Optional[float] = float(qa_temp_env) if qa_temp_env else 0.0
+
     call_res = llm_mod.chat_complete_with_fallback(
         sys_prompt=sys_prompt,
-        user_prompt=user_prompt,
+        user_prompt=user_payload,
         model=model_name,
         base_url=resolved_base,
         api_key=resolved_key,
         max_tokens=token_budget,
+        temperature=qa_temperature,
         timeout=180,
         fallback_base_url=fb_base,
         fallback_api_key=fb_key,
         fallback_model=fb_model,
-        label="MACRO-QA",
+        label="MACRO-QA-MM" if imgs else "MACRO-QA",
         client=client,
     )
     parsed = parse_macro_qa_report(call_res["text"], finish_reason=call_res.get("finish_reason"))
     parsed.update({k: call_res[k] for k in ("model", "base_url", "fallback_used", "fallback_reason", "finish_reason", "elapsed_s", "cost_usd", "usage")})
+    parsed["multimodal"] = bool(imgs)
+    parsed["cg_images"] = [p.name for p in imgs]
     return parsed
 
 
@@ -406,6 +569,45 @@ def offline_self_test() -> bool:
 - 一句话总评：删掉假划账即可。"""
     p_ml = parse_macro_qa_report(sample_multiline)
     assert p_ml["verdict"] == "MINOR_FIX" and p_ml["missing_evidence"] == [] and "快点划账" in p_ml["flags"]["red2_action_gap"]["detail"], p_ml
+
+    # 6. Multimodal vision payload & intro-file injection check (zero API)
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="gdp_mm_qa_") as td:
+        fake_png = Path(td) / "cg_test.png"
+        fake_png.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        fake_png2 = Path(td) / "cg_test_2.png"
+        fake_png2.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        utxt = build_qa_user_prompt("埃莉诺　测试。", "背景", intro_text="**图上 · 埃莉诺**　抱紧一点")
+        assert "既定真源" in utxt and "抱紧一点" in utxt, utxt
+        mm = build_multimodal_user_content(utxt, [fake_png])
+        assert isinstance(mm, list) and any(
+            b.get("type") == "image_url" and b["image_url"]["url"].startswith("data:image/png;base64,")
+            for b in mm
+        ), mm
+        # P0-02: 2-CG note must NOT mention 图 3; missing file rejected by preflight
+        mm2 = build_multimodal_user_content(utxt, [fake_png, fake_png2])
+        assert "图 3" not in mm2[0]["text"] and "CG 实图 2" in mm2[0]["text"], mm2[0]["text"]
+        ok_miss, msg_miss, _ = preflight_multimodal_inputs(cg_images=[Path(td) / "missing.png"])
+        assert not ok_miss and "CG_IMAGE_NOT_FOUND" in msg_miss, (ok_miss, msg_miss)
+        # P0-03: unheaded single-line brief must NOT leak into L2; failed finish_reason must NOT PASS
+        assert extract_one_line_premise_from_brief("无标题单段梗概，稿末保留测试标记XYZ。") == ""
+        assert "测试标题" in extract_one_line_premise_from_brief("# 测试标题\n正文梗概XYZ")
+        assert "XYZ" not in extract_one_line_premise_from_brief("# 测试标题\n正文梗概XYZ")
+        p_fail = parse_macro_qa_report(
+            "\n".join(
+                [
+                    "- 红灯1_生造设定与世界观失焦：无",
+                    "- 红灯2_物理时空与动作断层：无",
+                    "- 红灯3_态度跳级与动机断裂：无",
+                    "- 红灯4_说明书、常识违背与前后矛盾：无",
+                    "- 红灯5_人设OOC与语态失真：无",
+                    "- 红灯6_宏观打卡感与套路拼装AI味：无",
+                    "- 质检结论：PASS",
+                ]
+            ),
+            finish_reason="failed",
+        )
+        assert p_fail["verdict"] == "QA_INVALID" and not p_fail["valid_report"], p_fail
     return True
 
 
@@ -421,6 +623,10 @@ def main() -> int:
     ap.add_argument("--scene-id", default="", help="Scene ID inside --state-facts")
     ap.add_argument("--route", default=None, help="Optional route key inside --state-facts")
     ap.add_argument("--premise", default="", help="One-sentence objective scene premise (preferred over --brief)")
+    ap.add_argument("--intro-file", type=Path, default=None,
+                    help="Verbatim upstream intro & locked CG caption file (established truth for QA; prevents blind false alarms)")
+    ap.add_argument("--cg-image", type=Path, action="append", default=[],
+                    help="Real CG image path to attach for native Multimodal L2 QA (repeatable in playback order)")
     ap.add_argument("--context", default="", help="Inline objective background context string")
     ap.add_argument("--brief", type=Path, default=None,
                     help="Deprecated for QA: only its 1-line title header is extracted to avoid Brief rubber-stamping")
@@ -438,6 +644,12 @@ def main() -> int:
 
     if not args.file:
         ap.error("--file is required unless --offline-self-test is set.")
+
+    if args.intro_file or args.cg_image:
+        mm_ok, mm_msg, _ = preflight_multimodal_inputs(intro_file=args.intro_file, cg_images=args.cg_image)
+        if not mm_ok:
+            print(f"[PREFLIGHT] {mm_msg}", file=sys.stderr)
+            return 2
 
     script_text = args.file.read_text(encoding="utf-8-sig")
     ctx_parts = []
@@ -469,9 +681,12 @@ def main() -> int:
         if hdr:
             ctx_parts.append(hdr)
 
+    intro_txt = args.intro_file.read_text(encoding="utf-8-sig") if args.intro_file else ""
     result = run_macro_qa(
         script_text,
         "\n\n".join(ctx_parts),
+        intro_text=intro_txt,
+        cg_images=args.cg_image,
         model=args.model,
         base_url=args.base_url,
         system_prompt_path=args.system_prompt,

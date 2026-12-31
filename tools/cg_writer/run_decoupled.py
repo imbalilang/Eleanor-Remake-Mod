@@ -190,14 +190,16 @@ def main() -> int:
     cfg_path = HERE / "chapters" / (args.chapter if args.chapter.endswith(".json") else args.chapter + ".json")
     cfg = json.loads(read(cfg_path))
     stages = ("window", "theatre") if args.stage == "both" else (args.stage,)
+    if args.send:
+        print(
+            "[DEPRECATED/BLOCKED] tools/cg_writer/run_decoupled.py --send is retired (P1-04). "
+            "Use skills/game-dialogue-pipeline/scripts/run_writer.py (with L0 gate, ledger, dual-lane & Multimodal L2 QA) instead; "
+            "omit --send to generate offline preview inputs only.",
+            file=sys.stderr,
+        )
+        return 2
     for st in stages:
-        inputs = prepare_stage(args.out, cfg, st)
-        if args.send:
-            run_stage_draws(
-                args.out, cfg, st, inputs,
-                min_p4=args.min_p4, gold_p4=args.gold_p4, min_p5=args.min_p5,
-                min_ax2=args.min_ax2, max_draws=args.max_draws,
-            )
+        prepare_stage(args.out, cfg, st)
     return 0
 
 

@@ -91,7 +91,7 @@
     "maid_trade_shopkeeper": {
       "intro": {
         "2": "smile",
-        "7": "tsun"
+        "6": "tsun"
       },
       "sold": {
         "2": "neutral"
@@ -99,12 +99,9 @@
       "unsold": {
         "2": "neutral"
       },
-      "after_trade": {
-        "2": "smile"
-      },
       "post": {
         "2": "tsun",
-        "3": "smile"
+        "4": "smile"
       }
     },
     "maid_trade_shutters": {
@@ -120,8 +117,7 @@
         "1": "serious"
       },
       "after_trade": {
-        "2": "angry",
-        "6": "tsun"
+        "2": "angry"
       },
       "post": {
         "2": "angry",

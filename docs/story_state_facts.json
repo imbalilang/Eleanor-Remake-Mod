@@ -216,13 +216,13 @@
           "trade_contract": "DIALOGUE + C2 定情选项（分 Route==1/2 块）"
         },
         "v2_wilde_intro": {
-          "title": "怀尔德牵线投资",
+          "title": "王尔德牵线投资",
           "order": 11,
           "depends_on": [
             "v2_a2c2"
           ],
           "must_be_true": [
-            "第二幕完成，怀尔德（Wilde）介绍首笔侍从培育投资项目 P1"
+            "第二幕完成，王尔德（Wilde）介绍首笔侍从培育投资项目 P1"
           ],
           "possible_branch_states": [
             "Route ∈ {1, 2}"
@@ -233,7 +233,7 @@
           "active_callbacks": [
             "项目 P1 投资入口"
           ],
-          "trade_contract": "DIALOGUE（客户为怀尔德）"
+          "trade_contract": "DIALOGUE（客户为王尔德）"
         },
         "v2_p1_settled": {
           "title": "安顿新住处",
@@ -244,8 +244,8 @@
             "v2_wilde_intro"
           ],
           "must_be_true": [
-            "玩家已支付项目 P1 且进入结算（MaidProjects.Paid(1)==true）",
-            "埃莉诺已靠分成搬进条件更好的新住处，并询问这笔钱如何归还"
+            "玩家已支付项目 P1 且进入结算（MaidProjects.Paid(1)==true，此时 Progress < 20，投资分成尚未开启、分成收入为零）",
+            "店主已通过王尔德垫付一千信用点（P1 住处费用），埃莉诺搬进新住处后带着租约回执来询问这笔钱如何归还"
           ],
           "possible_branch_states": [
             "Route==1（交盘换人，索菲娅在 v2_a1c5 已获释出来）",
@@ -253,6 +253,7 @@
           ],
           "forbidden_assumptions": [
             "【ST-01 硬禁】本场为两路共用段，严禁假设母亲尚未获释（禁写「等我母亲出来」「把母亲接出来」）",
+            "【ST-03 硬禁】此时 P3 尚未开启、分成收入为零，严禁写「靠分成搬家」「拿分成付房租」",
             "严禁写入「旧货整修栏」及前任草稿的验房装饰清单（黄铜钥匙/两道门锁/暖灯/大工作台）"
           ],
           "active_callbacks": [

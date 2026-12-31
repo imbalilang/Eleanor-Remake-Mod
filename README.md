@@ -4,8 +4,16 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.71
+- MOD版本：1.72
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.72 多镜 CG 章节重写、第二张《看书害羞》CG 与路线润色
+
+- 重写 13 场多镜 CG 章节：四条路线的窗口前场、图上题字与 CG 后对白按多模态 QA 与播放连续性重写；其中《看书害羞》（`love_night_book`）改为双图演出，新增第二张 CG `er_event_love_book_cg_2.png`（《合书留人》），相册恋爱线 16 格、全路线共 62 格。
+- 修订其余独立 CG 章节：`maid_stage_soundcheck` 补入 CG 后对白，`rev_ride` 补入收车后的 CG 后短场，`maid_trade_shopkeeper`、`maid_trade_shutters`、`love_trade_wall`、`love_trade_kiss`、`love_day_promenade`、`dual_trade_dice`、`dual_trade_brooch`、`rev_trade_sill` 等交易/外出章节同步重写窗口与 CG 后文案。
+- 路线与结局后日常润色：`love_a3_04`、`dr_daily_1`、`dv01`、`dv04`、`dv08`、`dv13`、`v2_r1c1`、`v2_r2c2`、`c10`、`c12`、`v2_a1c2`、`v2_apron_prep`、`rev_daily_2` 的对白与表情修订；补回 `dv01_b004`、`dv01_shop`、`dr_daily_1_open` 三处 SEC 同伴表情标签，`dv13_b004` 扩充并重配表情。
+- 四语言同步：CG 章节、路线改动与新键全部补齐英/日/韩翻译，四语各 4,194 键，键集一致；保留 1.71 修订及全部更早内容。
+- 工具与测试：同步 `docs/story_state_facts.json` 与 `skills/game-dialogue-pipeline`（v8.2.3 更新与 2026-12-31 维护者交接清单）；`tools/cg_writer/run_decoupled.py --send` 正式退役；`test_cg_night_flows.ps1` 与 `test_release_qa.ps1` 按新章节结构更新断言。
 
 ## 1.71 侍从线文案连续性修订与《上层旧识》结局后日常
 

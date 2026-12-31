@@ -983,82 +983,72 @@
             {
               "speaker": "Narrator",
               "text": "索菲娅替埃莉诺拨正颈后的吊坠扣子，指尖轻轻抖了一下。",
-              "en": "Sophia adjusts the locket clasp at the back of Eleanor's neck. Her fingertips tremble slightly."
+              "en": "Sophia adjusts the clasp of the pendant at Eleanor's nape, her fingertips trembling slightly."
             },
             {
               "speaker": "Eleanor",
               "text": "母亲，你的手在抖。",
-              "en": "Mother, your hand is shaking."
+              "expr": "soft",
+              "en": "Mother, your hands are shaking."
             },
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来对名单起太早了。",
-              "en": "Nonsense—I got up too early going over the name list."
+              "en": "Nonsense, I just got up too early going over the guest list."
             },
             {
               "speaker": "SEC",
-              "text": "对了，早上农场刚递来信，那批营养果结出活籽了。",
-              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now."
+              "text": "行了，扣子拨正了，你们俩说说话吧。",
+              "en": "There, the clasp is straight. Go on, you two talk."
             },
             {
-              "speaker": "SEC",
-              "text": "往后这下层区自己就能留种，不用只嚼那些干巴果子。",
-              "en": "Now the Lower Level can keep its own seed instead of just chewing dried-out fruit."
-            },
-            {
-              "speaker": "SEC",
-              "text": "另外，案子复核的申请昨儿刚拿到盖章回执，等消息登报就行。",
-              "en": "Also, the official case-review receipt was stamped and filed yesterday. We just need to wait for it to hit the papers."
-            },
-            {
-              "speaker": "SEC",
-              "text": "行了，扣子拨正了，我退开半步，省得挡着你们。",
-              "en": "All right, clasp's fixed. I'll step back so I'm not in your way."
+              "speaker": "Narrator",
+              "text": "索菲娅笑笑，退开半步把台前留给了你们。",
+              "en": "Sophia smiles and steps back half a pace, leaving the front to the two of you."
             },
             {
               "speaker": "Eleanor",
               "text": "你听听后排，莉迪亚从刚才进门就一直在擤鼻子。",
-              "en": "Listen to the back row—Lydia's been sniffling since she walked in."
+              "expr": "smile",
+              "en": "Listen to the back row—Lydia has been blowing her nose ever since she walked in."
             },
             {
               "speaker": "Eleanor",
               "text": "明明是我结婚，她哭得倒比谁都响。",
-              "en": "It's my wedding, yet she's crying louder than anyone."
+              "en": "It's my wedding, and she's crying louder than anyone."
             },
             {
               "speaker": "Narrator",
               "text": "埃莉诺转过身站到你面前，抬手替你按平微翘的衣领。",
-              "en": "Eleanor turns and stands before you, reaching up to smooth your slightly askew collar."
+              "en": "Eleanor turns to face you and reaches up to smooth the slightly upturned edge of your collar."
             },
             {
               "speaker": "Eleanor",
               "text": "喂，看清楚了，这身婚服我可只穿这一回。",
-              "en": "Hey, look closely—I'm only wearing this wedding dress once."
+              "expr": "tsun",
+              "en": "Hey, take a good look—I am only wearing this wedding dress once."
             },
             {
               "speaker": "Eleanor",
-              "text": "我头一回进你那间破铺子骂的难听话，先给你记在账上。",
-              "en": "The first time I walked into that rundown shop of yours, I said some ugly things. I'll mark them on the ledger for now."
+              "text": "我头一回进你那间破铺子骂的难听话，可全记着呢。",
+              "en": "I still remember every harsh word I threw at you the first time I walked into your shabby shop."
             },
             {
               "speaker": "Eleanor",
-              "text": "留着往后哪天吵架了，我们再一笔一笔慢慢翻。",
-              "en": "Save them for the next time we fight, and we'll go through them line by line."
+              "text": "往后哪天吵了架，谁也不许装哑巴躲回窗口后头。",
+              "en": "Whenever we argue from now on, neither of us gets to clam up and hide behind the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "以后的日子我们搭伙过，两边的账并作一本算。",
-              "en": "We'll live the days ahead together—two ledgers kept as one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算哪天还得吃难吃的营养果，也一人一句轮流骂。",
-              "en": "Even if we're stuck eating awful Nutrifruit someday, we'll take turns cursing it."
+              "text": "就算以后还得吃那些难吃的营养果，也一人一句轮流骂。",
+              "expr": "soft",
+              "en": "Even if we still have to eat those awful Nutrifruits later, we take turns complaining about them."
             },
             {
               "speaker": "Eleanor",
               "text": "这笔不退不换的长久买卖，你认不认？",
-              "en": "This long-term deal—no returns, no exchanges—do you accept?"
+              "expr": "smile",
+              "en": "No refunds, no exchanges, for the long haul—do you take the deal?"
             },
             {
               "speaker": "Player",
@@ -1068,22 +1058,25 @@
             {
               "speaker": "Eleanor",
               "text": "手给我伸出来。",
-              "en": "Hold out your hand."
+              "expr": "soft",
+              "en": "Give me your hand."
             },
             {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
-              "en": "If we're agreed, hurry—the old woman and kids in the aisle are clutching wedding candy that's about to melt."
+              "en": "If it's settled, hurry it up—the wedding candy in the corridor kids' and grannies' hands is about to melt."
             },
             {
               "speaker": "Eleanor",
               "text": "化了就再发一把，今天谁也别想催我。",
-              "en": "If it melts, hand out more. No one's rushing me today."
+              "expr": "tsun",
+              "en": "If it melts, hand out another batch. Nobody's rushing me today."
             },
             {
               "speaker": "Eleanor",
               "text": "让他们多等一会儿……我还没看够呢。",
-              "en": "Let them wait a little longer... I haven't had my fill of looking."
+              "expr": "soft",
+              "en": "Let them wait a little longer... I haven't looked enough yet."
             }
           ],
           "cursor_revision": 3
@@ -1096,82 +1089,72 @@
             {
               "speaker": "Narrator",
               "text": "索菲娅替埃莉诺拨正颈后的吊坠扣子，指尖轻轻抖了一下。",
-              "en": "Sophia adjusts the locket clasp at the back of Eleanor's neck. Her fingertips tremble slightly."
+              "en": "Sophia adjusts the clasp of the pendant at Eleanor's nape, her fingertips trembling slightly."
             },
             {
               "speaker": "Eleanor",
               "text": "母亲，你的手在抖。",
-              "en": "Mother, your hand is shaking."
+              "expr": "soft",
+              "en": "Mother, your hands are shaking."
             },
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来核对桌椅起太早了。",
-              "en": "Nonsense—I got up too early checking the tables and chairs."
+              "en": "Nonsense, I just got up too early checking the tables and chairs."
             },
             {
               "speaker": "SEC",
-              "text": "对了，早上农场刚递来信，那批营养果结出活籽了。",
-              "en": "By the way, word came from the farm this morning—the Nutrifruit batch has viable seeds now."
+              "text": "行了，扣子拨正了，你们俩说说话吧。",
+              "en": "There, the clasp is straight. Go on, you two talk."
             },
             {
-              "speaker": "SEC",
-              "text": "往后这下层区自己就能留种，不用只嚼那些干巴果子。",
-              "en": "Now the Lower Level can keep its own seed instead of just chewing dried-out fruit."
-            },
-            {
-              "speaker": "SEC",
-              "text": "另外，案子复核的申请昨儿刚拿到盖章回执，等消息登报就行。",
-              "en": "Also, the official case-review receipt was stamped and filed yesterday. We just need to wait for it to hit the papers."
-            },
-            {
-              "speaker": "SEC",
-              "text": "行了，扣子拨正了，我退开半步，把场子留给你们。",
-              "en": "All right, clasp's fixed. I'll step back half a pace and leave the floor to you two."
+              "speaker": "Narrator",
+              "text": "索菲娅笑笑，退开半步把台前留给了你们。",
+              "en": "Sophia smiles and steps back half a pace, leaving the front to the two of you."
             },
             {
               "speaker": "Eleanor",
               "text": "总共就请了自家人，莉迪亚怎么在后排哭得比十个人还响。",
-              "en": "We only invited family—how is Lydia in the back row crying louder than ten people?"
+              "expr": "smile",
+              "en": "We only invited close family—how is Lydia crying louder than ten people in the back row?"
             },
             {
               "speaker": "Eleanor",
               "text": "早知道刚才多给她塞两块手帕了。",
-              "en": "I should've given her a couple more handkerchiefs earlier."
+              "en": "I should have stuffed two more handkerchiefs into her hand earlier."
             },
             {
               "speaker": "Narrator",
               "text": "埃莉诺转过身站到你面前，抬手替你按平微翘的衣领。",
-              "en": "Eleanor turns and stands before you, reaching up to smooth your slightly askew collar."
+              "en": "Eleanor turns to face you and reaches up to smooth the slightly upturned edge of your collar."
             },
             {
               "speaker": "Eleanor",
               "text": "喂，看清楚了，这身婚服我可只穿这一回。",
-              "en": "Hey, look closely—I'm only wearing this wedding dress once."
+              "expr": "tsun",
+              "en": "Hey, take a good look—I am only wearing this wedding dress once."
             },
             {
               "speaker": "Eleanor",
-              "text": "我头一回进你那间破铺子骂的难听话，先给你记在账上。",
-              "en": "The first time I walked into that rundown shop of yours, I said some ugly things. I'll mark them on the ledger for now."
+              "text": "我头一回进你那间破铺子骂的难听话，可全记着呢。",
+              "en": "I still remember every harsh word I threw at you the first time I walked into your shabby shop."
             },
             {
               "speaker": "Eleanor",
-              "text": "留着往后哪天吵架了，我们再一笔一笔慢慢翻。",
-              "en": "Save them for the next time we fight, and we'll go through them line by line."
+              "text": "往后哪天吵了架，谁也不许装哑巴躲回窗口后头。",
+              "en": "Whenever we argue from now on, neither of us gets to clam up and hide behind the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "以后的日子我们搭伙过，两边的账并作一本算。",
-              "en": "We'll live the days ahead together—two ledgers kept as one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算哪天还得吃难吃的营养果，也一人一句轮流骂。",
-              "en": "Even if we still have to eat awful Nutrifruit someday, we'll take turns griping about it."
+              "text": "就算以后还得吃那些难吃的营养果，也一人一句轮流骂。",
+              "expr": "soft",
+              "en": "Even if we still have to eat those awful Nutrifruits later, we take turns complaining about them."
             },
             {
               "speaker": "Eleanor",
               "text": "这笔不退不换的长久买卖，你认不认？",
-              "en": "A long-term deal, no returns, no exchanges. Do you accept?"
+              "expr": "smile",
+              "en": "No refunds, no exchanges, for the long haul—do you take the deal?"
             },
             {
               "speaker": "Player",
@@ -1181,22 +1164,25 @@
             {
               "speaker": "Eleanor",
               "text": "手给我伸出来。",
-              "en": "Hold out your hand."
+              "expr": "soft",
+              "en": "Give me your hand."
             },
             {
               "speaker": "SEC",
               "text": "说定了就准备开席吧，过道那几户的回礼甜食我明天装袋送去。",
-              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them."
+              "en": "Now that it's settled, let's start the meal. I'll bag the sweets for the corridor neighbors tomorrow."
             },
             {
               "speaker": "Eleanor",
               "text": "急什么，反正屋里就我们几个，谁也不许催我。",
-              "en": "What's the rush? It's just us in here. No one gets to rush me."
+              "expr": "tsun",
+              "en": "What's the rush? It's just us in here—nobody gets to hurry me."
             },
             {
               "speaker": "Eleanor",
               "text": "再让我多站一会儿……我还没看够呢。",
-              "en": "Let me stand here a little longer... I'm not done looking."
+              "expr": "soft",
+              "en": "Let me stand here a little longer... I haven't looked enough yet."
             }
           ],
           "cursor_revision": 3
@@ -1209,27 +1195,34 @@
             {
               "speaker": "Narrator",
               "text": "索菲娅替埃莉诺拨正颈后的吊坠扣子，指尖轻轻抖了一下。",
-              "en": "Sophia adjusts the locket clasp at the back of Eleanor's neck, her fingertips trembling slightly."
+              "en": "Sophia adjusts the clasp of the pendant at Eleanor's nape, her fingertips trembling slightly."
             },
             {
               "speaker": "Eleanor",
               "text": "母亲，你的手在抖。",
+              "expr": "soft",
               "en": "Mother, your hands are shaking."
             },
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来对名单起太早了。",
-              "en": "Nonsense. I just got up too early this morning to go over the list."
+              "en": "Nonsense, I just got up too early going over the guest list."
             },
             {
               "speaker": "SEC",
-              "text": "行了，扣子拨正了，我退开半步，省得挡着你们。",
-              "en": "All right, the clasp is fixed. I'll step back half a pace so I'm not in your way."
+              "text": "行了，扣子拨正了，你们俩说说话吧。",
+              "en": "There, the clasp is straight. Go on, you two talk."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "索菲娅笑笑，退开半步把台前留给了你们。",
+              "en": "Sophia smiles and steps back half a pace, leaving the front to the two of you."
             },
             {
               "speaker": "Eleanor",
               "text": "你听听后排，莉迪亚从刚才进门就一直在擤鼻子。",
-              "en": "Listen to the back row—Lydia has been blowing her nose since she walked in."
+              "expr": "smile",
+              "en": "Listen to the back row—Lydia has been blowing her nose ever since she walked in."
             },
             {
               "speaker": "Eleanor",
@@ -1239,37 +1232,35 @@
             {
               "speaker": "Narrator",
               "text": "埃莉诺转过身站到你面前，抬手替你按平微翘的衣领。",
-              "en": "Eleanor turns and stands before you, reaching up to smooth your slightly upturned collar."
+              "en": "Eleanor turns to face you and reaches up to smooth the slightly upturned edge of your collar."
             },
             {
               "speaker": "Eleanor",
               "text": "喂，看清楚了，这身婚服我可只穿这一回。",
-              "en": "Hey, look closely. I'm only wearing this wedding dress once."
+              "expr": "tsun",
+              "en": "Hey, take a good look—I am only wearing this wedding dress once."
             },
             {
               "speaker": "Eleanor",
-              "text": "我头一回进你那间破铺子骂的难听话，先给你记在账上。",
-              "en": "The ugly words I said the first time I walked into your run-down shop—I'll put them on the ledger for now."
+              "text": "我头一回进你那间破铺子骂的难听话，可全记着呢。",
+              "en": "I still remember every harsh word I threw at you the first time I walked into your shabby shop."
             },
             {
               "speaker": "Eleanor",
-              "text": "留着往后哪天吵架了，我们再一笔一笔慢慢翻。",
-              "en": "Keep them for a future quarrel, and we'll go through them entry by entry."
+              "text": "往后哪天吵了架，谁也不许装哑巴躲回窗口后头。",
+              "en": "Whenever we argue from now on, neither of us gets to clam up and hide behind the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "以后的日子我们搭伙过，两边的账并作一本算。",
-              "en": "From now on we live together, and our two ledgers become one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算往后还得吃那些难吃的营养果，也一人一句轮流骂。",
-              "en": "Even if we have to keep eating awful Nutrifruit, we'll take turns cursing it."
+              "text": "就算以后还得吃那些难吃的营养果，也一人一句轮流骂。",
+              "expr": "soft",
+              "en": "Even if we still have to eat those awful Nutrifruits later, we take turns complaining about them."
             },
             {
               "speaker": "Eleanor",
               "text": "这笔不退不换的长久买卖，你认不认？",
-              "en": "A long-term deal, no returns, no exchanges. Do you accept?"
+              "expr": "smile",
+              "en": "No refunds, no exchanges, for the long haul—do you take the deal?"
             },
             {
               "speaker": "Player",
@@ -1277,24 +1268,27 @@
               "en": "I do."
             },
             {
+              "speaker": "Eleanor",
+              "text": "手给我伸出来。",
+              "expr": "soft",
+              "en": "Give me your hand."
+            },
+            {
               "speaker": "SEC",
               "text": "说定了就快着点，过道的老太太和小孩攥着的喜糖都快捂化了。",
-              "en": "Once it's settled, hurry up. The old lady and children in the corridor are clutching their wedding candy, and it's about to melt."
+              "en": "If it's settled, hurry it up—the wedding candy in the corridor kids' and grannies' hands is about to melt."
             },
             {
               "speaker": "Eleanor",
               "text": "化了就再发一把，今天谁也别想催我。",
-              "en": "If it melts, hand out another handful. No one's rushing me today."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "手给我伸出来。",
-              "en": "Hold out your hand."
+              "expr": "tsun",
+              "en": "If it melts, hand out another batch. Nobody's rushing me today."
             },
             {
               "speaker": "Eleanor",
               "text": "让他们多等一会儿……我还没看够呢。",
-              "en": "Let them wait a little longer... I'm not done looking."
+              "expr": "soft",
+              "en": "Let them wait a little longer... I haven't looked enough yet."
             }
           ],
           "cursor_revision": 2
@@ -1307,67 +1301,72 @@
             {
               "speaker": "Narrator",
               "text": "索菲娅替埃莉诺拨正颈后的吊坠扣子，指尖轻轻抖了一下。",
-              "en": "Sophia adjusts the locket clasp at the back of Eleanor's neck, her fingertips trembling slightly."
+              "en": "Sophia adjusts the clasp of the pendant at Eleanor's nape, her fingertips trembling slightly."
             },
             {
               "speaker": "Eleanor",
               "text": "母亲，你的手在抖。",
+              "expr": "soft",
               "en": "Mother, your hands are shaking."
             },
             {
               "speaker": "SEC",
               "text": "胡说，我那是今早起来核对桌椅起太早了。",
-              "en": "Nonsense. I just got up too early this morning checking the tables and chairs."
+              "en": "Nonsense, I just got up too early checking the tables and chairs."
             },
             {
               "speaker": "SEC",
-              "text": "行了，扣子拨正了，我退开半步，把场子留给你们。",
-              "en": "All right, the clasp is fixed. I'll step back half a pace and leave the floor to you two."
+              "text": "行了，扣子拨正了，你们俩说说话吧。",
+              "en": "There, the clasp is straight. Go on, you two talk."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "索菲娅笑笑，退开半步把台前留给了你们。",
+              "en": "Sophia smiles and steps back half a pace, leaving the front to the two of you."
             },
             {
               "speaker": "Eleanor",
               "text": "总共就请了自家人，莉迪亚怎么在后排哭得比十个人还响。",
-              "en": "We only invited family—how is Lydia crying louder than ten people from the back row?"
+              "expr": "smile",
+              "en": "We only invited close family—how is Lydia crying louder than ten people in the back row?"
             },
             {
               "speaker": "Eleanor",
               "text": "早知道刚才多给她塞两块手帕了。",
-              "en": "I should have given her a couple more handkerchiefs earlier."
+              "en": "I should have stuffed two more handkerchiefs into her hand earlier."
             },
             {
               "speaker": "Narrator",
               "text": "埃莉诺转过身站到你面前，抬手替你按平微翘的衣领。",
-              "en": "Eleanor turns and stands before you, reaching up to smooth your slightly upturned collar."
+              "en": "Eleanor turns to face you and reaches up to smooth the slightly upturned edge of your collar."
             },
             {
               "speaker": "Eleanor",
               "text": "喂，看清楚了，这身婚服我可只穿这一回。",
-              "en": "Hey, look closely. I'm only wearing this wedding dress once."
+              "expr": "tsun",
+              "en": "Hey, take a good look—I am only wearing this wedding dress once."
             },
             {
               "speaker": "Eleanor",
-              "text": "我头一回进你那间破铺子骂的难听话，先给你记在账上。",
-              "en": "The ugly words I said the first time I walked into your run-down shop—I'll put them on the ledger for now."
+              "text": "我头一回进你那间破铺子骂的难听话，可全记着呢。",
+              "en": "I still remember every harsh word I threw at you the first time I walked into your shabby shop."
             },
             {
               "speaker": "Eleanor",
-              "text": "留着往后哪天吵架了，我们再一笔一笔慢慢翻。",
-              "en": "Keep them for a future quarrel, and we'll go through them entry by entry."
+              "text": "往后哪天吵了架，谁也不许装哑巴躲回窗口后头。",
+              "en": "Whenever we argue from now on, neither of us gets to clam up and hide behind the window."
             },
             {
               "speaker": "Eleanor",
-              "text": "以后的日子我们搭伙过，两边的账并作一本算。",
-              "en": "From now on we live together, and our two ledgers become one."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "就算往后还得吃那些难吃的营养果，也一人一句轮流骂。",
-              "en": "Even if we have to keep eating awful Nutrifruit, we'll take turns cursing it."
+              "text": "就算以后还得吃那些难吃的营养果，也一人一句轮流骂。",
+              "expr": "soft",
+              "en": "Even if we still have to eat those awful Nutrifruits later, we take turns complaining about them."
             },
             {
               "speaker": "Eleanor",
               "text": "这笔不退不换的长久买卖，你认不认？",
-              "en": "A long-term deal, no returns, no exchanges. Do you accept?"
+              "expr": "smile",
+              "en": "No refunds, no exchanges, for the long haul—do you take the deal?"
             },
             {
               "speaker": "Player",
@@ -1375,24 +1374,27 @@
               "en": "I do."
             },
             {
+              "speaker": "Eleanor",
+              "text": "手给我伸出来。",
+              "expr": "soft",
+              "en": "Give me your hand."
+            },
+            {
               "speaker": "SEC",
               "text": "说定了就准备开席吧，过道那几户的回礼甜食我明天装袋送去。",
-              "en": "Once it's settled, let's start the feast. Tomorrow I'll bag the thank-you sweets for the households down the corridor and deliver them."
+              "en": "Now that it's settled, let's start the meal. I'll bag the sweets for the corridor neighbors tomorrow."
             },
             {
               "speaker": "Eleanor",
               "text": "急什么，反正屋里就我们几个，谁也不许催我。",
-              "en": "What's the rush? It's just us in here. No one gets to rush me."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "手给我伸出来。",
-              "en": "Hold out your hand."
+              "expr": "tsun",
+              "en": "What's the rush? It's just us in here—nobody gets to hurry me."
             },
             {
               "speaker": "Eleanor",
               "text": "再让我多站一会儿……我还没看够呢。",
-              "en": "Let me stay here a little longer... I'm not done looking."
+              "expr": "soft",
+              "en": "Let me stand here a little longer... I haven't looked enough yet."
             }
           ],
           "cursor_revision": 2

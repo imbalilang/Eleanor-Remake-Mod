@@ -43,6 +43,7 @@ DEFAULT_MIN_SCORE = 0.75
 FEWSHOT_PRESETS: Dict[str, Path] = {
     "heroine": PROMPTS_DIR / "human_fewshot_pack_v54.md",
     "v54": PROMPTS_DIR / "human_fewshot_pack_v54.md",
+    "cg_indoor": PROMPTS_DIR / "human_fewshot_pack_cg_indoor_v1.md",
     "senior_friend": PROMPTS_DIR / "human_fewshot_pack_senior_friend_v1.md",
     "senior": PROMPTS_DIR / "human_fewshot_pack_senior_friend_v1.md",
     "npc_vanilla": PROMPTS_DIR / "human_fewshot_pack_npc_vanilla_v1.md",
@@ -176,7 +177,7 @@ BRIEF_ECHO_MAX_CP_WARN = 10
 
 # Mode & register detection
 DAYTIME_PUBLIC_RE = re.compile(r"(?:白天|大白天|逛街|灯廊|商街|营业中?|街坊|巡街|窗口外)")
-INTIMATE_INDOOR_RE = re.compile(r"(?:卧室|床单|床铺|床垫|床边|浴场|热池|浴巾|熄灯|睡前|门廊|卷帘门落下|帷帘|裸背|褪下|吻住)")
+INTIMATE_INDOOR_RE = re.compile(r"(?:卧室|小屋|屋里|夜里|留缝|木椅|床单|床铺|床垫|床边|浴场|热池|浴巾|熄灯|睡前|门廊|卷帘门落下|帷帘|裸背|褪下|吻住)")
 
 VISITOR_LINE_RE = re.compile(r"(?:来客|主客|人物|说话人|主角与来客)\s*[：:]\s*([^\n]+)")
 SENIOR_FRIEND_NAMES = ("索菲娅", "索菲亚", "莉迪亚", "程大爷", "伯母", "老太太", "老街坊")
@@ -628,6 +629,20 @@ def evaluate_prompt_bundle(
                 f"Brief 禁词表偏长（{len(forb_items)} 个词），打地鼠式堆禁词会挤占主笔语感注意力，建议精简至 ≤8 个核心避雷词。"
             )
 
+    if mode == "cg-theatre":
+        if brief_cjk > 250:
+            warnings.append(
+                f"CG Brief 偏长（{brief_cjk} 汉字 > 250 甜点上限）；20 抽实盘显示 >250 字多图 Brief 易压低 delex_np，建议压缩至 180–235 字纯戏核。"
+            )
+        cg_alt_hits = sorted(set(re.findall(
+            r"红垫|橙垫|紫花|白蕾丝|铭牌规矩|发色|双臂大敞|敞开双臂|一手枕脸|往肩上套外套|抬过头顶",
+            brief_text,
+        )))
+        if cg_alt_hits:
+            warnings.append(
+                f"CG Brief 含画中装饰物/色号/定格姿势词 {cg_alt_hits}，极易诱发看图说话应试桥段或 alt-text 播报；视觉细节应改放 QA 侧（--cg-image），勿写入主笔 Brief。"
+            )
+
     if TRADE_UNSOLD_BRANCH_RE.search(pos_text):
         add_issue(
             "TRADE_UNSOLD_BRANCH_IN_BRIEF",
@@ -943,7 +958,7 @@ def offline_self_test() -> None:
     r_arch = evaluate_prompt_bundle(mode="window", brief_text=archaic_brief, fewshot_text=sen_t, fewshot_path=sen_p, eng=eng)
     assert not r_arch["passed"] and any("ARCHAIC_PROSE_IN_BRIEF" in x for x in r_arch["hard_redlines"]), r_arch
 
-    # 5. Daytime street routed to cg-theatre -> BLOCKED
+    # 5. Daytime street routed to cg-theatre -> BLOCKED; indoor night CG mentioning daytime prior item -> PASS
     day_cg = (
         "# 场景：公主抱约会\n"
         "- 人物：埃莉诺 / 店主（大白天逛灯廊商街，街坊围观）。\n"
@@ -954,6 +969,16 @@ def offline_self_test() -> None:
     )
     r_mode = evaluate_prompt_bundle(mode="cg-theatre", brief_text=day_cg, fewshot_text=v54_t, fewshot_path=v54_p, eng=eng)
     assert not r_mode["passed"] and any("MODE_CONFLICT" in x for x in r_mode["hard_redlines"]), r_mode
+
+    indoor_night_cg = (
+        "# 场景：看书害羞\n"
+        "- 舞台与人物：夜里新租的小屋，陈设简单，只有她坐的木椅与旁边一张小桌。说话人：埃莉诺 / 店主 / 旁白。\n"
+        "- 前情：店主拎着她母亲白天忘在铺里的布包推开留缝屋门进来，她举着合上的闲书遮挡半张脸。\n"
+        "- 推进：被撞破后她嘴硬找借口，店主淡淡戳破又留足台阶，几轮拉扯后她把书放回膝上留他多聊几句。\n"
+        "- 要求：纯线性 **CG后**，22 行。\n"
+    )
+    r_indoor = evaluate_prompt_bundle(mode="cg-theatre", brief_text=indoor_night_cg, fewshot_text=v54_t, fewshot_path=v54_p, eng=eng)
+    assert r_indoor["passed"], f"Indoor night CG referencing daytime prior item falsely blocked: {r_indoor['hard_redlines']}"
 
     # 6. Unquoted brief ghostwriting (spoken turns + colon-scripted orders) -> BLOCKED
     ghost_brief = (

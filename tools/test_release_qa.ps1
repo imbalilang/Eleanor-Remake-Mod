@@ -164,7 +164,7 @@ foreach($option in 0..2){
     Assert (($text -contains 'er_dual_dv13_b003_01') -eq ($option -eq 1)) 'Closing kiss selected the wrong Lydia reaction'
     Assert (@($text | Where-Object {$_ -eq 'er_dual_dv13_b004_01'}).Count -eq 1) 'Closing branch lost or duplicated the common ending'
     $history=@(Render-ArrestHistory $head)
-    Assert (@($history | Where-Object {$_ -eq 'er_name_lydia: er_dual_dv13_b004_04'}).Count -eq 1) 'Closing companion line recorded as Eleanor'
+    Assert (@($history | Where-Object {$_ -eq 'er_name_lydia: er_dual_dv13_b004_07'}).Count -eq 1) 'Closing companion line recorded as Eleanor'
     Assert ($history -contains 'name_eleanor: er_dual_dv13_b004_03') 'Eleanor closing line recorded as the companion'
     if($option -eq 0){
         Assert ($history -contains 'name_eleanor: er_dual_dv13_b002_01') 'Eleanor kiss recorded under the wrong name'

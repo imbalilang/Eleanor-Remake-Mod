@@ -113,77 +113,72 @@
             {
               "speaker": "Player",
               "text": "包解开，先看货。",
-              "en": "Open the bag. Let's look at the goods first."
+              "en": "Open the bag. Let me see the goods."
             },
             {
               "speaker": "Narrator",
-              "text": "她拉开帆布包，把里面的旧工具一件件挪到柜台木面上。",
-              "en": "She opens the canvas bag and moves the old tools inside, one by one, onto the wooden counter."
+              "text": "她拉开帆布包，把几件旧工具一件件挪到柜台木面上。",
+              "en": "She unzips the canvas bag and moves the old tools onto the wooden counter one by one."
             },
             {
               "speaker": "Eleanor",
-              "text": "里面都是旧货，有两件边口还带着缺口。",
-              "expr": "neutral",
-              "en": "It's all old stock. Two pieces have chipped edges."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "资料见报前一晚，治安部通知我去认尸。",
-              "expr": "sad",
-              "en": "The night before the files hit the papers, the Security Department called me in to identify a body."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "我一眼就看出来了，我母亲已经死了。",
-              "en": "I knew at a glance. My mother was dead."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "她的头发被剪短了，我在纸底下签了字。",
-              "en": "Her hair had been cut short. I signed at the bottom of the form."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "走出来时，外面已经满站贴着母亲的营养果研究资料。",
-              "en": "When I walked out, my mother's Nutrifruit research was already plastered all over the station."
-            },
-            {
-              "speaker": "Eleanor",
-              "text": "那明明是我母亲攒了半辈子的东西。",
-              "expr": "hurt",
-              "en": "That was half a lifetime of my mother's work."
+              "text": "都是旧货，有两件边口带缺口。",
+              "en": "All secondhand—two of them have chipped edges."
             },
             {
               "speaker": "Player",
-              "text": "我知道了。",
-              "en": "Understood."
+              "text": "伯母那边，你见到了？",
+              "en": "Your mother—did you see her?"
             },
             {
               "speaker": "Eleanor",
-              "text": "你没说什么节哀，反倒让我松口气。这几天空话听够了。",
-              "expr": "soft",
-              "en": "You didn't tell me 'sorry for your loss.' Honestly, that's a relief. I've had enough empty words these past few days."
+              "text": "……嗯。资料贴满全站前一晚，治安部叫我去认的人。",
+              "expr": "sad",
+              "en": "...Yes. The night before the files went up all over the station, Public Security called me in to identify the body."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "白布掀开那一下，我一眼就认出那是她。头发被剪短了。",
+              "expr": "hurt",
+              "en": "The moment they pulled back the sheet, I knew it was her. They had cut her hair short."
             },
             {
               "speaker": "Narrator",
-              "text": "你拿起那把焊枪翻看底面，拿锉刀顺手磨平了一道上层编号。",
-              "en": "You pick up the welding torch, flip it over to check the underside, and casually file off an Upper Level serial number."
+              "text": "你把桌上的旧焊枪翻过来，拿锉刀顺手磨平了一道上层编号。",
+              "en": "You turn the old soldering iron over and file off an Upper Level serial number."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我在单子底下签完字走出来，外面已经满站贴着她的营养果研究资料。",
+              "en": "I signed at the bottom of the form and walked out to find her Nutrifruit research plastered all over the station."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "那明明是她攒了半辈子的东西。",
+              "expr": "serious",
+              "en": "That was half a lifetime of her work."
             },
             {
               "speaker": "Player",
               "text": "带编号的货别家不敢收。以后先拿来我这儿过手。",
-              "en": "Other shops won't dare take numbered goods. Bring them to me first from now on."
+              "en": "Other shops will not touch numbered gear. Bring it past me first from now on."
             },
             {
               "speaker": "Eleanor",
-              "text": "……少多管闲事。按成色老实开价，不准凑整也不准多给。",
-              "expr": "determined",
-              "en": "...Quit meddling. Price it honestly by condition. No rounding up, no overpaying."
+              "text": "……你没说什么节哀，反倒让我松口气。这几天空话听够了。",
+              "expr": "soft",
+              "en": "...You did not say sorry for your loss. Honestly, that is a relief. I have heard enough empty words these past few days."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "少多管闲事。按成色老实开价，不准凑整也不准多给。",
+              "expr": "tsun",
+              "en": "Mind your own business. Price them honestly by condition—no rounding up, no extra."
             },
             {
               "speaker": "Eleanor",
               "text": "我来这儿是换钱办事，不是让你可怜的。",
-              "en": "I came here to get money and get things done, not to be pitied."
+              "en": "I am here to raise credits for work, not to take your pity."
             }
           ]
         },
@@ -817,23 +812,23 @@
             },
             {
               "speaker": "Narrator",
-              "text": "柜面上的旧账本摊开着，页脚压着一支笔。",
-              "en": "An old ledger lies open on the counter, a pen pinning down the bottom of the page."
+              "text": "你停下手里擦拭的旧件，往窗外看了她一眼。",
+              "en": "You pause wiping the old part in your hands and glance out the window at her."
             },
             {
               "speaker": "Player",
-              "text": "当铺收死人的东西，物件留给活人撑下去。",
-              "en": "A pawnshop takes the dead's things. The goods stay with the living to keep them going."
+              "text": "外套还能穿，队里缺消毒水。",
+              "en": "The coat is still wearable, and the squad needs disinfectant."
             },
             {
               "speaker": "Player",
-              "text": "人名另开一行记。两笔账不混。",
-              "en": "Names go on a separate line. Two accounts, never mixed."
+              "text": "留着还是换掉，看活人眼下缺什么。",
+              "en": "Keep it or trade it—go by what the living need right now."
             },
             {
               "speaker": "Player",
-              "text": "怎么处分，你自己定。",
-              "en": "What to do with them is your call."
+              "text": "你自己定。",
+              "en": "Your call."
             },
             {
               "speaker": "Eleanor",
@@ -853,14 +848,14 @@
             },
             {
               "speaker": "Narrator",
-              "text": "远处街区传来傍晚的换班铃声。",
-              "en": "An evening shift-change bell rings from a distant block."
+              "text": "窗外巷口的过道暗了下来，她把支在台面上的手肘收了回去。",
+              "en": "The corridor outside the alley dims; she lifts her elbows back off the counter."
             },
             {
               "speaker": "Eleanor",
-              "text": "到点了，我得回去交底了。走了。",
-              "expr": "neutral",
-              "en": "Time's up. I need to get back and report. I'm heading out."
+              "text": "出来够久了，我得回去交底了。走了。",
+              "expr": "determined",
+              "en": "I have been out long enough. Need to go back and give them an answer. Heading off."
             }
           ]
         },

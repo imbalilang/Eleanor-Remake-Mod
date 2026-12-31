@@ -310,6 +310,7 @@ foreach($failArt in @($false,$true)) {
     Assert ($counts.close -eq 0 -and $counts.sleep -eq 0) 'Trial performance closed too early.'
     Assert (!(Hook ChapterWindowDoorPatch Prefix) -and !(Hook ChapterWindowBedrollPatch Prefix) -and !(Hook ChapterWindowMapPatch Prefix)) 'Closing customer left interactions unlocked.'
     [EleanorRomance.EndingPageUI]::FailPage=$failArt;FinishClosingWalkIn;if(!$failArt){Choose}
+    FinishCgStage 'maid_stage_soundcheck'
     Assert ((Mark maid_stage_soundcheck) -ge 0 -and $counts.close -eq 1 -and $store.visitLeftTonight -eq 1 -and $counts.sleep -eq 0) 'Trial performance took the evening.'
     Assert ((Hook ChapterWindowDoorPatch Prefix) -and (Hook ChapterWindowBedrollPatch Prefix) -and (Hook ChapterWindowMapPatch Prefix)) 'Closing customer kept interactions locked.'
     $store.currentClientInstance=$null
@@ -654,12 +655,7 @@ foreach($id in $visits.Keys){
         if($id -eq 'love_night_book'){Reload;$bed.OnEndDayButtonClick();FinishWindow}
         Assert ([EleanorRomance.EndingPageUI]::Text -ceq $chapter.GetType().GetField('Caption',[Reflection.BindingFlags]'Instance,NonPublic').GetValue($chapter)) "Extra CG text for $id."
         Choose
-        if ($id -eq 'rev_ride') {
-            $stageTypeCheck = $modTypes.GetType('EleanorRomance.CgStageBackdrop')
-            Assert (!$stageTypeCheck.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) 'rev_ride (non-intimate outing) must not launch CgStageBackdrop.'
-        } else {
-            FinishCgStage $id 0
-        }
+        FinishCgStage $id 0
         Assert ((Mark $id) -eq $visits[$id] -and $store.visitLeftTonight -eq 0 -and $store.healthData.wentToAfterhoursLastNight) "Wrong scene or changed outing result for $id."
         $bed.OnEndDayButtonClick();CrossNight
 }
