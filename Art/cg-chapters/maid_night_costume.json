@@ -1,0 +1,41 @@
+{
+  "event": "maid_night_costume",
+  "kind": "montage",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "无耳坠、无背带与横带，背面保留兔尾",
+    "props": "暗红帘子",
+    "space": "按新住处核对",
+    "light": "沿用首镜室内光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_maid_costume_cg_2.png",
+      "beat": "红帘回身",
+      "changes": {
+        "performance": "红帘回身"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_maid_costume_cg_3.png",
+      "beat": "保留承托接触与裸手",
+      "changes": {
+        "performance": "埃莉诺双手有白袖口，前景另一只裸手属于画外的店主，承托处与手腕须接得上"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_maid_costume_cg.png",
+      "beat": "俯拍，头部有意留在画外",
+      "changes": {
+        "performance": "俯拍，头部有意留在画外"
+      }
+    }
+  }
+}

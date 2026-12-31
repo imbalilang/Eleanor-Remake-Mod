@@ -1,4 +1,4 @@
-"""Run the local v2.9.2 boards. A successful CLI exit does not certify an image."""
+"""Run the local v3.0.0 boards. A successful CLI exit does not certify an image."""
 import json
 import math
 from pathlib import Path
@@ -6,10 +6,12 @@ import shutil
 import tempfile
 
 if __package__:
+    from . import cg_evidence as evidence
     from .check_hair_color import lighting_diagnosis
     from .check_pixel_style import METRICS
     from .cg_recipe import PACK, VERSION, asset, box, image, read, require, run_script
 else:
+    import cg_evidence as evidence
     from check_hair_color import lighting_diagnosis
     from check_pixel_style import METRICS
     from cg_recipe import PACK, VERSION, asset, box, image, read, require, run_script
@@ -22,9 +24,11 @@ CHECKS = 'G1 G2 G3 G4 G5 identity expression costume props space light performan
 
 def board(state, candidate, dest, tag, *, initial=False, final=False, prev=None):
     spec = state['spec']
-    args = ['--pack', PACK, '--chars', state['chars'], '--outfit', state['outfits'],
+    args = ['--pack', state.get('wardrobe_pack',PACK), '--chars', state['chars'], '--outfit', state['outfits'],
             '--out-dir', dest, '--tag', tag, '--face-boxes', state['face_boxes'],
             '--shot-type', state['shot_type'], '--expr', state['expr']]
+    if state.get('policy') and spec.get('framing')=='head_shoulders':
+        args.append('--head-shoulders')
     if not initial:
         args.extend(['--pose-truth', state['refs'][0]['path']])
     if state.get('original') and final:
@@ -94,6 +98,17 @@ def diagnostics(metrics):
 
 
 def check_metrics(state, metrics, *, initial=False, final=False):
+    if initial or not state.get('policy'):
+        strict_pose(state,metrics,initial)
+        issues={}
+    else:
+        issues=evidence.classify(state,metrics)
+    if final:
+        check_final(state,metrics)
+    return issues
+
+
+def strict_pose(state,metrics,initial):
     require(not metrics['mechanical_alerts'] and not metrics['mechanical_uncertain'],
             'Pose alert or uncertainty: '+str(metrics['mechanical_alerts']+metrics['mechanical_uncertain']))
     chars = state['chars'].split(',')
@@ -114,14 +129,19 @@ def check_metrics(state, metrics, *, initial=False, final=False):
             minimum = {'intimate':.14 if legacy else .13,'dual':.095,'fullbody':.095,'wide':0}[shot]
             height = metrics['intimacy_scale'].get(char, {}).get('face_h_over_img_h') or 0
             require(0 < height <= 1 and height >= minimum, f'{char} face missing or below {minimum}')
-    if final:
-        if legacy:
-            require(metrics['pixel_style']['all_5_in_range'] is True, 'Legacy pixel style must pass 5/5')
-        else:
-            pixel_review(metrics['pixel_style'])
-        if 'eleanor' in chars or (not legacy and 'sophia' in chars):
-            require(metrics.get('hair_color', {}).get('verdict') in ('PASS','WARN','FAIL','NO_HAIR_MASK'),
-                    'Missing hair report')
+
+
+
+def check_final(state,metrics):
+    legacy=state['pipeline']=='v2.6'
+    chars=state['chars'].split(',')
+    if legacy:
+        require(metrics['pixel_style']['all_5_in_range'] is True, 'Legacy pixel style must pass 5/5')
+    else:
+        pixel_review(metrics['pixel_style'])
+    if 'eleanor' in chars or (not legacy and 'sophia' in chars):
+        require(metrics.get('hair_color', {}).get('verdict') in ('PASS','WARN','FAIL','NO_HAIR_MASK'),
+                'Missing hair report')
 
 
 def assessment(metrics, score, checks, hair_note, legacy=False, local=False, *, pixel_notes=None, benchmark_note=''):

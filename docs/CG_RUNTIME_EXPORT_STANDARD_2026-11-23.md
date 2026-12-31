@@ -48,4 +48,4 @@ The built-in tool has also returned **1672×941** and **1671×941**. These obser
 python tools/export_cg_runtime_960.py <native_master.png> <runtime960x540.png> --filter lanczos
 ```
 
-The tool accepts 1536×864 (OpenAI or Seedream), 1672×941 and 1671×941 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan). The v2.9.2 ledger identifies the provider for 1536×864 masters. For an unmanaged Seedream master use `--provider seedream`. Keep trial exports in the art working directory, separate from installed textures.
+The tool accepts 1536×864 (OpenAI or Seedream), 1672×941 and 1671×941 (OpenAI), 1280×720 (Grok) or 1024×576 (Hunyuan). The v3.0.0 ledger identifies the provider for 1536×864 masters. For an unmanaged Seedream master use `--provider seedream`. Keep trial exports in the art working directory, separate from installed textures.

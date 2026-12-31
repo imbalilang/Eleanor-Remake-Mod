@@ -1,0 +1,41 @@
+{
+  "event": "love_night_stay",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "白花挂脖连体衣，不戴耳坠或戒指",
+    "props": "枕边与寝具",
+    "space": "沿用首镜卧室",
+    "light": "同一晨光方向",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_love_wakeup_cg.png",
+      "beat": "晨枕醒来",
+      "changes": {
+        "performance": "晨枕醒来"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_love_wakeup_cg_2.png",
+      "beat": "晨光斜坐",
+      "changes": {
+        "performance": "晨光斜坐"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_love_wakeup_cg_3.png",
+      "beat": "按现役第三镜核对后续互动",
+      "changes": {
+        "performance": "按现役第三镜核对后续互动"
+      }
+    }
+  }
+}

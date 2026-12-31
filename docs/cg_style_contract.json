@@ -96,7 +96,7 @@
     "staging_reference": "棕色尘埃2",
     "draft_template": "docs/CG_PROMPT_TEMPLATE.md#亲密镜头起稿",
     "draft_routing": {
-      "version": "v2.9.2",
+      "version": "v3.0.0",
       "entry": "tools/cg_gate.py",
       "channel": "openrouter",
       "parallel": true,

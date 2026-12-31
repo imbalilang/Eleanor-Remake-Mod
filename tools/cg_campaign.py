@@ -5,13 +5,16 @@ import sqlite3
 from PIL import Image, ImageDraw, ImageChops, ImageStat
 
 if __package__:
-    from . import cg_recipe as r
+    from . import cg_recipe as r, cg_direction as director, cg_cold as cold
 else:
-    import cg_recipe as r
+    import cg_recipe as r, cg_direction as director, cg_cold as cold
 
 
 def campaign(state):
-    return tuple(state['spec'][k].strip().casefold() for k in ('event','slot','campaign'))
+    event,slot,task = (state['spec'][k].strip().casefold() for k in ('event','slot','campaign'))
+    if slot.startswith('cg'):
+        slot=slot[2:]
+    return event,slot.zfill(2),task
 
 
 def connect():
@@ -24,13 +27,42 @@ def connect():
     return db
 
 
+def active_branch(d):
+    return r.read(d/('promotion.json' if (d/'promotion.json').exists() else 'selection.json'))['winner']
+
+
+def payload(row, name):
+    """Hash what the provider receives, ignoring workspace paths and QA notes."""
+    refs = row.get('b_refs',row['refs']) if name=='b' else row['refs']
+    opts = dict(row['options'][name])
+    if row['channel']=='codex_builtin_imagegen':
+        r.require(opts.pop('referenced_image_paths')==[p['path'] for p in refs]
+                  and opts.pop('prompt')==row['prompt'], 'Builtin payload mismatch')
+    return r.digest(dict(model=row['jobs'][name], channel=row['channel'], options=opts,
+                         prompt=' '.join(row['prompt'].split()), refs=[p['sha256'] for p in refs]))
+
+
+def check_repeat(prev, row):
+    # Transport failure without a delivered image may be retried in an authorized next round.
+    old = r.read(prev/'draft.request.json')
+    seen = set()
+    for branch in old['jobs']:
+        receipt = r.read(prev/f'{branch}.result.json')
+        r.require(receipt['request']==r.digest(old) and receipt['status'] in ('error','output'),
+                  'Incomplete previous draft receipt')
+        if receipt['status']=='output':
+            seen.add(payload(old,branch))
+    for branch in row['jobs']:
+        r.require(payload(row,branch) not in seen, 'DUPLICATE_PAYLOAD: same draft already produced an image')
+
+
 def reserve(d, state, row):
     """Series of at most two paired rounds. Both drafts count, also on failure."""
     from contextlib import closing
     key = campaign(state)
     with closing(connect()) as db, db:
         db.execute('BEGIN IMMEDIATE')
-        rows = db.execute('SELECT DISTINCT folder FROM calls WHERE event=? AND slot=? AND campaign=?',key).fetchall()
+        rows = db.execute("SELECT DISTINCT folder FROM calls WHERE event=? AND printf('%02d',cast(replace(lower(slot),'cg','') as integer))=? AND campaign=?",key).fetchall()
         other = [Path(folder) for folder, in rows if folder != str(d)]
         if row['step']!='draft':
             r.require((str(d),) in rows,'Missing campaign reservation')
@@ -41,17 +73,19 @@ def reserve(d, state, row):
             old = r.read(prev/'lock.json')
             r.require(stop['lock']==r.digest(old) and old['mode']==state['mode'] and
                       campaign(old)==key, 'Previous round must be closed before switching')
+            if row['step']=='draft':
+                check_repeat(prev,row)
             if state['mode'] != 'calibration':
                 prior = {p['sha256'] for p in [old['refs'][0],old['pose_b']] if p}
                 r.require(not prior.intersection(p['sha256'] for p in [state['refs'][0],state['pose_b']] if p),
                           'Use a different pose after stopping')
         for name in row['jobs']:
-            route = name if row['step']=='draft' else r.read(d/'selection.json')['winner']
+            route = name if row['step']=='draft' else active_branch(d)
             db.execute('INSERT INTO calls VALUES(?,?,?,?,?,?,?,?)',
                        (*key,str(d),row['step'],name,route,r.digest(row)))
             n = db.execute('SELECT COUNT(*) FROM calls WHERE folder=? AND route=?',(str(d),route)).fetchone()[0]
             r.require(n<=3,'Maximum three requests per route')
-        total = db.execute('SELECT COUNT(*) FROM calls WHERE event=? AND slot=? AND campaign=?',key).fetchone()[0]
+        total = db.execute("SELECT COUNT(*) FROM calls WHERE event=? AND printf('%02d',cast(replace(lower(slot),'cg','') as integer))=? AND campaign=?",key).fetchone()[0]
         r.require(total<=6,'Maximum six requests per campaign')
 
 
@@ -77,13 +111,40 @@ def tournament(d, state, outputs):
     key = {str(i):bypath[path] for i,path in enumerate(paths,1)}
     r.require(set(key.values())==set(items),'Incomplete anonymization')
     card = dict(lock=r.digest(state),board=r.image(board),key=key,images=items)
+    if state.get('cold_read'):
+        card['cold']=cold.prepare(d,state,card)
     r.write(d/'tournament.json',card)
+    if not state.get('cold_read'):
+        open_ballot(d,state,card)
+
+
+def open_ballot(d,state,card):
+    upgrade=state.get('policy') and state['mode']=='redesign'
     r.write(d/'judge.json',dict(card=r.digest(card),reviewer='',best='',verdict='',reason='',
-                                views={k:dict(face='',composition='',usable=None,repairable='') for k in key}))
+                                views={k:dict(face='',composition='',usable=None,repairable='',score=None,
+                                              defects=None,verdict='',**({'vs_original':director.upgrade_form()} if upgrade else {})) for k in card['key']}))
+
+
+def seal_cold(d,state):
+    card=r.read(d/'tournament.json')
+    r.require(state.get('cold_read')==cold.SCHEMA and card['lock']==r.digest(state)
+              and not (d/'stopped.json').exists(), 'Not an active cold read')
+    result=cold.evaluate(d,state,card)
+    seal=d/'cold.sealed.json'
+    if not seal.exists():
+        r.require(not (d/'judge.json').exists(),'Score sheet must follow the cold read')
+        r.write(seal,result)
+    r.require(result==r.read(seal),'Changed cold read')
+    if not (d/'judge.json').exists():
+        open_ballot(d,state,card)
+    return result
 
 
 def judge(d,state):
     card = r.read(d/'tournament.json')
+    if state.get('cold_read'):
+        r.require((d/'cold.sealed.json').is_file() and (d/'judge.json').is_file(),
+                  'Complete cold/observations.json and run cold-seal before judging')
     form = r.read(d/'judge.json')
     r.require(card['lock']==r.digest(state) and r.image(d/'views.png')==card['board']
               and form['card']==r.digest(card),'Comparison changed')
@@ -98,6 +159,27 @@ def judge(d,state):
     expected = {'new':'USABLE','redesign':'GENUINE_UPGRADE','calibration':'TARGET_FIXED'}[state['mode']]
     r.require(form['verdict']==expected and best in card['key'] and card['key'][best]!='original'
               and (form['views'][best]['usable'] or (state['mode']!='calibration' and form['views'][best].get('repairable','').strip())), 'No eligible winner. Stop or reconsider the comparative evidence.')
+    if state['pipeline']==r.VERSION:
+        for view in form['views'].values():
+            r.require(type(view.get('defects')) is int and view['defects']>=0 and
+                      type(view.get('score')) in (int,float) and 0<=view['score']<=10 and
+                      view.get('verdict') in (expected,'REJECT','ORIGINAL','SIDEGRADE'),
+                      'Each view needs an independent score, verdict and structural defect count')
+            r.require(not view['usable'] or (view['score']>=8 and view['defects']==0),
+                      'A usable view cannot be below 8 or contain a structural defect')
+        r.require(sum(form['views'][k]['defects'] for k,n in card['key'].items() if n!='original')<2,
+                  'Two structural defects: stop this round')
+        r.require(form['views'][best]['score']>=8 and form['views'][best]['verdict']==expected,
+                  'Winner must qualify on its own')
+    if state.get('policy') and state['mode']=='redesign':
+        for k,view in form['views'].items():
+            if card['key'][k]=='original':
+                r.require(view['verdict']=='ORIGINAL','Identify the shipped comparison')
+                continue
+            director.validate_upgrade(view.get('vs_original',{}),eligible=view['usable'] or k==best)
+    if state.get('cold_read'):
+        sealed=cold.check(d,state,card,form)
+        return card['key'][best], r.digest(dict(form=form,cold=sealed))
     return card['key'][best], r.digest(form)
 
 
@@ -125,19 +207,42 @@ def outcome_dir(d):
     return d.parent/'cg-reviews' if (d/'stopped.json').exists() else d
 
 
-def stats():
+def stats(version=None, policy=None, reading=None):
     from contextlib import closing
     with closing(connect()) as db:
-        rows=db.execute('SELECT folder,branch FROM calls').fetchall()
+        calls=db.execute('SELECT folder,branch,event,slot,campaign FROM calls').fetchall()
+    rows=[(d,b) for d,b,*_ in calls]
+    keys={d:(e.strip().casefold(),s.strip().casefold().removeprefix('cg').zfill(2),c.strip().casefold())
+          for d,_,e,s,c in calls}
+    if version or policy or reading:
+        allowed=set()
+        for folder in {d for d,_ in rows}:
+            state=r.read(Path(folder)/'lock.json')
+            if ((not version or state['pipeline']==version) and
+                    (not reading or state.get('cold_read','legacy')==reading) and
+                    (not policy or state.get('policy','legacy')==policy)):
+                allowed.add(folder)
+        rows = [(d,n) for d,n in rows if d in allowed]
     valid=usable=judged=pairs=hits=approved=rejected=outcomes=0
+    stopped=promotions=unjudged=0
+    causes={}
+    tasks={keys[d] for d,_ in rows}
+    verified,accepted,decided=set(),set(),set()
     for folder in {d for d,_ in rows}:
         d=Path(folder)
+        if (d/'stopped.json').is_file():
+            stopped+=1
+            cause=r.read(d/'stopped.json').get('cause','unclassified')
+            causes[cause]=causes.get(cause,0)+1
+        promotions+=int((d/'promotion.json').exists())
         branches=[name for path,name in rows if path==folder]
         valid+=sum((d/f'{k}.result.json').exists() and r.read(d/f'{k}.result.json')['status']=='output' for k in branches)
         if 'b' in branches and not (d/'judge.json').exists():
             if all((d/f'{k}.result.json').exists() and r.read(d/f'{k}.result.json')['status']=='error'
                    for k in ('a','b')):
                 pairs+=1
+            else:
+                unjudged+=1
         if (d/'judge.json').exists() and 'b' in branches:
             form=r.read(d/'judge.json')
             key=r.read(d/'tournament.json')['key']
@@ -147,13 +252,28 @@ def stats():
                 usable+=sum(flags)
                 pairs+=1
                 hits+=int(any(flags))
+            else:
+                unjudged+=1
+        key=keys[folder]
+        if any(d.glob('*.verified.json')) or any((d.parent/'cg-reviews').glob('*/*.verified.json')):
+            verified.add(key)
         d = outcome_dir(d)
         if (d/'outcome.json').exists():
             outcome=r.read(d/('installed.json' if (d/'installed.json').exists() else 'outcome.json'))['outcome']
+            decided.add(key)
+            if outcome in ('approved','installed'):
+                accepted.add(key)
             approved+=outcome=='installed'
             rejected+=outcome=='rejected'
             outcomes+=1
-    return dict(requests=len(rows), outputs=valid, judged_drafts=judged, judged_pairs=pairs,
+    return dict(pipeline=version or 'all',policy=policy or 'all',reading=reading or 'all',
+                stopped_rounds=stopped,stop_causes=causes,promotions=promotions,
+                campaigns=len(tasks),verified_campaigns=len(verified),approved_campaigns=len(accepted),
+                decided_campaigns=len(decided),undecided_campaigns=len(tasks-decided),
+                final_acceptance=len(accepted)/len(decided) if decided else None,
+                requests_per_campaign=len(rows)/len(tasks) if tasks else None,
+                pending_ballots=unjudged,decisions=outcomes,installed=approved,usable_drafts=usable,
+                requests=len(rows), outputs=valid, judged_drafts=judged, judged_pairs=pairs,
                 draft_yield=usable/judged if judged else None, pair_yield=hits/pairs if pairs else None,
                 requests_per_install=len(rows)/approved if approved else None,
                 author_rejection=rejected/outcomes if outcomes else None)

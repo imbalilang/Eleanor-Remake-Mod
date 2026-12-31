@@ -1,0 +1,337 @@
+diff --git "a/Content/CG\347\253\240\350\212\202/E1_\345\233\236\345\256\266.md" "b/Content/CG\347\253\240\350\212\202/E1_\345\233\236\345\256\266.md"
+index 37ab5ed..1f5e081 100644
+--- "a/Content/CG\347\253\240\350\212\202/E1_\345\233\236\345\256\266.md"
++++ "b/Content/CG\347\253\240\350\212\202/E1_\345\233\236\345\256\266.md"
+@@ -84,15 +84,15 @@
+ 
+ 埃莉诺　手劲怎么这么大……抓得我手腕都烫了。
+ 
+-> 候选追加 CG 2 分镜节点（待作者拍板后启用）：俯视近景特写，店主单手抽走她膝头粉色小说、另一手撑在木椅扶手上方将她圈在座位里，埃莉诺一字肩微滑、仰头局促对视的瞬间；确认出图后在此行下方插入 `**切图**　er_event_love_book_cg_2` 即可自动切换并解锁相册，零代码改动。
++**切图**　er_event_love_book_cg_2
+ 
+-旁白　她终于把书合上扣在膝头，偏过头，肩膀紧挨着你的手臂。
++旁白　你松开手，退到门边。她把书合上，反扣在膝头。
+ 
+-埃莉诺　边上那张矮凳空着，坐吧。
++店主　这下不挡你的光了吧？
+ 
+-埃莉诺　走廊那头有动静再走也来得及。
++埃莉诺　……我都不看了，你还躲那么远干什么。
+ 
+-埃莉诺　……再陪我坐会儿。
++埃莉诺　今晚，别走了，好吗？
+ 
+ ## 索菲娅做饭 `love_a2_01`
+ 
+diff --git a/Content/cg_chapters_en.json b/Content/cg_chapters_en.json
+index fd0b053..3cf91dc 100644
+--- a/Content/cg_chapters_en.json
++++ b/Content/cg_chapters_en.json
+@@ -782,10 +782,10 @@
+   "er_cgchap_love_night_book_post_14": "The ink's smudged here. There's nothing worth seeing.",
+   "er_cgchap_love_night_book_post_15": "Smudged, and you still stared at it that long?",
+   "er_cgchap_love_night_book_post_16": "Why're you gripping so hard… my wrist's burning.",
+-  "er_cgchap_love_night_book_post_17": "At last she closes the book and sets it face down on her lap, turning her head aside, her shoulder pressed right against your arm.",
+-  "er_cgchap_love_night_book_post_18": "That low stool beside me is empty. Sit.",
+-  "er_cgchap_love_night_book_post_19": "If something stirs at the end of the corridor, there's still time to go.",
+-  "er_cgchap_love_night_book_post_20": "…Sit with me a while longer.",
++  "er_cgchap_love_night_book_post_17": "You let go and step back to the door. She closes the book and lays it face down on her lap.",
++  "er_cgchap_love_night_book_post_18": "There. Am I still blocking your light?",
++  "er_cgchap_love_night_book_post_19": "…I’m done reading. What are you doing all the way over there?",
++  "er_cgchap_love_night_book_post_20": "Stay with me tonight, will you?",
+   "er_cgchap_love_night_stay_post_08": "You catch the nape of her neck and pull her back down into the morning light, then lower your head and kiss her hard.",
+   "er_cgchap_love_night_stay_post_09": "Mm… easy…",
+   "er_cgchap_love_night_stay_post_10": "Your hand presses onto her shoulders and back through the sheer lace, tracing steadily downward.",
+diff --git a/Localization/en.csv b/Localization/en.csv
+index 8c94b8a..6cb5419 100644
+--- a/Localization/en.csv
++++ b/Localization/en.csv
+@@ -451,10 +451,10 @@ er_cgchap_love_night_book_post_13,"Don't grab it!"
+ er_cgchap_love_night_book_post_14,"The ink's smudged here. There's nothing worth seeing."
+ er_cgchap_love_night_book_post_15,"Smudged, and you still stared at it that long?"
+ er_cgchap_love_night_book_post_16,"Why're you gripping so hard… my wrist's burning."
+-er_cgchap_love_night_book_post_17,"At last she closes the book and sets it face down on her lap, turning her head aside, her shoulder pressed right against your arm."
+-er_cgchap_love_night_book_post_18,"That low stool beside me is empty. Sit."
+-er_cgchap_love_night_book_post_19,"If something stirs at the end of the corridor, there's still time to go."
+-er_cgchap_love_night_book_post_20,"…Sit with me a while longer."
++er_cgchap_love_night_book_post_17,"You let go and step back to the door. She closes the book and lays it face down on her lap."
++er_cgchap_love_night_book_post_18,"There. Am I still blocking your light?"
++er_cgchap_love_night_book_post_19,"…I’m done reading. What are you doing all the way over there?"
++er_cgchap_love_night_book_post_20,"Stay with me tonight, will you?"
+ er_cgchap_love_night_book_title,"Blushing Over a Book"
+ er_cgchap_love_night_stay_bedtime,"The light had barely clicked off when a quick burst of knocks hit the window."
+ er_cgchap_love_night_stay_caption,"Lie here a little longer. That bell just now was from next door."
+diff --git a/Localization/ja.csv b/Localization/ja.csv
+index 74ffa33..1279fba 100644
+--- a/Localization/ja.csv
++++ b/Localization/ja.csv
+@@ -451,10 +451,10 @@ er_cgchap_love_night_book_post_13,"取らないでよ！"
+ er_cgchap_love_night_book_post_14,"この辺りはインクがにじんでるから、何も面白いことなんてないの。"
+ er_cgchap_love_night_book_post_15,"にじんでるのに、そんなに長く見てたのか？"
+ er_cgchap_love_night_book_post_16,"どうしてこんなに力が強いのよ……手首が熱くなるじゃない。"
+-er_cgchap_love_night_book_post_17,"彼女はようやく本を閉じて膝の上に伏せ、顔を横に向けた。肩があなたの腕にぴたりと触れていた。"
+-er_cgchap_love_night_book_post_18,"そばの低い腰掛けが空いてるわ。座りなさいよ。"
+-er_cgchap_love_night_book_post_19,"廊下の奥で物音がしてから帰っても、間に合うわよ。"
+-er_cgchap_love_night_book_post_20,"……もう少し、そばにいて。"
++er_cgchap_love_night_book_post_17,"あなたが手を離して戸口まで下がると、彼女は本を閉じて膝の上に伏せた。"
++er_cgchap_love_night_book_post_18,"これでもう、明かりを遮ってないだろ？"
++er_cgchap_love_night_book_post_19,"……もう読まないのに、どうしてそんなに離れるのよ。"
++er_cgchap_love_night_book_post_20,"今夜は、帰らないでくれる？"
+ er_cgchap_love_night_book_title,"本を読むと照れる"
+ er_cgchap_love_night_stay_bedtime,"明かりを消した途端、窓の外からせわしげなノックが響いた。"
+ er_cgchap_love_night_stay_caption,"もう少し横になってよう。さっきのベルは隣の部屋のだよ。"
+diff --git a/Localization/ko.csv b/Localization/ko.csv
+index 0eaf44c..f9eff08 100644
+--- a/Localization/ko.csv
++++ b/Localization/ko.csv
+@@ -451,10 +451,10 @@ er_cgchap_love_night_book_post_13,"뺏지 마!"
+ er_cgchap_love_night_book_post_14,"이 대목은 인쇄가 번져서, 볼 게 없어."
+ er_cgchap_love_night_book_post_15,"번졌는데 한참이나 들여다봤다고?"
+ er_cgchap_love_night_book_post_16,"손에 힘이 어쩜 이렇게 세…… 쥐고 있는 내 손목이 다 뜨거워."
+-er_cgchap_love_night_book_post_17,"마침내 그녀는 책을 덮어 무릎 위에 엎어 놓고, 고개를 돌려 어깨를 네 팔에 바짝 붙였다."
+-er_cgchap_love_night_book_post_18,"옆에 있는 낮은 걸상이 비어 있어. 앉아."
+-er_cgchap_love_night_book_post_19,"복도 저쪽에서 인기척이 나면 그때 가도 늦지 않아."
+-er_cgchap_love_night_book_post_20,"……나랑 좀 더 앉아 있어 줘."
++er_cgchap_love_night_book_post_17,"네가 손을 놓고 문가로 물러서자 그녀는 책을 덮어 무릎 위에 엎어 놓았다."
++er_cgchap_love_night_book_post_18,"이젠 불빛 안 가리지?"
++er_cgchap_love_night_book_post_19,"……이제 안 읽을 건데 뭘 그렇게 멀리까지 가."
++er_cgchap_love_night_book_post_20,"오늘 밤은 가지 말고 여기 있어 줄래?"
+ er_cgchap_love_night_book_title,"책 읽기는 부끄러워"
+ er_cgchap_love_night_stay_bedtime,"불을 끄자마자 창밖에서 급하게 두드리는 소리가 울렸다."
+ er_cgchap_love_night_stay_caption,"조금만 더 누워 있어. 방금 그 벨 소리는 옆집 거였어."
+diff --git a/Localization/zh.csv b/Localization/zh.csv
+index d94c8b3..b12b9b6 100644
+--- a/Localization/zh.csv
++++ b/Localization/zh.csv
+@@ -451,10 +451,10 @@ er_cgchap_love_night_book_post_13,"你别抢！"
+ er_cgchap_love_night_book_post_14,"这一段油墨印糊了，没什么好看的。"
+ er_cgchap_love_night_book_post_15,"印糊了你还盯了半天？"
+ er_cgchap_love_night_book_post_16,"手劲怎么这么大……抓得我手腕都烫了。"
+-er_cgchap_love_night_book_post_17,"她终于把书合上扣在膝头，偏过头，肩膀紧挨着你的手臂。"
+-er_cgchap_love_night_book_post_18,"边上那张矮凳空着，坐吧。"
+-er_cgchap_love_night_book_post_19,"走廊那头有动静再走也来得及。"
+-er_cgchap_love_night_book_post_20,"……再陪我坐会儿。"
++er_cgchap_love_night_book_post_17,"你松开手，退到门边。她把书合上，反扣在膝头。"
++er_cgchap_love_night_book_post_18,"这下不挡你的光了吧？"
++er_cgchap_love_night_book_post_19,"……我都不看了，你还躲那么远干什么。"
++er_cgchap_love_night_book_post_20,"今晚，别走了，好吗？"
+ er_cgchap_love_night_book_title,"看书害羞"
+ er_cgchap_love_night_stay_bedtime,"刚熄了灯，窗外就响起一串急促的敲击声。"
+ er_cgchap_love_night_stay_caption,"再躺一下。刚才那声铃，是隔壁的。"
+diff --git a/README.md b/README.md
+index e77828e..2451e06 100644
+--- a/README.md
++++ b/README.md
+@@ -62,7 +62,7 @@
+ 
+ ## 埃莉诺相册
+ 
+-进入游戏后按 **Esc**，在设置按钮下方选择 **埃莉诺相册**。每张 CG 单独占一格，恋爱线 15 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 61 格。多图章节按剧情顺序编号，未看过的分支图片会隐藏画面和标题。
++进入游戏后按 **Esc**，在设置按钮下方选择 **埃莉诺相册**。每张 CG 单独占一格，恋爱线 16 格、侍从线 16 格、后宫线 15 格、革命军线 15 格，共 62 格。多图章节按剧情顺序编号，未看过的分支图片会隐藏画面和标题。
+ 
+ - 在剧情或结局里看到 CG 后，图片会自动加入相册。点击缩略图全屏查看，点击画面隐藏或显示按钮。上一张、下一张只切换本路线已解锁的图片。
+ - 按 Esc 从大图返回相册，再按一次回到游戏菜单。回看只显示插图，不推进剧情、结算奖励或改变时间。
+@@ -775,7 +775,7 @@
+ 
+ - 从第 23 天（或选择「旧日回想」天赋从第 12 天）起扩展 Eleanor 个人线，包含共同线核心剧情与 **恋爱线（E1）、后宫线（E4）、侍从线（E3）、革命军线（E9）** 四条正式路线，另有朋友结局（E2）、背叛/退出失败分支与各线结局后循环日常。
+ - 主要载体是原生售卖亭窗口访客、买卖、物品检视、举报、拘捕、王尔德项目、新闻与经营流程；不新建后间、通讯中心或独立案卷 UI。
+-- 四条路线共实装 **37 个场景、61 张 960×540 像素 CG**（其中 24 场独立 CG 章节含窗口前场、图注与 CG 后对白选择，13 场内嵌主线与 E1/E3/E4/E9 独立结局页）。
++- 四条路线共实装 **37 个场景、62 张 960×540 像素 CG**（其中 24 场独立 CG 章节含窗口前场、图注与 CG 后对白选择，13 场内嵌主线与 E1/E3/E4/E9 独立结局页）。
+ - 关键经营与关系行为决定走向：公平收购、压价、让利、援助、假叔叔箱子与举报/警告、800 信用点调查款、数据盘保管、保护渠道与研究处理（归还/保留仅作为经营与背景台词风味，不拆分关系结局；未保护便立即公开则转入革命军线）。
+ 
+ ## 开局时间
+@@ -898,7 +898,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
+ - **莉迪亚：** 日常 `er_portrait_lydia_female_beauty`、约会 `er_portrait_lydia_date_female_beauty`、Rivals 服装 `er_portrait_lydia_white_mesh_halter_female_beauty`；缺失时回退 `femaleUpper10`。
+ - **母亲索菲娅：** 日常 `er_portrait_mother_female_beauty`、私服 `er_portrait_mother_home_female_beauty`；缺失时回退 `femaleUpper3`。
+ - **埃莉诺服装：** 基础常服 `cp_portrait_eleanor1/2/3/scav/rev`（常服 2、3 分别有 6 张和 2 张独立表情）、无耳饰常服 `er_portrait_eleanor_casual_no_earrings_female_beauty`、女仆 `er_portrait_eleanor_maid_female_beauty`、礼服 `er_portrait_eleanor_gala_female_beauty`、恋爱私服 `er_portrait_eleanor_love_intimate_female_beauty`、Rivals 服装 `er_portrait_eleanor_black_mesh_halter_female_beauty`、革命军战术背心 `er_portrait_eleanor_revolution_undersuit_female_beauty`、革命军约会皮衣 `er_portrait_eleanor_revolution_date_female_beauty`。
+-- **CG 与物品：** 运行目录 `Textures/Items/` 共 145 张 PNG（21 张 288×212 基础立绘 + 60 张表情差分 + 61 张 960×540 像素事件/结局 CG + 3 张 64×64 物品图标）。
++- **CG 与物品：** 运行目录 `Textures/Items/` 共 146 张 PNG（21 张 288×212 基础立绘 + 60 张表情差分 + 62 张 960×540 像素事件/结局 CG + 3 张 64×64 物品图标）。
+ - **画像类型：** MOD 配置的「立绘 / Portraits」默认选择 `Auto`（跟随《少女当铺》高清包：启用时使用高清晰度，否则使用低清晰度），也可手动切换「低清晰度」或「高清晰度」。高清晰度可能在部分分辨率下表现异常，如遇异常可手动切换到低清晰度。高清源图存放在 `PortraitsHD/`（21 张 1470×1070 基础底图 + 60 张表情，打包时无损裁切为变化区域 patch）。设置保存在 `ModConfigs/eleanor_romance.json` 的 `portrait_quality` 项，独立于立绘兼容模式（`portrait_mode`）。
+ - 实现位于 `src/PortraitCompat.cs`、`src/PortraitQuality.cs` 与 `src/PortraitExpression.cs`；Credits：CutePortraits by 远风肆业（Steam Workshop 3829696854），included with the author's permission。
+ - 详见[美术入口](Art/README.md)、[当前正式资源变更](Art/approved-assets-2026-12-13/README.md)、[1.61 发布基线与 SHA-256](Art/runtime-audit-1.61-2026-12-12/inventory.json)及[逐图审阅台](Art/runtime-audit-1.61-2026-12-12/index.html)。
+@@ -926,7 +926,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
+ | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
+ | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 24 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |
+ | `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（4,261 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
+-| `Textures/Items/` | 构建使用的 145 张 PNG（288×212 立绘与表情、61 张 960×540 CG、3 张物品图标） |
++| `Textures/Items/` | 构建使用的 146 张 PNG（288×212 立绘与表情、62 张 960×540 CG、3 张物品图标） |
+ | `PortraitsHD/` | 81 张 1470×1070 高清立绘/表情源图与 `index.csv`（打包时由 `tools/pack_hd_portraits.py` 无损压缩） |
+ | `preview.png` | 工坊/模组预览图 |
+ | `build.sh` / `EleanorRomance.csproj` | 编译 Release、打包高清立绘差分并部署到 `Mods/EleanorRomance` |
+diff --git a/docs/CG_CURRENT_PLAN.md b/docs/CG_CURRENT_PLAN.md
+index f8f5dc0..eb29b5d 100644
+--- a/docs/CG_CURRENT_PLAN.md
++++ b/docs/CG_CURRENT_PLAN.md
+@@ -4,7 +4,7 @@
+ 
+ 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
+ 
+-> 当前已实装 **4 条路线共 37 个场景、61 格 CG**（恋爱 15 / 侍从 16 / 后宫 15 / 革命军 15，含 12 场三图章节）。运行纹理均为 960×540 无损 PNG，最近邻显示。
++> 当前已实装 **4 条路线共 37 个场景、62 格 CG**（恋爱 16 / 侍从 16 / 后宫 15 / 革命军 15，含 1 场双图章节和 12 场三图章节）。运行纹理均为 960×540 无损 PNG，最近邻显示。
+ > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
+ 
+ ## 一、四路线实装总表（37 / 37 场景已实装）
+@@ -13,7 +13,7 @@
+ 
+ > 接入方式说明：**独立章节（24 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（13 场）**直接挂在各路线主线场景或独立结局页。
+ 
+-### 1. 恋爱线（E1《回家》 · 9 场 / 15 格）
++### 1. 恋爱线（E1《回家》 · 9 场 / 16 格）
+ 
+ | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
+ |---:|---|---|---|---|
+@@ -27,6 +27,8 @@
+ | 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
+ | 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
+ 
++场景 1《看书害羞》从举书遮脸切至[《合书留人》](../Art/archive/love-book-2026-12-31/APPROVED.json)（`er_event_love_book_cg_2.png`），相册第 1、2 格分别记录。
++
+ 恋爱线亲密多镜已接入全部 9 张正式 960 运行图：场景 4[《埃莉诺的初拥》](../Art/archive/love-supper-2026-12-20/APPROVED.json)纯线性三镜（`er_event_love_supper_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 7[《一起醒来》](../Art/archive/love-wakeup-2026-12-25/APPROVED.json)纯线性三镜（`er_event_love_wakeup_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 8[《共浴》](../Art/archive/love-bathhouse-2026-12-26/APPROVED.json)按作者分支测试方案接入互斥双支（首图 `er_event_love_bathhouse_cg.png` 已于 2026-12-26 画风对齐；选留索菲娅切 `_cg_2.png`，选索菲娅离场切 `_cg_3.png`），相册按已解锁画面有序回放。
+ 
+ ### 2. 侍从线（E3《侍从柜台》 · 10 场 / 16 格）
+diff --git a/src/CgAlbum.cs b/src/CgAlbum.cs
+index cfe9a31..bdf4834 100644
+--- a/src/CgAlbum.cs
++++ b/src/CgAlbum.cs
+@@ -45,7 +45,7 @@ namespace EleanorRomance
+         internal static readonly Route[] Routes =
+         {
+             new Route("er_album_love",
+-                Chapter("love_night_book"),
++                Chapter("love_night_book", "er_event_love_book_cg_2"),
+                 Single("er_event_love_water_cut_cg", "er_story_cg_love_water_cut_title"),
+                 Chapter("love_trade_wall"),
+                 Chapter("love_night_supper", "er_event_love_supper_cg_2", "er_event_love_supper_cg_3"),
+diff --git a/src/ChapterScripts.g.cs b/src/ChapterScripts.g.cs
+index 7889b96..c6e80e5 100644
+--- a/src/ChapterScripts.g.cs
++++ b/src/ChapterScripts.g.cs
+@@ -9,7 +9,7 @@ namespace EleanorRomance
+                 new string[] { "埃莉诺　er_cgchap_love_night_book_intro_01", "埃莉诺　er_cgchap_love_night_book_intro_02", "店主　er_cgchap_love_night_book_intro_03", "埃莉诺　er_cgchap_love_night_book_intro_04", "埃莉诺　er_cgchap_love_night_book_intro_05", "埃莉诺　er_cgchap_love_night_book_intro_06", "店主　er_cgchap_love_night_book_intro_07", "埃莉诺　er_cgchap_love_night_book_intro_08", "埃莉诺　er_cgchap_love_night_book_intro_09", "埃莉诺　er_cgchap_love_night_book_intro_10", "埃莉诺　er_cgchap_love_night_book_intro_11", "埃莉诺　er_cgchap_love_night_book_intro_12", "店主　er_cgchap_love_night_book_intro_13", "埃莉诺　er_cgchap_love_night_book_intro_14", "埃莉诺　er_cgchap_love_night_book_intro_15", "埃莉诺　er_cgchap_love_night_book_intro_16", "店主　er_cgchap_love_night_book_intro_17", "埃莉诺　er_cgchap_love_night_book_intro_18", "埃莉诺　er_cgchap_love_night_book_intro_19", "埃莉诺　er_cgchap_love_night_book_intro_20", "埃莉诺　er_cgchap_love_night_book_intro_21" },
+                 new string[] {  },
+                 new string[] {  },
+-                "er_cgchap_love_night_book_caption", "旁白　er_cgchap_love_night_book_bedtime", new string[] { "店主　er_cgchap_love_night_book_post_01", "旁白　er_cgchap_love_night_book_post_02", "埃莉诺　er_cgchap_love_night_book_post_03", "埃莉诺　er_cgchap_love_night_book_post_04", "店主　er_cgchap_love_night_book_post_05", "埃莉诺　er_cgchap_love_night_book_post_06", "埃莉诺　er_cgchap_love_night_book_post_07", "店主　er_cgchap_love_night_book_post_08", "埃莉诺　er_cgchap_love_night_book_post_09", "埃莉诺　er_cgchap_love_night_book_post_10", "店主　er_cgchap_love_night_book_post_11", "旁白　er_cgchap_love_night_book_post_12", "埃莉诺　er_cgchap_love_night_book_post_13", "埃莉诺　er_cgchap_love_night_book_post_14", "店主　er_cgchap_love_night_book_post_15", "埃莉诺　er_cgchap_love_night_book_post_16", "旁白　er_cgchap_love_night_book_post_17", "埃莉诺　er_cgchap_love_night_book_post_18", "埃莉诺　er_cgchap_love_night_book_post_19", "埃莉诺　er_cgchap_love_night_book_post_20" }),
++                "er_cgchap_love_night_book_caption", "旁白　er_cgchap_love_night_book_bedtime", new string[] { "店主　er_cgchap_love_night_book_post_01", "旁白　er_cgchap_love_night_book_post_02", "埃莉诺　er_cgchap_love_night_book_post_03", "埃莉诺　er_cgchap_love_night_book_post_04", "店主　er_cgchap_love_night_book_post_05", "埃莉诺　er_cgchap_love_night_book_post_06", "埃莉诺　er_cgchap_love_night_book_post_07", "店主　er_cgchap_love_night_book_post_08", "埃莉诺　er_cgchap_love_night_book_post_09", "埃莉诺　er_cgchap_love_night_book_post_10", "店主　er_cgchap_love_night_book_post_11", "旁白　er_cgchap_love_night_book_post_12", "埃莉诺　er_cgchap_love_night_book_post_13", "埃莉诺　er_cgchap_love_night_book_post_14", "店主　er_cgchap_love_night_book_post_15", "埃莉诺　er_cgchap_love_night_book_post_16", "切图　er_event_love_book_cg_2", "旁白　er_cgchap_love_night_book_post_17", "店主　er_cgchap_love_night_book_post_18", "埃莉诺　er_cgchap_love_night_book_post_19", "埃莉诺　er_cgchap_love_night_book_post_20" }),
+             new CgChapter("love_trade_wall", "er_cgchap_love_trade_wall_title",
+                 new string[] { "旁白　er_cgchap_love_trade_wall_intro_01", "埃莉诺　er_cgchap_love_trade_wall_intro_02", "埃莉诺　er_cgchap_love_trade_wall_intro_03", "店主　er_cgchap_love_trade_wall_intro_04", "埃莉诺　er_cgchap_love_trade_wall_intro_05", "埃莉诺　er_cgchap_love_trade_wall_intro_06" },
+                 new string[] { "旁白　er_cgchap_love_trade_wall_sold_01", "埃莉诺　er_cgchap_love_trade_wall_sold_02", "店主　er_cgchap_love_trade_wall_sold_03", "旁白　er_cgchap_love_trade_wall_sold_04", "埃莉诺　er_cgchap_love_trade_wall_sold_05" },
+diff --git a/tools/ja_translations.json b/tools/ja_translations.json
+index d0bc92a..a7938da 100644
+--- a/tools/ja_translations.json
++++ b/tools/ja_translations.json
+@@ -3711,10 +3711,10 @@
+   "er_cgchap_love_night_book_post_14": "この辺りはインクがにじんでるから、何も面白いことなんてないの。",
+   "er_cgchap_love_night_book_post_15": "にじんでるのに、そんなに長く見てたのか？",
+   "er_cgchap_love_night_book_post_16": "どうしてこんなに力が強いのよ……手首が熱くなるじゃない。",
+-  "er_cgchap_love_night_book_post_17": "彼女はようやく本を閉じて膝の上に伏せ、顔を横に向けた。肩があなたの腕にぴたりと触れていた。",
+-  "er_cgchap_love_night_book_post_18": "そばの低い腰掛けが空いてるわ。座りなさいよ。",
+-  "er_cgchap_love_night_book_post_19": "廊下の奥で物音がしてから帰っても、間に合うわよ。",
+-  "er_cgchap_love_night_book_post_20": "……もう少し、そばにいて。",
++  "er_cgchap_love_night_book_post_17": "あなたが手を離して戸口まで下がると、彼女は本を閉じて膝の上に伏せた。",
++  "er_cgchap_love_night_book_post_18": "これでもう、明かりを遮ってないだろ？",
++  "er_cgchap_love_night_book_post_19": "……もう読まないのに、どうしてそんなに離れるのよ。",
++  "er_cgchap_love_night_book_post_20": "今夜は、帰らないでくれる？",
+   "er_cgchap_love_night_stay_post_08": "あなたは彼女のうなじを掴んで朝の光の中へ引き倒し、頭を下ろして強く口づけた。",
+   "er_cgchap_love_night_stay_post_09": "ん……ちょっと、優しくしてよ……",
+   "er_cgchap_love_night_stay_post_10": "あなたの手が透けるレース越しに彼女の肩と背中へ触れ、そのまま下へと這っていく。",
+diff --git a/tools/test_cg_album.ps1 b/tools/test_cg_album.ps1
+index e2f7a53..9ee08ca 100644
+--- a/tools/test_cg_album.ps1
++++ b/tools/test_cg_album.ps1
+@@ -27,7 +27,7 @@ $album=New-TestAlbum
+ $keys=@()
+ $titles=@()
+ $entries=@()
+-$expectedRouteCounts=@(15,16,15,15)
++$expectedRouteCounts=@(16,16,15,15)
+ Assert ($routes.Count -eq 4) 'Expected 4 routes'
+ for ($ri=0; $ri -lt $routes.Count; $ri++) {
+     $route=$routes[$ri]
+@@ -64,7 +64,8 @@ foreach ($row in [regex]::Matches($plan,'(?m)^\| \d+ \|[^|]+\| `(\w+)` \|.*?`(er
+         $expected+=$more
+     }
+ }
+-Assert ($sequences.Count -eq 12 -and $totalSlots -eq 61) 'Expected 12 multi-image scenes and 61 photos'
++Assert ($sequences.Count -eq 13 -and $totalSlots -eq 62) 'Expected 13 multi-image scenes and 62 photos'
++Assert (($sequences['love_night_book'] -join '|') -ceq 'er_event_love_book_cg|er_event_love_book_cg_2') 'Incorrect book sequence'
+ Assert ($albumType.GetField('Total',$staticFlags).GetValue($null) -eq $totalSlots) 'Incorrect total'
+ Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN or stage scripts'
+ foreach ($key in $keys) {
+@@ -77,7 +78,7 @@ foreach ($lang in 'zh','en','ja','ko') {
+     Import-Csv (Join-Path $root "Localization/$lang.csv") -Header 'key','text' -Encoding utf8 | ForEach-Object { $map[$_.key]=$_.text }
+     foreach ($k in ($titles+$labels)) { Assert (![string]::IsNullOrWhiteSpace($map[$k])) "$lang missing $k" }
+ }
+-"PASS 4 routes (15/16/15/15 = $totalSlots CG slots) in the planned order, runtime files and four languages."
++"PASS 4 routes ($($expectedRouteCounts -join '/') = $totalSlots CG slots) in the planned order, runtime files and four languages."
+ 
+ Assert (Sync-TestAlbum $album) 'Fresh album did not open'
+ Assert (Sync-TestAlbum $album 'er_fake_cg') 'Unrecognized key raised an error'
+@@ -117,7 +118,8 @@ for ($i=0; $i -lt $routes.Count; $i++) {
+ $frameKeys=@()
+ foreach ($id in $sequences.Keys) {
+     $order=$sequences[$id]
+-    Assert ($order.Count -eq 3) "Expected three frames for $id"
++    $expectedFrames = if ($id -eq 'love_night_book') { 2 } else { 3 }
++    Assert ($order.Count -eq $expectedFrames) "Expected $expectedFrames frames for $id"
+     $frameKeys+=$order
+     $start=$keys.IndexOf($order[0])
+     for ($i=0; $i -lt $order.Count; $i++) {
+@@ -125,7 +127,12 @@ foreach ($id in $sequences.Keys) {
+         Assert ((Get-AlbumField $entry 'FrameNumber') -eq ($i+1)) "Incorrect frame number in $id"
+         Assert ((Get-AlbumField $entry 'Title') -ceq (Get-AlbumField $entries[$start] 'Title')) "Wrong title in $id"
+     }
+-    foreach ($chosen in @(@{ indexes=@(0,1) },@{ indexes=@(0,2) },@{ indexes=@(2,0,1) })) {
++    $cases = if ($order.Count -eq 2) {
++        @(@{ indexes=@(0) },@{ indexes=@(1) },@{ indexes=@(0,1) })
++    } else {
++        @(@{ indexes=@(0,1) },@{ indexes=@(0,2) },@{ indexes=@(2,0,1) })
++    }
++    foreach ($chosen in $cases) {
+         $store.text=''
+         $branch=New-TestAlbum
+         foreach ($i in $chosen.indexes) {
+@@ -148,7 +155,7 @@ foreach ($entry in $entries) {
+         Assert ((Get-AlbumField $entry 'FrameNumber') -eq 0) "Single photo received a frame number"
+     }
+ }
+-'PASS independent legacy unlocks, skipped branches, frame numbering and script order across all 12 sequences.'
++"PASS independent legacy unlocks, skipped branches, frame numbering and script order across all $($sequences.Count) sequences."
+ 
+ # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
+ $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'
+diff --git a/tools/test_cg_night_flows.ps1 b/tools/test_cg_night_flows.ps1
+index d3ead15..b683534 100644
+--- a/tools/test_cg_night_flows.ps1
++++ b/tools/test_cg_night_flows.ps1
+@@ -95,6 +95,12 @@ function FinishWindow([bool]$expectMonologueAfter = $false, [int]$choiceIndex =
+     while ($node) {
+         $steps++
+         Assert ($steps -lt 60) 'Window dialogue loop exceeded expected length.'
++        if ($node.plainText -cmatch '^er_cgchap_love_night_book_post_(\d+)$') {
++            $line = [int]$Matches[1]
++            $frame = if ($line -lt 17) { 'er_event_love_book_cg' } else { 'er_event_love_book_cg_2' }
++            Assert ((Hook CgStageBackdrop get_CurrentCgKey) -ceq $frame) "Wrong book backdrop at line $line"
++            Assert ((!$node.nextDialogue) -eq ($line -eq 20)) "Wrong last book line at $line"
++        }
+         if ($node.choices.Count -gt 0) {
+             Assert ($choiceIndex -ge 0 -and $choiceIndex -lt $node.choices.Count) "Unexpected choice in linear CG dialogue (choices=$($node.choices.Count), choiceIndex=$choiceIndex)."
+             $picked = $node.choices[$choiceIndex]
+@@ -144,6 +150,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
+     FinishWindow $expectMonologueAfter $allowedChoice
+     Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
+     $expectedCg2 = @{
++        'love_night_book' = 'er_event_love_book_cg_2'
+         'love_night_supper' = 'er_event_love_supper_cg_2'
+         'love_night_stay' = 'er_event_love_wakeup_cg_2'
+         'love_night_bathhouse' = $(if ($choiceIndex -eq 0) { 'er_event_love_bathhouse_cg_2' } else { 'er_event_love_bathhouse_cg_3' })
+@@ -161,6 +168,10 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
+         $seen = @()
+         for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
+         Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
++        if ($id -ceq 'love_night_book') {
++            Assert (($seen -join '|') -ceq 'er_event_love_book_cg|er_event_love_book_cg_2') "Incorrect book CG sequence (seen: $($seen -join '|'))"
++            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
++        }
+         if ($id -ceq 'love_night_supper') {
+             $frames = @('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3')
+             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect supper CG sequence (seen: $($seen -join '|'))"

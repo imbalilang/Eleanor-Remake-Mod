@@ -1,0 +1,41 @@
+{
+  "event": "rev_night_jacket",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "露肩无袖内层皮衣，按镜头核对拉链",
+    "props": "同一薄行军垫与柜台",
+    "space": "狭窄当铺柜后，不添床架",
+    "light": "沿用当铺局部灯光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_revolution_jacket_cg.png",
+      "beat": "柜后坐垫",
+      "changes": {
+        "performance": "柜后坐垫"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_revolution_jacket_cg_2.png",
+      "beat": "侧卧滑肩",
+      "changes": {
+        "performance": "侧卧滑肩"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_revolution_jacket_cg_3.png",
+      "beat": "延续滑肩，拉链沿中线下移",
+      "changes": {
+        "performance": "延续滑肩，拉链沿中线下移"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "event": "dual_night_fireworks",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "埃莉诺带金耳坠常服，莉迪亚按约会立绘",
+    "props": "窗台、笼灯与公屏",
+    "space": "由当铺窗口至封顶暗廊",
+    "light": "保留烟花反光与局部暖灯",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_harem_fireworks_cg_2.png",
+      "beat": "常服窗台",
+      "changes": {
+        "costume": "埃莉诺紫色常服，双镂空菱形金耳坠接小水滴。莉迪亚约会装为酒红上衣、浅色披帛、玫瑰与珍珠耳坠",
+        "space": "从柜台看向封闭走廊。其他当铺窗口画面仅作环境参考",
+        "performance": "常服窗台"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_harem_fireworks_cg.png",
+      "beat": "原接吻特写，保留唇部留白",
+      "changes": {
+        "performance": "原接吻特写，保留唇部留白"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_harem_fireworks_cg_3.png",
+      "beat": "吻后暗廊",
+      "changes": {
+        "performance": "吻后暗廊"
+      }
+    }
+  }
+}

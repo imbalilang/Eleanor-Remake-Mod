@@ -1,0 +1,41 @@
+{
+  "event": "dual_night_hotel",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "双人黑白兔装与各自配饰",
+    "props": "枕头与床沿",
+    "space": "沿用旅店房间",
+    "light": "保持同一室内光源",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_harem_hotel_cg.png",
+      "beat": "双人俯视",
+      "changes": {
+        "performance": "双人俯视"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_harem_hotel_cg_2.png",
+      "beat": "两人邀近",
+      "changes": {
+        "performance": "两人邀近"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_harem_hotel_cg_3.png",
+      "beat": "双人枕边",
+      "changes": {
+        "performance": "双人枕边"
+      }
+    }
+  }
+}

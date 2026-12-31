@@ -1,0 +1,41 @@
+{
+  "event": "rev_night_barracks",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "黑色战术服无侧腰镂空，独立过膝袜",
+    "props": "橙色薄床垫",
+    "space": "狭窄当铺，店主及手留在画外",
+    "light": "统一床面与人物受光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_revolution_barracks_cg.png",
+      "beat": "俯卧回望",
+      "changes": {
+        "performance": "俯卧回望"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_revolution_barracks_cg_2.png",
+      "beat": "翻身仰卧",
+      "changes": {
+        "performance": "翻身仰卧"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_revolution_barracks_cg_3.png",
+      "beat": "双臂支撑靠近",
+      "changes": {
+        "performance": "双臂支撑靠近"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""v2.9.2 shot inputs. Derive focused references from the project pack, never from a prior draft."""
+"""v3.0.0 shot inputs. Derive focused references from the project pack, never from a prior draft."""
 from pathlib import Path
 import hashlib
 import json
@@ -12,10 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills/game-art-pipeline'
 PACK = SKILL / 'packs/eleanor_story_expand.json'
 LEDGER = 'cg-gate'
-VERSION = 'v2.9.2'
+VERSION = 'v3.0.0'
+PREVIOUS = 'v2.9.2'
 OPENAI = 'openai/gpt-image-2.6-flare'
 GROK = 'x-ai/grok-imagine-image-2.0'
 SEED = 'bytedance-seed/seedream-5-5'
+HUNYUAN = 'tencent/hy-image-v3.5-preview'
 
 
 def require(ok, why):
@@ -82,30 +84,71 @@ def contract(spec):
     people = ' and '.join(p['char'].title() for p in spec['cast'])
     subject = 'One adult woman' if len(spec['cast']) == 1 else 'Two adult women'
     lighting = ' Match the light and material swatch in Image 4.' if spec.get('light_box') else ''
-    direction = spec['direction'].strip()
+    raw=spec['direction']
+    if isinstance(raw,dict):
+        fields=('composition','performance','wardrobe','setting')
+        require(set(raw)==set(fields) and all(isinstance(v,str) and v.strip() for v in raw.values()),
+                'Provide composition, performance, wardrobe and setting')
+        direction='\n\n'.join(k.title()+'. '+raw[k].strip() for k in fields)
+    else:
+        direction=raw.strip()
     require(re.search('[a-zA-Z]', direction) and not re.search(
         r'(?i)shojo[- ]manga|sh[oō]jo[- ]manga|\bimage\s*\d|(?:\bno\b.*){2}|negative prompt', direction),
         'Use one positive English scene and expression direction')
+    support=spec.get('support','')
+    if support:
+        require(isinstance(support,str) and support.strip() and re.search('[a-zA-Z]',support)
+                and not re.search(r'(?i)image\s*\d',support),'Describe the partial support in English')
+        subject = 'Main subject, adult woman'
+        direction='Partially visible supporting figure. '+support.strip()+' '+direction
     prompt = (
         f'{subject}, {people}. Finished full-bleed 16:9 visual novel event illustration. '
         'Follow Image 1 for pose, framing, contact points and camera pitch. Render the complete setting '
         'at this angle with natural gravity, surface pressure, contact shadows and flowing hair. '
         'Match the faces, hair and warm pixel-cel rendering in Image 2. '
-        'Use the exact clothing cuts, materials and accessories in Image 3, in matching character order.'
+        'Use Image 3 for exact clothing and accessories, in matching character order. '
+        'Preserve the visible silhouette, gaze direction, weight and contact surfaces. '
+        'Keep the identity reference limited to facial proportions and hair. '
+        'Use only the accessories specified for this scene.'
         + lighting + ' ' + direction)
-    require(80 <= len(prompt.split()) <= 130, f'Draft must contain 80–130 words, got {len(prompt.split())}')
+    require(80 <= len(prompt.split()) <= 300, f'Draft must contain 80–300 words, got {len(prompt.split())}')
     return prompt
 
 
-def prepare_inputs(folder, dest):
-    spec, pack = read(folder/'shot.json'), read(PACK)
+def prepare_inputs(folder, dest, spec):
+    pack = read(PACK)
+    selection = spec.get("director", {}).get("author_selection")
+    extra_sources = []
+    if selection:
+        # A selected draft has no installed slot yet. Bind the author's source and its
+        # exact 16:9 working crop separately, never substitute it for a shipped CG.
+        require(spec.get('mode') == 'calibration' and not (ROOT/'Art/cg-chapters'/(spec['event']+'.json')).exists(),
+                'Only unregistered candidate calibrations accept an author selection')
+        src = image(ROOT/selection['source'])
+        require(Path(src['path']).is_relative_to(ROOT/'output/cg-reuse-audit/候选')
+                and src['sha256'] == selection['sha256'], 'Selected draft changed')
+        extra_sources.append(src)
+        # Only add missing wardrobe cards, sourced from the project's own HD portraits.
+        local = folder/'wardrobe.json'
+        if local.exists():
+            supplement = read(local)
+            additions = set(supplement['outfit_masters']) - set(pack['outfit_masters'])
+            require(additions and additions <= {p['outfit'] for p in spec['cast']}, 'Unexpected wardrobe')
+            for name in additions:
+                item = supplement['outfit_masters'][name]
+                require(set(item)=={'character','display_name','design_master','contract'}
+                        and (ROOT/item['design_master']).resolve(strict=True).parent == ROOT/'PortraitsHD',
+                        'Use an installed HD portrait for missing wardrobe')
+                pack['outfit_masters'][name] = item
+            require(supplement == pack, 'Original pack fields must be unchanged')
+            extra_sources.append(asset(local))
     require(pack.get("schema") == "game-art-pipeline-project-pack/v2.9.2","Wrong asset pack version")
     require(Path(pack['project_root']).resolve() == ROOT, 'Pack belongs to another project')
     require(spec['event'] and spec['slot'] and spec['inspected'] is True,
             'Review the source poses, outfits and scene before locking')
     require(not set(spec).difference({'event','slot','inspected','cast','pose','scene','light_box','direction',
-                                     'chapter_prev','detail_boxes','lower_box','shot_type','alternate','peer','mode','original','pose_b','cast_b','continuity',
-                                     'tilt_reason','target','edit_boxes','campaign','original_boxes','standalone_reason'}),
+                                     'chapter_prev','detail_boxes','lower_box','shot_type','alternate','hunyuan','peer','mode','original','pose_b','cast_b','continuity',
+                                     'director','chapter','hub_refs','constraints','profile','tilt_reason','target','edit_boxes','campaign','original_boxes','standalone_reason','framing','support','light_source'}),
             'Unknown or obsolete shot fields')
     mode = spec.get('mode', 'new')
     require(mode in ('new','redesign','calibration'), 'Invalid mode')
@@ -129,21 +172,46 @@ def prepare_inputs(folder, dest):
     require(all(outfits) and spec['scene'], 'Missing outfit or scene')
     policy = pack['provider_policy']
     alternate = spec.get('alternate', False)
+    hunyuan = spec.get('hunyuan', False)
     require(type(alternate) is bool, 'alternate must be boolean')
-    route = 'alternate' if alternate or set(outfits).intersection(policy['alternate_outfits']) else 'standard'
+    require(type(hunyuan) is bool, 'hunyuan must be boolean')
+    route = 'hunyuan' if hunyuan else ('alternate' if alternate or set(outfits).intersection(policy['alternate_outfits']) else 'standard')
     models = policy['routes'][route]
-    require(models == [SEED if route == 'alternate' else OPENAI, GROK], 'Invalid v2.9.2 model pair')
+    expected_a = HUNYUAN if route == 'hunyuan' else (SEED if route == 'alternate' else OPENAI)
+    require(models == [expected_a, GROK], 'Invalid model pair')
     shot = spec.get('shot_type', 'intimate')
     if len(chars)==2 and shot=='intimate':
         shot = 'dual'
     require(shot in ('intimate','dual','fullbody','wide','pov_headless') and
             (shot != 'dual' or len(chars)==2), 'Invalid shot_type or cast')
+    if 'framing' in spec or 'support' in spec:
+        require(spec.get('framing')=='head_shoulders' and shot=='intimate' and len(chars)==1
+                and not spec.get('lower_box'), 'Head-and-shoulders requires one main face without lower body')
+        if 'support' in spec:
+            require(mode!='calibration' and isinstance(spec['support'],str) and spec['support'].strip(),
+                    'Supporting figure needs a description for a new composition')
     original = None
     if mode != 'new':
         original = image(ROOT/spec['original'])
         orig = Path(original['path'])
-        require(orig.parent == ROOT/'Textures/Items' and orig.name.startswith('er_event_'),
-                'Original must be an installed event CG')
+        if selection:
+            require(orig == folder.resolve()/'selected.png' and not orig.is_relative_to(ROOT/'Textures'),
+                    'Keep the selected draft in the shot directory')
+            with Image.open(src['path']) as source, Image.open(orig) as base:
+                w,h = source.size
+                unit = min(w//16,h//9)
+                x,y = (w-unit*16)//2,(h-unit*9)//2
+                if 'crop' in selection:
+                    x,y,unit = selection['crop']
+                    require(all(type(v) is int for v in (x,y,unit)) and
+                            0 <= x <= w-unit*16 and 0 <= y <= h-unit*9 and
+                            unit*16 >= w*.9 and unit*9 >= h*.9, 'Use only a small 16:9 trim')
+                require(base.size==(unit*16,unit*9) and source.convert('RGB').crop(
+                    (x,y,x+unit*16,y+unit*9)).tobytes()==base.convert('RGB').tobytes(),
+                    'Selected base must be the exact registered 16:9 source crop')
+        else:
+            require(orig.parent == ROOT/'Textures/Items' and orig.name.startswith('er_event_'),
+                    'Original must be an installed event CG')
     require(bool(spec.get('pose_b')) == bool(spec.get('cast_b')), 'Pose B needs its own face boxes')
     if spec.get('cast_b'):
         require(len(spec['cast_b']) == len(chars),'One box per character for B')
@@ -156,6 +224,8 @@ def prepare_inputs(folder, dest):
         raise ValueError('Select an external pose for new/redesign')
     pose_b = image(folder/spec['pose_b']) if spec.get('pose_b') else None
     if pose_b:
+        with Image.open(pose_b['path']) as im:
+            require(im.width*9 == im.height*16, 'Pre-crop Image 1B to 16:9')
         require(not Path(pose_b['path']).is_relative_to(ROOT/'Textures/Items'), 'Use an external pose B')
         require(pose_b['sha256'] != pose['sha256'], 'Duplicate pose B')
     with Image.open(pose['path']) as im:
@@ -164,6 +234,7 @@ def prepare_inputs(folder, dest):
     style = pack['style_master']
     peer = style['peer_tier_benchmarks'][spec.get('peer','cg02_intimacy')]
     sources = [asset(PACK), image(scene), image(ROOT/style['master_image']), image(ROOT/peer)]
+    sources.extend(extra_sources)
     faces, clothing = [], []
     for p in cast:
         c = pack['characters'][p['char']]
@@ -174,7 +245,11 @@ def prepare_inputs(folder, dest):
             sources.append(image(ROOT/c['facial_expression_sheet']))
         variant = o.get('face_variants',{}).get(p.get('expr'))
         if variant:
-            face, rect = ROOT/variant['path'], variant['crop']
+            # A costume card may describe a CG crop, but it is never an identity master.
+            if variant['path'] in (c['hd_face_master'],c.get('facial_expression_sheet')):
+                face, rect = ROOT/variant['path'], variant['crop']
+            else:
+                face, rect = ROOT/c['hd_face_master'], c['master_face_crop_norm']
         elif p.get('expr'):
             row, col = c['facial_expressions'][p['expr']]
             rows, cols = c['facial_grid']
@@ -185,14 +260,52 @@ def prepare_inputs(folder, dest):
             rect = c['master_face_crop_norm']
         outfit = ROOT/o.get('fullbody_standing', o['design_master'])
         sources.extend([image(face), image(outfit), image(ROOT/o['design_master'])])
-        faces.append(crop(face, rect))
+        identity=crop(face,rect)
+        trim=p.get('identity_trim')
+        if (trim is None and p.get('expr') and p['outfit']=='eleanor_revolution_undersuit'
+                and face==ROOT/c.get('facial_expression_sheet','') and not variant):
+            # Keep the outer eyelashes. Hide only the corners of the expression grid
+            # where earrings and the maid hair ornament would leak into the identity tile.
+            w,h=identity.size
+            for l,r in [(0,.20),(.81,1)]:
+                identity.paste((0,0,0,0),(round(w*l),round(h*.72),round(w*r),h))
+            trim=[.025,.10,.96,.98]
+        if trim is not None:
+            box(trim)
+            require(trim[2]-trim[0]>=.55 and trim[3]-trim[1]>=.55,'Keep the face identifiable')
+            identity=identity.crop(tuple(round(x*n) for x,n in zip(trim,identity.size*2)))
+        faces.append(identity)
         require(p['outfit_box'][1] > 0, 'Crop away face and unwanted jewelry from outfit')
         clothing.append(crop(outfit, p['outfit_box']))
+        for detail in p.get('accessories',[]):
+            src=detail['source']
+            allowed={'outfit':outfit,'design':ROOT/o['design_master']}
+            if original:
+                allowed['original']=Path(original['path'])
+            for i,item in enumerate(spec.get('chapter_prev',[])):
+                allowed[f'peer{i}']=ROOT/item
+            require(src in allowed and detail['name'].strip(),'Use an authorized costume detail')
+            rect=detail['box']
+            box(rect)
+            require((rect[2]-rect[0])*(rect[3]-rect[1])<=.12,'Only a close detail is allowed')
+            clothing.append(crop(allowed[src],rect))
     refs = [pose, strip(dest/'identity.png', faces), strip(dest/'outfit.png', clothing)]
+    if 'light_source' in spec:
+        require(spec.get('light_box') and spec['light_source'] in ('scene','original'),
+                'Choose scene or installed original as lighting source')
+        if spec['light_source']=='original':
+            require(original,'Missing original for scene swatch')
+            scene=Path(original['path'])
     if spec.get('light_box'):
         l,t,r,b = spec['light_box']
         require((r-l)*(b-t) < .5, 'Image 4 must be a face-free light swatch')
         refs.append(strip(dest/'light.png', [crop(scene, spec['light_box'])]))
+    if selection and not spec.get('light_box'):
+        swatch = selection.get('style_box')
+        if swatch:
+            refs.append(strip(dest/'style-swatch.png', [crop(sources[2]['path'], swatch)]))
+        else:
+            refs.append(sources[2])
     require(len({ref['sha256'] for ref in refs}) == len(refs), 'Duplicate reference')
     previous = [image(ROOT/p) for p in spec.get('chapter_prev', [])]
     if mode != 'new':
@@ -206,7 +319,8 @@ def prepare_inputs(folder, dest):
         box(rect)
     if spec.get('lower_box'):
         box(spec['lower_box'])
-    return dict(pipeline=VERSION, spec=spec, mode=mode, original=original, pose_b=pose_b, shot_type=shot, route=route, models=models,
+    return dict(**({'wardrobe_pack':asset(local)['path']} if selection and local.exists() else {}),
+                pipeline=VERSION, policy='evidence-v1', spec=spec, mode=mode, original=original, pose_b=pose_b, shot_type=shot, route=route, models=models,
                 chars=','.join(chars), outfits=','.join(outfits),
                 face_boxes=';'.join(box(p['face_box']) for p in cast),
                 expr=','.join(p.get('expr','') for p in cast),
@@ -222,7 +336,7 @@ def preflight(state, refs, prompt):
     size = sum(4*((Path(p).stat().st_size+2)//3) for p in paths)
     require(size + len(json.dumps(prompt)) + 4096 < read(PACK)['provider_policy']['max_post_bytes'],
             'OpenRouter POST would exceed the 16 MB limit')
-    run_script('preflight_pack.py', 'check', '--pack', PACK, '--chars', state['chars'],
+    run_script('preflight_pack.py', 'check', '--pack', state.get('wardrobe_pack',PACK), '--chars', state['chars'],
                '--outfit', state['outfits'], '--scene', state['spec']['scene'], '--check-refs', *paths)
 
 
@@ -239,10 +353,12 @@ def edit_prompt(spec):
               "camera angle, expression, body proportions, gestures, contact points and lighting. "
               "Image 2 establishes the character identity, including the proportions of the eyes, "
               "midface and jaw. Image 3 establishes the correct clothing and accessories. "
-              + ("Use Image 4 for the local material and scene lighting. " if spec.get('light_box') else "")
+              + ("Use Image 4 for the local material and scene lighting. " if spec.get('light_box') else
+                 "Image 4 supplies only the fine illustrated surface finish, not its subject, pose or setting. "
+                 if spec.get('director',{}).get('author_selection') else "")
               + "Retain all existing silhouettes, edge transitions, contact shadows and the original color palette. Keep the same warm fine pixel lines and clean shading at native resolution. "
               "Return a full-bleed 16:9 illustration. Requested change: " + spec['target'].strip())
-    require(80 <= len(prompt.split()) <= 130, 'Calibration prompt must have 80–130 words')
+    require(80 <= len(prompt.split()) <= 300, 'Calibration prompt must have 80–300 words')
     return prompt
 
 

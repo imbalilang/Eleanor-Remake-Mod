@@ -1,0 +1,38 @@
+{
+  "event": "love_book",
+  "chapter": "love_night_book",
+  "title": "看书害羞",
+  "status": "作者已选定，双人复核通过。待确认历史停轮稿的实装方式。",
+  "shots": {
+    "CG01": {
+      "runtime": "Textures/Items/er_event_love_book_cg.png",
+      "sha256": "1729c1901893e2f84d2eaaa262f9e29dd71fcb9aff769809cb35e7d045e86a21"
+    },
+    "CG02": {
+      "title": "合书留人",
+      "version": "E1-r2/a",
+      "channel": "OpenAI built-in ImageGen",
+      "source": "output/cg-reuse-fixes/E1-r2/cg-gate/a.png",
+      "master": "CG02-master.png",
+      "master_sha256": "11b1e8e66be6797ccea8a74e3be934bbcb9d3c732408faf7a054c5dcf5e0e3b8",
+      "size": [
+        1672,
+        941
+      ],
+      "runtime_archive": "CG02-960.png",
+      "runtime_sha256": "c1f57911676b4d99bfac3a4ec5d882f4a3e2c522d8e66af24b6f344b80efc4a7",
+      "prompt_file": "CG02-prompt.txt",
+      "metrics": "CG02-qa.json",
+      "review": "CG02-review.json",
+      "decision": "作者通过",
+      "planned_runtime": "Textures/Items/er_event_love_book_cg_2.png"
+    }
+  },
+  "gate": {
+    "verified": false,
+    "history": "output/cg-reuse-fixes/E1-r2/cg-gate/stopped.json",
+    "reason": "原轮因 HEAD_OFF_CENTER 在初选前停轮，无 selection.json。保留历史记录，双人离线复核另存。"
+  },
+  "integration": "integration.patch",
+  "chapter_plan": "love_night_book.json"
+}

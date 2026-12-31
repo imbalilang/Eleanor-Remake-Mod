@@ -1,4 +1,4 @@
-"""Historical window benchmark only. Use tools/cg_gate.py for v2.9.2 production."""
+"""Historical window benchmark only. Use tools/cg_gate.py for v3.0.0 production."""
 import argparse
 import hashlib
 import json

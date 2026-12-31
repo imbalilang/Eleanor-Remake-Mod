@@ -1,0 +1,41 @@
+{
+  "event": "rev_night_departure",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "黑色战术服，无侧腰镂空，银白领与星扣",
+    "props": "身份牌、床垫",
+    "space": "沿用墙角与床垫的空间关系",
+    "light": "核对墙角和人物受光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_revolution_departure_cg.png",
+      "beat": "出发前的战术服",
+      "changes": {
+        "performance": "出发前的战术服"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_revolution_departure_cg_2.png",
+      "beat": "靠近墙角床垫",
+      "changes": {
+        "performance": "靠近墙角床垫"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_revolution_departure_cg_3.png",
+      "beat": "背身披外套准备离开",
+      "changes": {
+        "performance": "背身披外套准备离开"
+      }
+    }
+  }
+}

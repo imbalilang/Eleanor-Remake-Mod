@@ -63,6 +63,9 @@ docs/DECISIONS_REQUIRED.md
 docs/TEXT_REWRITE_REGISTRY.md
 docs/RELEASE_QA_2026-11-15.md
 
+# Local reference pools, private paths and unshipped candidates
+.cg-refs/
+
 # Local review scratch
 tmp_*
 output/

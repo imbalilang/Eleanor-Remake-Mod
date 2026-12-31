@@ -1,0 +1,44 @@
+{
+  "event": "maid_night_steps",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "沿用首镜围裙肩带、平直胸襟、前片荷叶边，无耳坠",
+    "props": "卷帘与金属轨道",
+    "space": "当铺卷帘附近",
+    "light": "保留壁灯光向",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_maid_steps_cg_2.png",
+      "beat": "窄框俯视抬眼",
+      "changes": {
+        "costume": "紫色长袖女仆裙外系白围裙，金颈环，无耳坠。衣领一侧滑落，仍穿裙装",
+        "performance": "窄框俯视抬眼"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_maid_steps_cg_3.png",
+      "beat": "衣袖滑落",
+      "changes": {
+        "costume": "保留紫色女仆裙和白围裙，抬臂侧仍穿袖，另一侧衣袖滑落。金颈环，无耳坠",
+        "performance": "衣袖滑落"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_maid_steps_cg_4.png",
+      "beat": "背身回望，双手拉围裙带",
+      "changes": {
+        "costume": "已脱下紫色裙装，保留白色前片围裙、系带、黑色长袜和金颈环，无耳坠",
+        "performance": "背身回望，双手拉围裙带"
+      }
+    }
+  }
+}

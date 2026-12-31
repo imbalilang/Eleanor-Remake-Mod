@@ -197,7 +197,8 @@ def main():
     p.add_argument("--final", action="store_true", help="Export 960x540 runtime PNG and run quantitative pixel/hair QA")
     p.add_argument("--triage", action="store_true", help="Fast Step-1 mechanical triage only (DWPose + intimacy scale + edge shift + metrics.json, ~1.5s)")
     p.add_argument("--anatomy-gate", action="store_true", help="v2.7 Stage-A Pure-Anatomy Gate right after Step 1: outputs 1H-gridded B&W + Red Pose-Truth Overlay + Mirror Flip board BEFORE Step 2!")
-    p.add_argument("--shot-type", choices=["intimate", "dual", "fullbody", "wide", "pov_headless"], default="intimate", help="Framing type for v2.9.2 intimacy closeness gate (intimate>=0.130, dual/fullbody>=0.095; auto-switches to dual when >=2 chars)")
+    p.add_argument("--shot-type", choices=["intimate", "dual", "fullbody", "wide", "pov_headless"], default="intimate", help="Framing type for v3.0.0 intimacy closeness gate (intimate>=0.130, dual/fullbody>=0.095; auto-switches to dual when >=2 chars)")
+    p.add_argument("--head-shoulders", action="store_true", help="No lower body in the declared crop")
     p.add_argument("--lower-box", default="", help="Optional normalized l,t,r,b box for lower-body B&W X-ray; auto-enabled when knees are detected")
     p.add_argument("--chain-box", default="", help="Optional normalized l,t,r,b box for v2.7 Full-Chain Spine-Waist-Hip-Thighs 3-panel X-ray")
     p.add_argument("--no-dwpose", action="store_true", help="Skip offline ONNX DWPose mechanical probe")
@@ -220,7 +221,7 @@ def main():
     persp_res = probe_perspective(cand_im)
     persp_badge = format_probe_badge(persp_res)
     metrics_out = {
-        "pipeline_version": "v2.9.2",
+        "pipeline_version": "v3.0.0",
         "candidate": str(cand_path),
         "candidate_size": list(cand_im.size),
         "tag": args.tag,
@@ -315,6 +316,9 @@ def main():
                     metrics_out["mechanical_alerts"].append(
                         f"[{ckey}] HARD_STOP_LOSS_POSE_DRIFT (upper): shift={eshift['shift_mag_norm']:.1%} (>15% vs --pose-truth; DO NOT run Step 2 or surgical edits!)"
                     )
+                if args.head_shoulders:
+                    metrics_out['notes'].append('Lower body outside declared head-and-shoulders framing')
+                    continue
                 lbox_e = (0, round(0.25 * ch), cw, ch)
                 eshift_low = edge_patch_shift(ref_aligned.crop(lbox_e), cand_im.crop(lbox_e))
                 metrics_out["edge_shift"][f"{ckey}_lower"] = eshift_low
@@ -349,7 +353,7 @@ def main():
 
         metrics_path = out_dir / f"{args.tag}_metrics.json"
         metrics_path.write_text(json.dumps(metrics_out, ensure_ascii=False, indent=2), encoding="utf-8")
-        mode_lbl = "ANATOMY GATE (v2.9.2)" if args.anatomy_gate else "TRIAGE READY (v2.9.2)"
+        mode_lbl = "ANATOMY GATE (v3.0.0)" if args.anatomy_gate else "TRIAGE READY (v3.0.0)"
         print(f"{mode_lbl}: {metrics_path}")
         print(f"  PERSPECTIVE: {persp_badge}")
         if gate_board_out:
@@ -491,7 +495,7 @@ def main():
                 metrics_out["mechanical_alerts"].append(f"[{ckey}] {a}")
             for u in pose_res.get("uncertain", []):
                 metrics_out["mechanical_uncertain"].append(f"[{ckey}] {u}")
-            if pose_res.get("cand_metrics", {}).get("lower_body_bbox_norm") and not lower_xray_boxes:
+            if not args.head_shoulders and pose_res.get("cand_metrics", {}).get("lower_body_bbox_norm") and not lower_xray_boxes:
                 lower_xray_boxes.append((ckey, pose_res["cand_metrics"]["lower_body_bbox_norm"], pose_res.get("cand_points", {})))
 
         # Mechanical Track B: Pure-NumPy FFT Edge Cross-Correlation Shift Probe (always available!)
@@ -765,7 +769,7 @@ def main():
     ) or "face_h/H=N/A"
     banner_b = Image.new("RGB", (1520, 30), (14, 18, 28))
     bdr = ImageDraw.Draw(banner_b)
-    bdr.text((12, 8), f"OBJECTIVE PROBES (v2.9.2) | shot={effective_shot_type} | {persp_badge} | {int_txt}", fill=(255, 230, 120))
+    bdr.text((12, 8), f"OBJECTIVE PROBES (v3.0.0) | shot={effective_shot_type} | {persp_badge} | {int_txt}", fill=(255, 230, 120))
     audit_b_parts = [banner_b, Image.open(xray_out).convert("RGB")]
     if chain_xray_out:
         audit_b_parts.append(Image.open(chain_xray_out).convert("RGB"))
@@ -778,7 +782,7 @@ def main():
     metrics_path = out_dir / f"{args.tag}_metrics.json"
     metrics_path.write_text(json.dumps(metrics_out, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"QA BOARD READY (v2.9.2) in {out_dir}:")
+    print(f"QA BOARD READY (v3.0.0) in {out_dir}:")
     print(f"  PERSPECTIVE: {persp_badge}")
     print(f"  AUDIT_A    : {audit_a_out}")
     print(f"  AUDIT_B    : {audit_b_out}")

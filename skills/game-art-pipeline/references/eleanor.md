@@ -1,8 +1,8 @@
-# Eleanor Story Expand 项目美术真源与执行速查（v2.9.2）
+# Eleanor Story Expand 项目美术真源与执行速查（v3.0.0）
 
 本项目所有硬资产路径、角色脸发锚点、**`outfit_masters` 全身服装真源立绘表**、空间站封顶世界观红线与画风母图均已固化在 `packs/eleanor_story_expand.json`。
 
-开工前必跑 `python scripts/preflight_pack.py check --pack packs/eleanor_story_expand.json --chars <角色> --outfit <服装键> --scene <场地>`，并**亲眼读取全身服立绘**；Call 1 直接传入立绘真源图（**1 张立绘 > 100 字文本描述**），提示词控制在 **80–130 词正向极简契约**。
+开工前必跑 `python scripts/preflight_pack.py check --pack packs/eleanor_story_expand.json --chars <角色> --outfit <服装键> --scene <场地>`，并**亲眼读取全身服立绘**；Call 1 直接传入立绘真源裁片（**1 张立绘 > 100 字文本描述**），提示词控制在 **80–300 词英文正向描述，复杂镜头建议 120–300 词**。
 
 ---
 
@@ -33,6 +33,10 @@
    - 莉迪亚粉红刺绣立领 + 半透明绣花薄纱解开时须向左右自然垂落并连回抹胸外沿；双人礼服保持连贯裙身与合规覆盖。
 
 ---
+
+## 实装连戏
+
+按项目 Art/cg-chapters 和实际播放分支检查相邻图。服装资料中引用其他 CG 的脸部切片不作为身份来源。以定稿立绘或统一表情为准。
 
 ## 项目派发
 

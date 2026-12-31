@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.9.2 Fast Upstream Pre-Filter, Step-1 Pairwise Tournament Strip & 4x Tile Inspector.
+"""v3.0.0 Fast Upstream Pre-Filter, Step-1 Pairwise Tournament Strip & 4x Tile Inspector.
 
 Subcommands:
   1. stage0-check : Zero-cost Stage-0 Image-1 pre-filter (face_h/H, BG_HORIZON tilt, anti-old-CG-anchor guard)
@@ -134,7 +134,7 @@ def cmd_zoom_tile(args) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="v2.9.2 Stage-0 Pre-Filter, Tournament Strip & 4x Tile Zoom")
+    ap = argparse.ArgumentParser(description="v3.0.0 Stage-0 Pre-Filter, Tournament Strip & 4x Tile Zoom")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p0 = sub.add_parser("stage0-check")

@@ -1,0 +1,41 @@
+{
+  "event": "maid_night_encore",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "深红礼服，裸颈、金耳坠",
+    "props": "床沿与寝具",
+    "space": "沿用礼服章节卧室",
+    "light": "保持室内光源方向",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_maid_encore_cg.png",
+      "beat": "礼服回眸",
+      "changes": {
+        "performance": "礼服回眸"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_maid_encore_cg_2.png",
+      "beat": "俯身靠近",
+      "changes": {
+        "performance": "俯身靠近"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_maid_encore_cg_3.png",
+      "beat": "事前斜俯卧床",
+      "changes": {
+        "performance": "事前斜俯卧床"
+      }
+    }
+  }
+}

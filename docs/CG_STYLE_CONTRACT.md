@@ -105,7 +105,7 @@ Not allowed:
 
 ## 5. Production recipe
 
-Use the [v2.9.2 gate](CG_GATE.md) and [integrated prompt](CG_PROMPT_TEMPLATE.md#亲密镜头起稿). Lock one pre-cropped 16:9 pose, project identity, full outfit and optional lighting swatch. Both routes share identity, outfit and direction. Each may use a different pose. Use OpenAI and Grok 1K for standard shots, Seedream 5.5 and Grok 1K for the alternate route. Preserve approved omissions and [chapter continuity](../Art/SCENE_CG_STYLE.md#文案配合-cg).
+Use the [v3.0.0 gate](CG_GATE.md) and [integrated prompt](CG_PROMPT_TEMPLATE.md#亲密镜头起稿). Lock one pre-cropped 16:9 pose, project identity, full outfit and optional lighting swatch. Both routes share identity, outfit and direction. Each may use a different pose. Use OpenAI and Grok 1K for standard shots, Seedream 5.5 and Grok 1K for the alternate route. Preserve approved omissions and [chapter continuity](../Art/SCENE_CG_STYLE.md#文案配合-cg).
 
 A winning draft can pass directly to final review. Optional corrections are limited to one Grok 1K style pass using the winner and the style master, and one isolated 1:1 OpenAI hand or shoulder tile. Revisit framing for structural issues. Require clean pose comparison, five complete pixel measurements with both reviewers documenting each outlier and comparing the style master and peer when two or more fall outside the observed range, H0 at least 8/10 and two independent reviews with all applicable checks passing and each score at least 7.8 before export.
 

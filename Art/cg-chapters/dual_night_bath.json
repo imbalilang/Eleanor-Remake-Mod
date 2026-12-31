@@ -1,0 +1,41 @@
+{
+  "event": "dual_night_bath",
+  "kind": "montage",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "莉迪亚白兔装、白色袖扣与珍珠耳坠",
+    "props": "紫绒大床",
+    "space": "旅店观景套房，非浴池",
+    "light": "对照床面与人物受光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_harem_bath_cg.png",
+      "beat": "卧室邀请",
+      "changes": {
+        "performance": "卧室邀请"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_harem_bath_cg_2.png",
+      "beat": "仰卧",
+      "changes": {
+        "performance": "仰卧"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_harem_bath_cg_3.png",
+      "beat": "俯身近景",
+      "changes": {
+        "performance": "俯身近景"
+      }
+    }
+  }
+}

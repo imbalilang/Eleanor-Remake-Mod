@@ -1,0 +1,267 @@
+{
+  "schema": "game-art-pipeline-project-pack/v2.9.2",
+  "project_name": "Eleanor Story Expand (Probably Stolen)",
+  "project_root": "B:/Eleanor Story Expand",
+  "style_master": {
+    "master_image": "Art/cg_style_master.png",
+    "safe_head_swatch_box": [
+      140,
+      0,
+      740,
+      320
+    ],
+    "runtime_image": "Textures/Items/er_event_love_wakeup_cg.png",
+    "ending_style_image": "Art/场景参考/CG参考1.png",
+    "peer_tier_benchmarks": {
+      "cg02_intimacy": "Textures/Items/er_event_love_supper_cg_2.png",
+      "cg03_climax_love": "Textures/Items/er_event_love_supper_cg_3.png",
+      "cg03_climax_rev_jacket": "Textures/Items/er_event_revolution_jacket_cg_3.png",
+      "cg03_climax_rev_barracks": "Textures/Items/er_event_revolution_barracks_cg_3.png",
+      "chapter": "Textures/Items/er_event_revolution_jacket_cg_2.png"
+    },
+    "line_rule": "Clean crisp 1-1.5px warm dark-brown ink contours at native master (1536x864 OpenAI / 1280x720 Grok 1K), 3-5 clean flat cel steps, broad ribbon hair locks, matte warm peach skin. NEVER post-crop-upscale a master before 960 export, NEVER forced 2x2/3x3 jagged sawtooth blocks, NEVER noisy stipple/grain, NEVER glossy plastic airbrush.",
+    "runtime_export_script": "tools/export_cg_runtime_960.py",
+    "pixel_qa_script": "tools/check_pixel_style.py",
+    "hair_qa_script": "tools/check_hair_color.py"
+  },
+  "outfit_masters": {
+    "love_white_floral_bodysuit": {
+      "display_name": "Eleanor 恋爱线白花蕾丝高叉连体衣（《一起醒来》全套真源）",
+      "character": "eleanor",
+      "design_master": "Art/eleanor-white-floral-bodysuit-2026-11-17/eleanor_white_floral_bodysuit_master_v1.png",
+      "fullbody_standing": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/sleepwear_and_bunny/eleanor_love_line_white_floral_sleepwear_fresh_v3.png",
+      "bodysuit_ref": "Art/character-assets-2026-11-20/cg/love_white_sleepwear_wakeup/references/eleanor_white_floral_bodysuit_ref.png",
+      "contract": "ONE-PIECE SKIN-TIGHT HIGH-CUT TRANSLUCENT WHITE FLORAL LACE HALTER BODYSUIT (紧身挂脖高领白花蕾丝透纱高叉连体衣—STRICTLY NOT a loose flowing nightdress skirt, NOT a baggy chiffon babydoll, NOT an upper-body-only top!): high-neck scalloped white floral lace choker collar fastening behind neck -> continuous skin-tight fine translucent white mesh hugging bust, narrow waist (navel subtly visible through sheer mesh), curved hips, AND plunging cleanly into a HIGH-CUT V-SHAPED BODYSUIT CROTCH/LEG OPENING (高叉 V 字三角连体底档). Symmetrical white botanical floral vines descend from the collar around both outer bust curves (with large white blossoms covering chest centers cleanly), hug BOTH left and right waist curves, and converge cleanly down the high-cut V-shaped leg openings to the crotch. ZERO flowing skirt hem, ZERO loose fluttering ruffles, ZERO shoulder straps, ZERO sleeves, ZERO earrings/rings in love_night_stay. In CG01/CG02: worn fastened as a skin-tight full bodysuit (duvet may partially drape over legs in CG01/CG02 without turning the bodysuit itself into a skirt). In CG03: back neck tie is pulled open so the upper lace collar/neckline loosens or peels down off neck/collarbones while the skin-tight waist-to-high-cut-V bodysuit silhouette stays unmistakably intact from torso down through hips/crotch (NEVER morph into a loose upper-body nightie or generic skirt!)."
+    },
+    "eleanor_gala": {
+      "display_name": "Eleanor 侍从线深红丝缎露肩礼服（《黄金体验》）",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/B02_public_l1/eleanor_gala_fullbody.png",
+      "contract": "Deep crimson-burgundy satin off-shoulder sweetheart evening gown matching eleanor_gala_fullbody.png and Textures/Items/er_event_maid_encore_cg_2/3.png: double gold neckline trim across chest and bare upper back, draped off-shoulder crimson sleeves fastened by three-petal gold floral clasps with dangling gold teardrops, vertical curved gold corset seams, small gold back clasps down the spine, bare neck (NO gold collar), linked 2-hollow-diamond gold earrings ending in small gold teardrop beads."
+    },
+    "eleanor_love_intimate": {
+      "display_name": "Eleanor 恋爱线室内亲密睡裙（《初拥》）",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/B02_public_l1/eleanor_love_intimate_fullbody_v2.png",
+      "contract": "Matches eleanor_love_intimate_fullbody_v2.png and Textures/Items/er_event_love_supper_cg*.png.",
+      "face_variants": {
+        "warm_smile": {
+          "path": "PortraitsHD/er_expr_eleanor1_no_earrings_soft.png",
+          "crop": [
+            0.292,
+            0.042,
+            0.678,
+            0.535
+          ]
+        }
+      }
+    },
+    "eleanor_bunny_bodysuit": {
+      "display_name": "Eleanor 侍从线兔女郎连体衣+丝袜",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/sleepwear_and_bunny/eleanor_servant_line_bunny_bodysuit_stockings_fresh_v3.png",
+      "contract": "Strapless backless bunny bodysuit + stockings matching eleanor_servant_line_bunny_bodysuit_stockings_fresh_v3.png."
+    },
+    "eleanor_maid": {
+      "display_name": "Eleanor 侍从线女仆装",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/B02_public_l1/eleanor_maid_fullbody.png",
+      "contract": "Canonical maid outfit matching eleanor_maid_fullbody.png."
+    },
+    "eleanor_revolution_undersuit": {
+      "display_name": "Eleanor 革命军线紧身内衬",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/fullbody_outfits/eleanor/B01_public/eleanor_revolution_undersuit_fullbody.png",
+      "contract": "Revolution tactical undersuit matching eleanor_revolution_undersuit_fullbody.png."
+    },
+    "eleanor_harem_sleepwear": {
+      "display_name": "Eleanor 后宫线睡衣",
+      "character": "eleanor",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/eleanor_harem_sleepwear/approved/eleanor_harem_sleepwear_design_approved_youthful_158.png",
+      "contract": "Approved youthful 158cm harem sleepwear matching design sheet."
+    },
+    "lydia_date": {
+      "display_name": "Lydia 约会/烟花粉红薄纱礼服",
+      "character": "lydia",
+      "design_master": "Art/archive/lydia-candidates/lydia_date_beauty_v2_gown.png",
+      "contract": "High dusty-pink embroidered floral collar + fine translucent dusty-rose floral neckline fabric; when loosened, the throat clasp opens and the two soft embroidered sheer flaps visibly part and drape loosely down to attach to the outer sides of the low rose-pink gold-piped satin bodice with center white pearl brooch (NEVER let the sheer neckline vanish into thin air); soft ivory satin wrap slipped around elbows; opaque bodice cleanly covers chest."
+    },
+    "lydia_harem_sleepwear": {
+      "display_name": "Lydia 后宫线睡衣",
+      "character": "lydia",
+      "design_master": "Art/character-assets-2026-11-20/design_sheets/lydia_harem_sleepwear/approved/lydia_harem_sleepwear_design_approved_youthful_160.png",
+      "contract": "Approved youthful 160cm harem sleepwear matching design sheet."
+    },
+    "lydia_white_floral_bodysuit": {
+      "display_name": "Lydia 白色花卉连体衣",
+      "character": "lydia",
+      "design_master": "Art/lydia-sophia-white-floral-bodysuit-2026-11-17/lydia_white_floral_bodysuit_lined_master_v1.png",
+      "contract": "Lined white floral bodysuit matching lydia_white_floral_bodysuit_lined_master_v1.png."
+    },
+    "revolution_jacket": {
+      "character": "eleanor",
+      "design_master": "Art/eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png",
+      "contract": "Retain the sleeveless plum leather suit, side stripe, necklace, no earrings and the separate ivory jacket exactly as installed in shot 03."
+    }
+  },
+  "world_contract": {
+    "enclosed_space_station": true,
+    "hard_rules": [
+      "All lower-deck exteriors are ENCLOSED space-station decks: heavy upper-deck steel beams, roof, overhang, or cable trays must close the top of frame. STRICTLY NO open outdoor sky, NO starry night, NO outdoor horizon, NO exploding outdoor fireworks.",
+      "For dual_night_fireworks (CG02/CG03): covered lower-deck alley corner per 场景参考2.png; fireworks appear ONLY as a small restrained purple-gold glow on a distant street-corner broadcast panel, never open-air sky bursts.",
+      "For upper-deck exteriors: enclosed glass atrium with structural steel mullions per er_event_harem_lydia_date_cg.png.",
+      "For love_night_stay (bedroom morning): enclosed warm creamy-peach interior cabin wall with diagonal golden morning sunbeams, warm wooden bedframe/headboard, plush white pillows/duvet with pale lavender-gray cel folds. STRICTLY NO outdoor green trees or open windows showing outdoors.",
+      "Pawnshop is a narrow sales booth with NO back bedroom, sofa, desk, or bathroom."
+    ],
+    "scene_refs": {
+      "pawnshop_interior": "Art/场景参考/场景参考1.png",
+      "lower_deck_alley": "Art/场景参考/场景参考2.png",
+      "ration_store": "Art/场景参考/场景参考3.png",
+      "industrial_deck": "Art/场景参考/场景参考4.png",
+      "lower_deck_steel_wall": "Textures/Items/er_event_love_wall_cg.png",
+      "upper_deck_atrium": "Textures/Items/er_event_harem_lydia_date_cg.png",
+      "fireworks_kiss_cg02": "Textures/Items/er_event_harem_fireworks_cg.png",
+      "fireworks_window_cg01": "Textures/Items/er_event_harem_fireworks_cg_2.png",
+      "love_wakeup_bedroom": "Textures/Items/er_event_love_wakeup_cg.png",
+      "maid_night_encore_bedroom": "Textures/Items/er_event_maid_encore_cg_2.png",
+      "shop_mat": "Textures/Items/er_event_revolution_jacket_cg.png"
+    }
+  },
+  "characters": {
+    "eleanor": {
+      "display_name": "Eleanor (埃莉诺)",
+      "body_spec": "158cm / 47kg / 94-81-58-89 / 32E youthful-soft proportions matching eleanor_love_line_white_floral_sleepwear_fresh_v3.png",
+      "hd_face_master": "Art/character-assets-2026-11-20/portrait_regeneration_2026-11-20/transparent_masters/eleanor1_transparent_master.png",
+      "hd_face_master_no_earrings_ref": "Art/cg_style_master.png",
+      "facial_expression_sheet": "Facial.png",
+      "facial_grid": [
+        3,
+        3
+      ],
+      "facial_expressions": {
+        "smile": [
+          0,
+          0
+        ],
+        "neutral": [
+          0,
+          1
+        ],
+        "serious": [
+          0,
+          2
+        ],
+        "sad": [
+          1,
+          0
+        ],
+        "flustered": [
+          1,
+          1
+        ],
+        "teasing": [
+          1,
+          2
+        ],
+        "dreamy": [
+          2,
+          0
+        ],
+        "blush_pout": [
+          2,
+          1
+        ],
+        "warm_smile": [
+          2,
+          2
+        ]
+      },
+      "shipped_cg_benchmark": "Textures/Items/er_event_harem_fireworks_cg_2.png",
+      "shipped_cg_face_crop_960": [
+        160,
+        20,
+        460,
+        320
+      ],
+      "shipped_cg_benchmark_alt": "Textures/Items/er_event_love_wakeup_cg.png",
+      "shipped_cg_face_crop_alt_960": [
+        200,
+        30,
+        500,
+        330
+      ],
+      "master_face_crop_norm": [
+        0.24,
+        0.02,
+        0.72,
+        0.62
+      ],
+      "earring_ref": "Art/archive/harem-fireworks-2026-12-23/CG01-earring-source.png",
+      "hair": "Vivid copper-orange (#CC6A47 base, #EEA175 highlight, #83344D shadow) grouped into 4-5 bold chunky cel-shaded ribbon locks with crisp dark-brown contours (NOT fine wispy threads), signature sweeping diagonal V-shaped central lock parting over nose bridge, neat side braid on viewer's right temple ONLY.",
+      "face": "CutePortraits crisp RPG-portrait likeness: youthful soft-round facial proportions matching er_event_love_wakeup_cg.png—compact short midface, softly full rounded cheeks, gently rounded petite chin, minimal tiny nose dot (NO shaded sharp nose bridge), wide horizontally open bright luminous almond cool sage-green eyes with crisp bold dark-brown winged upper lashes (NOT heavy thick black mascara, NOT droopy hooded mature oneesan eyelids, NOT yellow-green moe circles) and gentle brows. STRICTLY NO elongated mature sharp V-face, NO mature seductive smirk, NO wistful shojo-manga stylization."
+    },
+    "lydia": {
+      "display_name": "Lydia (莉迪亚)",
+      "body_spec": "160cm / natural ~1 cup fuller than Eleanor (32F/34F) matching lydia_harem_sleepwear_design_approved_youthful_160.png",
+      "hd_face_master": "Art/character-assets-2026-11-20/portrait_regeneration_2026-11-20/transparent_masters/lydia_date_transparent_master.png",
+      "shipped_cg_benchmark": "Textures/Items/er_event_harem_lydia_date_cg.png",
+      "shipped_cg_face_crop_960": [
+        250,
+        10,
+        560,
+        320
+      ],
+      "shipped_cg_benchmark_alt": "Textures/Items/er_event_harem_bath_cg.png",
+      "shipped_cg_face_crop_alt_960": [
+        570,
+        45,
+        870,
+        345
+      ],
+      "master_face_crop_norm": [
+        0.24,
+        0.02,
+        0.72,
+        0.62
+      ],
+      "hair": "Cool light ash-taupe brown grouped into 4-5 bold chunky cel-shaded ribbon locks with crisp ink contours (STRICTLY NOT fine wispy spider-thin strands), tall parted crown with clean open forehead peek framed by two broad thick arched front locks.",
+      "face": "CutePortraits crisp RPG-portrait likeness: compact short midface, softly full rounded cheeks, gently rounded soft chin (STRICTLY NO elongated midface, NO sharp narrow V-point chin, NO shaded sharp nose bridge—minimal tiny nose dot only!), large clear luminous bright golden-amber almond eyes with crisp bold dark-brown curved upper lash lines and poised warm teasing gaze (STRICTLY NOT narrowed wistful shojo-manga eyes).",
+      "accessories": "Single dusty-rose flower with white pearl bead and pink ribbon tucked on viewer's right outer hair side ONLY (never duplicated); gold-topped round white pearl drop earrings."
+    }
+  },
+  "dual_rules": {
+    "eleanor_lydia_bust_ratio": "Lydia is naturally ~1 cup fuller than Eleanor (natural adult curves, NEVER grotesque balloon breasts).",
+    "eleanor_lydia_continuity": "Default screen-left Eleanor, screen-right Lydia for dual_night_fireworks continuity with CG01 and CG02."
+  },
+  "reference_pools": {
+    "bd2_local": "D:/Download/涩图参考/棕色尘埃2",
+    "pose_mannequins": "D:/绘图参考/作图姿势库",
+    "outfit_singles": "D:/绘图参考/服装库",
+    "r18hub_db": "I:/R18HubData/catalog.db"
+  },
+  "provider_policy": {
+    "routes": {
+      "standard": [
+        "openai/gpt-image-2.6-flare",
+        "x-ai/grok-imagine-image-2.0"
+      ],
+      "alternate": [
+        "bytedance-seed/seedream-5-5",
+        "x-ai/grok-imagine-image-2.0"
+      ]
+    },
+    "alternate_outfits": [
+      "love_white_floral_bodysuit",
+      "lydia_white_floral_bodysuit",
+      "eleanor_bunny_bodysuit"
+    ],
+    "target_calls_per_cg": [
+      2,
+      4
+    ],
+    "max_post_bytes": 16000000,
+    "max_requests": 6,
+    "max_per_route": 3,
+    "max_rounds": 2
+  }
+}

@@ -98,6 +98,23 @@
       "design_master": "Art/lydia-sophia-white-floral-bodysuit-2026-11-17/lydia_white_floral_bodysuit_lined_master_v1.png",
       "contract": "Lined white floral bodysuit matching lydia_white_floral_bodysuit_lined_master_v1.png."
     },
+    "lydia_white_bunny": {
+      "display_name": "Lydia 后宫线白兔女郎连体装（《莉迪亚邀请》）",
+      "character": "lydia",
+      "design_master": "Art/character-assets-2026-11-20/cg/lydia_white_bunny_glasses_test/grok_final_oneshot/approved/lydia_white_bunny_grok_final_master_approved.png",
+      "contract": "Strapless glossy pearlescent-white bunny bodysuit with molded vertical-seamed sweetheart bust cups and matching glossy white full-leg bodysuit, plain smooth white bunny-ear headband (NO front bow, NO pink rose hair clip, NO neck bow tie), wide glossy white wrist cuffs with single round gold button each, and gold-topped round white pearl drop earrings matching Textures/Items/er_event_harem_bath_cg.png and er_event_harem_bath_cg_3.png.",
+      "face_variants": {
+        "white_bunny": {
+          "path": "Art/archive/harem-bath-2026-12-20/CG03-master.png",
+          "crop": [
+            0.22,
+            0.0,
+            0.6,
+            0.53
+          ]
+        }
+      }
+    },
     "revolution_jacket": {
       "character": "eleanor",
       "design_master": "Art/eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png",
@@ -124,7 +141,8 @@
       "fireworks_window_cg01": "Textures/Items/er_event_harem_fireworks_cg_2.png",
       "love_wakeup_bedroom": "Textures/Items/er_event_love_wakeup_cg.png",
       "maid_night_encore_bedroom": "Textures/Items/er_event_maid_encore_cg_2.png",
-      "shop_mat": "Textures/Items/er_event_revolution_jacket_cg.png"
+      "shop_mat": "Textures/Items/er_event_revolution_jacket_cg.png",
+      "harem_bath_room": "Textures/Items/er_event_harem_bath_cg.png"
     }
   },
   "characters": {
@@ -248,11 +266,16 @@
       "alternate": [
         "bytedance-seed/seedream-5-5",
         "x-ai/grok-imagine-image-2.0"
+      ],
+      "hunyuan": [
+        "tencent/hy-image-v3.5-preview",
+        "x-ai/grok-imagine-image-2.0"
       ]
     },
     "alternate_outfits": [
       "love_white_floral_bodysuit",
       "lydia_white_floral_bodysuit",
+      "lydia_white_bunny",
       "eleanor_bunny_bodysuit"
     ],
     "target_calls_per_cg": [

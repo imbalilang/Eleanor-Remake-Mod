@@ -1,0 +1,41 @@
+{
+  "event": "love_night_supper",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "按首镜睡裙及后两镜同款内衣核对",
+    "props": "卧具与枕头",
+    "space": "既有卧室",
+    "light": "沿用室内暖光",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_love_supper_cg.png",
+      "beat": "指抵唇",
+      "changes": {
+        "performance": "指抵唇"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_love_supper_cg_2.png",
+      "beat": "张臂迎抱",
+      "changes": {
+        "performance": "张臂迎抱"
+      }
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_love_supper_cg_3.png",
+      "beat": "侧卧贴枕",
+      "changes": {
+        "performance": "侧卧贴枕"
+      }
+    }
+  }
+}

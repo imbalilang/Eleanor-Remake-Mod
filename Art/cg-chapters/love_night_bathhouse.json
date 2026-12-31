@@ -1,0 +1,56 @@
+{
+  "event": "love_night_bathhouse",
+  "kind": "exclusive",
+  "paths": [
+    [
+      "CG01",
+      "CG02"
+    ],
+    [
+      "CG01",
+      "CG03"
+    ]
+  ],
+  "continuity": {
+    "costume": "保留分支各自的浴巾与水面关系",
+    "props": "池石、水线与热巾",
+    "space": "同一座浴池",
+    "light": "按首镜核对水色与光向",
+    "performance": "依次核对各镜动作与神态"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_love_bathhouse_cg.png",
+      "beat": "母女同在石池",
+      "changes": {
+        "performance": "母女同在石池"
+      },
+      "cast": [
+        "eleanor",
+        "sophia"
+      ]
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_love_bathhouse_cg_2.png",
+      "beat": "索菲娅留下，两人递热巾",
+      "changes": {
+        "performance": "索菲娅留下，两人递热巾"
+      },
+      "cast": [
+        "eleanor",
+        "sophia"
+      ]
+    },
+    "CG03": {
+      "image": "Textures/Items/er_event_love_bathhouse_cg_3.png",
+      "beat": "索菲娅已离场，埃莉诺独处",
+      "changes": {
+        "performance": "索菲娅已离场，埃莉诺独处",
+        "props": "池石与水线，独处镜头不继承留场热巾"
+      },
+      "cast": [
+        "eleanor"
+      ]
+    }
+  }
+}

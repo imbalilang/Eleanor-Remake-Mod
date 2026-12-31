@@ -1,4 +1,4 @@
-"""Project CG gate v2.9.2. Only dispatch contacts paid providers."""
+"""Project CG gate v3.0.0. Only dispatch contacts paid providers."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -14,10 +14,12 @@ from PIL import Image, ImageFilter
 
 if __package__:
     from . import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
-    from .cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, asset, image, digest, read, write, require
+    from . import cg_direction as director, cg_references as hub, cg_scout as scout
+    from .cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, HUNYUAN, asset, image, digest, read, write, require
 else:
     import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
-    from cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, asset, image, digest, read, write, require
+    import cg_direction as director, cg_references as hub, cg_scout as scout
+    from cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, HUNYUAN, asset, image, digest, read, write, require
 
 ROUTER = Path.home()/'.agents/skills/openrouter-image-gen/scripts/openrouter_image.mjs'
 DRAFTS = ('a', 'b')
@@ -27,18 +29,74 @@ OPTIONS = {
     OPENAI: {'quality': 'high'},
     GROK: {'resolution': '1K', 'quality': 'medium'},
     SEED: {'resolution': '1.5K'},
+    HUNYUAN: {'resolution': '1K'},
 }
+
+
+def input_review(folder, state, *, prepare=False):
+    """Inspect actual attachment strips before sealing them. Never alter caller sources."""
+    names=['identity','costume']+(['scene'] if len(state['refs'])==4 else [])
+    binding=dict(spec=digest(state['spec']),prompt=state['prompt'],
+                 sheets={name:ref['sha256'] for name,ref in zip(names,state['refs'][1:])},
+                 poses=[x['sha256'] for x in (state['refs'][0],state.get('pose_b')) if x])
+    dest=folder/scout.DIR/('inputs-'+digest(binding)[:16])
+    card=dest/'inspection.json'
+    if prepare:
+        dest.mkdir(parents=True,exist_ok=True)
+        if not card.exists():
+            for name,ref in zip(names,state['refs'][1:]):
+                shutil.copyfile(ref['path'],dest/(name+'.png'))
+            write(card,dict(binding=binding,reviewer='',checks={
+                name:dict(keep='',exclude='',status='UNCERTAIN') for name in names}))
+        return dict(inspection=str(card),sheets=[str(dest/(n+'.png')) for n in names],
+                    prompt=state['prompt'],words=len(state['prompt'].split()))
+    require(card.is_file(),'Run ref-check and inspect the actual reference sheets before lock')
+    form=read(card)
+    require(form['binding']==binding and director.words(form['reviewer'])
+            and set(form['checks'])==set(names),'Stale or incomplete input review')
+    for name,row in form['checks'].items():
+        require(row['status']=='PASS' and director.words(row['keep']) and director.words(row['exclude'])
+                and image(dest/(name+'.png'))['sha256']==binding['sheets'][name],
+                'Check scope and contamination in '+name)
+    return asset(card)
+
+
+def reference_check(folder):
+    require(not (folder/LEDGER).exists() and not folder.resolve().is_relative_to(recipe.ROOT/'Textures'),
+            'Use an unlocked working folder')
+    plan=director.plan(folder)
+    require(plan['dispatchable'],'No production for KEEP or RESELECT')
+    spec=plan.pop('spec')
+    data=dict(composition=scout.decision(folder,spec,plan),hub_sources=hub.validate(spec,folder))
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        state=recipe.prepare_inputs(folder,Path(tmp),spec)
+        if state['mode']!='calibration':
+            data.update(input_review(folder,state,prepare=True))
+    return data
 
 
 def lock(folder):
     folder = folder.resolve(strict=True)
     dest = folder/LEDGER
     require(not dest.exists(), 'Existing ledger, cannot relock')
+    sync = director.sync_check()
+    if not sync['synced']:
+        print('Local skill differs. Using the authoritative project copy. Run sync-check.',file=sys.stderr)
     require(not folder.is_relative_to(ROOT/'Textures'), 'Use a separate work directory')
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         stage = Path(tmp)/'inputs'
         stage.mkdir()
-        state = recipe.prepare_inputs(folder, stage)
+        plan = director.plan(folder)
+        require(plan['dispatchable'], 'No production for KEEP or RESELECT')
+        spec=plan.pop('spec')
+        composition=scout.decision(folder,spec,plan)
+        sources=hub.validate(spec,folder)
+        state = recipe.prepare_inputs(folder, stage, spec)
+        state.update(plan=plan,composition=composition,hub_sources=sources,
+                     cold_read=campaign.cold.SCHEMA)
+        campaign.cold.facts(state)  # Validate peer facts before any paid dispatch.
+        if state['mode']!='calibration':
+            state['sources'].append(input_review(folder,state))
         if state['mode']=='calibration':
             state.update(route='builtin_calibration', models=['imagegen'])
         measured = []
@@ -67,10 +125,24 @@ def lock(folder):
 
 def checked(folder, *, historical=False):
     state = read(folder/LEDGER/'lock.json')
-    require(state.get('pipeline') == VERSION or (historical and state.get('pipeline')=='v2.6'), 'Legacy ledger is read-only. Start a new v2.9.2 shot.')
-    require(state['spec'] == read(folder/'shot.json'), 'Shot changed after lock')
+    require(state.get('pipeline') == VERSION or (historical and state.get('pipeline') in (recipe.PREVIOUS,'v2.6')),
+            'Legacy ledger is read-only. Start a new v3 shot.')
+    if state['pipeline']==VERSION:
+        plan = director.plan(folder)
+        require(plan.pop('spec') == state['spec'] and plan==state['plan'], 'Shot or chapter changed after lock')
+        if state.get('composition'):
+            scout.recheck(state['composition'])
+        for src in state['hub_sources'].values():
+            require(asset(src['path'])==src, 'Hub source changed')
+    else:
+        require(state['spec'] == read(folder/'shot.json'), 'Shot changed after lock')
     for ref in [*state['refs'], *state['sources'], *state['previous'], *state.get('measurements',[state['measurement']]), state.get('pose_b'), state.get('original')]:
         if not ref:
+            continue
+        if (state['pipeline']==recipe.PREVIOUS and Path(ref['path'])==recipe.PACK
+                and asset(recipe.PACK)!=ref):
+            snapshot = recipe.SKILL/'packs/history'/(ref['sha256']+'.json')
+            require(snapshot.is_file() and asset(snapshot)['sha256']==ref['sha256'], 'Missing exact historical pack')
             continue
         require(asset(ref['path']) == ref, 'Locked input changed: '+ref['path'])
     return state
@@ -87,7 +159,7 @@ def output(d, state, name):
     step = 'draft' if name in DRAFTS else name
     row = request(d, state, step)
     result = read(d/f'{name}.result.json')
-    if name=='repair' and state['pipeline']==VERSION:
+    if name=='repair' and state['pipeline'] in (VERSION,recipe.PREVIOUS):
         require(result['inspection'].strip() and result['zoom']==image(d/'patch-zoom.png') and
                 result['raw']==image(d/'patch.png'), 'Repair evidence missing or changed')
     require(result['request'] == digest(row) and result['model'] == row['jobs'][name]
@@ -105,12 +177,15 @@ def triage(d, state, name):
     file = d/'qa'/f'{name}_metrics.json'
     if not file.exists():
         require(state['pipeline']==VERSION and not (d/'stopped.json').exists(), 'Missing read-only historical triage')
-        branch = name if name in DRAFTS else read(d/'selection.json')['winner']
+        branch = name if name in DRAFTS else campaign.active_branch(d)
         qa.board(recipe.branch(state,branch), ref, file.parent, name)
     report = read(file)
     require(report['sha256'] == ref['sha256'], 'Stale triage')
-    qa.check_metrics(state, report)
-    return asset(file)
+    issues=qa.check_metrics(state, report)
+    result=asset(file)
+    if issues:
+        result.update(status='REVIEW_REQUIRED',issues=issues)
+    return result
 
 
 def select(folder, name, score, reason):
@@ -119,6 +194,8 @@ def select(folder, name, score, reason):
     require(name in DRAFTS and 8 <= score <= 10 and reason.strip(), 'Select a draft with H0 >= 8 and evidence')
     elected, judgment = campaign.judge(d,state)
     require(name==elected, 'Selection differs from anonymous comparison')
+    form=read(d/'judge.json')
+    require(score==form['views'][str(form['best'])]['score'], 'Use the sealed anonymous score')
     row = request(d, state, 'draft')
     for branch in row['jobs']:
         receipt = read(d/f'{branch}.result.json')
@@ -133,16 +210,56 @@ def select(folder, name, score, reason):
 
 def winner(d, state, *, review_only=False):
     if (d/'stopped.json').exists():
-        require(review_only and state['pipeline'] == VERSION and
+        require(review_only and state['pipeline'] in (VERSION,recipe.PREVIOUS) and
                 read(d/'stopped.json')['lock'] == digest(state), 'Stopped round')
     choice = read(d/'selection.json')
     name = choice['winner']
-    if state['pipeline']==VERSION:
+    if state['pipeline'] in (VERSION,recipe.PREVIOUS):
         require(campaign.judge(d,state)==(name,choice['judgment']), 'Changed comparison')
     require(name in DRAFTS and 8 <= choice['score'] <= 10 and choice['reason'].strip()
             and choice['triage'] == triage(d,state,name) and choice['image'] == output(d,state,name),
             'Selection changed')
+    if state['pipeline']==VERSION and (d/'promotion.json').exists():
+        sealed=read(d/'promotion.json')
+        require(sealed==reserve_choice(d,state,choice,sealed['reason']), 'Promotion evidence changed')
+        return sealed['winner']
     return name
+
+
+def reserve_choice(d,state,choice,reason):
+    require(state['mode']!='calibration' and reason.strip(),'Explain why the winner failed')
+    first=choice['winner']
+    card=read(d/'tournament.json')
+    form=read(d/'judge.json')
+    backup='b' if first=='a' else 'a'
+    index=next((k for k,n in card['key'].items() if n==backup),None)
+    require(index is not None, 'No second output')
+    view=form['views'][index]
+    require(view['usable'] and view['score']>=8 and view['verdict']==form['verdict']
+            and view['defects']==0, 'Runner-up did not independently qualify')
+    audit=checked_audit(d,state,first)
+    failures=[]
+    for role in ('producer','critic'):
+        path=d/f'{first}.{role}.json'
+        review=read(path)
+        if (review['audit']==digest(audit) and review['reviewer'].strip()
+                and any(v['status']=='FAIL' and v['evidence'].strip()
+                        for k,v in review['checks'].items() if k in qa.CHECKS)):
+            failures.append(asset(path))
+    require(failures,'Record a substantiated failed check on the original winner first')
+    return dict(winner=backup,reason=reason,score=view['score'],selection=digest(choice),
+                failures=failures,triage=triage(d,state,backup),image=output(d,state,backup))
+
+
+def promote(folder,reason):
+    d,state=folder/LEDGER,checked(folder)
+    first=winner(d,state)
+    require(not any((d/f).exists() for f in ('promotion.json','outcome.json','style.request.json','repair.request.json'))
+            and not verified_path(d,first).exists() and not (folder/'cg-reviews'/first/'request.json').exists(),
+            'Promote only once, before editing, reassessment or approval')
+    result=reserve_choice(d,state,read(d/'selection.json'),reason)
+    write(d/'promotion.json',result)
+    return result
 
 
 def repair_inputs(d, state, name, ref, spec):
@@ -192,6 +309,21 @@ def scene_edit(folder, d, state, name):
             'Bind the edit to the reviewed master and declare the change')
     for rect in edit['edit_boxes']:
         recipe.box(rect)
+    if 'portrait' in edit:
+        # A directed portrait correction shares the verified winner's single edit slot.
+        require(set(edit)=={'base_sha256','portrait','target','edit_boxes'} and
+                len(state['spec']['cast'])==1, 'Expected one matching portrait and scoped edit')
+        portrait=(recipe.ROOT/'PortraitsHD'/edit['portrait']).resolve(strict=True)
+        outfit=state['spec']['cast'][0]['outfit']
+        require(portrait.parent==recipe.ROOT/'PortraitsHD' and
+                re.fullmatch('er_expr_'+re.escape(outfit)+r'_[a-z0-9_]+\.png',portrait.name),
+                'Use the installed HD expression for this outfit')
+        prompt=('Edit Image 1 in place as a finished full-bleed 16:9 visual novel illustration. '
+                'Image 2 is the exact character model for facial proportions and costume details only. '
+                'Preserve the pose, emotion, camera, contact point, pixel linework, shading, light and background of Image 1. '
+                'Keep all changes confined to the specified details. '+edit['target'].strip())
+        require(80<=len(prompt.split())<=300, 'Portrait edit must contain 80–300 words')
+        return edit,[base,image(portrait)],prompt
     l,t,r,b = edit['scene_box']
     require((r-l)*(b-t)<.5 and all(r<=x or l>=u or b<=y or t>=v
             for x,y,u,v in state['spec']['original_boxes']), 'Crop the setting only')
@@ -202,17 +334,21 @@ def scene_edit(folder, d, state, name):
               'Image 2 confirms identity only. Image 3 supplies the setting only. Match Image 4 only for '
               'surface rendering, never its pose or outfit. Deliver one full-bleed 16:9 illustration. '
               + edit['target'].strip())
-    require(80 <= len(prompt.split()) <= 130, 'Scene edit must contain 80–130 words')
+    require(80 <= len(prompt.split()) <= 300, 'Scene edit must contain 80–300 words')
     return edit,refs,prompt
 
 
 def preview(folder, step='draft'):
     state, d = checked(folder), folder/LEDGER
+    require(state.get('policy')=='evidence-v1','Older production inputs are read-only. Start a reviewed shot')
     require(step in STEPS and not (d/f'{step}.request.json').exists(), 'Unknown or already reserved step')
     require(not (d/'stopped.json').exists(), 'Stopped round')
     require(state['mode']!='calibration' or step=='draft','One directed edit only')
     row = dict(step=step, lock=digest(state))
     if step == 'draft':
+        require(state['mode']=='calibration' or state.get('composition'), 'Run ref-scout and re-lock in a fresh work directory')
+        if state.get('hub_sources'):
+            require(hub.validate(state['spec'],folder)==state['hub_sources'], 'Hub source no longer eligible')
         refs, prompt = state['refs'], state['prompt']
         jobs = dict(zip(DRAFTS, state['models']))
         if state.get('pose_b'):
@@ -220,6 +356,22 @@ def preview(folder, step='draft'):
             recipe.preflight(state,row['b_refs'],prompt)
     else:
         name = winner(d, state)
+        challenge = read(folder/f'{step}.review.json')
+        axis = director.challenge(challenge)
+        parent = name if step=='style' else read(folder/'repair.json')['parent']
+        require(parent in (name,'style') and challenge['base_sha256']==output(d,state,parent)['sha256'],
+                'Challenge must address the actual parent')
+        pending=triage(d,state,parent).get('issues')
+        if (d/f'{parent}.audit.json').is_file():
+            pending=checked_audit(d,state,parent).get('pose_issues') or pending
+        if pending:
+            require(verified_path(d,parent).exists(), 'Resolve pose uncertainty with two reviews before editing')
+            verify(folder,parent,d/f'{parent}.png')
+        if step=='repair':
+            require(axis=='anatomy', 'A patch only corrects anatomy')
+        elif not (folder/'scene_calibration.json').is_file():
+            require(axis=='rendering','Style only corrects rendering')
+        row['challenge']=challenge
         if step == 'style':
             require(not (d/'repair.request.json').exists(), 'Repair must be last')
             if (folder/'scene_calibration.json').is_file():
@@ -251,6 +403,30 @@ def preview(folder, step='draft'):
     row.update(jobs=jobs, refs=refs, prompt=prompt, aspect=aspect, channel='openrouter',
                options={k:dict(aspect=aspect, retries=0, n=1, **OPTIONS[m]) for k,m in jobs.items()})
     return dict(token=digest(row), **row)
+
+
+def prompt_study(folder, other):
+    """Compare two locked drafts before dispatch or from actual receipts, without reserving calls."""
+    def arm(path):
+        state=checked(path,historical=True)
+        require(state['mode'] in ('new','redesign'),'Compare complete drafts only')
+        d=path/LEDGER
+        sent=(d/'draft.request.json').exists()
+        row=request(d,state,'draft') if sent else preview(path)
+        require(row['prompt']==state['prompt'] and list(row['jobs'].values())==state['models'],
+                'Draft request diverges from lock')
+        controls=dict(shot=list(campaign.campaign(state)[:2]),mode=state['mode'],
+                      jobs=row['jobs'],options=row['options'],channel=row['channel'],images={})
+        for name in row['jobs']:
+            refs=row.get('b_refs',row['refs']) if name=='b' else row['refs']
+            require(refs==recipe.branch(state,name)['refs'],'Changed study references')
+            controls['images'][name]=[ref['sha256'] for ref in refs]
+        return controls,dict(sent=sent,words=len(row['prompt'].split()),prompt=row['prompt'])
+    control,first=arm(folder)
+    other_control,second=arm(other)
+    require(control==other_control,'Keep shot, models, settings and ordered reference pixels identical')
+    require(first['prompt']!=second['prompt'],'No prompt change to compare')
+    return dict(controls=control,baseline=first,variant=second)
 
 
 def command(row, name, prompt, dest):
@@ -290,9 +466,9 @@ def send(d, row, name):
             return receipt
         with Image.open(out) as im:
             receipt['size'] = list(im.size)
-            expected = (1280,720) if model == GROK else (1536,864)
+            expected = {(1024,576), (1280,720), (1536,864)} if model == HUNYUAN else ({(1280,720)} if model == GROK else {(1536,864)})
             if name != 'repair':
-                require(im.size == expected, f'Wrong native size {im.size}, expected {expected}')
+                require(im.size in expected, f'Wrong native size {im.size}, expected {sorted(expected)}')
         receipt.update(status='output', image=image(out))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         receipt.update(status='error', error=str(exc))
@@ -348,7 +524,7 @@ def scene_state(d,state,row):
     # The installed comparison image is replaced before recording the outcome.
     # Bind to the selected, sealed master without reopening that old runtime.
     parent = row['parent']
-    require(parent in DRAFTS and parent==read(d/'selection.json')['winner'] and
+    require(parent in DRAFTS and parent==campaign.active_branch(d) and
             row['base']==output(d,state,parent)==read(verified_path(d, parent))['image'] and
             row['scene_edit']==read(d.parent/'scene_calibration.json') and
             all(image(r['path'])==r for r in row['refs']), 'Scene edit input changed')
@@ -383,6 +559,15 @@ def dispatch(folder, step, token):
     return results
 
 
+def seal_cold(folder, scene=False):
+    state, d=checked(folder),folder/LEDGER
+    require(not (d/'stopped.json').exists(), 'Stopped round')
+    if scene:
+        state=scene_state(d,state,request(d,state,'style'))
+        d=d/'scene'
+    return campaign.seal_cold(d,state)
+
+
 def audit_dir(d, name):
     # A closed round can be missing the original draft's final boards.
     # In that case only the separate review workspace receives new files.
@@ -391,8 +576,55 @@ def audit_dir(d, name):
     return d
 
 
+def comparison_targets(d,state,name):
+    if state['pipeline']!=VERSION:
+        return {}
+    if state['mode']=='calibration':
+        spec=state['spec']
+        axis=director.challenge(spec['director']['challenge'])
+        return {'original':director.comparison(state['original'],axis,spec['target'])}
+    if name in DRAFTS:
+        return {}
+    req=request(d,state,name)
+    axis=director.challenge(req['challenge'])
+    targets={req['parent']:director.comparison(req['base'],axis,req['challenge']['visible_issue'])}
+    if req['parent']=='style':
+        # A small patch cannot hide a regression from the preceding full-frame edit.
+        targets.update(comparison_targets(d,state,'style'))
+    return targets
+
+
+def form_for(audit,metrics):
+    form = qa.template(digest(audit), 'local_delta' in audit, metrics)
+    if audit.get('pose_issues'):
+        form['pose_review']=qa.evidence.review_template(audit['pose_issues'])
+    if audit.get('incumbent'):
+        form['vs_original']=director.upgrade_form()
+    if audit.get('comparisons'):
+        form['comparisons']=director.review_form(audit)
+    if audit.get('playback'):
+        form['playback_note']=''
+    if 'protection' in audit:
+        form['protected_regions']={k:dict(status='UNCERTAIN',evidence='')
+                                   for k in audit['protection']['regions']}
+    return form
+
+
+def assessment_context(d,state,name,metrics):
+    if not state.get('policy'):
+        return {}
+    issues=qa.check_metrics(state,metrics,final=True)
+    early=triage(d,state,name)
+    combined={**{'initial/'+k:v for k,v in early.get('issues',{}).items() if issues.get(k)!=v},
+              **{'final/'+k:v for k,v in issues.items()}}
+    return dict(pose_issues=combined,triage=early,
+                incumbent=state['original'] if state['mode']=='redesign' else None)
+
+
 def compare(folder, name):
-    d, state = folder/LEDGER, checked(folder)
+    d, state = folder/LEDGER, checked(folder,historical=True)
+    require(state['pipeline']==VERSION or (state['pipeline']==recipe.PREVIOUS and (d/'stopped.json').exists()),
+            'Historical comparison requires a closed v2.9.2 round')
     elected = winner(d, state, review_only=True)
     require(name in (elected, 'style','repair'), 'Compare the selected master only')
     ref = output(d,state,name)
@@ -401,7 +633,6 @@ def compare(folder, name):
     dest.mkdir(parents=True, exist_ok=True)
     path = dest/f'{name}.audit.json'
     scene = request(d,state,name) if name=='style' else {}
-    local = state['mode']=='calibration' or 'scene_edit' in scene
     if 'scene_edit' in scene:
         edit = scene_state(d,state,scene)
         selected, ballot = campaign.judge(d/'scene',edit)
@@ -414,7 +645,16 @@ def compare(folder, name):
             audit.update(local_delta=campaign.local_delta(edit,files[3]['path']),scene_ballot=ballot)
         elif state['mode']=='calibration':
             audit['local_delta']=campaign.local_delta(state,files[3]['path'])
+        if 'local_delta' in audit and state.get('cold_read'):
+            audit['protection']=campaign.cold.protected_regions(
+                edit if 'scene_edit' in scene else state, files[3]['path'], dest/'qa'/f'{name}-protected.png')
         audit['continuity']=state['spec']['continuity']
+        if state['pipeline']==VERSION:
+            audit.update(comparisons=comparison_targets(d,state,name),playback=state['plan'].get('playback'),
+                         director=state['spec']['director'])
+            if (d/'promotion.json').exists():
+                audit['promotion']=asset(d/'promotion.json')
+        audit.update(assessment_context(d,state,name,read(Path(files[0]['path']))))
         write(path, audit)
     audit = checked_audit(d,state,name)
     signature = digest(audit)
@@ -424,10 +664,11 @@ def compare(folder, name):
         for role in ('producer','critic'):
             form = d/f'{name}.{role}.json'
             if not form.exists():
-                write(form, qa.template(signature, local, metrics))
+                write(form, form_for(audit,metrics))
     diagnostics = qa.diagnostics(metrics)
-    return dict(audit=signature, local_delta=audit.get('local_delta'), continuity=audit['continuity'],
+    return dict(audit=signature, pose_issues=audit.get('pose_issues',{}),local_delta=audit.get('local_delta'), continuity=audit['continuity'],
                 files=audit['files'], peer=state['peer'], diagnostics=diagnostics,
+                comparisons=audit.get('comparisons'), playback=audit.get('playback'), protection=audit.get('protection'),
                 hair=diagnostics.get('hair', {}).get('verdict'))
 
 
@@ -436,10 +677,25 @@ def checked_audit(d, state, name):
     if name=='style' and 'scene_edit' in (row:=request(d,state,name)):
         require(campaign.judge(d/'scene',scene_state(d,state,row))==(name,audit['scene_ballot'])
                 and audit['local_delta'], 'Changed scene judgment')
+    if state['pipeline']==VERSION:
+        if state.get('cold_read') and (state['mode']=='calibration' or 'scene_ballot' in audit):
+            protection=audit['protection']
+            require('peak' in protection['regions'] and
+                    image(audit_dir(d,name)/'qa'/f'{name}-protected.png')==protection['board'],
+                    'Missing or changed protected comparison')
+        require(audit['comparisons']==comparison_targets(d,state,name)
+                and audit['playback']==state['plan'].get('playback'), 'Changed baseline or playback')
+        if 'promotion' in audit:
+            require(audit['promotion']==asset(d/'promotion.json'), 'Changed backup selection')
     require(audit['lock'] == digest(state) and audit['image'] == output(d,state,name)
             and audit['peer'] == state['peer'], 'Stale audit')
-    require(len(audit['files']) == (5 if state['pipeline']==VERSION else 4) and all(asset(f['path']) == f for f in audit['files']),
+    require(len(audit['files']) == (4 if state['pipeline']=='v2.6' else 5) and all(asset(f['path']) == f for f in audit['files']),
             'Missing or changed boards')
+    if state.get('policy'):
+        m=read(Path(audit['files'][0]['path']))
+        require(m['sha256']==audit['image']['sha256'],'Metrics mismatch')
+        expected=assessment_context(d,state,name,m)
+        require(all(k in audit and audit[k]==v for k,v in expected.items()),'Changed review evidence')
     return audit
 
 
@@ -451,7 +707,7 @@ def verified_path(d, name):
 
 def review_context(d, name, audit, reason, *, stopped):
     require(reason.strip(), 'Explain why the earlier decision warrants reassessment')
-    prior = [d/'selection.json', d/'judge.json',
+    prior = [d/'selection.json', d/'judge.json', d/'promotion.json',
              d/f'{name}.producer.json', d/f'{name}.critic.json']
     if stopped:
         prior.append(d/'stopped.json')
@@ -466,7 +722,7 @@ def reassess(folder, name, reason):
     require(not (campaign.outcome_dir(d)/'outcome.json').exists() and not verified_path(d, name).exists(),
             'Already decided or verified')
     info = compare(folder, name)
-    audit = checked_audit(d, checked(folder), name)
+    audit = checked_audit(d, checked(folder,historical=True), name)
     context = review_context(d, name, audit, reason, stopped=(d/'stopped.json').exists())
     dest = folder/'cg-reviews'/name
     dest.mkdir(parents=True, exist_ok=True)
@@ -474,7 +730,7 @@ def reassess(folder, name, reason):
     write(dest/'request.json', context)
     metrics = read(Path(audit['files'][0]['path']))
     for role in ('producer', 'critic'):
-        form = qa.template(digest(audit), 'local_delta' in audit, metrics)
+        form = form_for(audit,metrics)
         form.update(reassessment=digest(context), reconsideration='')
         write(dest/f'{name}.{role}.json', form)
     return dict(info, status='AWAITING_TWO_REVIEWS', forms=str(dest))
@@ -482,20 +738,20 @@ def reassess(folder, name, reason):
 
 def author_preview(folder, name):
     # A read-only pointer to a measured 960 review copy. Never issue an export receipt.
-    d, state = folder/LEDGER, checked(folder)
+    d, state = folder/LEDGER, checked(folder,historical=True)
     require(name in (winner(d, state, review_only=True), 'style', 'repair'), 'Not selected')
     require((audit_dir(d, name)/f'{name}.audit.json').is_file(), 'Run compare before author-preview')
     audit = checked_audit(d, state, name)
     metrics = read(Path(audit['files'][0]['path']))
     require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
     qa.check_metrics(state, metrics, final=True)
-    return dict(status='AUTHOR_PREVIEW_ONLY', runtime=audit['files'][3],
+    return dict(status='AUTHOR_PREVIEW_ONLY',pose_issues=audit.get('pose_issues',{}), runtime=audit['files'][3],
                 diagnostics=qa.diagnostics(metrics), stopped=(d/'stopped.json').exists(),
                 audit=digest(audit))
 
 
 def review_location(d, state, name, audit):
-    if state['pipeline'] != VERSION:
+    if state['pipeline']=='v2.6':
         return d, None
     dest = d.parent/'cg-reviews'/name
     path = dest/'request.json'
@@ -506,7 +762,8 @@ def review_location(d, state, name, audit):
         return dest, digest(context)
     if name in DRAFTS:
         ballot = read(d/'judge.json')
-        require(ballot['views'][str(ballot['best'])]['usable'], 'Repairable draft requires reassess')
+        views=read(d/'tournament.json')['key']
+        require(ballot['views'][next(k for k,v in views.items() if v==name)]['usable'], 'Repairable draft requires reassess')
     require(not (d/'stopped.json').exists() or (d/f'{name}.verified.json').is_file(),
             'Stopped round requires reassess')
     return d, None
@@ -522,6 +779,7 @@ def verify(folder, name, path):
     require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
     qa.check_metrics(state, metrics, final=True)
     reviewers = []
+    pose_answers=[]
     for role in ('producer','critic'):
         form = read(reviews/f'{name}.{role}.json')
         if revision:
@@ -533,13 +791,22 @@ def verify(folder, name, path):
         qa.assessment(metrics, form['score'], form['checks'], form['hair_note'],
                       legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration' or 'scene_ballot' in audit,
                       pixel_notes=form.get('pixel_notes'), benchmark_note=form.get('benchmark_note', ''))
+        if state['pipeline']==VERSION:
+            director.no_regression(audit,form)
+            if audit.get('incumbent'):
+                director.validate_upgrade(form.get('vs_original',{}))
+            if audit.get('pose_issues'):
+                qa.evidence.check_review(audit['pose_issues'],form)
+                pose_answers.append(form['pose_review'])
         reviewers.append(reviewer)
+    if pose_answers:
+        qa.evidence.agree(*pose_answers)
     # A local tile never changes the provider or geometry of its full-size parent.
     full = request(d,state,'repair')['parent'] if name == 'repair' else name
     model = request(d,state,'draft' if full in DRAFTS else 'style')['jobs'][full]
     result = dict(pipeline=state['pipeline'], candidate=name, image=audit['image'], reviewers=reviewers,
-                  provider={OPENAI:'openai', 'imagegen':'openai', SEED:'seedream', GROK:'grok'}[model])
-    if state['pipeline']==VERSION:
+                  provider={OPENAI:'openai', 'imagegen':'openai', SEED:'seedream', GROK:'grok', HUNYUAN:'hunyuan'}[model])
+    if state['pipeline'] in (VERSION,recipe.PREVIOUS):
         # Runtime files may themselves be the calibration input. Seal the evidence
         # while they still match, so outcome recording never re-opens that input.
         receipt = reviews/f'{name}.verified.json'
@@ -549,7 +816,7 @@ def verify(folder, name, path):
                       reviews=[asset(reviews/f'{name}.{r}.json') for r in ('producer','critic')])
         if receipt.exists():
             require(read(receipt)==result,'Review changed after verification')
-        else:
+        elif state['pipeline']==VERSION or revision:
             write(receipt,result)
     return result
 
@@ -592,7 +859,7 @@ def verify_export(image):
     path = Path(image).resolve()
     for folder in path.parents:
         if (folder/LEDGER).exists():
-            if read(folder/LEDGER/'lock.json').get('pipeline') in (VERSION,'v2.6'):
+            if read(folder/LEDGER/'lock.json').get('pipeline') in (VERSION,recipe.PREVIOUS,'v2.6'):
                 return verify(folder, path.stem, path)
             return legacy.verify_export(path)
         if folder == ROOT:
@@ -604,9 +871,41 @@ def main():
     parser.add_argument('folder', type=Path)
     ops = parser.add_subparsers(dest='op', required=True)
     ops.add_parser('lock')
-    ops.add_parser('stats')
+    ops.add_parser('cold-seal').add_argument('--scene',action='store_true')
+    stats=ops.add_parser('stats')
+    stats.add_argument('--current',action='store_true')
+    stats.add_argument('--policy',choices=['legacy','evidence-v1'])
+    stats.add_argument('--reading',choices=['legacy',campaign.cold.SCHEMA])
+    ops.add_parser('plan')
+    ops.add_parser('prompt-study').add_argument('other',type=Path)
+    ops.add_parser('sync-check')
+    ops.add_parser('chapter-check')
+    ops.add_parser('promote').add_argument('reason')
+    ops.add_parser('ref-check')
+    for action in ('ref-search','ref-scout'):
+        p=ops.add_parser(action)
+        for key in ('tags','layout','pose','angle'):
+            p.add_argument('--'+key)
+        p.add_argument('--limit',type=int,default=12 if action=='ref-scout' else 10)
+        p.add_argument('--landscape',action='store_true')
+        if action=='ref-scout':
+            p.add_argument('--author',action='append',help='Explicit author choice, original path or hub:ID')
+            p.add_argument('--offset',type=int,default=0)
+            p.add_argument('--daily-only',action='store_true',help='Only Hub daily scenes across all search lanes')
+    ops.add_parser('ref-info').add_argument('file_id',type=int)
+    p=ops.add_parser('ref-feedback')
+    p.add_argument('route',choices=DRAFTS)
+    p.add_argument('decision',choices=['accepted','not_selected','shot_rejected'])
+    p.add_argument('--reason',default='')
+    p.add_argument('--apply',metavar='PREVIEW_TOKEN')
+    p=ops.add_parser('challenge')
+    p.add_argument('step',choices=['style','repair'])
+    p.add_argument('--parent',choices=['a','b','style'])
     ops.add_parser('merge').add_argument('evidence')
-    ops.add_parser('stop').add_argument('reason')
+    p=ops.add_parser('stop')
+    p.add_argument('reason')
+    p.add_argument('--cause',choices=['reference','identity','anatomy','rendering','continuity','regression',
+                                      'no_upgrade','provider','other'],default='other')
     finish=ops.add_parser('finish')
     finish.add_argument('source')
     finish.add_argument('--style',action='store_true')
@@ -636,12 +935,49 @@ def main():
     p.add_argument('image')
     args = parser.parse_args()
     folder = args.folder.resolve(strict=True)
-    if args.op == 'lock':
+    if args.op == 'plan':
+        result = director.plan(folder)
+    elif args.op=='prompt-study':
+        result=prompt_study(folder,args.other.resolve(strict=True))
+    elif args.op == 'chapter-check':
+        result=director.chapter_check()
+    elif args.op == 'sync-check':
+        result = director.sync_check()
+    elif args.op == 'promote':
+        result = promote(folder,args.reason)
+    elif args.op=='ref-scout':
+        result=scout.scout(folder,**{k:v for k,v in vars(args).items() if k not in ('folder','op')})
+    elif args.op=='ref-check':
+        result=reference_check(folder)
+    elif args.op in ('ref-search','ref-info'):
+        spec=read(folder/'shot.json')
+        if args.op=='ref-info':
+            result=hub.query(spec,file_id=args.file_id,with_sha256=True)
+        else:
+            result=hub.search(spec,args.tags,args.layout,args.pose,args.angle,args.limit,args.landscape)
+    elif args.op=='ref-feedback':
+        d=folder/LEDGER
+        state=read(d/'lock.json')
+        require(state['pipeline']==VERSION and args.route in state['hub_sources'],'Not a bound v3 Hub reference')
+        result=hub.feedback(d,state,args.route,args.decision,args.reason,args.apply)
+    elif args.op=='challenge':
+        d,state=folder/LEDGER,checked(folder)
+        elected=winner(d,state)
+        parent=args.parent or elected
+        require(state['mode']!='calibration' and (parent==elected or (parent=='style' and args.step=='repair')),
+                'Check the elected master or the style parent of a patch')
+        result=dict(base_sha256=output(d,state,parent)['sha256'],decision='HOLD',
+                    axis='rendering' if args.step=='style' else 'anatomy',
+                    **dict.fromkeys(director.QUESTIONS,''))
+        write(folder/f'{args.step}.review.json',result)
+    elif args.op == 'lock':
         result = lock(folder)
+    elif args.op == 'cold-seal':
+        result = seal_cold(folder,args.scene)
     elif args.op == 'merge':
         result = finish_patch(folder,args.evidence)
     elif args.op == 'stats':
-        result = campaign.stats()
+        result = campaign.stats(VERSION if args.current else None,args.policy,args.reading)
     elif args.op == 'finish':
         result = finish_builtin(folder,None if args.source=='error' else args.source,'style' if args.style else 'draft')
     elif args.op == 'stop':
@@ -649,7 +985,7 @@ def main():
         request(folder/LEDGER,state,'draft')
         require(not (folder/LEDGER/'outcome.json').exists(),'Outcome already recorded')
         require(args.reason.strip(), 'State why the round stopped')
-        result=dict(lock=digest(state),reason=args.reason)
+        result=dict(lock=digest(state),reason=args.reason,cause=args.cause)
         write(folder/LEDGER/'stopped.json',result)
     elif args.op == 'author-preview':
         result=author_preview(folder, args.name)
@@ -668,14 +1004,16 @@ def main():
         result = select(folder, args.name, args.score, args.reason)
     elif read(folder/LEDGER/'lock.json').get('pipeline') == 'v2.6' and args.op=='compare':
         raise ValueError('Read-only v2.6 ledger')
-    elif read(folder/LEDGER/'lock.json').get('pipeline') not in (VERSION,'v2.6'):
+    elif read(folder/LEDGER/'lock.json').get('pipeline') not in (VERSION,recipe.PREVIOUS,'v2.6'):
         result = (legacy.review(folder, int(args.name)) if args.op == 'compare'
                   else legacy.verify(folder, int(args.name), args.image))
     elif args.op == 'compare':
         result = compare(folder, args.name)
     else:
         result = verify(folder, args.name, args.image)
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.op=='sync-check' and not result['synced']:
+        raise SystemExit(1)
     if args.op == 'dispatch' and 'referenced_image_paths' not in result and not any(r.get('triage') or r.get('status')=='inspect' for r in result.values()):
         raise SystemExit('No eligible candidate. Check receipts and revisit Stage 0.')
 
@@ -683,5 +1021,5 @@ def main():
 if __name__ == '__main__':
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, IndexError, sqlite3.Error) as exc:
+    except (OSError, ValueError, KeyError, TypeError, IndexError, sqlite3.Error, subprocess.SubprocessError) as exc:
         raise SystemExit(str(exc))

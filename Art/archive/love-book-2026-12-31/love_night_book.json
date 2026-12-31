@@ -1,0 +1,35 @@
+{
+  "event": "love_night_book",
+  "kind": "sequence",
+  "paths": [
+    [
+      "CG01",
+      "CG02"
+    ]
+  ],
+  "continuity": {
+    "costume": "白色一字肩荷叶边睡裙，无耳坠",
+    "props": "粉色烫金小说，木椅及格纹织物",
+    "space": "新居，左侧壁灯和矮桌，右侧舱门",
+    "light": "左上方壁灯暖光",
+    "performance": "从举书遮脸到合书留人"
+  },
+  "shots": {
+    "CG01": {
+      "image": "Textures/Items/er_event_love_book_cg.png",
+      "beat": "举书遮脸，目光躲闪",
+      "changes": {
+        "props": "小说封面朝外，露出三颗桃心与双人剪影",
+        "performance": "躲在书后偷看"
+      }
+    },
+    "CG02": {
+      "image": "Textures/Items/er_event_love_book_cg_2.png",
+      "beat": "合书留人",
+      "changes": {
+        "props": "小说反扣在膝头，金边封底朝上",
+        "performance": "偏头倚着手背，含笑留人"
+      }
+    }
+  }
+}
