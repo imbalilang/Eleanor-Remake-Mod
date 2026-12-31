@@ -45,7 +45,7 @@ namespace EleanorRomance
         internal static readonly Route[] Routes =
         {
             new Route("er_album_love",
-                Chapter("love_night_book"),
+                Chapter("love_night_book", "er_event_love_book_cg_2"),
                 Single("er_event_love_water_cut_cg", "er_story_cg_love_water_cut_title"),
                 Chapter("love_trade_wall"),
                 Chapter("love_night_supper", "er_event_love_supper_cg_2", "er_event_love_supper_cg_3"),

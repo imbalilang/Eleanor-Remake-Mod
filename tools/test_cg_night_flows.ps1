@@ -95,6 +95,12 @@ function FinishWindow([bool]$expectMonologueAfter = $false, [int]$choiceIndex = 
     while ($node) {
         $steps++
         Assert ($steps -lt 60) 'Window dialogue loop exceeded expected length.'
+        if ($node.plainText -cmatch '^er_cgchap_love_night_book_post_(\d+)$') {
+            $line = [int]$Matches[1]
+            $frame = if ($line -lt 14) { 'er_event_love_book_cg' } else { 'er_event_love_book_cg_2' }
+            Assert ((Hook CgStageBackdrop get_CurrentCgKey) -ceq $frame) "Wrong book backdrop at line $line"
+            Assert ((!$node.nextDialogue) -eq ($line -eq 24)) "Wrong last book line at $line"
+        }
         if ($node.choices.Count -gt 0) {
             Assert ($choiceIndex -ge 0 -and $choiceIndex -lt $node.choices.Count) "Unexpected choice in linear CG dialogue (choices=$($node.choices.Count), choiceIndex=$choiceIndex)."
             $picked = $node.choices[$choiceIndex]
@@ -144,6 +150,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
     FinishWindow $expectMonologueAfter $allowedChoice
     Assert (!$stageType.GetProperty('Active',[Reflection.BindingFlags]'Static,NonPublic').GetValue($null)) "CgStageBackdrop stayed open after $id PostCg finished."
     $expectedCg2 = @{
+        'love_night_book' = 'er_event_love_book_cg_2'
         'love_night_supper' = 'er_event_love_supper_cg_2'
         'love_night_stay' = 'er_event_love_wakeup_cg_2'
         'love_night_bathhouse' = $(if ($choiceIndex -eq 0) { 'er_event_love_bathhouse_cg_2' } else { 'er_event_love_bathhouse_cg_3' })
@@ -161,6 +168,10 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
         $seen = @()
         for ($hi = $startHistCount; $hi -lt $historyList.Count; $hi++) { $seen += $historyList[$hi] }
         Assert ($seen -contains $expectedKey -and $seen -contains $expectedCg2[$id]) "$id did not swap from $expectedKey to $($expectedCg2[$id]) (seen: $($seen -join ', '))."
+        if ($id -ceq 'love_night_book') {
+            Assert (($seen -join '|') -ceq 'er_event_love_book_cg|er_event_love_book_cg_2') "Incorrect book CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
         if ($id -ceq 'love_night_supper') {
             $frames = @('er_event_love_supper_cg','er_event_love_supper_cg_2','er_event_love_supper_cg_3')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect supper CG sequence (seen: $($seen -join '|'))"

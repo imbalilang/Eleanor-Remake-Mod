@@ -4,7 +4,7 @@
 
 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> 当前已实装 **4 条路线共 37 个场景、61 格 CG**（恋爱 15 / 侍从 16 / 后宫 15 / 革命军 15，含 12 场三图章节）。运行纹理均为 960×540 无损 PNG，最近邻显示。
+> 当前已实装 **4 条路线共 37 个场景、62 格 CG**（恋爱 16 / 侍从 16 / 后宫 15 / 革命军 15，含 1 场双图章节和 12 场三图章节）。运行纹理均为 960×540 无损 PNG，最近邻显示。
 > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
 ## 一、四路线实装总表（37 / 37 场景已实装）
@@ -13,7 +13,7 @@
 
 > 接入方式说明：**独立章节（24 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（13 场）**直接挂在各路线主线场景或独立结局页。
 
-### 1. 恋爱线（E1《回家》 · 9 场 / 15 格）
+### 1. 恋爱线（E1《回家》 · 9 场 / 16 格）
 
 | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
 |---:|---|---|---|---|
@@ -26,6 +26,8 @@
 | 7 | 一起醒来 | `love_night_stay` | 独立章节（过夜/晨间） | `er_event_love_wakeup_cg.png` |
 | 8 | 共浴 | `love_night_bathhouse` | 独立章节（夜间） | `er_event_love_bathhouse_cg.png` |
 | 9 | 回家（结婚） | `love_a3_04` | 结局页 E1（`EndingPages`） | `er_ending_love_wedding.png` |
+
+场景 1《看书害羞》从举书遮脸切至[《合书留人》](../Art/archive/love-book-2026-12-31/APPROVED.json)（`er_event_love_book_cg_2.png`），相册第 1、2 格分别记录。
 
 恋爱线亲密多镜已接入全部 9 张正式 960 运行图：场景 4[《埃莉诺的初拥》](../Art/archive/love-supper-2026-12-20/APPROVED.json)纯线性三镜（`er_event_love_supper_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 7[《一起醒来》](../Art/archive/love-wakeup-2026-12-25/APPROVED.json)纯线性三镜（`er_event_love_wakeup_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 8[《共浴》](../Art/archive/love-bathhouse-2026-12-26/APPROVED.json)按作者分支测试方案接入互斥双支（首图 `er_event_love_bathhouse_cg.png` 已于 2026-12-26 画风对齐；选留索菲娅切 `_cg_2.png`，选索菲娅离场切 `_cg_3.png`），相册按已解锁画面有序回放。
 

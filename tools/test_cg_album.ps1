@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 # Real mod code with an in-memory album. No local game profile, game install or save is modified.
 param([string]$Managed=(Join-Path $PSScriptRoot '../../Probably Stolen_Data/Managed'))
 . (Join-Path $PSScriptRoot 'test_runtime_flows.ps1') -Managed (Resolve-Path $Managed).Path -SmokeOnly
@@ -27,7 +27,7 @@ $album=New-TestAlbum
 $keys=@()
 $titles=@()
 $entries=@()
-$expectedRouteCounts=@(15,16,15,15)
+$expectedRouteCounts=@(16,16,15,15)
 Assert ($routes.Count -eq 4) 'Expected 4 routes'
 for ($ri=0; $ri -lt $routes.Count; $ri++) {
     $route=$routes[$ri]
@@ -64,7 +64,8 @@ foreach ($row in [regex]::Matches($plan,'(?m)^\| \d+ \|[^|]+\| `(\w+)` \|.*?`(er
         $expected+=$more
     }
 }
-Assert ($sequences.Count -eq 12 -and $totalSlots -eq 61) 'Expected 12 multi-image scenes and 61 photos'
+Assert ($sequences.Count -eq 13 -and $totalSlots -eq 62) 'Expected 13 multi-image scenes and 62 photos'
+Assert (($sequences['love_night_book'] -join '|') -ceq 'er_event_love_book_cg|er_event_love_book_cg_2') 'Incorrect book sequence'
 Assert ($albumType.GetField('Total',$staticFlags).GetValue($null) -eq $totalSlots) 'Incorrect total'
 Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN or stage scripts'
 foreach ($key in $keys) {
@@ -77,7 +78,7 @@ foreach ($lang in 'zh','en','ja','ko') {
     Import-Csv (Join-Path $root "Localization/$lang.csv") -Header 'key','text' -Encoding utf8 | ForEach-Object { $map[$_.key]=$_.text }
     foreach ($k in ($titles+$labels)) { Assert (![string]::IsNullOrWhiteSpace($map[$k])) "$lang missing $k" }
 }
-"PASS 4 routes (15/16/15/15 = $totalSlots CG slots) in the planned order, runtime files and four languages."
+"PASS 4 routes ($($expectedRouteCounts -join '/') = $totalSlots CG slots) in the planned order, runtime files and four languages."
 
 Assert (Sync-TestAlbum $album) 'Fresh album did not open'
 Assert (Sync-TestAlbum $album 'er_fake_cg') 'Unrecognized key raised an error'
@@ -117,7 +118,8 @@ for ($i=0; $i -lt $routes.Count; $i++) {
 $frameKeys=@()
 foreach ($id in $sequences.Keys) {
     $order=$sequences[$id]
-    Assert ($order.Count -eq 3) "Expected three frames for $id"
+    $expectedFrames = if ($id -eq 'love_night_book') { 2 } else { 3 }
+    Assert ($order.Count -eq $expectedFrames) "Expected $expectedFrames frames for $id"
     $frameKeys+=$order
     $start=$keys.IndexOf($order[0])
     for ($i=0; $i -lt $order.Count; $i++) {
@@ -125,7 +127,12 @@ foreach ($id in $sequences.Keys) {
         Assert ((Get-AlbumField $entry 'FrameNumber') -eq ($i+1)) "Incorrect frame number in $id"
         Assert ((Get-AlbumField $entry 'Title') -ceq (Get-AlbumField $entries[$start] 'Title')) "Wrong title in $id"
     }
-    foreach ($chosen in @(@{ indexes=@(0,1) },@{ indexes=@(0,2) },@{ indexes=@(2,0,1) })) {
+    $cases = if ($order.Count -eq 2) {
+        @(@{ indexes=@(0) },@{ indexes=@(1) },@{ indexes=@(0,1) })
+    } else {
+        @(@{ indexes=@(0,1) },@{ indexes=@(0,2) },@{ indexes=@(2,0,1) })
+    }
+    foreach ($chosen in $cases) {
         $store.text=''
         $branch=New-TestAlbum
         foreach ($i in $chosen.indexes) {
@@ -148,7 +155,7 @@ foreach ($entry in $entries) {
         Assert ((Get-AlbumField $entry 'FrameNumber') -eq 0) "Single photo received a frame number"
     }
 }
-'PASS independent legacy unlocks, skipped branches, frame numbering and script order across all 12 sequences.'
+"PASS independent legacy unlocks, skipped branches, frame numbering and script order across all $($sequences.Count) sequences."
 
 # Guard the story/view boundary in the compiled assembly. The fixture does not run a Unity renderer.
 $uiType=GetCType $mod 'EleanorRomance.EndingPageUI'
