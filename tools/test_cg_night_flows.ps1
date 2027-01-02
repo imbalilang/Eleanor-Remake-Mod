@@ -101,6 +101,12 @@ function FinishWindow([bool]$expectMonologueAfter = $false, [int]$choiceIndex = 
             Assert ((Hook CgStageBackdrop get_CurrentCgKey) -ceq $frame) "Wrong book backdrop at line $line"
             Assert ((!$node.nextDialogue) -eq ($line -eq 24)) "Wrong last book line at $line"
         }
+        if ($node.plainText -cmatch '^er_cgchap_rev_ride_post_(\d+)$') {
+            $line = [int]$Matches[1]
+            $frame = if ($line -lt 2) { 'er_event_revolution_ride_cg' } else { 'er_event_revolution_ride_cg_2' }
+            Assert ((Hook CgStageBackdrop get_CurrentCgKey) -ceq $frame) "Wrong rev_ride backdrop at line $line"
+            Assert ((!$node.nextDialogue) -eq ($line -eq 26)) "Wrong last rev_ride line at $line"
+        }
         if ($node.choices.Count -gt 0) {
             Assert ($choiceIndex -ge 0 -and $choiceIndex -lt $node.choices.Count) "Unexpected choice in linear CG dialogue (choices=$($node.choices.Count), choiceIndex=$choiceIndex)."
             $picked = $node.choices[$choiceIndex]
@@ -160,6 +166,7 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
         'dual_night_bath' = 'er_event_harem_bath_cg_2'
         'dual_night_fireworks' = 'er_event_harem_fireworks_cg'
         'dual_night_hotel' = 'er_event_harem_hotel_cg_2'
+        'rev_ride' = 'er_event_revolution_ride_cg_2'
         'rev_night_departure' = 'er_event_revolution_departure_cg_2'
         'rev_night_jacket' = 'er_event_revolution_jacket_cg_2'
         'rev_night_barracks' = 'er_event_revolution_barracks_cg_2'
@@ -215,6 +222,10 @@ function FinishCgStage([string]$id, [int]$choiceIndex = 0, [bool]$expectMonologu
         if ($id -ceq 'dual_night_hotel') {
             $frames = @('er_event_harem_hotel_cg','er_event_harem_hotel_cg_2','er_event_harem_hotel_cg_3')
             Assert (($seen -join '|') -ceq ($frames -join '|')) "Incorrect dual_night_hotel CG sequence (seen: $($seen -join '|'))"
+            Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
+        }
+        if ($id -ceq 'rev_ride') {
+            Assert (($seen -join '|') -ceq 'er_event_revolution_ride_cg|er_event_revolution_ride_cg_2') "Incorrect rev_ride CG sequence (seen: $($seen -join '|'))"
             Write-Output "PASS $id linear displayed $($seen -join ' -> ')"
         }
         if ($id -ceq 'rev_night_departure') {
@@ -356,6 +367,7 @@ Choose;$bed.OnEndDayButtonClick();CrossNight
 foreach($outing in @($false,$true)) {
     Fresh 73;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67);$store.healthData.wentToAfterhoursLastNight=$outing
     [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+    [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_pool',70)
     [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
     [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_hotel',72)
     $bed.OnEndDayButtonClick()
@@ -366,6 +378,7 @@ foreach($outing in @($false,$true)) {
 # An unseen Harem bedtime CG on D+6 must play before dual_final_shop locks it out.
 Fresh 73;Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+[ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_pool',70)
 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
 $bed.OnEndDayButtonClick()
 $line = [DialogUIManager]::TestInstance.currentDialog
@@ -595,7 +608,7 @@ Assert ($secExprCount -ge 4) "Companion SEC Eleanor lines in dv01 lost expressio
 
 $visits=@{
     'love_night_book'=54;'love_night_supper'=61;'love_night_bathhouse'=67;
-    'dual_night_bath'=69;'dual_night_fireworks'=71;'dual_night_hotel'=72;
+    'dual_night_bath'=69;'dual_night_pool'=70;'dual_night_fireworks'=71;'dual_night_hotel'=72;
     'maid_night_steps'=55;'maid_night_costume'=58;'maid_night_encore'=61;
     'rev_ride'=58;'rev_night_departure'=62;'rev_night_jacket'=73;'rev_night_barracks'=74
 }
@@ -607,13 +620,19 @@ foreach($id in $visits.Keys){
             'love_night_supper' { Love;[EleanorRomance.LoveState]::Act2Done=$true }
             'love_night_bathhouse' { Love;[EleanorRomance.LoveState]::A3T3Done=$true;[EleanorRomance.LoveState]::LastImportantDay=65 }
             'dual_night_bath' { Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67) }
+            'dual_night_pool' {
+                Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+            }
             'dual_night_fireworks' {
                 Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
                 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_pool',70)
             }
             'dual_night_hotel' {
                 Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
                 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+                [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_pool',70)
                 [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
             }
             'maid_night_steps' { Maid;[EleanorRomance.MaidState]::Progress=24;[EleanorRomance.MaidV2State]::Act2Done=$true;[EleanorRomance.MaidV2State]::Act3Done=$true }
@@ -659,7 +678,7 @@ foreach($id in $visits.Keys){
         Assert ((Mark $id) -eq $visits[$id] -and $store.visitLeftTonight -eq 0 -and $store.healthData.wentToAfterhoursLastNight) "Wrong scene or changed outing result for $id."
         $bed.OnEndDayButtonClick();CrossNight
 }
-'PASS all 13 linear nights + pure-linear CG stage theatre (no branch-gated CGs), exact authored captions even without art, one save after each.'
+'PASS all 14 linear nights + pure-linear CG stage theatre (no branch-gated CGs), exact authored captions even without art, one save after each.'
 
 # Verify 4-route pure-linear multi-CG playback and mid-dialogue `切图` directive.
 foreach ($b2Case in @(
@@ -682,6 +701,7 @@ foreach ($b2Case in @(
         'dual' {
             Dual;[EleanorRomance.DualState]::Complete('dv13');[EleanorRomance.DualState]::SetSceneDay('dv13',67)
             [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_bath',69)
+            [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_pool',70)
             [ModHelper]::SetModDataInt('eleanor_romance','er.cg.dual_night_fireworks',71)
         }
         'rev'  { [EleanorRomance.RomanceState]::MotherState=2;[EleanorRomance.RomanceState]::Route=3;[EleanorRomance.RomanceState]::RevVersion=2;[EleanorRomance.RevolutionV2State]::Progress=286;[EleanorRomance.RomanceState]::RevComplete=$true;[ModHelper]::SetModDataInt('eleanor_romance','er.cg.rev_night_jacket',73) }
@@ -791,7 +811,7 @@ Assert ($counts.sleep -eq 1) 'ChapterMorningPatch did not clear stale sleepStart
 # any CG chapter through its normal trigger (bedtime, trade or closing walk-in).
 $cgDebug = @{
     'love_night_book'='bedtime'; 'love_night_supper'='bedtime'; 'love_night_bathhouse'='bedtime';
-    'love_night_stay'='stay'; 'dual_night_bath'='bedtime'; 'dual_night_fireworks'='bedtime';
+    'love_night_stay'='stay'; 'dual_night_bath'='bedtime'; 'dual_night_pool'='bedtime'; 'dual_night_fireworks'='bedtime';
     'dual_night_hotel'='bedtime'; 'maid_night_steps'='bedtime'; 'maid_night_costume'='bedtime';
     'maid_night_encore'='bedtime'; 'rev_ride'='bedtime'; 'rev_night_departure'='bedtime';
     'rev_night_jacket'='bedtime'; 'rev_night_barracks'='bedtime';
@@ -800,7 +820,7 @@ $cgDebug = @{
     'rev_trade_sill'='trade'; 'rev_trade_wrist'='trade';
     'love_day_promenade'='closing'; 'maid_stage_soundcheck'='closing'
 }
-Assert ($cgDebug.Count -eq 24) 'Expected 24 CG chapters in the debug entry check.'
+Assert ($cgDebug.Count -eq 25) 'Expected 25 CG chapters in the debug entry check.'
 foreach ($id in $cgDebug.Keys) {
     Fresh 60
     $msg = Hook ChapterVisits DebugPlay @($id)
@@ -837,7 +857,7 @@ Assert ($msg -like '已启动 CG 章节*' -and $msg -like '*love_day_promenade*'
 FinishClosingWalkIn;Choose
 FinishCgStage 'love_day_promenade' 0
 Assert ((Mark love_day_promenade) -eq 60) 'DebugPlay closing walk-in did not complete.'
-'PASS DebugPlay starts all 24 CG chapters with rebuilt route state and completes bedtime and closing examples.'
+'PASS DebugPlay starts all 25 CG chapters with rebuilt route state and completes bedtime and closing examples.'
 
 # The caption page's Continue button persists on the CG stage and advances the same dialogue.
 $hideToggle = Method $mod 'EleanorRomance.CgStageBackdrop' 'BuildHideToggle'

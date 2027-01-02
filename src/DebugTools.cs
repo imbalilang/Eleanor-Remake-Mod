@@ -724,6 +724,7 @@ namespace EleanorRomance
             AddCgChapter("后宫 听色情故事", "dual_trade_dice");
             AddCgChapter("后宫 莉迪亚邀请", "dual_night_bath");
             AddCgChapter("后宫 争宠", "dual_trade_brooch");
+            AddCgChapter("后宫 恒温水疗池", "dual_night_pool");
             AddCgChapter("后宫 双人接吻", "dual_night_fireworks");
             AddCgChapter("后宫 双人床上邀请", "dual_night_hotel");
             AddCgChapter("革命军 坐在窗沿", "rev_trade_sill");

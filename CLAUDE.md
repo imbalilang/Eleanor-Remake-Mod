@@ -116,3 +116,9 @@ Operational notes:
 - Build with `bash build.sh` only when a deploy to the local game is intended; use `dotnet build` for compile-only checks.
 - Keep release evidence in `dist/` and release notes in `docs/archive/releases/RELEASE_*.md`.
 - Keep all DLL/executable rollback copies outside the entire installed mod directory (for example in workspace `dist/`). Renaming a DLL to `.bak` inside the mod still triggers the game's `payload-file` rejection. After any local deployment, run `tools/scan_package.ps1` against the actual installed mod directory, not only a staging package, before reporting success.
+
+## Claude API routing priority (user requirement, 2027-01-02)
+
+- Whenever invoking Claude via API (Architect, Layer-2 text/multimodal QA, review scripts, etc.), **always use the third-party relay first** by reading `Url` (normalized to `.../v1`, i.e. `https://api.ccodezh.com/v1`) and `Key` from `C:\Users\Administrator\Desktop\ccodezh-claude.txt` (with relay slugs such as `claude-sonnet-5-6` / `claude-opus-5-6`). Never hardcode or print plaintext keys in code, docs, logs, or responses.
+- **Fall back to OpenRouter only after the primary relay rejects or fails** (HTTP 400/403/429/500/503, safety/content refusal including HTTP 200 refusal text, empty response, or `QA_INVALID` from dropped system prompts), using `C:\Users\Administrator\.openrouter\config.json` / `OPENROUTER_API_KEY` (`https://openrouter.ai/api/v1`, mapped to `anthropic/claude-*`).
+- Keep `MACRO_QA_*` and `ARCHITECT_*` pointing to the third-party primary with `*_FALLBACK_*` pointing to OpenRouter; do not bypass the third-party relay by hard-overriding `*_BASE_URL` directly to OpenRouter.

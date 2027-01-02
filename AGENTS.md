@@ -11,3 +11,11 @@
 - **交付**　按[复核流程](docs/CG_STYLE_REFINEMENT_WORKFLOW.md)检查机械轨。预先声明的近景按可见区域测量，弱匹配和不可测项须双审分别给出证据，未解决前禁止通过。核对完整的五项像素测量、原图、双板与脸板。像素 4/5 须双审逐项解释，3/5 及以下另对照母图与同级标尺。制作人和独立盲审分别提交 G1–G5、身份、表情及五项连续性证据，校准加目标与保护区，修改稿逐项核对七项变化，全部 PASS 且各自至少 7.8 分。大改换新盲审。作者审阅用 author-preview，正式交付须通过 verify。校准退步或停轮时可用 reassess 离线复评入选原稿，另存理由与双审，不覆盖历史、不恢复派发。候选单独存放，归档、实装和发布按用户授权范围执行。
 
 立绘、表情和所有 CG 参考[《少女当铺》的人物画法](Art/ART_REQUIREMENTS.md#人物画法)。保留成年身份，绘图提示省略具体岁数和外表年龄。以定稿立绘或统一表情校准五官，避免埃莉诺中脸拉长、眉眼过锐、下颌变硬或妆感过重。事件画风母图使用《一起醒来》，结局另按原作样张。
+
+# Claude API 调用通道优先级
+
+后续凡通过 API 调用 Claude（架构师、Layer-2 文本/多模态 QA、评审脚本等），一律**优先使用第三方中转主通道**，仅在**被拒、触发内容拦截/拒答、限流过载、报错或 `QA_INVALID` 后**再回退到 OpenRouter：
+
+- **主通道（优先）**：读取本机凭据文件 `C:\Users\Administrator\Desktop\ccodezh-claude.txt`（`Url` 补 `/v1` 即 `https://api.ccodezh.com/v1` 及其中 `Key`），模型使用短名（如 `claude-sonnet-5-6`、`claude-opus-5-6`）；勿将明文密钥写入仓库文件、日志或回复。
+- **回退通道（被拒/失败后）**：自动回退至 OpenRouter（凭据与代理见 `C:\Users\Administrator\.openrouter\config.json` 或 `OPENROUTER_API_KEY`，端点 `https://openrouter.ai/api/v1`，模型映射为 `anthropic/claude-*`）。
+- 运行 `game-dialogue-pipeline` 等脚本时保持 `MACRO_QA_*` / `ARCHITECT_*` 走主通道 + `*_FALLBACK_*` 指向 OpenRouter，**禁止绕过主通道直接把 `*_BASE_URL` 写死为 OpenRouter**。

@@ -1,0 +1,148 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg02_bust_cal_v1.png",
+  "candidate_sha256": "1300af52aad9d96228f47250f15afb8626957140889cd94fe11a41468b04c63c",
+  "chars": [
+    "lydia"
+  ],
+  "outfits": [
+    "lydia_white_bunny"
+  ],
+  "peers": [
+    "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg01_cal_v1_960.png",
+    "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg03_cal_v1_960.png"
+  ],
+  "swatch_mode": "auto",
+  "include_swatch": false,
+  "include_lab_telemetry": false,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 30250,
+  "usage": {
+    "input_tokens": 7368,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1947,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1293
+    }
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            217,
+            151,
+            130
+          ],
+          "hex": "#D99782",
+          "lab": [
+            68.4,
+            22.2,
+            21.0
+          ],
+          "b_minus_a": -1.2
+        },
+        "ref_hair": {
+          "rgb": [
+            206,
+            143,
+            122
+          ],
+          "hex": "#CE8F7A",
+          "lab": [
+            65.1,
+            21.2,
+            21.1
+          ],
+          "b_minus_a": -0.2
+        },
+        "cand_skin": {
+          "rgb": [
+            252,
+            191,
+            168
+          ],
+          "hex": "#FCBFA8",
+          "lab": [
+            82.3,
+            18.9,
+            20.1
+          ],
+          "b_minus_a": 1.2
+        },
+        "ref_skin": {
+          "rgb": [
+            250,
+            194,
+            170
+          ],
+          "hex": "#FAC2AA",
+          "lab": [
+            83.0,
+            16.6,
+            19.7
+          ],
+          "b_minus_a": 3.1
+        },
+        "hair_dE": 3.4,
+        "hair_dL": 3.3,
+        "skin_dE": 2.4,
+        "skin_dL": -0.7,
+        "skin_db": 0.4,
+        "skin_b_minus_a_delta": -1.9
+      }
+    },
+    "advisories": []
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg02\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg02\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg02\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（图2中琥珀色眼型、粗上眼线、下颌与年龄感同立绘及两张兄弟CG一致；额缝窄，眉心垂缕保留，长发大束顺滑，侧躺造成的刘海偏移属正常动态）\n- 红灯2_发色肤色跨镜漂移：无（图1、图2中浅灰棕发与暖桃肤色和兄弟CG一致，未见发暗、焦糖化或偏黄；本次未附L1读数，按实图判断）\n- 红灯3_可见解剖与逐指硬伤：无（头颈肩连接成立；前臂遮住部分腰部，臀腿虽隆起较高，但侧卧轮廓与腿间分界可辨，未见融合；手大部出画，可见部分无明确缺指、多指或断腕）\n- 红灯4_服饰配饰结构错漏：无（低切竖缝半罩杯、白色连腿衣、素兔耳、金扣宽腕套、金顶珍珠耳坠均符合契约，无禁戴玫瑰或领结；图3真源卡疑似候选图自身抠图，不作独立佐证，以契约和兄弟CG为准）\n- 红灯5_空间透视与世界观穿帮：无（舱窗星空、壁灯、管线、红色床头与枕被同兄弟CG场景相符，新露出的通风口不违和，无明显悬空或透视撕裂）\n- 红灯6_同章三联画风割裂：无（线稿、赛璐璐明暗和高光处理统一；白腿及兔耳边缘略有锯齿，未到画风割裂程度）\n- 质检结论：PASS\n- 一句话冷读裁决：人物、发色、服装和场景均与同章兄弟CG同源，未见阻断级硬伤或两项以上漂移叠加，可放行。",
+  "verdict": "PASS",
+  "ship_allowed": true,
+  "model_verdict": "PASS",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "图2中琥珀色眼型、粗上眼线、下颌与年龄感同立绘及两张兄弟CG一致；额缝窄，眉心垂缕保留，长发大束顺滑，侧躺造成的刘海偏移属正常动态"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "图1、图2中浅灰棕发与暖桃肤色和兄弟CG一致，未见发暗、焦糖化或偏黄；本次未附L1读数，按实图判断"
+    },
+    "red3_anatomy_hands": {
+      "hit": false,
+      "detail": "头颈肩连接成立；前臂遮住部分腰部，臀腿虽隆起较高，但侧卧轮廓与腿间分界可辨，未见融合；手大部出画，可见部分无明确缺指、多指或断腕"
+    },
+    "red4_costume_props": {
+      "hit": false,
+      "detail": "低切竖缝半罩杯、白色连腿衣、素兔耳、金扣宽腕套、金顶珍珠耳坠均符合契约，无禁戴玫瑰或领结；图3真源卡疑似候选图自身抠图，不作独立佐证，以契约和兄弟CG为准"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "舱窗星空、壁灯、管线、红色床头与枕被同兄弟CG场景相符，新露出的通风口不违和，无明显悬空或透视撕裂"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿、赛璐璐明暗和高光处理统一；白腿及兔耳边缘略有锯齿，未到画风割裂程度"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [],
+  "critical_hits": [],
+  "summary": "人物、发色、服装和场景均与同章兄弟CG同源，未见阻断级硬伤或两项以上漂移叠加，可放行。",
+  "reason": "0/6 red flags"
+}

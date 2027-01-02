@@ -17,6 +17,9 @@ def classify(state, metrics):
     contact=close and bool(spec.get('support'))
     poses=metrics['pose_diff']
     require(set(poses)==set(state['chars'].split(',')),'Unexpected pose subjects')
+    for msg in metrics['mechanical_alerts']+metrics['mechanical_uncertain']:
+        if msg.startswith('[frame] '):
+            raise ValueError('Frame border defect: ' + msg)
     issues={}
     def add(person, code, message, kind='REVIEW'):
         issues[f'{person}/{code}']=dict(kind=kind,message=message)
@@ -33,7 +36,10 @@ def classify(state, metrics):
             if not msg.startswith('['+person+'] '):
                 continue
             label=msg.split('] ',1)[1].split(':',1)[0].split(' ',1)[0]
-            if label in ('MISSING_SHOULDER','FIG1_POSE_UNVERIFIED') and close:
+            cand_miss = set(pose['cand_metrics'].get('missing_shoulder') or [])
+            fig1_miss = set(pose['fig1_metrics'].get('missing_shoulder') or [])
+            fig1_single_occlusion = bool(cand_miss) and cand_miss <= fig1_miss and len(cand_miss) == 1
+            if label in ('MISSING_SHOULDER', 'FIG1_POSE_UNVERIFIED') and (close or not cand_miss or fig1_single_occlusion):
                 add(person,label,msg,'UNMEASURABLE')
             elif label=='FACE_MISSING' and close:
                 add(person,label,msg,'UNMEASURABLE')
@@ -60,7 +66,7 @@ def classify(state, metrics):
             if state['shot_type']!='pov_headless':
                 floor={'intimate':.13,'dual':.095,'fullbody':.095,'wide':0}[state['shot_type']]
                 require(finite(height) and 0<height<=1 and height>=floor,'Face below required framing')
-    require(all(any(msg.startswith('['+c+'] ') for c in state['chars'].split(','))
+    require(all(msg.startswith('[frame] ') or any(msg.startswith('['+c+'] ') for c in state['chars'].split(','))
                 for msg in metrics['mechanical_alerts']+metrics['mechanical_uncertain']),
             'Unassigned pose alert')
     if len(poses)>1:

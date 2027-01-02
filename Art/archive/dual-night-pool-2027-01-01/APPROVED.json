@@ -1,0 +1,51 @@
+{
+  "event": "dual_night_pool",
+  "slot": "CG01",
+  "title": "恒温水疗池 CG01（后宫线第 16 张收官 CG · 上层区玻璃穹顶泳池双人泳衣）",
+  "status": "已按作者指令正式实装进游戏：运行图落地 Textures/Items/er_event_harem_pool_cg.png，新增独立夜间章节 dual_night_pool《恒温水疗池》（dv13+3 晚），同步四语文本、相册第 9 格（后宫线 16/16，四线 16/16/16/16 = 64 格全满收官）及编译回归校验。",
+  "approved_at": "2027-01-01T20:51:00+08:00",
+  "installed_at": "2027-01-02T00:22:00+08:00",
+  "pipeline": "game-art-pipeline v3.2 (S1-A hub:1552183 mirrored -> Grok 1K structure -> OpenAI 2.6 Flare restyle -> arm fix -> Scheme A dual-scale + 0.95% 2-diamond earring tile -> Lydia 32F teardrop dial-back -> v3 full-torso proportion & dual-pelvis alignment -> Upgraded Authorized Claude 5.6 0/6 PASS)",
+  "planned_runtime": "Textures/Items/er_event_harem_pool_cg.png",
+  "installed": true,
+  "installed_path": "Textures/Items/er_event_harem_pool_cg.png",
+  "installed_sha256": "6d0933b3233e8e910c103dd00c80287d4c48b10fc18d381ccdd096334cda9253",
+  "pose_lineage": {
+    "r18hub_file_id": 1552183,
+    "work_uid": "a76c581d42ce4358",
+    "source_sha256": "8cace30b54f6a9959163d1829ae374c558557828370d84f4543d201f7a44e3ce",
+    "mirror": true,
+    "crop": [
+      4,
+      60,
+      2996,
+      1743
+    ],
+    "structure_base": "Art/dual-night-pool-cg01-v32-2027-01-01/cg-gate/b.png",
+    "structure_base_sha256": "e14e5ebf62229c4910003cf1b51dc03e33a9ebf19945806783c9fd910a64d872"
+  },
+  "shots": {
+    "CG01": {
+      "beat": "上层区玻璃穹顶恒温水疗池·双人泳衣并肩回眸",
+      "master": "CG01-master-1536x864.png",
+      "master_size": [
+        1536,
+        864
+      ],
+      "master_sha256": "1ea7c4b6fb545094dc7b114f67208358c49085f4d00a7f97a1f491ae660574be",
+      "runtime_archive": "CG01-960.png",
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "6d0933b3233e8e910c103dd00c80287d4c48b10fc18d381ccdd096334cda9253",
+      "provider": "openai",
+      "model": "openai/gpt-image-2.6-flare",
+      "prompt_file": "CG01-final-prompt.txt",
+      "adversarial_qa": "CG01-adversarial-qa.json",
+      "adversarial_qa_verdict": "PASS (claude-sonnet-5-6, 0/6 red flags)",
+      "metrics_file": "CG01-metrics.json",
+      "source_master": "Art/dual-night-pool-cg01-v32-restyle-2027-01-01/v3_openai_master.png"
+    }
+  }
+}

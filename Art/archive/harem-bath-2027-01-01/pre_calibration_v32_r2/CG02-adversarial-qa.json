@@ -1,0 +1,152 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\dual-night-bath-cg02-v32-r2-2027-01-01\\cg-gate\\b.png",
+  "candidate_sha256": "e7dcd5e81030f1ed375b00f5edd29a0c03f874f2fd1d8b4b74add9483bbe9bab",
+  "chars": [
+    "lydia"
+  ],
+  "outfits": [
+    "lydia_white_bunny"
+  ],
+  "peers": [
+    "Textures\\Items\\er_event_harem_bath_cg.png",
+    "Textures\\Items\\er_event_harem_bath_cg_3.png"
+  ],
+  "swatch_mode": "auto",
+  "include_swatch": false,
+  "include_lab_telemetry": false,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 26953,
+  "usage": {
+    "input_tokens": 7368,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1517,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 876
+    }
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            194,
+            140,
+            121
+          ],
+          "hex": "#C28C79",
+          "lab": [
+            63.0,
+            18.1,
+            18.3
+          ],
+          "b_minus_a": 0.2
+        },
+        "ref_hair": {
+          "rgb": [
+            212,
+            142,
+            122
+          ],
+          "hex": "#D48E7A",
+          "lab": [
+            65.3,
+            24.2,
+            21.6
+          ],
+          "b_minus_a": -2.6
+        },
+        "cand_skin": {
+          "rgb": [
+            245,
+            197,
+            177
+          ],
+          "hex": "#F5C5B1",
+          "lab": [
+            83.2,
+            14.2,
+            16.5
+          ],
+          "b_minus_a": 2.3
+        },
+        "ref_skin": {
+          "rgb": [
+            247,
+            185,
+            162
+          ],
+          "hex": "#F7B9A2",
+          "lab": [
+            80.2,
+            19.4,
+            20.7
+          ],
+          "b_minus_a": 1.3
+        },
+        "hair_dE": 7.3,
+        "hair_dL": -2.3,
+        "skin_dE": 7.3,
+        "skin_dL": 3.0,
+        "skin_db": -4.2,
+        "skin_b_minus_a_delta": 1.0
+      }
+    },
+    "advisories": []
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\dual-night-bath-cg02-v32-r2-2027-01-01\\cg-gate\\qa\\claude56_v12_audit\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\dual-night-bath-cg02-v32-r2-2027-01-01\\cg-gate\\qa\\claude56_v12_audit\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\dual-night-bath-cg02-v32-r2-2027-01-01\\cg-gate\\qa\\claude56_v12_audit\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（眉心垂缕、窄额缝、粗顺长发片、金琥珀眼与脸型年龄感同立绘及兄弟CG一致。正脸视角和微张嘴属动态差异）\n- 红灯2_发色肤色跨镜漂移：无（发色比兄弟CG略偏灰、暖度稍低，但明度接近，未变深栗或焦糖。肤色仍为浅暖桃色，无发黄或小麦皮）\n- 红灯3_可见解剖与逐指硬伤：无（头颈肩衔接正常。双腿屈膝分开，左右分离清楚，无粘连，腰胯下缘出画。双手部分被肩发遮挡，可见手指和手腕未见明确缺指、多指或断腕）\n- 红灯4_服饰配饰结构错漏：有（兄弟CG与真源卡是超低切浅半罩杯，仅托住下半胸。候选是高耸的大面积心形束身罩杯，包覆明显增高，中央呈深V尖角，正是契约明确禁止的版型。兔耳、袖口、耳坠正确，无多余玫瑰或领结）\n- 红灯5_空间透视与世界观穿帮：无（暖色壁灯、管线、酒红软包床头和枕头与同章一致。舱窗未入画，墙面偏棕属轻微差异，无透视撕裂）\n- 红灯6_同章三联画风割裂：无（线稿、赛璐璐阴影和色彩体系同源。白色衣料高光略强，但不构成异画师感）\n- 质检结论：REJECT\n- 一句话冷读裁决：人和画风对得上，但胸衣做成了契约禁止的高包覆心形罩杯，须按兄弟CG的低切浅半罩杯重做上身版型后复审。",
+  "verdict": "REJECT",
+  "ship_allowed": false,
+  "model_verdict": "REJECT",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "眉心垂缕、窄额缝、粗顺长发片、金琥珀眼与脸型年龄感同立绘及兄弟CG一致。正脸视角和微张嘴属动态差异"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "发色比兄弟CG略偏灰、暖度稍低，但明度接近，未变深栗或焦糖。肤色仍为浅暖桃色，无发黄或小麦皮"
+    },
+    "red3_anatomy_hands": {
+      "hit": false,
+      "detail": "头颈肩衔接正常。双腿屈膝分开，左右分离清楚，无粘连，腰胯下缘出画。双手部分被肩发遮挡，可见手指和手腕未见明确缺指、多指或断腕"
+    },
+    "red4_costume_props": {
+      "hit": true,
+      "detail": "兄弟CG与真源卡是超低切浅半罩杯，仅托住下半胸。候选是高耸的大面积心形束身罩杯，包覆明显增高，中央呈深V尖角，正是契约明确禁止的版型。兔耳、袖口、耳坠正确，无多余玫瑰或领结"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "暖色壁灯、管线、酒红软包床头和枕头与同章一致。舱窗未入画，墙面偏棕属轻微差异，无透视撕裂"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿、赛璐璐阴影和色彩体系同源。白色衣料高光略强，但不构成异画师感"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [
+    "red4_costume_props"
+  ],
+  "critical_hits": [
+    "red4_costume_props"
+  ],
+  "summary": "人和画风对得上，但胸衣做成了契约禁止的高包覆心形罩杯，须按兄弟CG的低切浅半罩杯重做上身版型后复审。",
+  "reason": "Blocked by flags=['red4_costume_props'] (model=REJECT)"
+}

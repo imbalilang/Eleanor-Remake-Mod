@@ -1,0 +1,29 @@
+{
+  "mode": "MAIN_AGENT_HOSTILE_PROSECUTOR_V1",
+  "candidate": "Art\\dual-night-bath-cg02-v32-r2-2027-01-01\\cg-gate\\b.png",
+  "candidate_sha256": "e7dcd5e81030f1ed375b00f5edd29a0c03f874f2fd1d8b4b74add9483bbe9bab",
+  "counts": {
+    "1_forehead_and_center_bangs": {
+      "status": "PASS",
+      "indictment": "对照1:1等头高四图板(panel_2)：极窄倒V额缝与眉心内收垂缕刘海与高清立绘、Peer 1(er_event_harem_bath_cg)及Peer 2(cg_3)完全同源，彻底消除大光额头。"
+    },
+    "2_hair_ribbon_texture_and_silhouette": {
+      "status": "PASS",
+      "indictment": "粗宽顺滑直垂赛璐璐大发片配头顶亮白锯齿高光环，与Peer 1高度一致，零细碎法式小卷毛。"
+    },
+    "3_face_proportion_eyes_and_age": {
+      "status": "PASS",
+      "indictment": "微挑细长金琥珀杏眼、粗实暖深棕上眼线、柔和圆润颊线与微晕斜线腮红、短圆下颌及点状小鼻与立绘及兄弟CG年龄感完全一致，既无r4老态拉长脸亦无r1过度萌化圆眼。"
+    },
+    "4_peer_color_lineart_and_garment_cut": {
+      "status": "PASS",
+      "indictment": "发色#C28C79 vs 兄弟#D48E7A(dL=-2.3, dE=7.3, 0预警)、肤色#F5C5B1 vs #F7B9A2(d(b-a)=+1.0)零发黄；4x放大为清脆1-1.5px暖深棕像素阶梯轮廓；白兔装已压回极低切半罩杯(包覆约下45%乳房露出丰满上胸)；双臂对称外展白袖口单金扣与暖光黄铜笼灯/酒红竖条床头严格连戏；兔耳构图(左耳微出顶边+右耳向右侧平扫)与Peer 1完全一致。"
+    },
+    "5_compound_drift_veto": {
+      "status": "PASS",
+      "marginal_drift_count": 0,
+      "indictment": "5项逐条有罪推定核查均未检出硬伤或多项漂移叠加(marginal_drift_count=0)，放行进入独立盲测与授权Claude 5.6正交补盲AND门。"
+    }
+  },
+  "verdict": "PASS"
+}

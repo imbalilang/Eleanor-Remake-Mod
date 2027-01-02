@@ -434,36 +434,28 @@ def run_macro_qa(
     user_payload = build_multimodal_user_content(user_text, imgs)
     token_budget = max_tokens or int(os.environ.get("MACRO_QA_MAX_TOKENS", str(DEFAULT_MACRO_QA_MAX_TOKENS)))
 
-    resolved_base = (
+    resolved_base = llm_mod.normalize_base_url(
         base_url
         or os.environ.get("MACRO_QA_BASE_URL", "").strip()
         or os.environ.get("OPENROUTER_BASE_URL", "").strip()
         or DEFAULT_BASE_URL
-    ).rstrip("/")
+    )
     resolved_key = (
         api_key
         or os.environ.get("MACRO_QA_API_KEY", "").strip()
         or os.environ.get("OPENROUTER_API_KEY", "").strip()
     )
-    # Multimodal vision reliability: third-party text relays often drop/fail base64 vision or R18 prompts;
-    # prefer OpenRouter directly when CG images are attached and caller did not pin an explicit --base-url.
-    if imgs and not base_url and "openrouter.ai" not in resolved_base.lower() and os.environ.get("OPENROUTER_API_KEY", "").strip():
-        resolved_base = (os.environ.get("OPENROUTER_BASE_URL", "").strip() or DEFAULT_BASE_URL).rstrip("/")
-        resolved_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-        if "/" not in model_name:
-            model_name = DEFAULT_MACRO_QA_MODEL
-        client = None
 
     if client is None and not resolved_key:
         raise RuntimeError(
             "Neither MACRO_QA_API_KEY nor OPENROUTER_API_KEY is set. Export one before running eval_macro_qa.py."
         )
 
-    fb_base = (
+    fb_base = llm_mod.normalize_base_url(
         os.environ.get("MACRO_QA_FALLBACK_BASE_URL", "").strip()
         or os.environ.get("OPENROUTER_BASE_URL", "").strip()
         or DEFAULT_BASE_URL
-    ).rstrip("/")
+    )
     fb_key = (
         os.environ.get("MACRO_QA_FALLBACK_API_KEY", "").strip()
         or os.environ.get("OPENROUTER_API_KEY", "").strip()
@@ -473,6 +465,8 @@ def run_macro_qa(
     qa_temp_env = os.environ.get("MACRO_QA_TEMPERATURE", "0.0").strip()
     qa_temperature: Optional[float] = float(qa_temp_env) if qa_temp_env else 0.0
 
+    # Always attempt the configured primary Claude endpoint (e.g. third-party relay) FIRST,
+    # falling back to OpenRouter only on HTTP error, safety refusal, empty response, or QA_INVALID/QA_INCOMPLETE.
     call_res = llm_mod.chat_complete_with_fallback(
         sys_prompt=sys_prompt,
         user_prompt=user_payload,
@@ -489,6 +483,33 @@ def run_macro_qa(
         client=client,
     )
     parsed = parse_macro_qa_report(call_res["text"], finish_reason=call_res.get("finish_reason"))
+    if (
+        not call_res.get("fallback_used")
+        and parsed["verdict"] in ("QA_INVALID", "QA_INCOMPLETE")
+        and fb_key
+        and fb_base.rstrip("/") != resolved_base.rstrip("/")
+    ):
+        fb_resolved_model = fb_model or llm_mod.map_model_for_endpoint(model_name, fb_base, DEFAULT_MACRO_QA_MODEL)
+        print(
+            f"  [{'MACRO-QA-MM' if imgs else 'MACRO-QA'} FALLBACK] primary ({resolved_base}) returned "
+            f"{parsed['verdict']} ({parsed.get('invalid_reasons')}); retrying on {fb_base} ({fb_resolved_model})...",
+            flush=True,
+        )
+        fb_res = llm_mod.chat_complete_with_fallback(
+            sys_prompt=sys_prompt,
+            user_prompt=user_payload,
+            model=fb_resolved_model,
+            base_url=fb_base,
+            api_key=fb_key,
+            max_tokens=token_budget,
+            temperature=qa_temperature,
+            timeout=180,
+            label="MACRO-QA-FB",
+        )
+        fb_res["fallback_used"] = True
+        fb_res["fallback_reason"] = f"primary_returned_{parsed['verdict']}"
+        call_res = fb_res
+        parsed = parse_macro_qa_report(call_res["text"], finish_reason=call_res.get("finish_reason"))
     parsed.update({k: call_res[k] for k in ("model", "base_url", "fallback_used", "fallback_reason", "finish_reason", "elapsed_s", "cost_usd", "usage")})
     parsed["multimodal"] = bool(imgs)
     parsed["cg_images"] = [p.name for p in imgs]

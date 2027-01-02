@@ -706,6 +706,34 @@ class Gate(unittest.TestCase):
         metrics['hair_color']['hue_delta_deg'] = 10
         self.assertEqual(g.qa.diagnostics(metrics)['hair']['verdict'], 'FAIL')
 
+    def test_producer_self_check_is_private_and_bound_to_current_preview(self):
+        self.choose()
+        result = g.compare(self.folder, 'b')
+        path = self.d/'b.producer.json'
+        form = g.read(path)
+        self.assertNotIn('self_check', g.read(self.d/'b.critic.json'))
+        def preview():
+            return g.author_preview(self.folder, 'b')['self_check']
+        self.assertEqual(len(preview()['pending']), 16)
+        for row in form['self_check'].values():
+            row.update(status='PASS', evidence='fixture')
+        form['self_check']['08_palms'].update(status='NA', evidence=' ')
+        form['self_check']['14_surface'].update(status='FAIL', evidence='different hands')
+        path.write_text(json.dumps(form), encoding='utf-8')
+        check = preview()
+        self.assertFalse(check['resolved'])
+        self.assertEqual(list(check['pending']), ['08_palms'])
+        self.assertEqual(list(check['issues']), ['14_surface'])
+        form['self_check']['08_palms']['evidence'] = 'hands cropped out'
+        form['self_check']['14_surface'].update(status='PASS', evidence='face and neck match')
+        path.write_text(json.dumps(form), encoding='utf-8')
+        self.assertTrue(preview()['resolved'])
+        self.assertEqual(len(g.preview_self_check(self.folder, 'b', 'other')['pending']), 16)
+        revision = self.folder/'cg-reviews'/'b'
+        revision.mkdir(parents=True, exist_ok=True)
+        g.write(revision/'request.json', {})
+        self.assertFalse(g.preview_self_check(self.folder, 'b', result['audit'])['resolved'])
+
     def test_four_of_five_needs_both_explanations_and_no_veto(self):
         self.choose()
         def outside(*args, **kwargs):
@@ -1227,6 +1255,346 @@ class Gate(unittest.TestCase):
         self.fill('a', 'critic', 'C')
         receipt = g.verify_export(self.d/'a.png')
         self.assertEqual(receipt['provider'], 'hunyuan')
+
+    def test_prompt_gate_blocks_aging_and_warns_advisories(self):
+        self.spec['direction'] = 'A mature statuesque woman stands in warm cabin lamp light smiling gently.'
+        (self.folder/'shot.json').write_text(json.dumps(self.spec))
+        self.review_fixture(g.scout.scout(self.folder, author=['pose.png']))
+        with self.assertRaisesRegex(ValueError, 'FACE_AGING_POLLUTION'):
+            g.reference_check(self.folder)
+        self.spec['direction'] = 'Warm cabin lamp light falls across her shoulders with half-lidded gentle eyes.'
+        self.spec['hunyuan'] = True
+        (self.folder/'shot.json').write_text(json.dumps(self.spec))
+        packet = g.reference_check(self.folder)
+        adv_codes = {a['code'] for a in packet['prompt_gate']['advisories']}
+        self.assertIn('SWATCH_ARM_MAGNET_WARN', adv_codes)
+        self.assertIn('EYE_SHRINK_ADVISORY', adv_codes)
+        self.assertIn('QUALITY_ADVISORY', adv_codes)
+
+    def test_hunyuan_recursion_blocked(self):
+        self.spec['hunyuan'] = True
+        self.start()
+        self.send()
+        # Simulate trying to chain the Hunyuan output a.png as Image 1 into a new Hunyuan round
+        child = self.root/'shot_recurse'
+        child.mkdir()
+        hy_img = self.d/'a.png'
+        spec2 = dict(self.spec, campaign='test_recurse', pose=str(hy_img))
+        (child/'shot.json').write_text(json.dumps(spec2))
+        self.review_fixture(g.scout.scout(child, author=[str(hy_img)]))
+        p2 = g.reference_check(child)
+        card = g.read(Path(p2['inspection']))
+        card['reviewer'] = 'test fixture'
+        for c in card['checks'].values():
+            c.update(keep='ok', exclude='ok', status='PASS')
+        Path(p2['inspection']).write_text(json.dumps(card))
+        g.lock(child)
+        with self.assertRaisesRegex(ValueError, 'HUNYUAN_RECURSION_BLOCKED'):
+            g.preview(child)
+
+    def test_corrupt_ledger_refuses_reset_and_diagnosis_written(self):
+        self.start()
+        def fail_a(cmd):
+            if Path(cmd[cmd.index('--out')+1]).stem == 'a':
+                raise ValueError('CONTENT_BLOCK_INPUT')
+            self.fake_generate(cmd)
+        g.generate.side_effect = fail_a
+        res = self.send()
+        self.assertEqual(res['a']['error_code'], 'CONTENT_BLOCK_INPUT')
+        self.assertIn('latency_ms', res['a'])
+        self.assertIn('request_bytes', res['a'])
+        self.assertTrue((self.d/'FAILURE_DIAGNOSIS.md').is_file())
+        diag_txt = (self.d/'FAILURE_DIAGNOSIS.md').read_text(encoding='utf-8')
+        self.assertIn('CONTENT_BLOCK_INPUT', diag_txt)
+        # Corrupt ledger must fail-closed, never silently reset
+        db_p = self.root/'Art/.cg-campaigns/requests.sqlite3'
+        db_p.write_bytes(b'NOT A VALID SQLITE DATABASE HEADER!!!')
+        with self.assertRaisesRegex(ValueError, 'CORRUPT_LEDGER'):
+            g.campaign.connect()
+
+    def test_rubric_guide_and_soft_notes_non_blocking(self):
+        self.start()
+        self.send()
+        obs_p = self.d/'cold/observations.json'
+        self.cold_fixture()
+        obs = g.read(obs_p)
+        obs['soft_notes'] = ['Tighter framing shows less background wall (non-blocking).']
+        obs_p.write_text(json.dumps(obs))
+        g.seal_cold(self.folder)
+        self.mark()
+        g.select(self.folder, 'b', 9, 'fixture')
+        g.compare(self.folder, 'b')
+        p_form = g.read(self.d/'b.producer.json')
+        self.assertIn('rubric_guide', p_form)
+        self.assertIn('G5', p_form['rubric_guide'])
+        self.assertEqual(p_form['soft_notes'], [])
+        for role in ('producer', 'critic'):
+            self.fill('b', role, role)
+            fp = self.d/f'b.{role}.json'
+            data = g.read(fp)
+            data['soft_notes'] = ['Minor softness on pillow edge (non-blocking).']
+            fp.write_text(json.dumps(data))
+        g.verify_export(self.d/'b.png')
+        # Exceeding 2 soft_notes is rejected
+        fp = self.d/'b.critic.json'
+        data = g.read(fp)
+        data['soft_notes'] = ['n1', 'n2', 'n3']
+        fp.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'soft_notes'):
+            g.verify_export(self.d/'b.png')
+
+    def test_garment_state_body_anchor_and_location_master(self):
+        # Configure optional body_master & scene_contracts in temp pack
+        Image.new('RGB', (160, 240), 'tan').save(self.root/'eleanor_body.png')
+        self.pack['characters']['eleanor']['body_master'] = 'eleanor_body.png'
+        self.pack['characters']['eleanor']['body_anchor'] = 'slender waist with balanced curves'
+        self.pack['world_contract']['scene_contracts'] = {'room': 'narrow wood cabin with warm wall lamp'}
+        (self.root/'pack.json').write_text(json.dumps(self.pack))
+        self.spec.update(garment_state='pulled_down_covered', scene_mode='replace_bg')
+        state = self.start()
+        self.assertEqual(len(state['refs']), 4)
+        self.assertTrue(state['refs'][3]['path'].endswith('location.png'))
+        self.assertIn('Body proportions:', state['prompt'])
+        self.assertIn('Room anchors:', state['prompt'])
+        with Image.open(state['refs'][1]['path']) as dual_id:
+            self.assertGreater(dual_id.width, 160)
+
+    def test_frame_letterbox_blocked_by_evidence(self):
+        state = self.start()
+        m = g.read(self.d/'pose_metrics.json')
+        m['pose_diff']['eleanor']['status'] = 'CLEAN'
+        m['mechanical_alerts'] = ['[frame] FRAME_LETTERBOX_BARS: top=4.0% bot=4.0%']
+        with self.assertRaisesRegex(ValueError, 'Frame border defect'):
+            g.qa.check_metrics(state, m)
+
+    def test_prompt_gate_blocks_character_color_contradiction_and_crown_trim(self):
+        pack = dict(self.pack)
+        pack['characters']['lydia']['color_anchors'] = {
+            'hair_required_any': ['ash-taupe', 'pale taupe'],
+            'hair_forbidden': ['warm honey', 'honey-taupe', 'chestnut'],
+            'skin_forbidden': ['tanned'],
+            'skin_recommended_any': ['porcelain', 'fair'],
+            'hairstyle_recommended_any': ['center-parted'],
+        }
+        bad_spec = {
+            'mode': 'redesign',
+            'cast': [{'char': 'lydia', 'outfit': 'lydia_white_bunny', 'identity_trim': [0.06, 0.19, 0.74, 0.81]}],
+            'direction': 'Warm amber cabin light with chunky warm honey-taupe hair locks across pillows.',
+        }
+        res = g.prompt_gate.evaluate_spec_and_prompt(bad_spec, ' '.join(['word'] * 120), pack=pack)
+        codes = {x['code'] for x in res['hard_redlines']}
+        self.assertFalse(res['passed'])
+        self.assertIn('IDENTITY_TRIM_CHOPS_CROWN', codes)
+        self.assertIn('CHAR_COLOR_CONTRADICTION', codes)
+        self.assertIn('CHAR_HAIR_ANCHOR_MISSING', codes)
+        good_spec = {
+            'mode': 'redesign',
+            'cast': [{'char': 'lydia', 'outfit': 'lydia_white_bunny', 'identity_trim': [0.05, 0.02, 0.75, 0.85]}],
+            'direction': 'Cool light ash-taupe hair with center-parted arched bangs and fair porcelain skin.',
+        }
+        res_ok = g.prompt_gate.evaluate_spec_and_prompt(good_spec, ' '.join(['word'] * 120), pack=pack)
+        self.assertTrue(res_ok['passed'], res_ok)
+
+    def test_adversarial_qa_fail_closed_blocks_verify_and_passes_on_clean_receipt(self):
+        self.spec['require_adversarial_qa'] = True
+        self.start()
+        self.send()
+        self.cold_fixture()
+        g.seal_cold(self.folder)
+        self.mark()
+        g.select(self.folder, 'b', 9, 'fixture')
+        info = g.compare(self.folder, 'b')
+        for role in ('producer', 'critic'):
+            self.fill('b', role, role)
+        # Missing required adversarial QA receipt must fail verify
+        with self.assertRaisesRegex(ValueError, 'Missing Layer-2 adversarial QA receipt'):
+            g.verify_export(self.d/'b.png')
+        # A REJECT adversarial QA receipt MUST block verify even though producer+critic both signed PASS!
+        audit = g.read(self.d/'b.audit.json')
+        reject_receipt = {
+            'audit': info['audit'],
+            'image': audit['image'],
+            'verdict': 'REJECT',
+            'ship_allowed': False,
+            'hit_flags': ['red1_face_hairstyle', 'red2_color_drift'],
+            'summary': 'Hair darkened and skin yellowed.',
+        }
+        g.write(self.d/'b.adversarial_qa.json', reject_receipt)
+        with self.assertRaisesRegex(ValueError, 'Layer-2 adversarial QA blocked verification'):
+            g.verify_export(self.d/'b.png')
+        # Replacing with a clean bound PASS receipt unblocks verify
+        (self.d/'b.adversarial_qa.json').unlink()
+        pass_receipt = dict(reject_receipt, verdict='PASS', ship_allowed=True, hit_flags=[], summary='0/6 red flags.')
+        g.write(self.d/'b.adversarial_qa.json', pass_receipt)
+        verified = g.verify_export(self.d/'b.png')
+        self.assertEqual(verified['candidate'], 'b')
+
+    def test_adversarial_qa_never_silently_falls_back_to_openrouter(self):
+        import os
+        import cg_adversarial_qa as aqa
+        saved = {k: os.environ.get(k) for k in ('ART_QA_API_KEY', 'ART_QA_BASE_URL', 'MACRO_QA_API_KEY', 'MACRO_QA_BASE_URL', 'OPENROUTER_API_KEY')}
+        try:
+            for k in ('ART_QA_API_KEY', 'ART_QA_BASE_URL', 'MACRO_QA_API_KEY', 'MACRO_QA_BASE_URL'):
+                os.environ.pop(k, None)
+            os.environ['OPENROUTER_API_KEY'] = 'sk-or-dummy-unauthorized'
+            self.assertEqual(aqa._resolve_endpoints(), [])
+            self.assertEqual(aqa._detect_api_style('https://api.ccodezh.com', 'claude-sonnet-5-6'), 'anthropic')
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+    def test_adversarial_qa_prosecutor_only_and_anti_self_deception(self):
+        import cg_adversarial_qa as aqa
+        # Put a misleading prose description in the temp pack and verify external QA card NEVER leaks it
+        self.pack['characters']['eleanor']['hair'] = 'MISLEADING_PROSE_TOKEN_BALD_FOREHEAD'
+        self.pack['characters']['eleanor']['face'] = 'MISLEADING_PROSE_TOKEN_MATURE_FACE'
+        pack_p = self.root / 'pack_debiased.json'
+        pack_p.write_text(json.dumps(self.pack), encoding='utf-8')
+        cand_p = self.folder / 'pose.png'
+        out_p = self.folder / 'prosecutor_out'
+        pkt = aqa.build_blind_packet(cand_p, ['eleanor'], pack_path=pack_p, out_dir=out_p, swatch_mode='never')
+        self.assertNotIn('MISLEADING_PROSE_TOKEN_BALD_FOREHEAD', pkt['user_text'])
+        self.assertNotIn('MISLEADING_PROSE_TOKEN_MATURE_FACE', pkt['user_text'])
+        self.assertIn('唯一真源', pkt['user_text'])
+        # prosecutor_only runs at $0 with zero endpoints and writes 5-count indictment scaffold
+        res = aqa.run_adversarial_qa(cand_p, ['eleanor'], pack_path=pack_p, out_dir=out_p, prosecutor_only=True)
+        self.assertTrue(res['prosecutor_only'])
+        scaf_p = Path(res['prosecutor_indictment'])
+        self.assertTrue(scaf_p.is_file())
+        scaf = json.loads(scaf_p.read_text(encoding='utf-8'))
+        self.assertEqual(scaf['mode'], 'MAIN_AGENT_HOSTILE_PROSECUTOR_V1')
+        self.assertIn('5_compound_drift_veto', scaf['counts'])
+        self.assertEqual(scaf['producer_questions'], aqa.SELF_QUESTIONS)
+        self.assertNotIn(aqa.SELF_QUESTIONS['08_palms'], pkt['user_text'])
+
+    def test_fig1_occluded_shoulders_routes_to_dual_pose_review(self):
+        import cg_evidence as ev
+        state = {'chars': 'eleanor', 'shot_type': 'fullbody', 'spec': {}}
+        base_metrics = {
+            'mechanical_alerts': [],
+            'mechanical_uncertain': ["[eleanor] FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder', 'R_shoulder']"],
+            'intimacy_scale': {'eleanor': {'face_h_over_img_h': 0.145}},
+            'pose_diff': {
+                'eleanor': {
+                    'available': True,
+                    'people': 1,
+                    'status': 'UNCERTAIN',
+                    'fig1_metrics': {'missing_shoulder': ['L_shoulder', 'R_shoulder']},
+                    'cand_metrics': {'face_h_over_img_h': 0.145, 'shoulder_width': 82.0},
+                }
+            },
+        }
+        # Clean candidate shoulders -> routed to mandatory dual pose_review (UNMEASURABLE)
+        issues = ev.classify(state, base_metrics)
+        self.assertIn('eleanor/FIG1_POSE_UNVERIFIED', issues)
+        self.assertEqual(issues['eleanor/FIG1_POSE_UNVERIFIED']['kind'], 'UNMEASURABLE')
+        # Single far shoulder occluded in BOTH Fig 1 and candidate -> routes to mandatory dual pose_review
+        single_occ = json.loads(json.dumps(base_metrics))
+        single_occ['mechanical_alerts'] = ["[eleanor] MISSING_SHOULDER: Candidate DWPose could not verify ['L_shoulder']"]
+        single_occ['pose_diff']['eleanor']['cand_metrics']['missing_shoulder'] = ['L_shoulder']
+        issues2 = ev.classify(state, single_occ)
+        self.assertIn('eleanor/MISSING_SHOULDER', issues2)
+        self.assertIn('eleanor/FIG1_POSE_UNVERIFIED', issues2)
+        # Missing shoulder NOT occluded in Fig 1, OR both shoulders missing -> still hard-blocks!
+        bad_metrics = json.loads(json.dumps(single_occ))
+        bad_metrics['pose_diff']['eleanor']['fig1_metrics']['missing_shoulder'] = []
+        with self.assertRaisesRegex(ValueError, 'MISSING_SHOULDER'):
+            ev.classify(state, bad_metrics)
+        both_miss = json.loads(json.dumps(single_occ))
+        both_miss['pose_diff']['eleanor']['cand_metrics']['missing_shoulder'] = ['L_shoulder', 'R_shoulder']
+        with self.assertRaisesRegex(ValueError, 'MISSING_SHOULDER'):
+            ev.classify(state, both_miss)
+
+    def test_optional_ccodezh_openai_channel_hybrid_draft_and_verify(self):
+        import os
+        self.start()
+        # Default preview remains pure openrouter with no job_channels
+        default_pv = g.preview(self.folder, 'draft')
+        self.assertEqual(default_pv['channel'], 'openrouter')
+        self.assertNotIn('job_channels', default_pv)
+        self.assertEqual(default_pv['jobs']['a'], g.OPENAI)
+
+        # Optional ccodezh preview switches only OpenAI branch (a) to gpt-image-2.6-1k; b stays Grok on openrouter
+        pv = g.preview(self.folder, 'draft', openai_channel='ccodezh')
+        self.assertEqual(pv['channel'], 'hybrid')
+        self.assertEqual(pv['job_channels'], {'a': 'ccodezh', 'b': 'openrouter'})
+        self.assertEqual(pv['jobs']['a'], g.CCODEZH_OPENAI_MODEL)
+        self.assertEqual(pv['jobs']['b'], g.GROK)
+        self.assertEqual(pv['options']['a'], {'size': '1280x720', 'n': 1})
+
+        # Missing ccodezh credentials fails closed BEFORE reserving SQLite budget
+        saved = {k: os.environ.get(k) for k in ('CCODEZH_IMAGE_KEY_FILE', 'CCODEZH_API_KEY', 'CODEXZH_API_KEY', 'CCODEZH_API_BASE_URL', 'CODEXZH_API_BASE_URL')}
+        try:
+            for k in saved:
+                os.environ.pop(k, None)
+            with patch.object(g, 'CCODEZH_CLI', g.ROUTER):
+                with self.assertRaisesRegex(ValueError, 'Missing ccodezh image API key'):
+                    g.dispatch(self.folder, 'draft', pv['token'], openai_channel='ccodezh')
+            from contextlib import closing
+            with closing(g.campaign.connect()) as db:
+                self.assertEqual(db.execute('SELECT COUNT(*) FROM calls').fetchone()[0], 0)
+
+            # With valid Url:/Key: file, hybrid dispatch invokes ccodezh CLI for a (accepting 1672x941) & openrouter for b
+            secret = 'sk-TESTSECRETKEY9999999999'
+            kf = self.root / 'ccodezh_test_key.txt'
+            kf.write_text(f'Url:https://api.ccodezh.com\nKey:{secret}\n', encoding='utf-8')
+            seen_cmds = {}
+
+            def hybrid_generate(cmd, *, env=None):
+                out = Path(cmd[cmd.index('--out') + 1])
+                seen_cmds[out.stem] = (list(cmd), env)
+                if out.stem == 'a':
+                    Image.new('RGB', (1672, 941), 'plum').save(out)
+                else:
+                    Image.new('RGB', (1280, 720), 'navy').save(out)
+
+            g.generate.side_effect = hybrid_generate
+            with patch.object(g, 'CCODEZH_CLI', g.ROUTER):
+                res = g.dispatch(self.folder, 'draft', pv['token'], openai_channel='ccodezh', ccodezh_key_file=str(kf))
+            self.assertEqual(res['a']['status'], 'output')
+            self.assertEqual(res['a']['channel'], 'ccodezh')
+            self.assertEqual(res['a']['size'], [1672, 941])
+            self.assertEqual(res['b']['status'], 'output')
+            self.assertEqual(res['b']['channel'], 'openrouter')
+            self.assertIn('--image', seen_cmds['a'][0])
+            self.assertNotIn('--ref', seen_cmds['a'][0])
+            self.assertEqual(seen_cmds['a'][1]['CODEXZH_API_BASE_URL'], 'https://api.ccodezh.com/v1')
+            self.assertEqual(seen_cmds['a'][1]['CODEXZH_API_KEY'], secret)
+            self.assertIn('--ref', seen_cmds['b'][0])
+            self.assertIsNone(seen_cmds['b'][1])
+            # Secret must NEVER leak into ledger request or receipt files
+            self.assertNotIn(secret, (self.d/'draft.request.json').read_text(encoding='utf-8'))
+            self.assertNotIn(secret, (self.d/'a.result.json').read_text(encoding='utf-8'))
+            # End-to-end verification resolves provider='openai' for gpt-image-2.6-1k
+            self.cold_fixture()
+            g.seal_cold(self.folder)
+            self.mark(winner='a')
+            g.select(self.folder, 'a', 9, 'fixture')
+            g.compare(self.folder, 'a')
+            self.fill('a', 'producer', 'p1')
+            self.fill('a', 'critic', 'c1')
+            verified = g.verify(self.folder, 'a', self.d/'a.png')
+            self.assertEqual(verified['provider'], 'openai')
+            # Repair preview with ccodezh channel targets 1024x1024 square patch
+            g.write(self.folder/'repair.review.json', dict(
+                base_sha256=res['a']['image']['sha256'], decision='FIX', axis='anatomy',
+                visible_issue='hand', source_check='ref', benefit='fix', risk='low'))
+            g.write(self.folder/'repair.json', dict(
+                parent='a', audit=g.read(self.d/'a.producer.json')['audit'],
+                defects=1, area='hand', evidence='finger', sfw=True, tile=[10, 10, 128], mask=[20, 20, 60, 60]))
+            rpv = g.preview(self.folder, 'repair', openai_channel='ccodezh')
+            self.assertEqual(rpv['channel'], 'ccodezh')
+            self.assertEqual(rpv['jobs']['repair'], g.CCODEZH_OPENAI_MODEL)
+            self.assertEqual(rpv['options']['repair'], {'size': '1024x1024', 'n': 1})
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 if __name__=='__main__':

@@ -23,11 +23,13 @@ WINDOW_KEYS = {
 
 
 def chapters(root=ROOT):
+    expected_per_file = {'E4_两位老板娘.md': 10}
     for path in sorted((root / 'Content/CG章节').glob('E*.md')):
         source = path.read_text(encoding='utf-8-sig')
         matches = list(HEAD.finditer(source))
-        if len(matches) != 9:
-            raise ValueError(f'{path.name}: expected nine chapters')
+        expected = expected_per_file.get(path.name, 9)
+        if len(matches) != expected:
+            raise ValueError(f'{path.name}: expected {expected} chapters, got {len(matches)}')
         for index, head in enumerate(matches):
             end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
             yield head[2], head[1], source[head.end():end].strip()
@@ -138,9 +140,9 @@ def check():
     import openpyxl
     source = list(chapters())
     w = openpyxl.load_workbook(ROOT / 'CG规划.xlsx', read_only=True, data_only=True)
-    master = {r[5]: (r[1], r[6]) for r in list(w['投放总表'].values)[7:43]}
+    master = {r[5]: (r[1], r[6]) for r in list(w['投放总表'].values)[7:44]}
     w.close()
-    assert len(source) == len(master) == len(set(s for s, _, _ in source)) == 36
+    assert len(source) == len(master) == len(set(s for s, _, _ in source)) == 37
     for scene, name, text in source:
         parse(scene, name, text)
         assert (name, caption(text)) == master[scene], scene
@@ -193,7 +195,7 @@ def check():
     assert '我送您回家' in native_wrap and not any(word in native_wrap for word in forbidden['love_a2_01'])
     for key in ('er_cg_knock_intro', 'er_cg_knock_rail'):
         assert not any(word in zh[key] for word in forbidden['rev_final_second_knock']), key
-    print('36/36 chapter titles, IDs and captions match, including 12 localized runtime captions. Sophia stove image verified.')
+    print('37/37 chapter titles, IDs and captions match, including 12 localized runtime captions. Sophia stove image verified.')
 
 
 def extract_localization(items):
@@ -253,7 +255,7 @@ def extract_localization(items):
 
 def build():
     items = [parse(i, t, s) for i, t, s in chapters() if i not in NATIVE]
-    assert len(items) == 24
+    assert len(items) == 25
     zh, keyed = extract_localization(items)
     en_path = ROOT / 'Content' / 'cg_chapters_en.json'
     en_raw = json.loads(en_path.read_text(encoding='utf-8')) if en_path.exists() else {}

@@ -72,6 +72,7 @@ $cgStation.dayCounter = 67
 $cgStation.dayCounter = 75
 Assert ($eligible.Invoke($null,@('dual_night_bath'))) 'Delayed harem route lost dual_night_bath.'
 Assert ($eligible.Invoke($null,@('dual_trade_brooch'))) 'Delayed harem route lost dual_trade_brooch.'
+Assert ($eligible.Invoke($null,@('dual_night_pool'))) 'Delayed harem route lost dual_night_pool.'
 Assert ($eligible.Invoke($null,@('dual_night_fireworks'))) 'Delayed harem route lost dual_night_fireworks.'
 Assert ($eligible.Invoke($null,@('dual_night_hotel'))) 'Delayed harem route lost dual_night_hotel.'
 

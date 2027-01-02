@@ -1,0 +1,150 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg01_cal_v1.png",
+  "candidate_sha256": "56a304320bdb714482120e31a5fc507f3d5181d87cda1f7f8614d02669da73ce",
+  "chars": [
+    "lydia"
+  ],
+  "outfits": [
+    "lydia_white_bunny"
+  ],
+  "peers": [
+    "Textures\\Items\\er_event_harem_bath_cg_2.png",
+    "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg03_cal_v1_960.png"
+  ],
+  "swatch_mode": "auto",
+  "include_swatch": false,
+  "include_lab_telemetry": false,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 23219,
+  "usage": {
+    "input_tokens": 7368,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1764,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1144
+    }
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            213,
+            144,
+            123
+          ],
+          "hex": "#D5907B",
+          "lab": [
+            66.2,
+            23.6,
+            21.8
+          ],
+          "b_minus_a": -1.8
+        },
+        "ref_hair": {
+          "rgb": [
+            209,
+            147,
+            126
+          ],
+          "hex": "#D1937E",
+          "lab": [
+            66.5,
+            20.8,
+            20.2
+          ],
+          "b_minus_a": -0.6
+        },
+        "cand_skin": {
+          "rgb": [
+            252,
+            194,
+            169
+          ],
+          "hex": "#FCC2A9",
+          "lab": [
+            83.0,
+            17.4,
+            20.6
+          ],
+          "b_minus_a": 3.2
+        },
+        "ref_skin": {
+          "rgb": [
+            250,
+            194,
+            172
+          ],
+          "hex": "#FAC2AC",
+          "lab": [
+            83.0,
+            16.6,
+            18.6
+          ],
+          "b_minus_a": 2.0
+        },
+        "hair_dE": 3.2,
+        "hair_dL": -0.3,
+        "skin_dE": 2.2,
+        "skin_dL": 0.0,
+        "skin_db": 2.0,
+        "skin_b_minus_a_delta": 1.2
+      }
+    },
+    "advisories": []
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg01\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg01\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg01\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（琥珀眼、上眼线、脸型年龄感与兄弟CG一致，灰棕长直带尾卷和眉间细缕仍在。分缝偏侧、露额比Peer略宽，属单项轻偏，未到换人程度）\n- 红灯2_发色肤色跨镜漂移：无（三联图中发色灰棕、肤色暖桃，与两张Peer同档，未见变暗、发灰或偏黄橘）\n- 红灯3_可见解剖与逐指硬伤：有（胸杯下方几乎没有可辨认的腰腹段，紧接着就是中缝分开的两条白色腿状体块，读起来像大腿直接长在胸下，前俯透视不成立。画面左侧臂根被头发遮挡，与躯干衔接含混，两臂外伸显得过长。手部基本出画，不计缺指；头颈未见明确断裂）\n- 红灯4_服饰配饰结构错漏：无（白色低切半罩杯、竖缝、素面兔耳、金扣宽腕套、金顶珍珠耳坠均符合契约，无颈结或玫瑰发饰）\n- 红灯5_空间透视与世界观穿帮：无（舱窗、壁灯、管线、红色床头与床品均与Peer同一空间，未见新增违和物）\n- 红灯6_同章三联画风割裂：无（线稿、赛璐璐明暗、高光处理与色彩体系和Peer一致）\n- 质检结论：REJECT\n- 一句话冷读裁决：人物、配色和画风过关，但胸下腰腹缺失、躯干与腿部结构读不通，属主体解剖硬伤，需重出并明确画出腰线、髋部与双腿的前后层次。",
+  "verdict": "REJECT",
+  "ship_allowed": false,
+  "model_verdict": "REJECT",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "琥珀眼、上眼线、脸型年龄感与兄弟CG一致，灰棕长直带尾卷和眉间细缕仍在。分缝偏侧、露额比Peer略宽，属单项轻偏，未到换人程度"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "三联图中发色灰棕、肤色暖桃，与两张Peer同档，未见变暗、发灰或偏黄橘"
+    },
+    "red3_anatomy_hands": {
+      "hit": true,
+      "detail": "胸杯下方几乎没有可辨认的腰腹段，紧接着就是中缝分开的两条白色腿状体块，读起来像大腿直接长在胸下，前俯透视不成立。画面左侧臂根被头发遮挡，与躯干衔接含混，两臂外伸显得过长。手部基本出画，不计缺指；头颈未见明确断裂"
+    },
+    "red4_costume_props": {
+      "hit": false,
+      "detail": "白色低切半罩杯、竖缝、素面兔耳、金扣宽腕套、金顶珍珠耳坠均符合契约，无颈结或玫瑰发饰"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "舱窗、壁灯、管线、红色床头与床品均与Peer同一空间，未见新增违和物"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿、赛璐璐明暗、高光处理与色彩体系和Peer一致"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [
+    "red3_anatomy_hands"
+  ],
+  "critical_hits": [],
+  "summary": "人物、配色和画风过关，但胸下腰腹缺失、躯干与腿部结构读不通，属主体解剖硬伤，需重出并明确画出腰线、髋部与双腿的前后层次。",
+  "reason": "Blocked by flags=['red3_anatomy_hands'] (model=REJECT)"
+}

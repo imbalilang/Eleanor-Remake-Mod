@@ -97,6 +97,8 @@ python tools/cg_gate.py $shot compare b
 
 `dispatch draft` 只调用一次，内部并发发出两路请求，各 1 张、零重试。`a` 是 OpenAI 或 Seedream，`b` 是 Grok。图 1 可分别指定，其他参考和提示共用。请求先独占登记，每路独立回执。对成功稿自动运行 `--triage`，一路失败保留另一路。失败回执不计有效出图，不自动追加费用。两路都不合格先复盘图 1。不要换目录重放同一请求。
 
+- **可选第三方 OpenAI 通道（`--openai-channel ccodezh`）**：默认走 OpenRouter（`openai/gpt-image-2.6-flare`）；如需免代理直连 `api.ccodezh.com` 的 `gpt-image-2.6-1k`，可在 `preview` 与 `dispatch` 同时显式传入 `--openai-channel ccodezh`（或设置环境变量 `CG_OPENAI_CHANNEL=ccodezh`），并在 `dispatch` 传入 `--ccodezh-key-file <本地Url/Key文件>`（或环境变量 `CCODEZH_IMAGE_KEY_FILE` / `CCODEZH_API_KEY`，密钥仅注入子进程环境、严禁入库或落盘日志）。该通道仅替换 `OPENAI` 路（双路 `draft` 时 `a` 走 `ccodezh` `1280x720` 输出 `1672×941` 16:9 PNG、`b` 仍走 OpenRouter Grok 1K；`repair` 局修走 `ccodezh` `1024x1024`），并复用本机 `codexzh-image/scripts/image.mjs`。
+
 ## 无分数初看
 
 新锁定的镜头启用 `cold-v1`。旧账本按原记录复核，不补签。沿用匿名初选人，无需再加一轮模型调用。独立初看者先只收 `cg-gate/cold/`，看编号运行图、逐人立绘脸、身份与衣饰真源、母图和当前播放路径上的镜头。不得交出上级目录、提示词、修改目标、历史分数、来源或模型。程序隔离材料并记录先后顺序，审阅者是否确实独立仍需协调者负责。
@@ -118,7 +120,9 @@ python tools/cg_gate.py $shot compare b
 | state_facts 区分必真前情和分支 | 按路径展开每一镜的角色状态变化，标明当前镜 | 检验参考图使用是否合理，不强求三镜同一造型 |
 | 最终载荷检查与失败熔断 | 二轮预占时去重，原有限额保持不变 | 内容摘要能识别原附件改名，重编码后不保证识别 |
 | 机器裁决与定点修改复验 | 先封存无分数观察，再验单项变化与编辑区外证据 | 高分不能消除已报问题。没有报出的缺陷仍需另外验证 |
-| 提示锁与金丝雀 | 单人、双人、定向编辑各有一条冻结提示测试 | 只检查生成提示漂移，不证明生图或审美能力提高 |
+| 提示锁与金丝雀 | `art_surface_lock.py` 锁死生成拼接器、冷看/终审口径与模板哈希，配离线金丝雀更新门与 `probe_art_pipeline.py --offline` | 只检查生成提示与评审口径漂移，仍需独立未见样本验证泛化 |
+| 发前载荷体检与硬/软分层 | `cg_prompt_gate.py` 拦截脸龄词/写实词/高密度负向词并预警宽幅服装磁吸与双人亮度不对称；终审与冷看内嵌 G1–G5 定义并区分硬伤与 `soft_notes`（≤2 条不阻断 PASS） | 预警仅作前置风险提示，不替代人工目检参考图 |
+| 账本故障闭合与跨事件影响面 | SQLite `calls` 强制 `IN_FLIGHT` 预占 + `PRAGMA quick_check` 损坏停机 `CORRUPT_LEDGER`；失败/停轮自动落盘 `FAILURE_DIAGNOSIS.md`；`hunyuan_no_recursion` 防套娃；`asset-impact` 查共享真源影响面 | 异常红灯在 `stats.anomalies` 自动提示，需人工诊断而非自动放宽阈值 |
 
 运行 `python -B tools/cg_gate.py . stats --current --reading cold-v1` 查看新流程，用 `--reading legacy` 分离旧锁。没有作者决定时通过率为空。作者决定只统计已登记结果，不能由此推断未经送审的误拒数。比较漏检与错拒需另取未见样本，预先锁定作者取舍与具体问题，分别统计正确放行、错误放行、错误否决、问题命中。不能拿已用于修改流程的 22 张样本证明泛化提升。
 
@@ -180,13 +184,26 @@ python tools/cg_gate.py $shot compare b
 
 ```powershell
 python tools/cg_gate.py $shot compare b
+python tools/cg_gate.py $shot adversarial-qa b
 python tools/cg_gate.py $shot author-preview b
 python tools/cg_gate.py $shot reassess b "校准后脸部过暗，回查原稿在实装尺寸下的脸部与光向"
 ```
 
+- **v3.2 主 Agent 反方公诉（第一主力，`--prosecutor-only`，$0）∧ `adversarial-qa` 独立异构补盲（第二层 AND 门）**：
+  - **第一主力（主 Agent 有罪推定反方公诉）**：出图后先跑 `python -B tools/cg_adversarial_qa.py ... --prosecutor-only`（零费用）产出 **1:1 等头高四图公诉板（`panel_2_faces_identity.jpg`）+ 三联色条 + `prosecutor_indictment.json`**，主 Agent 必须先切换反方公诉视角逐条核查 5 项（额头与眉心刘海、发束粗细与发质、脸型年龄感、跨镜发色/线稿/罩杯剪裁、多项偏移叠加一票否决），任意实锤或 ≥2 项叠加漂移直接内部打回，严禁把对抗主力外包给外部模型。
+  - **第二层正交补盲（`adversarial-qa`）**：仅在主 Agent 自诉通关后启用，不喂丑原图/提示词/打分，且**剥离制作方主观外貌形容词（防自我欺骗）**，强迫其直接肉眼对照图 2 等头高真图与图 1 三联；**仅使用作者明确配置的 Claude 接口（`ART_QA_*` / `MACRO_QA_*` / `--api-key-file`，走 Anthropic 原生 `/v1/messages` 协议，默认 `claude-sonnet-5-6`，代码硬禁止静默回退到 OpenRouter 或未授权模型）**，按 `adversarial_art_qa_v1.md` v1.2（含多项漂移叠加 `REJECT`）判 6 红灯并落盘 `<候选>.adversarial_qa.json`，命中关键红灯由 Python 代码强制 `REJECT` 锁死 `verify`。主 Agent 与外部 QA 构成严格 AND 门，任一否决均阻断交付；垂坠裙下臀腿 3D 解剖与房间透视仍由 DWPose 与人工终审兜底。
+
 - `author-preview` 只读返回带 AUTHOR_PREVIEW_ONLY 状态的 960 审阅图路径与诊断。先执行 compare。预览不代表验收、归档、实装或发布。
 - 原稿已入选且初判可直接采用时，校准后仍可对原稿独立走 compare 和 verify。初判只能修补、已停轮或确需重新评级时，用 `reassess` 加理由另起复评。只对入选稿或其校准、局修结果开放，不能换掉匿名胜者或更改原稿。保留原始评分、两轮六次限额与首稿统计。
 - 在返回的 `cg-reviews/<候选>/` 中两人分别填写新表，保留原摘要与 `reassessment`，各自用 `reconsideration` 对原问题给出复查结论。禁止照搬原评分或代签。签完仍须走同一 verify 和导出，复评不能恢复付费调用。停轮后补做的板和决定另存至 cg-reviews，既有账本只读。v2.6 沿用历史规则。
+
+## 发给作者前的自检
+
+主审自己回答[基于作者历次反馈的 16 问](../tools/cg_adversarial_qa.py)。在 `--prosecutor-only` 的 `producer_questions` 中先看问题，打开本镜原构图、角色立绘、服装真源、同章运行图及本稿检查板。按实际画面逐人、逐手回答。用 960 运行图检查整体和局部画法，再放大核对指节等细节。问题不传给生成器或独立盲审。
+
+在 `compare` 或 `reassess` 生成的 `*.producer.json` 中填一次 `self_check`。每题填 `status` 和 `evidence`，简记所比真源、画面部位和可见结果。符合填 `PASS`，确有冲突填 `FAIL`，依据不足填 `UNCERTAIN`，不适用填 `NA` 并说明遮挡或适用条件。手只露出一部分时仍要检查能看清的部分。不能用“整体不错”代替逐题判断，也不能因为题目提到某种缺陷就认定有错。
+
+发图前查看 `author-preview` 的 `self_check`。主审先查清 `pending` 和 `issues`，将确实存在的问题同步到对应终审项，按原有修复与止损规则处理。不要把内部排查或逐题确认交给作者。旧表没有这些问题时按同一清单离线复核，原账本只读。`resolved` 仅说明问题已填写且没有报告未决项，不验证视觉判断的准确性，不代替双审和 `verify`。
 
 ## 终审与交付
 

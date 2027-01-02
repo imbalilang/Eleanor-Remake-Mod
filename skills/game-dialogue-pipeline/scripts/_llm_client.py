@@ -29,7 +29,35 @@ def normalize_base_url(raw_url: str, default: str = DEFAULT_OPENROUTER_URL) -> s
     low = url.lower()
     if low in ("https://opencode.ai/go", "https://opencode.ai/inference/go"):
         return OPENCODE_GO_BASE_URL
+    # Auto-append /v1 for bare relay origins (e.g. https://api.ccodezh.com -> https://api.ccodezh.com/v1)
+    if re.fullmatch(r"https?://[^/]+", url):
+        return url + "/v1"
     return url
+
+
+_REFUSAL_RE = re.compile(
+    r"(?:"
+    r"i\s+(?:cannot|can't|am\s+unable\s+to)\s+(?:fulfill|assist|help|complete|process|review|evaluate|generate|write)|"
+    r"i['’]m\s+sorry,?\s+(?:but\s+)?i\s+(?:cannot|can't)|"
+    r"i\s+apologize,?\s+(?:but\s+)?i\s+(?:cannot|can't)|"
+    r"as\s+an\s+ai\b.{0,40}\b(?:cannot|can't|unable)|"
+    r"抱歉[，,]?\s*我(?:无法|不能|不便)(?:处理|协助|满足|审核|生成|撰写|继续)|"
+    r"对不起[，,]?\s*我(?:无法|不能)(?:处理|协助|满足|审核|生成|撰写)|"
+    r"由于(?:安全|内容|政策|合规)限制.{0,20}(?:无法|不能|拒绝)"
+    r")",
+    re.I | re.S,
+)
+
+
+def is_refusal_text(text: str) -> bool:
+    """Detect HTTP 200 safety/policy refusals from third-party relays so callers fail over to OpenRouter."""
+    s = (text or "").strip()
+    if not s or len(s) > 1200:
+        return False
+    # Never misclassify structured 6-red-flag QA reports as refusals
+    if "红灯1_" in s or "质检结论" in s:
+        return False
+    return bool(_REFUSAL_RE.search(s))
 
 
 def map_model_for_endpoint(model_name: str, target_base_url: str, default_model: str = "") -> str:
@@ -167,6 +195,8 @@ def chat_complete_with_fallback(
             raw_primary = (resp.choices[0].message.content or "").strip() if resp.choices else ""
             if not raw_primary:
                 raise RuntimeError(f"Empty response from {label} model {used_model}.")
+            if is_refusal_text(raw_primary):
+                raise RuntimeError(f"Refusal response from {label} model {used_model}: {raw_primary[:120]}")
         except Exception as primary_err:
             can_fallback = bool(fb_key) and (fb_base.rstrip("/") != resolved_base.rstrip("/"))
             if not can_fallback:
@@ -428,11 +458,15 @@ def stream_writer_with_fallback(
 
 def offline_self_test() -> bool:
     assert normalize_base_url("https://opencode.ai/go") == OPENCODE_GO_BASE_URL
+    assert normalize_base_url("https://api.ccodezh.com") == "https://api.ccodezh.com/v1"
     assert map_model_for_endpoint("claude-opus-5-6", DEFAULT_OPENROUTER_URL) == "anthropic/claude-opus-5.6"
     assert map_model_for_endpoint("claude-sonnet-5-6", DEFAULT_OPENROUTER_URL) == "anthropic/claude-sonnet-5.6"
     assert map_model_for_endpoint("gemini-4-argon", DEFAULT_OPENROUTER_URL) == "google/gemini-4-argon"
     assert map_model_for_endpoint("claude-opus-5-6", "https://api.example.com/v1") == "claude-opus-5-6"
     assert is_instant_fallback_error(RuntimeError("Error code: 429 GoUsageLimitError"))
     assert is_temperature_unsupported_error(RuntimeError("Error code: 400 - temperature is not supported"))
+    assert is_refusal_text("I'm sorry, I can't assist with this request.")
+    assert is_refusal_text("抱歉，我无法处理此类敏感内容。")
+    assert not is_refusal_text("- 红灯1_生造设定与世界观失焦：无\n- 质检结论：PASS")
     assert "x-opencode-session" in default_headers_for(OPENCODE_GO_BASE_URL)
     return True

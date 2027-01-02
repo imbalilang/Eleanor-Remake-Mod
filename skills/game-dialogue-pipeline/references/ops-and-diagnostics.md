@@ -1,10 +1,12 @@
-# API 运维配置与管线工程化排查进化手册（v8.2.3）
+# API 运维配置与管线工程化排查进化手册（v8.2.6）
 
 ---
 
 ## 一、API 双通道配置与环境变量
 
-全部脚本共享 `scripts/_llm_client.py`，严格从环境变量读取凭据（绝不硬编码），支持平价主通道优先、遇 429/403/内容拦截自动无缝回退 OpenRouter。
+全部脚本共享 `scripts/_llm_client.py`，严格从环境变量读取凭据（绝不硬编码），支持平价主通道优先、遇 429/403/500/503/HTTP 200 软拒答/`QA_INVALID` 自动无缝回退 OpenRouter。
+
+> **Claude 路由硬规则**：调用 Claude（`MACRO_QA_*`、`ARCHITECT_*`、文本与多模态 QA）一律**优先走第三方中转主通道**（本机凭据见 `C:\Users\Administrator\Desktop\ccodezh-claude.txt`，裸域自动补 `/v1` 为 `https://api.ccodezh.com/v1`，模型短名 `claude-sonnet-5-6` / `claude-opus-5-6`），**被拒、拒答、过载或返回 `QA_INVALID` 后才自动回退 OpenRouter**（`~/.openrouter/config.json` / `OPENROUTER_API_KEY`，`anthropic/claude-*`）。严禁跳过主通道直接把 `*_BASE_URL` 覆盖写死为 OpenRouter。
 
 | 变量名 | 默认值 / 回退链 | 说明 |
 |---|---|---|

@@ -4,14 +4,14 @@
 
 真源对照：仓库根 `CG规划.xlsx`、`Content/CG章节/E*.md`、`src/ChapterVisits.cs`、`src/EndingPages.cs`、`Textures/Items/*.png`
 
-> 当前已实装 **4 条路线共 37 个场景、62 格 CG**（恋爱 16 / 侍从 16 / 后宫 15 / 革命军 15，含 1 场双图章节和 12 场三图章节）。运行纹理均为 960×540 无损 PNG，最近邻显示。
+> 当前已实装 **4 条路线共 38 个场景、64 格 CG**（恋爱 16 / 侍从 16 / 后宫 16 / 革命军 16，含 2 场双图章节和 12 场三图章节，四线 4×4 相册全满收官）。运行纹理均为 960×540 无损 PNG，最近邻显示。
 > 地点、站位与投放硬约束见 [CG_LOCATION_AND_PLACEMENT_PLAN.md](CG_LOCATION_AND_PLACEMENT_PLAN.md)；未来增量候选池见 [CG_CANDIDATES_BY_ROUTE.md](CG_CANDIDATES_BY_ROUTE.md)。
 
-## 一、四路线实装总表（37 / 37 场景已实装）
+## 一、四路线实装总表（38 / 38 场景已实装）
 
 游戏内按 Esc，在设置按钮下方选择「埃莉诺相册」。每条路线以 4×4 网格显示，每张图单独解锁、计数和回看。下表按场景编号，列出各场景首图。多图场景在相册中按剧情顺序连续排列，标题附加 01、02、03。新增 CG 时同步更新 [相册条目](../src/CgAlbum.cs) 并运行 [相册检查](../tools/test_cg_album.ps1)。收藏以运行纹理键保存在 MOD 数据目录的 `cg_album.txt` 中，跨存档共享。若只重绘原图，请沿用原键以保留解锁记录。
 
-> 接入方式说明：**独立章节（24 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（13 场）**直接挂在各路线主线场景或独立结局页。
+> 接入方式说明：**独立章节（25 场）**由 `Content/CG章节/E*.md` + `tools/build_cg_chapters.py` 编译到 `src/ChapterScripts.g.cs` 并由 `src/ChapterVisits.cs` 调度（1.55 起含四语文本与 CG 后对白/选择）；**内嵌主线/结局（13 场）**直接挂在各路线主线场景或独立结局页。
 
 ### 1. 恋爱线（E1《回家》 · 9 场 / 16 格）
 
@@ -52,7 +52,7 @@
 
 场景 9《黄金体验》于 2026-12-17 接入三张正式资源。纯线性演出，首图为[回眸原图](../Textures/Items/er_event_maid_encore_cg.png)，贴近后切到[俯身近景](../Textures/Items/er_event_maid_encore_cg_2.png)，亲吻后、翻身仰躺前切到[斜俯视 V3](../Textures/Items/er_event_maid_encore_cg_3.png)。相册中对应第 13–15 格。
 
-### 3. 后宫线（E4《两位老板娘》 · 9 场 / 15 格）
+### 3. 后宫线（E4《两位老板娘》 · 10 场 / 16 格）
 
 | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
 |---:|---|---|---|---|
@@ -62,15 +62,18 @@
 | 4 | 点头 | `dv13` | 内嵌主线（`DualV2Story`） | `er_event_harem_nod_cg.png` |
 | 5 | 莉迪亚邀请 | `dual_night_bath` | 独立章节（夜间） | `er_event_harem_bath_cg.png` |
 | 6 | 争宠 | `dual_trade_brooch` | 独立章节（营业交易） | `er_event_harem_rivals_cg.png` |
-| 7 | 双人接吻 | `dual_night_fireworks` | 独立章节（夜间） | `er_event_harem_fireworks_cg_2.png` |
-| 8 | 双人床上邀请 | `dual_night_hotel` | 独立章节（夜间） | `er_event_harem_hotel_cg.png` |
-| 9 | 两位老板娘 | `dual_final_shop` | 结局页 E4（`EndingPages` + `ChapterFinales`） | `er_ending_harem_shop_cg.png` |
+| 7 | 恒温水疗池 | `dual_night_pool` | 独立章节（夜间） | `er_event_harem_pool_cg.png` |
+| 8 | 双人接吻 | `dual_night_fireworks` | 独立章节（夜间） | `er_event_harem_fireworks_cg_2.png` |
+| 9 | 双人床上邀请 | `dual_night_hotel` | 独立章节（夜间） | `er_event_harem_hotel_cg.png` |
+| 10 | 两位老板娘 | `dual_final_shop` | 结局页 E4（`EndingPages` + `ChapterFinales`） | `er_ending_harem_shop_cg.png` |
 
-后宫线亲密多镜已于 2026-12-24 接入正式 960 运行图（2026-12-25 补齐《双人接吻》第三镜）：场景 5[《莉迪亚邀请》](../Art/archive/harem-bath-2026-12-20/APPROVED.json)纯线性三镜（`er_event_harem_bath_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 7[《双人接吻》](../Art/archive/harem-fireworks-2026-12-23/APPROVED.json)纯线性三镜（新窗台双人近景 `er_event_harem_fireworks_cg_2.png` 排第 1 → 原烟花接吻特写 `er_event_harem_fireworks_cg.png` 排第 2，保留老存档解锁键 → 吻后空间站暗廊近景 `er_event_harem_fireworks_cg_3.png` 排第 3）；场景 8[《双人床上邀请》](../Art/archive/harem-hotel-2026-12-17/APPROVED.json)纯线性三镜（`er_event_harem_hotel_cg.png` → `_cg_2.png` 校准终图 → `_cg_3.png` 事后并肩余韵）。
+场景 7[《恒温水疗池》](../Art/archive/dual-night-pool-2027-01-01/APPROVED.json)（`er_event_harem_pool_cg.png`）于 2027-01-02 接入为 `dv13 + 3` 晚（第 70 晚）独立泳衣双人夜邀，占后宫线相册第 9 格，至此四条路线达成 **`16 / 16 / 16 / 16 = 64` 格全满收官**。
+
+后宫线亲密多镜已于 2026-12-24 接入正式 960 运行图（2026-12-25 补齐《双人接吻》第三镜）：场景 5[《莉迪亚邀请》](../Art/archive/harem-bath-2026-12-20/APPROVED.json)纯线性三镜（`er_event_harem_bath_cg.png` → `_cg_2.png` → `_cg_3.png`）；场景 8[《双人接吻》](../Art/archive/harem-fireworks-2026-12-23/APPROVED.json)纯线性三镜（新窗台双人近景 `er_event_harem_fireworks_cg_2.png` 排第 1 → 原烟花接吻特写 `er_event_harem_fireworks_cg.png` 排第 2，保留老存档解锁键 → 吻后空间站暗廊近景 `er_event_harem_fireworks_cg_3.png` 排第 3）；场景 9[《双人床上邀请》](../Art/archive/harem-hotel-2026-12-17/APPROVED.json)纯线性三镜（`er_event_harem_hotel_cg.png` → `_cg_2.png` 校准终图 → `_cg_3.png` 事后并肩余韵）。
 
 > 注：旧后宫结局图 `er_ending_harem_cg.png` 已由 `er_ending_harem_shop_cg.png` 取代，并于 2026-12-03 从运行纹理目录清理。
 
-### 4. 革命军线（E9《第二下》 · 9 场 / 15 格）
+### 4. 革命军线（E9《第二下》 · 9 场 / 16 格）
 
 | 序号 | 场景名 | 场景 ID | 接入方式 | 运行纹理（`Textures/Items/`，960×540） |
 |---:|---|---|---|---|
@@ -83,6 +86,8 @@
 | 7 | 皮衣 Play | `rev_night_jacket` | 独立章节（夜间，柜台后行军垫） | `er_event_revolution_jacket_cg.png` |
 | 8 | 按摩 Play | `rev_night_barracks` | 独立章节（夜间） | `er_event_revolution_barracks_cg.png` |
 | 9 | 第二下 | `rev_final_second_knock` | 结局页 E9（`EndingPages` + `ChapterFinales`） | `er_ending_revolution_knock_cg.png` |
+
+场景 3《皮衣摩托狂飙》从隧道疾驰切至[《隧道口刹停邀上后座》](../Art/archive/rev-ride-2027-01-01/APPROVED.json)（`er_event_revolution_ride_cg_2.png`），相册第 3、4 格分别记录。
 
 革命军线亲密多镜已于 2026-12-24 接入正式 960 运行图：场景 5[《出发前夜》](../Art/archive/revolution-departure-2026-12-22/APPROVED.json)纯线性三镜（黑色战术服 V3 替换 `er_event_revolution_departure_cg.png` → 暗红床垫斜倚 `_cg_2.png` → 晨光背身披外套 `_cg_3.png`）；场景 7[《皮衣 Play》](../Art/archive/revolution-jacket-2026-12-22/APPROVED.json)纯线性三镜（原图 `er_event_revolution_jacket_cg.png` → 夹克滑肩侧卧 `_cg_2.png` → 脱外套拉链拉底 `_cg_3.png`）；场景 8[《按摩 Play》](../Art/archive/revolution-barracks-2026-12-20/APPROVED.json)统一为当铺橙色行军床垫纯线性三镜（橙垫俯卧回望 `er_event_revolution_barracks_cg.png` → 仰卧侧颜双腕交叠 `_cg_2.png` → 双臂撑垫俯身靠近 `_cg_3.png`）。
 

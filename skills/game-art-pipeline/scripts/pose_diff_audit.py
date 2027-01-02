@@ -510,6 +510,25 @@ def compute_kinematic_metrics(pts: dict, img_w: int = 0, img_h: int = 0) -> dict
         if hand_boxes:
             m["hand_boxes_norm"] = hand_boxes
 
+    # Hand span vs face/forearm ratio (catches small-face + oversized-hand proportion inflation)
+    for side, wrist_k, base_k in [("L", 9, 18), ("R", 10, 39)]:
+        wp = _pt(pts, wrist_k, 0.35)
+        if wp is None:
+            wp = _pt(pts, base_k, 0.35)
+        if wp is not None:
+            valid_dists = []
+            for hk in range(base_k + 1, base_k + 21):
+                p_h = _pt(pts, hk, 0.42)
+                if p_h is not None:
+                    valid_dists.append(float(np.linalg.norm(p_h - wp)))
+            if len(valid_dists) >= 5:
+                h_span = max(valid_dists)
+                m[f"{side}_hand_span"] = round(h_span, 1)
+                if m.get("face_h", 0) > 8:
+                    m[f"{side}_hand_over_faceh"] = round(h_span / m["face_h"], 3)
+                if m.get(f"{side}_forearm_len", 0) > 12:
+                    m[f"{side}_hand_over_forearm"] = round(h_span / m[f"{side}_forearm_len"], 3)
+
     # v2.7 Pelvis / Hip midpoint & torso-to-face elongation ratio (v2.9: gate hips >=0.55 conf!)
     lhip, rhip = _pt(pts, 11, 0.55), _pt(pts, 12, 0.55)
     hip_pts = [p for p in (lhip, rhip) if p is not None]
@@ -577,8 +596,10 @@ def inspect_candidate_skeleton(cand_im: Image.Image, cand_face_center_norm=None)
         "cand_rot_deg": s_cand.get("rot_deg_cw", 0),
         "cand_metrics": m_cand,
         "cand_points": {str(k): v for k, v in s_cand["points"].items()},
+        "cand_all_points": [{str(k): v for k, v in p.items()} for p in s_cand.get("all_points", [])],
         "alerts": [],
         "uncertain": [],
+        "advisories": [],
         "status": "SINGLE_ONLY",
     }
 
@@ -592,6 +613,10 @@ def diff_skeletons(fig1_im: Image.Image, cand_im: Image.Image, cand_face_center_
                                 cand_face_center_norm)
         for layer in ("fig1_points","cand_points"):
             for point in result.get(layer,{}).values():
+                point[0] *= cand_im.width/960
+                point[1] *= cand_im.height/540
+        for pmap in result.get("cand_all_points", []):
+            for point in pmap.values():
                 point[0] *= cand_im.width/960
                 point[1] *= cand_im.height/540
         result["pose_grid"] = [960,540]
@@ -726,6 +751,26 @@ def diff_skeletons(fig1_im: Image.Image, cand_im: Image.Image, cand_face_center_
     if len(lost_low) >= 2:
         uncertain_reasons.append(f"LOWER_LIMB_LOST: Candidate lost {len(lost_low)} Pose-Truth hip/knee joints {lost_low} (verify on 1H Grid & Red Overlay!)")
 
+    advisories = []
+    # 6b. Hand span vs face proportion advisory (calibrated non-blocking telemetry until holdout-locked)
+    for side in ("L", "R"):
+        c_hf = m_cand.get(f"{side}_hand_over_faceh")
+        r_hf = m_ref.get(f"{side}_hand_over_faceh")
+        if c_hf is not None:
+            deltas[f"{side}_hand_over_faceh"] = {"fig1": r_hf, "cand": c_hf}
+            infl = (c_hf / r_hf) if (r_hf and r_hf > 0.2) else 1.0
+            c_hfa = m_cand.get(f"{side}_hand_over_forearm")
+            fa_txt = f", hand/forearm={c_hfa:.2f}x" if c_hfa is not None else ""
+            ref_txt = f" (ref={r_hf:.2f}x, +{infl - 1.0:.0%})" if r_hf is not None else ""
+            if (c_hf > 1.60 and infl > 1.12) or (r_hf is not None and infl > 1.25 and c_hf > 1.35):
+                advisories.append(
+                    f"HAND_OVERSIZED_VS_FACE ({side}_hand): hand/face={c_hf:.2f}x{ref_txt}{fa_txt} — verify hand scale vs face"
+                )
+            elif c_hf > 1.50 and infl > 1.10:
+                advisories.append(
+                    f"HAND_LARGE_CHECK ({side}_hand): hand/face={c_hf:.2f}x{ref_txt}{fa_txt} — verify foreshortening vs oversized hand"
+                )
+
     if alerts:
         status = "ALERT"
     elif uncertain_reasons:
@@ -744,9 +789,11 @@ def diff_skeletons(fig1_im: Image.Image, cand_im: Image.Image, cand_face_center_
         "deltas": deltas,
         "alerts": alerts,
         "uncertain": uncertain_reasons,
+        "advisories": advisories,
         "status": status,
         "fig1_points": {str(k): v for k, v in s_ref["points"].items()},
         "cand_points": {str(k): v for k, v in s_cand["points"].items()},
+        "cand_all_points": [{str(k): v for k, v in p.items()} for p in s_cand.get("all_points", [])],
     }
 
 

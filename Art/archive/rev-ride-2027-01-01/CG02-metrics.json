@@ -1,0 +1,289 @@
+{
+  "pipeline_version": "v3.0.0",
+  "candidate": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\restyle_openai_master.png",
+  "candidate_size": [
+    1536,
+    864
+  ],
+  "tag": "restyle",
+  "shot_type": "fullbody",
+  "runtime_960": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\qa_board\\restyle-960.png",
+  "perspective": {
+    "bg_horizon_deg": null,
+    "horizon_conf": 0.115,
+    "bg_vert_tilt_deg": -16.83,
+    "vert_conf": 0.207,
+    "bg_roll_deg": -16.83,
+    "tilt_flag": "STRONG_TILT_CHECK_GRAVITY_SYNC"
+  },
+  "visual_probes": {
+    "letterbox": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0,
+      "has_bars": false,
+      "content_box": [
+        0,
+        0,
+        1536,
+        864
+      ]
+    },
+    "skin_lab": {
+      "bg_b_median": -9.3,
+      "characters": {
+        "eleanor": {
+          "samples": 18655,
+          "L": 85.3,
+          "a": 13.3,
+          "b": 23.0,
+          "bg_b": -9.3,
+          "orange_mud": false
+        }
+      },
+      "advisories": []
+    },
+    "cross_bleed": {
+      "applicable": false,
+      "pairs": [],
+      "advisories": []
+    },
+    "color_alignment": {
+      "characters": {
+        "eleanor": {
+          "ref_source": "chapter_peers(1)",
+          "cand_hair": {
+            "rgb": [
+              236,
+              117,
+              70
+            ],
+            "hex": "#EC7546",
+            "lab": [
+              62.5,
+              42.6,
+              46.5
+            ],
+            "b_minus_a": 3.8
+          },
+          "ref_hair": {
+            "rgb": [
+              222,
+              108,
+              54
+            ],
+            "hex": "#DE6C36",
+            "lab": [
+              58.5,
+              41.0,
+              49.5
+            ],
+            "b_minus_a": 8.5
+          },
+          "cand_skin": {
+            "rgb": [
+              253,
+              202,
+              172
+            ],
+            "hex": "#FDCAAC",
+            "lab": [
+              85.1,
+              14.0,
+              21.9
+            ],
+            "b_minus_a": 7.9
+          },
+          "ref_skin": {
+            "rgb": [
+              253,
+              188,
+              151
+            ],
+            "hex": "#FDBC97",
+            "lab": [
+              81.3,
+              18.9,
+              27.9
+            ],
+            "b_minus_a": 9.0
+          },
+          "hair_dE": 5.2,
+          "hair_dL": 4.0,
+          "skin_dE": 8.6,
+          "skin_dL": 3.8,
+          "skin_db": -6.0,
+          "skin_b_minus_a_delta": -1.1
+        }
+      },
+      "advisories": []
+    },
+    "alerts": [],
+    "advisories": []
+  },
+  "intimacy_scale": {
+    "eleanor": {
+      "face_h_over_img_h": 0.1567,
+      "eye_span_over_img_h": 0.0996,
+      "shot_type": "fullbody"
+    }
+  },
+  "pose_diff": {
+    "eleanor": {
+      "available": true,
+      "fig1_rot_deg": 0,
+      "people": 1,
+      "nose": [
+        1144.6666666666665,
+        275.33333333333326
+      ],
+      "cand_rot_deg": 0,
+      "fig1_metrics": {
+        "eye_span": 89.32,
+        "face_h": 138.34,
+        "face_h_over_img_h": 0.1601,
+        "eye_span_over_img_h": 0.1034,
+        "missing_shoulder": [
+          "L_shoulder"
+        ],
+        "L_hand": {
+          "palm_cross": -0.224,
+          "sign": -1,
+          "thumb_pinky_cross": 0.152,
+          "thumb_sign": 1
+        },
+        "R_hand": {
+          "palm_cross": 0.551,
+          "sign": 1,
+          "thumb_pinky_cross": 0.285,
+          "thumb_sign": 1
+        },
+        "hand_boxes_norm": {
+          "R_HAND": [
+            0.8071,
+            0.34,
+            0.9032,
+            0.5109
+          ]
+        },
+        "R_hand_span": 101.1,
+        "R_hand_over_faceh": 0.731
+      },
+      "cand_metrics": {
+        "eye_span": 86.04,
+        "face_h": 135.42,
+        "face_h_over_img_h": 0.1567,
+        "eye_span_over_img_h": 0.0996,
+        "missing_shoulder": [
+          "L_shoulder"
+        ]
+      },
+      "deltas": {
+        "head_shift_norm": {
+          "dx": 0.0052,
+          "dy": -0.0032,
+          "mag": 0.0061
+        }
+      },
+      "alerts": [
+        "MISSING_SHOULDER: Candidate DWPose could not verify ['L_shoulder']"
+      ],
+      "uncertain": [
+        "FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder'] (verify on X-ray/Anaglyph board!)"
+      ],
+      "advisories": [],
+      "status": "ALERT"
+    }
+  },
+  "edge_shift": {
+    "eleanor": {
+      "dx_norm": 0.0063,
+      "dy_norm": 0.0,
+      "shift_mag_norm": 0.0063,
+      "zero_shift_edge_corr": 0.5951,
+      "peak_edge_corr": 0.6777
+    }
+  },
+  "mechanical_alerts": [
+    "[eleanor] MISSING_SHOULDER: Candidate DWPose could not verify ['L_shoulder']"
+  ],
+  "notes": [],
+  "mechanical_uncertain": [
+    "[eleanor] FIG1_POSE_UNVERIFIED: Fig 1 DWPose missed ['L_shoulder'] (verify on X-ray/Anaglyph board!)"
+  ],
+  "pixel_style": {
+    "values": {
+      "hf_ratio": 0.0655,
+      "flat_ratio": 0.042,
+      "palette_5bit": 4629,
+      "edge_density": 0.267,
+      "smooth_fraction": 0.395
+    },
+    "ranges": {
+      "hf_ratio": {
+        "min": 0.0263,
+        "median": 0.0623,
+        "max": 0.1071
+      },
+      "flat_ratio": {
+        "min": 0.037,
+        "median": 0.082,
+        "max": 0.217
+      },
+      "palette_5bit": {
+        "min": 1570,
+        "median": 2596.0,
+        "max": 4568
+      },
+      "edge_density": {
+        "min": 0.0738,
+        "median": 0.1643,
+        "max": 0.2997
+      },
+      "smooth_fraction": {
+        "min": 0.391,
+        "median": 0.602,
+        "max": 0.777
+      }
+    },
+    "reference_count": 33,
+    "outside_33cg_range": [
+      "palette_5bit"
+    ],
+    "all_5_in_range": false
+  },
+  "hair_color": {
+    "image": "B:\\Eleanor Story Expand\\Art\\rev-ride-cg02-v32-restyle-2027-01-01\\qa_board\\restyle-960.png",
+    "reference": "B:\\Eleanor Story Expand\\Art\\原图参考\\QQ图片20261119200057.png",
+    "neutral_verdict": "FAIL",
+    "pixels": 69765,
+    "coverage": 0.13458,
+    "median_rgb": [
+      221,
+      109,
+      69
+    ],
+    "median_hex": "#DD6D45",
+    "mean_rgb": [
+      208,
+      107,
+      71
+    ],
+    "mean_hex": "#D06B47",
+    "delta_e_base": 14.28,
+    "delta_e_highlight": 25.45,
+    "delta_e_reference": 14.4,
+    "reference_median_hex": "#E07B49",
+    "hue_delta_deg": 0.11,
+    "sat_delta": 3.5,
+    "val_delta": 6.67,
+    "canonical": {
+      "base": "#CC6A47",
+      "highlight": "#EEA175",
+      "shadow": "#83344D"
+    },
+    "verdict": "WARN",
+    "reason": "check_lighting"
+  }
+}

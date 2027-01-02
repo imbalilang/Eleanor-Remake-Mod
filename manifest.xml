@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.72</ModVersion>
-  <Description>1.72 rewrites the multi-CG night chapters and revises the other standalone CG chapters across the romance, harem, attendant and revolution routes, and adds a second CG to the love_night_book scene (the album now has 62 slots: love 16, attendant 16, harem 15, revolution 15); it also polishes dialogue and expressions in several route scenes and post-ending dailies, and updates all four languages (4,194 keys). 1.71's fixes and all earlier content remain. 1.72 重写多镜 CG 夜戏章节并修订四条路线的其余独立 CG 章节，为《看书害羞》新增第二张 CG（相册共 62 格：恋爱 16 / 侍从 16 / 后宫 15 / 革命军 15）；同时润色多条路线场景与结局后日常的对白和表情，四语言同步，键集 4,194。保留 1.71 修订及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.73</ModVersion>
+  <Description>1.73 adds a new harem-route night CG chapter, The Heated Pool (dual_night_pool, day 70), with a new CG (er_event_harem_pool_cg.png); redraws the three-frame Lydia's Invitation (dual_night_bath) set in the order greeting embrace, close side-lying, supine; and turns the revolution-route Leather Jacket Ride (rev_ride) into a two-picture scene with a second CG (er_event_revolution_ride_cg_2.png) swapped mid-dialogue and a longer post-CG scene. The album now has 16 slots on every route (16/16/16/16 = 64 slots), and all four languages are updated (4,260 keys). 1.72 and earlier content remain. 1.73 后宫线新增独立夜间 CG 章节《恒温水疗池》（dual_night_pool，第 70 晚），新增一张 CG；《莉迪亚邀请》三镜重绘并统一画风（进门迎抱 → 近景侧趴 → 仰卧高潮）；革命军线《皮衣摩托狂飙》改为双图演出，新增第二张 CG（隧道口刹停邀上后座）并在 CG 后对白中途切图，CG 后对白扩写。相册四条路线各 16 格（共 64 格），四语言同步，键集 4,260。保留 1.72 及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

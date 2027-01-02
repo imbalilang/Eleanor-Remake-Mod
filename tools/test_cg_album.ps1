@@ -27,7 +27,7 @@ $album=New-TestAlbum
 $keys=@()
 $titles=@()
 $entries=@()
-$expectedRouteCounts=@(16,16,15,15)
+$expectedRouteCounts=@(16,16,16,16)
 Assert ($routes.Count -eq 4) 'Expected 4 routes'
 for ($ri=0; $ri -lt $routes.Count; $ri++) {
     $route=$routes[$ri]
@@ -64,8 +64,9 @@ foreach ($row in [regex]::Matches($plan,'(?m)^\| \d+ \|[^|]+\| `(\w+)` \|.*?`(er
         $expected+=$more
     }
 }
-Assert ($sequences.Count -eq 13 -and $totalSlots -eq 62) 'Expected 13 multi-image scenes and 62 photos'
+Assert ($sequences.Count -eq 14 -and $totalSlots -eq 64) 'Expected 14 multi-image scenes and 64 photos'
 Assert (($sequences['love_night_book'] -join '|') -ceq 'er_event_love_book_cg|er_event_love_book_cg_2') 'Incorrect book sequence'
+Assert (($sequences['rev_ride'] -join '|') -ceq 'er_event_revolution_ride_cg|er_event_revolution_ride_cg_2') 'Incorrect rev_ride sequence'
 Assert ($albumType.GetField('Total',$staticFlags).GetValue($null) -eq $totalSlots) 'Incorrect total'
 Assert (($keys|Sort-Object -Unique).Count -eq $totalSlots -and ($expected -join '|') -ceq ($keys -join '|')) 'Gallery order differs from CG_CURRENT_PLAN or stage scripts'
 foreach ($key in $keys) {
@@ -118,7 +119,7 @@ for ($i=0; $i -lt $routes.Count; $i++) {
 $frameKeys=@()
 foreach ($id in $sequences.Keys) {
     $order=$sequences[$id]
-    $expectedFrames = if ($id -eq 'love_night_book') { 2 } else { 3 }
+    $expectedFrames = if ($id -in @('love_night_book', 'rev_ride')) { 2 } else { 3 }
     Assert ($order.Count -eq $expectedFrames) "Expected $expectedFrames frames for $id"
     $frameKeys+=$order
     $start=$keys.IndexOf($order[0])

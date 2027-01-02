@@ -1,4 +1,5 @@
 """Decisions and evidence kept out of generation prompts. No provider calls."""
+import json
 from pathlib import Path
 import re
 
@@ -179,6 +180,90 @@ def chapter_check():
     return dict(chapters=len(summary),shots=sum(summary.values()),events=summary)
 
 
+def asset_impact(target=''):
+    """Cross-event dependency graph & downstream impact scanner (migrated from story_state_facts DAG discipline)."""
+    pack = r.read(r.PACK)
+    chapters_dir = r.ROOT/'Art/cg-chapters'
+    chapters = {}
+    image_usage = {}
+    dangling = []
+    for f in sorted(chapters_dir.glob('*.json')):
+        data = r.read(f)
+        ev = data['event']
+        chapters[ev] = data
+        for skey, sinfo in data.get('shots', {}).items():
+            img = sinfo.get('image', '')
+            if img:
+                image_usage.setdefault(img, []).append(f'{ev}:{skey}')
+                if not (r.ROOT/img).is_file():
+                    dangling.append(dict(kind='chapter_image', ref=f'{ev}:{skey}', path=img))
+    duplicate_frames = {img: refs for img, refs in image_usage.items() if len(refs) > 1}
+
+    # Check pack asset paths for dangling references
+    pack_refs = {}
+    for ck, cd in (pack.get('characters') or {}).items():
+        for fld in ('hd_face_master', 'facial_expression_sheet', 'body_master'):
+            p = cd.get(fld)
+            if p:
+                pack_refs.setdefault(p, []).append(f'char:{ck}.{fld}')
+                if not (r.ROOT/p).is_file():
+                    dangling.append(dict(kind='pack_char', ref=f'char:{ck}.{fld}', path=p))
+    for ok, od in (pack.get('outfit_masters') or {}).items():
+        for fld in ('design_master', 'fullbody_standing', 'bodysuit_ref'):
+            p = od.get(fld)
+            if p:
+                pack_refs.setdefault(p, []).append(f'outfit:{ok}.{fld}')
+                if not (r.ROOT/p).is_file():
+                    dangling.append(dict(kind='pack_outfit', ref=f'outfit:{ok}.{fld}', path=p))
+    for sk, sp in ((pack.get('world_contract') or {}).get('scene_refs') or {}).items():
+        if sp:
+            pack_refs.setdefault(sp, []).append(f'scene:{sk}')
+            if not (r.ROOT/sp).is_file():
+                dangling.append(dict(kind='pack_scene', ref=f'scene:{sk}', path=sp))
+    sm = (pack.get('style_master') or {}).get('master_image')
+    if sm:
+        pack_refs.setdefault(sm, []).append('style:master_image')
+        if not (r.ROOT/sm).is_file():
+            dangling.append(dict(kind='pack_style', ref='style:master_image', path=sm))
+
+    # Optional query impact for a specific asset path, character key, outfit key, scene key, or event key
+    q = str(target or '').strip()
+    impacted = []
+    if q:
+        q_norm = q.replace('\\', '/')
+        if q in chapters:
+            data = chapters[q]
+            impacted.append(dict(type='event', event=q, paths=data.get('paths', []),
+                                 shots={k: v.get('image') for k, v in data.get('shots', {}).items()}))
+        for img, refs in image_usage.items():
+            if q_norm in img or Path(img).stem == q_norm:
+                impacted.append(dict(type='chapter_frame', image=img, slots=refs,
+                                     sync_files=['src/ChapterVisits.cs', 'src/CgAlbum.cs', 'src/ChapterScripts.g.cs',
+                                                 'Art/cg-chapters/*.json', 'Localization/*.csv']))
+        for p, owners in pack_refs.items():
+            if q_norm in p or any(q_norm == o.split(':', 1)[1].split('.', 1)[0] for o in owners):
+                impacted.append(dict(type='pack_authority', path=p, owners=owners))
+        # Also scan active unlocked/locked v3 shot.json files under Art/
+        for sj in sorted((r.ROOT/'Art').glob('*/shot.json')):
+            try:
+                spec = r.read(sj)
+            except Exception:
+                continue
+            blob = json.dumps(spec, ensure_ascii=False)
+            if q_norm in blob:
+                impacted.append(dict(type='shot_workspace', folder=sj.parent.relative_to(r.ROOT).as_posix(),
+                                     event=spec.get('event'), slot=spec.get('slot'), locked=(sj.parent/'cg-gate/lock.json').is_file()))
+
+    return dict(
+        chapters=len(chapters),
+        tracked_frames=len(image_usage),
+        duplicate_frames=duplicate_frames,
+        dangling_assets=dangling,
+        query=q or None,
+        impacted=impacted,
+    )
+
+
 def sync_check():
     """Compare only shipped files, ignoring CRLF, caches and machine-local extras."""
     local = Path.home()/'.agents/skills/game-art-pipeline'
@@ -194,5 +279,13 @@ def sync_check():
             changed.append(rel.as_posix())
     ver = re.search(r'(?m)^  version: (\S+)',(r.SKILL/'SKILL.md').read_text(encoding='utf8'))
     r.require(ver and 'v'+ver[1]==r.VERSION, 'Project skill and gate versions differ')
+    lock_ok, lock_errs = True, []
+    lock_script = r.SKILL/'scripts/art_surface_lock.py'
+    if lock_script.is_file() and (r.SKILL/'resources/art_surface_lock.json').is_file():
+        import importlib.util
+        spec_mod = importlib.util.spec_from_file_location('_art_surface_lock', lock_script)
+        mod = importlib.util.module_from_spec(spec_mod)
+        spec_mod.loader.exec_module(mod)
+        lock_ok, lock_errs = mod.verify_art_surface_lock()
     return dict(pipeline=r.VERSION, project_authoritative=True, synced=not (missing or changed),
-                missing=missing,changed=changed)
+                missing=missing,changed=changed, surface_lock_ok=lock_ok, surface_lock_errors=lock_errs)

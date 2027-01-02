@@ -45,6 +45,7 @@ namespace EleanorRomance
             {"love_night_stay", "er_event_love_wakeup_cg"}, {"love_trade_kiss", "er_event_love_heart_kiss_cg"},
             {"love_night_bathhouse", "er_event_love_bathhouse_cg"}, {"dual_trade_dice", "er_event_harem_dice_cg"},
             {"dual_night_bath", "er_event_harem_bath_cg"}, {"dual_trade_brooch", "er_event_harem_rivals_cg"},
+            {"dual_night_pool", "er_event_harem_pool_cg"},
             {"dual_night_fireworks", "er_event_harem_fireworks_cg_2"}, {"dual_night_hotel", "er_event_harem_hotel_cg"},
             {"maid_stage_soundcheck", "er_event_maid_soundcheck_cg"}, {"maid_trade_shopkeeper", "er_event_maid_shopkeeper_cg"},
             {"maid_night_steps", "er_event_maid_steps_cg_2"}, {"maid_trade_shutters", "er_event_maid_shutters_cg"},
@@ -58,7 +59,7 @@ namespace EleanorRomance
             "love_night_book" or "love_trade_wall" or "love_night_supper" or "love_day_promenade"
                 or "love_trade_kiss" => (ModConstants.EleanorIntimatePortrait, null),
             "love_night_bathhouse" => (ModConstants.EleanorIntimatePortrait, ModConstants.MotherHomePortraitBeauty),
-            "dual_trade_dice" or "dual_night_hotel" => (ModConstants.EleanorPlainCasualPortrait, ModConstants.LydiaPortraitBeauty),
+            "dual_trade_dice" or "dual_night_pool" or "dual_night_hotel" => (ModConstants.EleanorPlainCasualPortrait, ModConstants.LydiaPortraitBeauty),
             "dual_final_shop" => ("eleanor1", ModConstants.LydiaPortraitBeauty),
             "dual_night_bath" => (ModConstants.LydiaPortraitBeauty, null),
             "dual_trade_brooch" => (ModConstants.EleanorBlackMeshPortrait, ModConstants.LydiaWhiteMeshPortrait),
@@ -109,6 +110,7 @@ namespace EleanorRomance
                 case "dual_trade_dice": return dual && DualState.Done("dv01") && !DualState.Done("dv04");
                 case "dual_night_bath": return pair && (dv13Day >= 0 ? Day >= dv13Day + 2 : Date >= 69);
                 case "dual_trade_brooch": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 : Date >= 70);
+                case "dual_night_pool": return pair && (dv13Day >= 0 ? Day >= dv13Day + 3 : Date >= 70);
                 case "dual_night_fireworks": return pair && (dv13Day >= 0 ? Day >= dv13Day + 4 : Date >= 71);
                 case "dual_night_hotel": return pair && (dv13Day >= 0 ? Day >= dv13Day + 5 : Date >= 72);
                 case "maid_stage_soundcheck": return maid && MaidV2State.Act2Done;
@@ -255,6 +257,7 @@ namespace EleanorRomance
                     case "dual_trade_dice": DualState.Flag("scene.dv01", true); break;
                     case "dual_night_bath": DebugDualPair(day - 2); break;
                     case "dual_trade_brooch": DebugDualPair(day - 3); break;
+                    case "dual_night_pool": DebugDualPair(day - 3); break;
                     case "dual_night_fireworks": DebugDualPair(day - 4); break;
                     case "dual_night_hotel": DebugDualPair(day - 5); break;
                 }

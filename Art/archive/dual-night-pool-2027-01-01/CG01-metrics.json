@@ -1,0 +1,233 @@
+{
+  "file": "CG01-960.png",
+  "master_size": [
+    1536,
+    864
+  ],
+  "runtime_size": [
+    960,
+    540
+  ],
+  "master_sha256": "1ea7c4b6fb545094dc7b114f67208358c49085f4d00a7f97a1f491ae660574be",
+  "runtime_sha256": "6d0933b3233e8e910c103dd00c80287d4c48b10fc18d381ccdd096334cda9253",
+  "visual_probes": {
+    "letterbox": {
+      "top": 0.0,
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0,
+      "has_bars": false,
+      "content_box": [
+        0,
+        0,
+        960,
+        540
+      ]
+    },
+    "skin_lab": {
+      "bg_b_median": 10.0,
+      "characters": {
+        "subject": {
+          "samples": 9762,
+          "L": 79.6,
+          "a": 19.9,
+          "b": 18.7,
+          "bg_b": 10.0,
+          "orange_mud": false
+        }
+      },
+      "advisories": []
+    },
+    "cross_bleed": {
+      "applicable": false,
+      "pairs": [],
+      "advisories": []
+    },
+    "color_alignment": {
+      "characters": {
+        "subject": {
+          "ref_source": "none",
+          "cand_hair": {
+            "rgb": [
+              231,
+              165,
+              143
+            ],
+            "hex": "#E7A58F",
+            "lab": [
+              73.5,
+              21.6,
+              21.1
+            ],
+            "b_minus_a": -0.5
+          },
+          "ref_hair": null,
+          "cand_skin": {
+            "rgb": [
+              254,
+              205,
+              182
+            ],
+            "hex": "#FECDB6",
+            "lab": [
+              86.1,
+              14.1,
+              18.0
+            ],
+            "b_minus_a": 3.9
+          },
+          "ref_skin": null
+        }
+      },
+      "advisories": []
+    },
+    "alerts": [],
+    "advisories": []
+  },
+  "color_alignment": {
+    "characters": {
+      "eleanor": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            244,
+            121,
+            73
+          ],
+          "hex": "#F47949",
+          "lab": [
+            64.5,
+            43.8,
+            47.5
+          ],
+          "b_minus_a": 3.6
+        },
+        "ref_hair": {
+          "rgb": [
+            220,
+            118,
+            75
+          ],
+          "hex": "#DC764B",
+          "lab": [
+            60.6,
+            36.0,
+            41.1
+          ],
+          "b_minus_a": 5.1
+        },
+        "cand_skin": {
+          "rgb": [
+            254,
+            204,
+            182
+          ],
+          "hex": "#FECCB6",
+          "lab": [
+            85.8,
+            14.6,
+            17.7
+          ],
+          "b_minus_a": 3.1
+        },
+        "ref_skin": {
+          "rgb": [
+            252,
+            192,
+            168
+          ],
+          "hex": "#FCC0A8",
+          "lab": [
+            82.3,
+            18.4,
+            20.5
+          ],
+          "b_minus_a": 2.1
+        },
+        "hair_dE": 10.8,
+        "hair_dL": 3.9,
+        "skin_dE": 5.9,
+        "skin_dL": 3.5,
+        "skin_db": -2.8,
+        "skin_b_minus_a_delta": 1.0
+      },
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            230,
+            164,
+            143
+          ],
+          "hex": "#E6A48F",
+          "lab": [
+            73.1,
+            21.8,
+            20.6
+          ],
+          "b_minus_a": -1.2
+        },
+        "ref_hair": {
+          "rgb": [
+            210,
+            144,
+            124
+          ],
+          "hex": "#D2907C",
+          "lab": [
+            65.8,
+            22.8,
+            21.0
+          ],
+          "b_minus_a": -1.7
+        },
+        "cand_skin": {
+          "rgb": [
+            254,
+            200,
+            179
+          ],
+          "hex": "#FEC8B3",
+          "lab": [
+            84.8,
+            16.3,
+            17.8
+          ],
+          "b_minus_a": 1.6
+        },
+        "ref_skin": {
+          "rgb": [
+            252,
+            192,
+            168
+          ],
+          "hex": "#FCC0A8",
+          "lab": [
+            82.4,
+            18.6,
+            20.6
+          ],
+          "b_minus_a": 2.0
+        },
+        "hair_dE": 7.4,
+        "hair_dL": 7.3,
+        "skin_dE": 4.3,
+        "skin_dL": 2.4,
+        "skin_db": -2.8,
+        "skin_b_minus_a_delta": -0.4
+      }
+    },
+    "advisories": [
+      "[eleanor] PEER_HAIR_DRIFT_WARN: cand=#F47949 vs ref=#DC764B (dL=+3.9, dE=10.8; verify against same-chapter peers & zero-seam swatch)"
+    ]
+  },
+  "torso_ruler_check": {
+    "eleanor_crown_to_hip_pct": 80,
+    "lydia_crown_to_hip_pct": 82,
+    "ratio_lydia_to_eleanor": 1.025,
+    "eleanor_hip_strap_y_pct": 87,
+    "lydia_hip_tie_y_pct": 88,
+    "lydia_upper_arm_pct": 36,
+    "lydia_navel_y_pct": 84
+  }
+}

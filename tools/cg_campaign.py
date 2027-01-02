@@ -1,4 +1,5 @@
 """Shot-level spending and blind comparison. No calls to image providers."""
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
@@ -8,6 +9,20 @@ if __package__:
     from . import cg_recipe as r, cg_direction as director, cg_cold as cold
 else:
     import cg_recipe as r, cg_direction as director, cg_cold as cold
+
+EXTRA_COLUMNS = (
+    ('status', "TEXT DEFAULT 'IN_FLIGHT'"),
+    ('started_at', 'TEXT'),
+    ('finished_at', 'TEXT'),
+    ('error_code', 'TEXT'),
+    ('latency_ms', 'INTEGER'),
+    ('request_bytes', 'INTEGER'),
+    ('cost_usd', 'REAL'),
+)
+
+
+def _utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 
 def campaign(state):
@@ -20,11 +35,50 @@ def campaign(state):
 def connect():
     root = r.ROOT/'Art/.cg-campaigns'
     root.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(root/'requests.sqlite3', timeout=15)
-    db.execute("""CREATE TABLE IF NOT EXISTS calls(
-      event TEXT, slot TEXT, campaign TEXT, folder TEXT, step TEXT, branch TEXT, route TEXT,
-      request TEXT, PRIMARY KEY(folder,step,branch))""")
-    return db
+    db_path = root/'requests.sqlite3'
+    existed = db_path.exists() and db_path.stat().st_size > 0
+    db = None
+    try:
+        db = sqlite3.connect(db_path, timeout=15)
+        if existed:
+            chk = db.execute('PRAGMA quick_check').fetchone()
+            if not chk or chk[0] != 'ok':
+                db.close()
+                raise ValueError(f'CORRUPT_LEDGER: {db_path} failed PRAGMA quick_check ({chk}). '
+                                 'Refusing to silently reset budget; inspect or archive manually.')
+            tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+            if 'calls' not in tables:
+                db.close()
+                raise ValueError(f'CORRUPT_LEDGER: {db_path} missing required calls table. '
+                                 'Refusing to silently reset budget; inspect or archive manually.')
+        db.execute("""CREATE TABLE IF NOT EXISTS calls(
+          event TEXT, slot TEXT, campaign TEXT, folder TEXT, step TEXT, branch TEXT, route TEXT,
+          request TEXT, PRIMARY KEY(folder,step,branch))""")
+        cols = {row[1] for row in db.execute('PRAGMA table_info(calls)').fetchall()}
+        required_base = {'event', 'slot', 'campaign', 'folder', 'step', 'branch', 'route', 'request'}
+        if not required_base <= cols:
+            db.close()
+            raise ValueError(f'CORRUPT_LEDGER: {db_path} calls table schema invalid ({sorted(cols)}).')
+        for col, col_def in EXTRA_COLUMNS:
+            if col not in cols:
+                db.execute(f'ALTER TABLE calls ADD COLUMN {col} {col_def}')
+        return db
+    except sqlite3.DatabaseError as exc:
+        if db is not None:
+            db.close()
+        raise ValueError(f'CORRUPT_LEDGER: {db_path} cannot be opened ({exc}). '
+                         'Refusing to silently reset budget; inspect or archive manually.') from exc
+
+
+def settle(d, step, branch, *, status, error_code=None, latency_ms=None, request_bytes=None, cost_usd=None):
+    """Transition a reserved IN_FLIGHT call row to OUTPUT/ERROR with structured telemetry."""
+    from contextlib import closing
+    with closing(connect()) as db, db:
+        db.execute(
+            """UPDATE calls SET status=?, finished_at=?, error_code=?, latency_ms=?, request_bytes=?, cost_usd=?
+               WHERE folder=? AND step=? AND branch=?""",
+            (status, _utc_now(), error_code, latency_ms, request_bytes, cost_usd, str(d), step, branch),
+        )
 
 
 def active_branch(d):
@@ -79,10 +133,13 @@ def reserve(d, state, row):
                 prior = {p['sha256'] for p in [old['refs'][0],old['pose_b']] if p}
                 r.require(not prior.intersection(p['sha256'] for p in [state['refs'][0],state['pose_b']] if p),
                           'Use a different pose after stopping')
+        now = _utc_now()
         for name in row['jobs']:
             route = name if row['step']=='draft' else active_branch(d)
-            db.execute('INSERT INTO calls VALUES(?,?,?,?,?,?,?,?)',
-                       (*key,str(d),row['step'],name,route,r.digest(row)))
+            db.execute(
+                'INSERT INTO calls(event,slot,campaign,folder,step,branch,route,request,status,started_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                (*key,str(d),row['step'],name,route,r.digest(row),'IN_FLIGHT',now),
+            )
             n = db.execute('SELECT COUNT(*) FROM calls WHERE folder=? AND route=?',(str(d),route)).fetchone()[0]
             r.require(n<=3,'Maximum three requests per route')
         total = db.execute("SELECT COUNT(*) FROM calls WHERE event=? AND printf('%02d',cast(replace(lower(slot),'cg','') as integer))=? AND campaign=?",key).fetchone()[0]
@@ -210,10 +267,11 @@ def outcome_dir(d):
 def stats(version=None, policy=None, reading=None):
     from contextlib import closing
     with closing(connect()) as db:
-        calls=db.execute('SELECT folder,branch,event,slot,campaign FROM calls').fetchall()
+        calls=db.execute('SELECT folder,branch,event,slot,campaign,status FROM calls').fetchall()
     rows=[(d,b) for d,b,*_ in calls]
+    in_flight=sum(1 for d,b,e,s,c,st in calls if st=='IN_FLIGHT' and not (Path(d)/f'{b}.result.json').exists())
     keys={d:(e.strip().casefold(),s.strip().casefold().removeprefix('cg').zfill(2),c.strip().casefold())
-          for d,_,e,s,c in calls}
+          for d,_,e,s,c,_ in calls}
     if version or policy or reading:
         allowed=set()
         for folder in {d for d,_ in rows}:
@@ -266,14 +324,31 @@ def stats(version=None, policy=None, reading=None):
             approved+=outcome=='installed'
             rejected+=outcome=='rejected'
             outcomes+=1
+    draft_yield = usable/judged if judged else None
+    pair_yield = hits/pairs if pairs else None
+    req_per_campaign = len(rows)/len(tasks) if tasks else None
+    author_rej = rejected/outcomes if outcomes else None
+    anomalies = []
+    if in_flight > 0:
+        anomalies.append(dict(code='UNFINISHED_IN_FLIGHT', detail=f'{in_flight} reserved call(s) remain IN_FLIGHT without receipt'))
+    if judged >= 6 and draft_yield is not None and draft_yield < 0.25:
+        anomalies.append(dict(code='LOW_DRAFT_YIELD', detail=f'draft_yield={draft_yield:.2f} (<0.25 over {judged} drafts); inspect reference quality & prompt overconstraint'))
+    if len(tasks) >= 3 and req_per_campaign is not None and req_per_campaign > 4.5:
+        anomalies.append(dict(code='HIGH_REQUESTS_PER_CAMPAIGN', detail=f'requests_per_campaign={req_per_campaign:.2f} (>4.5); audit Stage-0 reference selection'))
+    if outcomes >= 4 and author_rej is not None and author_rej > 0.35:
+        anomalies.append(dict(code='HIGH_AUTHOR_REJECTION', detail=f'author_rejection={author_rej:.2f} (>0.35 over {outcomes} decisions); blind rubric may miss user preferences'))
+    if len(tasks) >= 10 and stopped == 0 and author_rej is not None and author_rej > 0.20:
+        anomalies.append(dict(code='ZERO_STOP_SUSPECT_LENIENCY', detail=f'0 stopped rounds across {len(tasks)} campaigns despite author_rejection={author_rej:.2f}'))
     return dict(pipeline=version or 'all',policy=policy or 'all',reading=reading or 'all',
                 stopped_rounds=stopped,stop_causes=causes,promotions=promotions,
                 campaigns=len(tasks),verified_campaigns=len(verified),approved_campaigns=len(accepted),
                 decided_campaigns=len(decided),undecided_campaigns=len(tasks-decided),
                 final_acceptance=len(accepted)/len(decided) if decided else None,
-                requests_per_campaign=len(rows)/len(tasks) if tasks else None,
+                requests_per_campaign=req_per_campaign,
                 pending_ballots=unjudged,decisions=outcomes,installed=approved,usable_drafts=usable,
                 requests=len(rows), outputs=valid, judged_drafts=judged, judged_pairs=pairs,
-                draft_yield=usable/judged if judged else None, pair_yield=hits/pairs if pairs else None,
+                draft_yield=draft_yield, pair_yield=pair_yield,
                 requests_per_install=len(rows)/approved if approved else None,
-                author_rejection=rejected/outcomes if outcomes else None)
+                author_rejection=author_rej,
+                in_flight_calls=in_flight,
+                anomalies=anomalies)

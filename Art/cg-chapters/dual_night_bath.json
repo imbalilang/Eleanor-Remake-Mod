@@ -18,23 +18,23 @@
   "shots": {
     "CG01": {
       "image": "Textures/Items/er_event_harem_bath_cg.png",
-      "beat": "卧室邀请",
+      "beat": "进门迎抱",
       "changes": {
-        "performance": "卧室邀请"
+        "performance": "进门迎抱俯身伸双臂"
       }
     },
     "CG02": {
       "image": "Textures/Items/er_event_harem_bath_cg_2.png",
-      "beat": "仰卧",
+      "beat": "近景侧趴",
       "changes": {
-        "performance": "仰卧"
+        "performance": "床畔近景侧趴邀请"
       }
     },
     "CG03": {
       "image": "Textures/Items/er_event_harem_bath_cg_3.png",
-      "beat": "俯身近景",
+      "beat": "仰卧高潮",
       "changes": {
-        "performance": "俯身近景"
+        "performance": "枕边仰卧分腿高潮"
       }
     }
   }

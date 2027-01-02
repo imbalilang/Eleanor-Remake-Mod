@@ -30,6 +30,7 @@ from pose_diff_audit import (
     make_bw_lineart,
 )
 from perspective_probe import probe_perspective, format_probe_badge
+from visual_consistency_probes import run_visual_probes, format_visual_badge, render_color_swatch_strip
 
 
 def resolve_path(root: Path, rel_or_abs: str) -> Path:
@@ -199,6 +200,7 @@ def main():
     p.add_argument("--anatomy-gate", action="store_true", help="v2.7 Stage-A Pure-Anatomy Gate right after Step 1: outputs 1H-gridded B&W + Red Pose-Truth Overlay + Mirror Flip board BEFORE Step 2!")
     p.add_argument("--shot-type", choices=["intimate", "dual", "fullbody", "wide", "pov_headless"], default="intimate", help="Framing type for v3.0.0 intimacy closeness gate (intimate>=0.130, dual/fullbody>=0.095; auto-switches to dual when >=2 chars)")
     p.add_argument("--head-shoulders", action="store_true", help="No lower body in the declared crop")
+    p.add_argument("--check-all-figures", action="store_true", help="Always append full-frame Partner Limb Check X-Ray on audit_B")
     p.add_argument("--lower-box", default="", help="Optional normalized l,t,r,b box for lower-body B&W X-ray; auto-enabled when knees are detected")
     p.add_argument("--chain-box", default="", help="Optional normalized l,t,r,b box for v2.7 Full-Chain Spine-Waist-Hip-Thighs 3-panel X-ray")
     p.add_argument("--no-dwpose", action="store_true", help="Skip offline ONNX DWPose mechanical probe")
@@ -220,6 +222,16 @@ def main():
 
     persp_res = probe_perspective(cand_im)
     persp_badge = format_probe_badge(persp_res)
+    peer_probe_ims = []
+    if args.chapter_prev:
+        for pp_s in [x.strip() for x in args.chapter_prev.split(",") if x.strip()]:
+            pp_path = Path(pp_s)
+            if pp_path.is_file():
+                peer_probe_ims.append(Image.open(pp_path).convert("RGB"))
+    vprobes_res = run_visual_probes(
+        cand_im, [fb for _, fb in fboxes], chars, peer_ims=peer_probe_ims, pack=pack, root=root
+    )
+    vprobes_badge = format_visual_badge(vprobes_res)
     metrics_out = {
         "pipeline_version": "v3.0.0",
         "candidate": str(cand_path),
@@ -228,10 +240,12 @@ def main():
         "shot_type": effective_shot_type,
         "runtime_960": None,
         "perspective": persp_res,
+        "visual_probes": vprobes_res,
         "intimacy_scale": {},
         "pose_diff": {},
         "edge_shift": {},
-        "mechanical_alerts": [], "notes": [],
+        "mechanical_alerts": list(vprobes_res.get("alerts", [])),
+        "notes": list(vprobes_res.get("advisories", [])),
         "mechanical_uncertain": [],
         "pixel_style": None,
         "hair_color": None,
@@ -299,12 +313,14 @@ def main():
                     pose_res = diff_skeletons(fig1_im, cand_im, cand_face_center_norm=fc)
                 else:
                     pose_res = inspect_candidate_skeleton(cand_im, cand_face_center_norm=fc)
-                metrics_out["pose_diff"][ckey] = {k: v for k, v in pose_res.items() if k not in ("fig1_points", "cand_points")}
+                metrics_out["pose_diff"][ckey] = {k: v for k, v in pose_res.items() if k not in ("fig1_points", "cand_points", "cand_all_points")}
                 _record_intimacy(ckey, pose_res.get("cand_metrics", {}))
                 for a in pose_res.get("alerts", []):
                     metrics_out["mechanical_alerts"].append(f"[{ckey}] {a}")
                 for u in pose_res.get("uncertain", []):
                     metrics_out["mechanical_uncertain"].append(f"[{ckey}] {u}")
+                for adv in pose_res.get("advisories", []):
+                    metrics_out["notes"].append(f"[{ckey}] {adv}")
             if ref_aligned is not None:
                 fl, ft, fr, fb_y = fb
                 fw, fh = fr - fl, fb_y - ft
@@ -471,6 +487,8 @@ def main():
 
     cw, ch = cand_im.size
     lower_xray_boxes = []
+    all_detected_people = []
+    max_edge_shift = 0.0
     if args.lower_box:
         for lbl_l, b_l in parse_boxes(args.lower_box):
             lower_xray_boxes.append((lbl_l, b_l, {}))
@@ -488,13 +506,17 @@ def main():
                 pose_res = diff_skeletons(fig1_im, cand_im, cand_face_center_norm=fc)
             else:
                 pose_res = inspect_candidate_skeleton(cand_im, cand_face_center_norm=fc)
-            brief_pose = {k: v for k, v in pose_res.items() if k not in ("fig1_points", "cand_points")}
+            if not all_detected_people and pose_res.get("cand_all_points"):
+                all_detected_people = pose_res["cand_all_points"]
+            brief_pose = {k: v for k, v in pose_res.items() if k not in ("fig1_points", "cand_points", "cand_all_points")}
             metrics_out["pose_diff"][ckey] = brief_pose
             _record_intimacy(ckey, pose_res.get("cand_metrics", {}))
             for a in pose_res.get("alerts", []):
                 metrics_out["mechanical_alerts"].append(f"[{ckey}] {a}")
             for u in pose_res.get("uncertain", []):
                 metrics_out["mechanical_uncertain"].append(f"[{ckey}] {u}")
+            for adv in pose_res.get("advisories", []):
+                metrics_out["notes"].append(f"[{ckey}] {adv}")
             if not args.head_shoulders and pose_res.get("cand_metrics", {}).get("lower_body_bbox_norm") and not lower_xray_boxes:
                 lower_xray_boxes.append((ckey, pose_res["cand_metrics"]["lower_body_bbox_norm"], pose_res.get("cand_points", {})))
 
@@ -505,6 +527,7 @@ def main():
             ref_crop = ref_aligned.crop((cx0, cy0, cx1, cy1))
             eshift = edge_patch_shift(ref_crop, cand_crop)
             metrics_out["edge_shift"][ckey] = eshift
+            max_edge_shift = max(max_edge_shift, float(eshift.get("shift_mag_norm", 0.0)))
             if eshift["shift_mag_norm"] > 0.11:
                 metrics_out["mechanical_alerts"].append(
                     f"[{ckey}] EDGE_PATCH_SHIFT: ROI shifted ({eshift['dx_norm']:+.1%}, {eshift['dy_norm']:+.1%}) vs ref"
@@ -625,6 +648,57 @@ def main():
             cdraw.text((cw_p * 2 + 6, 6), "3 POSE-TRUTH OVERLAY (MISSING --pose-truth!)", fill=(255, 140, 140))
         chain_xray_out = out_dir / f"{args.tag}_full_chain_xray.png"
         csheet.save(chain_xray_out)
+
+    # 2d. All-Figures / Partner Limb-Count X-Ray (surfaces extra hands / supporting figure limbs!)
+    partner_xray_out = None
+    extra_people = len(all_detected_people) > len(chars)
+    if args.final and (args.check_all_figures or extra_people or args.head_shoulders or max_edge_shift > 0.15):
+        partner_crops = []
+        if extra_people:
+            cast_centers = [(((fb[0] + fb[2]) * 0.5) * cw, ((fb[1] + fb[3]) * 0.5) * ch) for _, fb in fboxes]
+            for pidx, pts_p in enumerate(all_detected_people):
+                head_coords = [v[:2] for k, v in pts_p.items() if int(k) in (0, 1, 2, 5, 6, 17) and float(v[2]) >= 0.35]
+                coords = [v[:2] for k, v in pts_p.items() if int(k) < 18 and float(v[2]) >= 0.35]
+                if len(coords) < 3:
+                    continue
+                ref_c = head_coords if head_coords else coords
+                px_c = sum(c[0] for c in ref_c) / len(ref_c)
+                py_c = sum(c[1] for c in ref_c) / len(ref_c)
+                if min(((px_c - ccx) ** 2 + (py_c - ccy) ** 2) ** 0.5 for ccx, ccy in cast_centers) > min(cw, ch) * 0.28:
+                    xs = [c[0] for c in coords]
+                    ys = [c[1] for c in coords]
+                    pad_x, pad_y = cw * 0.10, ch * 0.10
+                    bx0 = max(0, round(min(xs) - pad_x))
+                    by0 = max(0, round(min(ys) - pad_y))
+                    bx1 = min(cw, round(max(xs) + pad_x))
+                    by1 = min(ch, round(max(ys) + pad_y))
+                    if (bx1 - bx0) >= 64 and (by1 - by0) >= 64:
+                        partner_crops.append((f"SECONDARY FIGURE #{pidx + 1}", (bx0, by0, bx1, by1), pts_p))
+        if (args.check_all_figures or args.head_shoulders) and not partner_crops:
+            avg_fx = sum((fb[0] + fb[2]) * 0.5 for _, fb in fboxes) / max(1, len(fboxes))
+            if avg_fx <= 0.50:
+                partner_crops.append(("RIGHT-HALF PARTNER REGION", (round(cw * 0.45), 0, cw, ch), {}))
+            else:
+                partner_crops.append(("LEFT-HALF PARTNER REGION", (0, 0, round(cw * 0.55), ch), {}))
+        if partner_crops:
+            pw_p, ph_p = 760, 400
+            psheet = Image.new("RGB", (pw_p * 2, (ph_p + hdr_h) * len(partner_crops)), (20, 20, 24))
+            pdraw = ImageDraw.Draw(psheet)
+            for idx_p, (plbl, pbox_px, p_pts) in enumerate(partner_crops):
+                y0_p = idx_p * (ph_p + hdr_h)
+                pcrop = cand_im.crop(pbox_px)
+                pt1, sc_p, ox_p, oy_p = fit_contain_with_geom(pcrop, pw_p, ph_p)
+                if p_pts:
+                    pt1 = draw_dual_skeleton_on_tile(pt1, pbox_px, sc_p, ox_p, oy_p, {}, p_pts)
+                pt2 = fit_contain(make_bw_lineart(pcrop, gain=2.8), pw_p, ph_p, bg=(245, 245, 245))
+                pdraw.rectangle([0, y0_p, pw_p - 1, y0_p + hdr_h - 1], fill=(28, 12, 16))
+                pdraw.text((8, y0_p + 6), f"PARTNER LIMB CHECK ({plbl}) - COUNT ARMS<=2 & LEGS<=2", fill=(255, 160, 110))
+                psheet.paste(pt1, (0, y0_p + hdr_h))
+                pdraw.rectangle([pw_p, y0_p, pw_p * 2 - 1, y0_p + hdr_h - 1], fill=(28, 12, 16))
+                pdraw.text((pw_p + 8, y0_p + 6), f"PARTNER B&W X-RAY ({plbl}) - CHECK EXTRA/FUSED LIMBS", fill=(255, 210, 140))
+                psheet.paste(pt2, (pw_p, y0_p + hdr_h))
+            partner_xray_out = out_dir / f"{args.tag}_partner_xray.png"
+            psheet.save(partner_xray_out)
 
     # 3. Full-frame Overlays & Red/Cyan Anaglyph Diff
     overlay_out = None
@@ -753,6 +827,9 @@ def main():
         return canvas
 
     audit_a_parts = []
+    swatch_strip = render_color_swatch_strip(vprobes_res.get("color_alignment") or {}, target_w=1520)
+    if swatch_strip is not None:
+        audit_a_parts.append(swatch_strip)
     if seq_out:
         audit_a_parts.append(Image.open(seq_out).convert("RGB"))
     else:
@@ -767,12 +844,15 @@ def main():
     int_txt = " | ".join(
         f"{ck}:face_h/H={iv['face_h_over_img_h']:.3f}" for ck, iv in metrics_out["intimacy_scale"].items()
     ) or "face_h/H=N/A"
-    banner_b = Image.new("RGB", (1520, 30), (14, 18, 28))
+    banner_b = Image.new("RGB", (1520, 48), (14, 18, 28))
     bdr = ImageDraw.Draw(banner_b)
-    bdr.text((12, 8), f"OBJECTIVE PROBES (v3.0.0) | shot={effective_shot_type} | {persp_badge} | {int_txt}", fill=(255, 230, 120))
+    bdr.text((12, 6), f"OBJECTIVE PROBES (v3.0.0) | shot={effective_shot_type} | {persp_badge} | {int_txt}", fill=(255, 230, 120))
+    bdr.text((12, 26), f"VISUAL PROBES | {vprobes_badge}", fill=(140, 235, 255))
     audit_b_parts = [banner_b, Image.open(xray_out).convert("RGB")]
     if chain_xray_out:
         audit_b_parts.append(Image.open(chain_xray_out).convert("RGB"))
+    if partner_xray_out:
+        audit_b_parts.append(Image.open(partner_xray_out).convert("RGB"))
     if lower_xray_out:
         audit_b_parts.append(Image.open(lower_xray_out).convert("RGB"))
     audit_b_parts.append(Image.open(det_out).convert("RGB"))

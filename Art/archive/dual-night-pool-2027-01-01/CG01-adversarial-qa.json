@@ -1,0 +1,217 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\dual-night-pool-cg01-v32-restyle-2027-01-01\\v3_960.png",
+  "candidate_sha256": "6d0933b3233e8e910c103dd00c80287d4c48b10fc18d381ccdd096334cda9253",
+  "chars": [
+    "eleanor",
+    "lydia"
+  ],
+  "outfits": [
+    "eleanor_black_bikini",
+    "lydia_white_bikini"
+  ],
+  "peers": [
+    "Textures\\Items\\er_event_harem_rivals_cg.png",
+    "Textures\\Items\\er_event_harem_hotel_cg.png"
+  ],
+  "swatch_mode": "always",
+  "include_swatch": true,
+  "include_lab_telemetry": true,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 36327,
+  "usage": {
+    "input_tokens": 10773,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2377,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1691
+    }
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "eleanor": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            244,
+            121,
+            73
+          ],
+          "hex": "#F47949",
+          "lab": [
+            64.5,
+            43.8,
+            47.5
+          ],
+          "b_minus_a": 3.6
+        },
+        "ref_hair": {
+          "rgb": [
+            220,
+            118,
+            75
+          ],
+          "hex": "#DC764B",
+          "lab": [
+            60.6,
+            36.0,
+            41.1
+          ],
+          "b_minus_a": 5.1
+        },
+        "cand_skin": {
+          "rgb": [
+            254,
+            204,
+            182
+          ],
+          "hex": "#FECCB6",
+          "lab": [
+            85.8,
+            14.6,
+            17.7
+          ],
+          "b_minus_a": 3.1
+        },
+        "ref_skin": {
+          "rgb": [
+            252,
+            192,
+            168
+          ],
+          "hex": "#FCC0A8",
+          "lab": [
+            82.3,
+            18.4,
+            20.5
+          ],
+          "b_minus_a": 2.1
+        },
+        "hair_dE": 10.8,
+        "hair_dL": 3.9,
+        "skin_dE": 5.9,
+        "skin_dL": 3.5,
+        "skin_db": -2.8,
+        "skin_b_minus_a_delta": 1.0
+      },
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            230,
+            164,
+            143
+          ],
+          "hex": "#E6A48F",
+          "lab": [
+            73.1,
+            21.8,
+            20.6
+          ],
+          "b_minus_a": -1.2
+        },
+        "ref_hair": {
+          "rgb": [
+            210,
+            144,
+            124
+          ],
+          "hex": "#D2907C",
+          "lab": [
+            65.8,
+            22.8,
+            21.0
+          ],
+          "b_minus_a": -1.7
+        },
+        "cand_skin": {
+          "rgb": [
+            254,
+            200,
+            179
+          ],
+          "hex": "#FEC8B3",
+          "lab": [
+            84.8,
+            16.3,
+            17.8
+          ],
+          "b_minus_a": 1.6
+        },
+        "ref_skin": {
+          "rgb": [
+            252,
+            192,
+            168
+          ],
+          "hex": "#FCC0A8",
+          "lab": [
+            82.4,
+            18.6,
+            20.6
+          ],
+          "b_minus_a": 2.0
+        },
+        "hair_dE": 7.4,
+        "hair_dL": 7.3,
+        "skin_dE": 4.3,
+        "skin_dL": 2.4,
+        "skin_db": -2.8,
+        "skin_b_minus_a_delta": -0.4
+      }
+    },
+    "advisories": [
+      "[eleanor] PEER_HAIR_DRIFT_WARN: cand=#F47949 vs ref=#DC764B (dL=+3.9, dE=10.8; verify against same-chapter peers & zero-seam swatch)"
+    ]
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\dual-night-pool-cg01-v32-restyle-2027-01-01\\adversarial_qa_final_v3_clean\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\dual-night-pool-cg01-v32-restyle-2027-01-01\\adversarial_qa_final_v3_clean\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\dual-night-pool-cg01-v32-restyle-2027-01-01\\adversarial_qa_final_v3_clean\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（Eleanor 的橙红大波浪、眉心交叉垂缕、绿眼和脸型与立绘及兄弟CG一致，侧辫更醒目、张口笑属可接受变化。Lydia 的中分垂缕、琥珀眼、玫瑰发饰和年龄感同源。）\n- 红灯2_发色肤色跨镜漂移：无（Eleanor 发色更鲜亮，ΔE=10.8；Lydia 发色偏浅，ΔL*=+7.3。三联图中均未见发灰、转深棕或色相断层，肤色仍为暖桃粉白。）\n- 红灯3_可见解剖与逐指硬伤：无（头颈肩衔接正常，扶梯手与胸前手未见明确缺指、多指或断腕，可见腰臀轮廓成立。Lydia 胸围更丰满，头顶高度相当，无明显体型倒挂。）\n- 红灯4_服饰配饰结构错漏：无（黑色系带比基尼、胯部双带、双菱形水滴耳坠正确。白色荷叶边抹胸、侧系带、单朵珠饰玫瑰及金顶珍珠耳坠齐全；抹胸另有细挂带，判为可接受的挂脖抹胸。腿环位置未清晰入镜。）\n- 红灯5_空间透视与世界观穿帮：无（室内泳池为本镜独立场景，穹顶、墙窗、灯具与池面透视大体连贯，未见明显悬空或违和景物。）\n- 红灯6_同章三联画风割裂：无（线稿、赛璐璐明暗与色彩体系和两张兄弟CG一致，无突兀3D油光或脏糊噪点。）\n- 质检结论：PASS\n- 一句话冷读裁决：两人身份与画风稳定，发色偏亮和侧辫加重未构成换人，未发现需阻断的硬伤。",
+  "verdict": "PASS",
+  "ship_allowed": true,
+  "model_verdict": "PASS",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "Eleanor 的橙红大波浪、眉心交叉垂缕、绿眼和脸型与立绘及兄弟CG一致，侧辫更醒目、张口笑属可接受变化。Lydia 的中分垂缕、琥珀眼、玫瑰发饰和年龄感同源。"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "Eleanor 发色更鲜亮，ΔE=10.8；Lydia 发色偏浅，ΔL*=+7.3。三联图中均未见发灰、转深棕或色相断层，肤色仍为暖桃粉白。"
+    },
+    "red3_anatomy_hands": {
+      "hit": false,
+      "detail": "头颈肩衔接正常，扶梯手与胸前手未见明确缺指、多指或断腕，可见腰臀轮廓成立。Lydia 胸围更丰满，头顶高度相当，无明显体型倒挂。"
+    },
+    "red4_costume_props": {
+      "hit": false,
+      "detail": "黑色系带比基尼、胯部双带、双菱形水滴耳坠正确。白色荷叶边抹胸、侧系带、单朵珠饰玫瑰及金顶珍珠耳坠齐全；抹胸另有细挂带，判为可接受的挂脖抹胸。腿环位置未清晰入镜。"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "室内泳池为本镜独立场景，穹顶、墙窗、灯具与池面透视大体连贯，未见明显悬空或违和景物。"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿、赛璐璐明暗与色彩体系和两张兄弟CG一致，无突兀3D油光或脏糊噪点。"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [],
+  "critical_hits": [],
+  "summary": "两人身份与画风稳定，发色偏亮和侧辫加重未构成换人，未发现需阻断的硬伤。",
+  "reason": "0/6 red flags"
+}

@@ -1,0 +1,148 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg03_cal_v1.png",
+  "candidate_sha256": "6b1bdbcef543b91767682f383015cbdb64bf52d3b1a442a5f79c43d05dfcd024",
+  "chars": [
+    "lydia"
+  ],
+  "outfits": [
+    "lydia_white_bunny"
+  ],
+  "peers": [
+    "Art\\dual-night-bath-triptych-unify-2027-01-01\\cg01_cal_v1_960.png",
+    "Textures\\Items\\er_event_harem_bath_cg_2.png"
+  ],
+  "swatch_mode": "auto",
+  "include_swatch": false,
+  "include_lab_telemetry": false,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 19516,
+  "usage": {
+    "input_tokens": 7368,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1256,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 682
+    }
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "lydia": {
+        "ref_source": "chapter_peers(2)",
+        "cand_hair": {
+          "rgb": [
+            195,
+            138,
+            118
+          ],
+          "hex": "#C38A76",
+          "lab": [
+            62.6,
+            19.2,
+            19.4
+          ],
+          "b_minus_a": 0.2
+        },
+        "ref_hair": {
+          "rgb": [
+            215,
+            147,
+            127
+          ],
+          "hex": "#D7937F",
+          "lab": [
+            67.2,
+            23.2,
+            21.0
+          ],
+          "b_minus_a": -2.2
+        },
+        "cand_skin": {
+          "rgb": [
+            248,
+            194,
+            171
+          ],
+          "hex": "#F8C2AB",
+          "lab": [
+            82.6,
+            16.2,
+            19.0
+          ],
+          "b_minus_a": 2.8
+        },
+        "ref_skin": {
+          "rgb": [
+            252,
+            194,
+            171
+          ],
+          "hex": "#FCC2AB",
+          "lab": [
+            83.0,
+            17.4,
+            19.5
+          ],
+          "b_minus_a": 2.1
+        },
+        "hair_dE": 6.3,
+        "hair_dL": -4.6,
+        "skin_dE": 1.4,
+        "skin_dL": -0.4,
+        "skin_db": -0.5,
+        "skin_b_minus_a_delta": 0.7
+      }
+    },
+    "advisories": []
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg03\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg03\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\dual-night-bath-triptych-unify-2027-01-01\\qa_claude56_cg03\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（额缝窄、眉心垂缕、长直带大弯的发束均在，琥珀眼、上眼线、脸型和年龄感与立绘及两张兄弟CG一致；正脸和微张嘴属动态表情差异）\n- 红灯2_发色肤色跨镜漂移：无（发色仍是同一浅灰棕，仅发尾和背光处略沉；肤色为同系暖桃，未见发橘、小麦化或明度断层）\n- 红灯3_可见解剖与逐指硬伤：无（头颈肩衔接正常；双腿分明，屈膝透视成立，臀部大多出画；双手蜷握，未见明确多指、反拇指或断腕）\n- 红灯4_服饰配饰结构错漏：无（白色光面抹胸兔女郎装、竖缝半罩杯、素白兔耳、金扣宽腕口、金顶珍珠耳坠齐全，无领结和玫瑰；罩杯视觉上略高于Peer 2，但仍属低切版型）\n- 红灯5_空间透视与世界观穿帮：无（暗红软包床头、枕头、笼灯、铜管和舱壁与兄弟CG同源；舷窗未入镜属取景差异）\n- 红灯6_同章三联画风割裂：无（线稿粗细、赛璐璐分层、高光处理和色彩体系统一）\n- 质检结论：PASS\n- 一句话冷读裁决：一眼仍是同一个莉迪亚、同一套画风，罩杯略高和背光发色略沉只是轻微余量，不足以构成叠加漂移。",
+  "verdict": "PASS",
+  "ship_allowed": true,
+  "model_verdict": "PASS",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "额缝窄、眉心垂缕、长直带大弯的发束均在，琥珀眼、上眼线、脸型和年龄感与立绘及两张兄弟CG一致；正脸和微张嘴属动态表情差异"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "发色仍是同一浅灰棕，仅发尾和背光处略沉；肤色为同系暖桃，未见发橘、小麦化或明度断层"
+    },
+    "red3_anatomy_hands": {
+      "hit": false,
+      "detail": "头颈肩衔接正常；双腿分明，屈膝透视成立，臀部大多出画；双手蜷握，未见明确多指、反拇指或断腕"
+    },
+    "red4_costume_props": {
+      "hit": false,
+      "detail": "白色光面抹胸兔女郎装、竖缝半罩杯、素白兔耳、金扣宽腕口、金顶珍珠耳坠齐全，无领结和玫瑰；罩杯视觉上略高于Peer 2，但仍属低切版型"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "暗红软包床头、枕头、笼灯、铜管和舱壁与兄弟CG同源；舷窗未入镜属取景差异"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿粗细、赛璐璐分层、高光处理和色彩体系统一"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [],
+  "critical_hits": [],
+  "summary": "一眼仍是同一个莉迪亚、同一套画风，罩杯略高和背光发色略沉只是轻微余量，不足以构成叠加漂移。",
+  "reason": "0/6 red flags"
+}

@@ -1,0 +1,140 @@
+{
+  "version": "adversarial-art-qa-v1.1.0",
+  "candidate": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\prosecutor\\restyle_960.png",
+  "candidate_sha256": "36e66eca62c481f8333a0c6b06cfaaf70be2c0a5c19623bc628cb3b8945e555d",
+  "chars": [
+    "eleanor"
+  ],
+  "outfits": [
+    "revolution_jacket"
+  ],
+  "peers": [
+    "Textures\\Items\\er_event_revolution_ride_cg.png"
+  ],
+  "swatch_mode": "auto",
+  "include_swatch": false,
+  "include_lab_telemetry": false,
+  "model": "claude-sonnet-5-6",
+  "base_url": "https://api.ccodezh.com",
+  "latency_ms": 30656,
+  "usage": {
+    "input_tokens": 10538,
+    "output_tokens": 2039,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "service_tier": "standard"
+  },
+  "finish_reason": "end_turn",
+  "color_alignment": {
+    "characters": {
+      "eleanor": {
+        "ref_source": "chapter_peers(1)",
+        "cand_hair": {
+          "rgb": [
+            236,
+            117,
+            70
+          ],
+          "hex": "#EC7546",
+          "lab": [
+            62.5,
+            42.6,
+            46.5
+          ],
+          "b_minus_a": 3.8
+        },
+        "ref_hair": {
+          "rgb": [
+            222,
+            108,
+            54
+          ],
+          "hex": "#DE6C36",
+          "lab": [
+            58.5,
+            41.0,
+            49.5
+          ],
+          "b_minus_a": 8.5
+        },
+        "cand_skin": {
+          "rgb": [
+            253,
+            202,
+            172
+          ],
+          "hex": "#FDCAAC",
+          "lab": [
+            85.1,
+            14.0,
+            21.9
+          ],
+          "b_minus_a": 7.9
+        },
+        "ref_skin": {
+          "rgb": [
+            253,
+            188,
+            151
+          ],
+          "hex": "#FDBC97",
+          "lab": [
+            81.3,
+            18.9,
+            27.9
+          ],
+          "b_minus_a": 9.0
+        },
+        "hair_dE": 5.2,
+        "hair_dL": 4.0,
+        "skin_dE": 8.6,
+        "skin_dL": 3.8,
+        "skin_db": -6.0,
+        "skin_b_minus_a_delta": -1.1
+      }
+    },
+    "advisories": []
+  },
+  "saved_panels": {
+    "panel_1_triptych_and_swatch": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\adv_qa\\panel_1_triptych_and_swatch.jpg",
+    "panel_2_faces_identity": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\adv_qa\\panel_2_faces_identity.jpg",
+    "panel_3_outfit_and_full_candidate": "Art\\rev-ride-cg02-v32-restyle-2027-01-01\\adv_qa\\panel_3_outfit_and_full_candidate.jpg"
+  },
+  "raw_response": "- 红灯1_换脸或丢标志发型：无（额宽、眉心细垂缕、绿瞳与上挑粗眼线、圆润下颌和年龄感均与兄弟CG一致；橙色粗束大波浪保留。冠编发比真源更醒目，但立绘侧发也有编束，未取代标志发型）\n- 红灯2_发色肤色跨镜漂移：无（三联图与大脸直比中，暖橙发、金色高光、暖桃肤色同源，未见发灰、焦糖化或偏黄；本次未附色条与L1读数，按肉眼判定）\n- 红灯3_可见解剖与逐指硬伤：无（头枕交叠前臂，颈部自然遮挡；胸腰臀沿油箱前伏，臀腿为侧向单侧轮廓，远侧腿被遮挡，未见明确粘连；手指基本藏于臂下或袖内，无可判定的缺指多指）\n- 红灯4_服饰配饰结构错漏：无（梅紫亮面连体皮衣、前拉链、蓝灰侧条、独立象牙白夹克蓝条俱在，未戴耳饰；项链位置被下巴与手臂遮挡，不判缺失）\n- 红灯5_空间透视与世界观穿帮：无（卷帘门、管道、笼灯、霓虹与兄弟CG属同一工业街区语汇，停车姿态合理；臀部相对座垫略悬，可读作跨车抬臀前伏，未构成明显承重错误）\n- 红灯6_同章三联画风割裂：无（线稿、赛璐璐分层、皮革高光与冷暖霓虹色彩一致，无突兀3D质感或脏噪点）\n- 质检结论：PASS\n- 一句话冷读裁决：同一人、同一套衣服、同一画风，编发偏显眼和姿态略扭属余量问题，不足以亮红灯。",
+  "verdict": "PASS",
+  "ship_allowed": true,
+  "model_verdict": "PASS",
+  "flags": {
+    "red1_face_hairstyle": {
+      "hit": false,
+      "detail": "额宽、眉心细垂缕、绿瞳与上挑粗眼线、圆润下颌和年龄感均与兄弟CG一致；橙色粗束大波浪保留。冠编发比真源更醒目，但立绘侧发也有编束，未取代标志发型"
+    },
+    "red2_color_drift": {
+      "hit": false,
+      "detail": "三联图与大脸直比中，暖橙发、金色高光、暖桃肤色同源，未见发灰、焦糖化或偏黄；本次未附色条与L1读数，按肉眼判定"
+    },
+    "red3_anatomy_hands": {
+      "hit": false,
+      "detail": "头枕交叠前臂，颈部自然遮挡；胸腰臀沿油箱前伏，臀腿为侧向单侧轮廓，远侧腿被遮挡，未见明确粘连；手指基本藏于臂下或袖内，无可判定的缺指多指"
+    },
+    "red4_costume_props": {
+      "hit": false,
+      "detail": "梅紫亮面连体皮衣、前拉链、蓝灰侧条、独立象牙白夹克蓝条俱在，未戴耳饰；项链位置被下巴与手臂遮挡，不判缺失"
+    },
+    "red5_space_perspective": {
+      "hit": false,
+      "detail": "卷帘门、管道、笼灯、霓虹与兄弟CG属同一工业街区语汇，停车姿态合理；臀部相对座垫略悬，可读作跨车抬臀前伏，未构成明显承重错误"
+    },
+    "red6_triptych_style": {
+      "hit": false,
+      "detail": "线稿、赛璐璐分层、皮革高光与冷暖霓虹色彩一致，无突兀3D质感或脏噪点"
+    }
+  },
+  "missing_flags": [],
+  "hit_flags": [],
+  "critical_hits": [],
+  "summary": "同一人、同一套衣服、同一画风，编发偏显眼和姿态略扭属余量问题，不足以亮红灯。",
+  "reason": "0/6 red flags"
+}

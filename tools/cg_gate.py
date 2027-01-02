@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -9,19 +10,26 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 from PIL import Image, ImageFilter
 
 if __package__:
     from . import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
     from . import cg_direction as director, cg_references as hub, cg_scout as scout
+    from . import cg_prompt_gate as prompt_gate, cg_diagnostics as diagnostics, cg_adversarial_qa as adv_qa
     from .cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, HUNYUAN, asset, image, digest, read, write, require
 else:
     import cg_recipe as recipe, cg_review as qa, cg_legacy_gate as legacy, cg_campaign as campaign
     import cg_direction as director, cg_references as hub, cg_scout as scout
+    import cg_prompt_gate as prompt_gate, cg_diagnostics as diagnostics, cg_adversarial_qa as adv_qa
     from cg_recipe import LEDGER, VERSION, ROOT, OPENAI, GROK, SEED, HUNYUAN, asset, image, digest, read, write, require
 
 ROUTER = Path.home()/'.agents/skills/openrouter-image-gen/scripts/openrouter_image.mjs'
+CCODEZH_CLI = Path.home()/'.agents/skills/codexzh-image/scripts/image.mjs'
+CCODEZH_OPENAI_MODEL = 'gpt-image-2.6-1k'
+CCODEZH_DEFAULT_BASE_URL = 'https://api.ccodezh.com/v1'
+OPENAI_CHANNELS = ('openrouter', 'ccodezh')
 DRAFTS = ('a', 'b')
 STEPS = ('draft', 'style', 'repair')
 CANDIDATES = (*DRAFTS, 'style', 'repair')
@@ -31,6 +39,59 @@ OPTIONS = {
     SEED: {'resolution': '1.5K'},
     HUNYUAN: {'resolution': '1K'},
 }
+ESTIMATED_COST_USD = {
+    OPENAI: 0.08,
+    CCODEZH_OPENAI_MODEL: 0.08,
+    GROK: 0.04,
+    SEED: 0.05,
+    HUNYUAN: 0.03,
+    'imagegen': 0.08,
+}
+
+
+def _resolve_openai_channel(openai_channel: str = '') -> str:
+    ch = (openai_channel or os.environ.get('CG_OPENAI_CHANNEL', '') or 'openrouter').strip().lower()
+    require(ch in OPENAI_CHANNELS, f'Unsupported openai channel {ch!r}; expected one of {OPENAI_CHANNELS}')
+    return ch
+
+
+def _ccodezh_subprocess_env(key_file: str = '') -> dict:
+    """Resolve api.ccodezh.com credentials into a child-only env dict without logging secrets."""
+    kf = (key_file or os.environ.get('CCODEZH_IMAGE_KEY_FILE', '')).strip()
+    base_url, api_key = '', ''
+    if kf:
+        p = Path(kf)
+        require(p.is_file(), f'ccodezh key file not found: {p}')
+        base_url, api_key = adv_qa._load_key_file(p)
+    base_url = (base_url or os.environ.get('CCODEZH_API_BASE_URL', '') or os.environ.get('CODEXZH_API_BASE_URL', '') or CCODEZH_DEFAULT_BASE_URL).strip().rstrip('/')
+    if not base_url.endswith('/v1'):
+        base_url += '/v1'
+    api_key = (api_key or os.environ.get('CCODEZH_API_KEY', '') or os.environ.get('CODEXZH_API_KEY', '')).strip()
+    require(bool(api_key), 'Missing ccodezh image API key (pass --ccodezh-key-file or set CCODEZH_IMAGE_KEY_FILE / CCODEZH_API_KEY)')
+    env = dict(os.environ)
+    env['CODEXZH_API_BASE_URL'] = base_url
+    env['CODEXZH_API_KEY'] = api_key
+    return env
+
+
+def _is_hunyuan_ledger_image(path: Path) -> bool:
+    """Detect whether a reference image originates from a prior Hunyuan generation receipt."""
+    try:
+        p = Path(path).resolve()
+    except OSError:
+        return False
+    receipt = p.parent / f'{p.stem}.result.json'
+    if receipt.is_file():
+        try:
+            rec = read(receipt)
+            return rec.get('model') == HUNYUAN
+        except Exception:
+            return False
+    return False
+
+
+def _estimate_request_bytes(refs, prompt: str) -> int:
+    return sum(4 * ((Path(ref['path']).stat().st_size + 2) // 3) for ref in refs) + len(json.dumps(prompt)) + 4096
 
 
 def input_review(folder, state, *, prepare=False):
@@ -70,6 +131,17 @@ def reference_check(folder):
     data=dict(composition=scout.decision(folder,spec,plan),hub_sources=hub.validate(spec,folder))
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         state=recipe.prepare_inputs(folder,Path(tmp),spec)
+        pack = read(state.get('wardrobe_pack', recipe.PACK))
+        face_tiles = []
+        if len(spec.get('cast', [])) >= 2:
+            for p in spec['cast']:
+                c = pack['characters'][p['char']]
+                fsrc = ROOT / c['hd_face_master']
+                if fsrc.is_file():
+                    face_tiles.append((p['char'], recipe.crop(fsrc, c['master_face_crop_norm'])))
+        gate_res = prompt_gate.evaluate_spec_and_prompt(spec, state['prompt'], face_tiles=face_tiles, route=state.get('route', ''), pack=pack)
+        require(gate_res['passed'], prompt_gate.format_report(gate_res))
+        data['prompt_gate'] = gate_res
         if state['mode']!='calibration':
             data.update(input_review(folder,state,prepare=True))
     return data
@@ -162,8 +234,9 @@ def output(d, state, name):
     if name=='repair' and state['pipeline'] in (VERSION,recipe.PREVIOUS):
         require(result['inspection'].strip() and result['zoom']==image(d/'patch-zoom.png') and
                 result['raw']==image(d/'patch.png'), 'Repair evidence missing or changed')
+    expected_channel = (row.get('job_channels') or {}).get(name, row['channel'])
     require(result['request'] == digest(row) and result['model'] == row['jobs'][name]
-            and result['options'] == row['options'][name] and result['channel'] == row['channel']
+            and result['options'] == row['options'][name] and result['channel'] == expected_channel
             and result['status'] == 'output', 'Missing valid output')
     ref = image(d/f'{name}.png')
     require(result['image'] == ref, 'Candidate changed')
@@ -338,7 +411,7 @@ def scene_edit(folder, d, state, name):
     return edit,refs,prompt
 
 
-def preview(folder, step='draft'):
+def preview(folder, step='draft', *, openai_channel=''):
     state, d = checked(folder), folder/LEDGER
     require(state.get('policy')=='evidence-v1','Older production inputs are read-only. Start a reviewed shot')
     require(step in STEPS and not (d/f'{step}.request.json').exists(), 'Unknown or already reserved step')
@@ -351,6 +424,9 @@ def preview(folder, step='draft'):
             require(hub.validate(state['spec'],folder)==state['hub_sources'], 'Hub source no longer eligible')
         refs, prompt = state['refs'], state['prompt']
         jobs = dict(zip(DRAFTS, state['models']))
+        if HUNYUAN in jobs.values():
+            require(not _is_hunyuan_ledger_image(Path(refs[0]['path'])),
+                    'HUNYUAN_RECURSION_BLOCKED: cannot chain a prior Hunyuan image as Image 1 into Hunyuan')
         if state.get('pose_b'):
             row['b_refs'] = recipe.branch(state,'b')['refs']
             recipe.preflight(state,row['b_refs'],prompt)
@@ -365,8 +441,30 @@ def preview(folder, step='draft'):
         if (d/f'{parent}.audit.json').is_file():
             pending=checked_audit(d,state,parent).get('pose_issues') or pending
         if pending:
-            require(verified_path(d,parent).exists(), 'Resolve pose uncertainty with two reviews before editing')
-            verify(folder,parent,d/f'{parent}.png')
+            if verified_path(d,parent).exists():
+                verify(folder,parent,d/f'{parent}.png')
+            else:
+                require(parent in DRAFTS and (d/f'{parent}.audit.json').is_file(),
+                        'Resolve pose uncertainty with two reviews before editing')
+                ballot = read(d/'judge.json')
+                views = read(d/'tournament.json')['key']
+                repairable_draft = not ballot['views'][next(k for k,v in views.items() if v==parent)]['usable']
+                require(repairable_draft, 'Resolve pose uncertainty with two reviews before editing')
+                p_audit = checked_audit(d, state, parent)
+                p_issues = p_audit.get('pose_issues') or {}
+                require(p_issues, 'Resolve pose uncertainty with two reviews before editing')
+                p_reviewers, p_answers = [], []
+                for role in ('producer', 'critic'):
+                    fp = d/f'{parent}.{role}.json'
+                    require(fp.is_file(), 'Resolve pose uncertainty with two reviews before editing')
+                    fm = read(fp)
+                    rv = fm.get('reviewer', '').strip().casefold()
+                    require(fm.get('audit') == digest(p_audit) and rv and rv not in p_reviewers,
+                            'Resolve pose uncertainty with two reviews before editing')
+                    qa.evidence.check_review(p_issues, fm)
+                    p_reviewers.append(rv)
+                    p_answers.append(fm['pose_review'])
+                qa.evidence.agree(*p_answers)
         if step=='repair':
             require(axis=='anatomy', 'A patch only corrects anatomy')
         elif not (folder/'scene_calibration.json').is_file():
@@ -393,6 +491,9 @@ def preview(folder, step='draft'):
             row['repair'] = spec
             jobs = {'repair': OPENAI}
         row.update(parent=name, base=output(d,state,name))
+        parent_rec = read(d/f'{parent}.result.json')
+        if parent_rec.get('model') == HUNYUAN and HUNYUAN in jobs.values():
+            raise ValueError('HUNYUAN_RECURSION_BLOCKED: cannot run Hunyuan edit on top of a Hunyuan draft')
     recipe.preflight(state, refs, prompt)
     if step == 'draft' and state['route'] == 'builtin_calibration':
         row.update(jobs=jobs, refs=refs, prompt=prompt, aspect='16:9', channel='codex_builtin_imagegen',
@@ -400,8 +501,25 @@ def preview(folder, step='draft'):
                                      transparent_background=False)})
         return dict(token=digest(row), **row)
     aspect = '1:1' if step == 'repair' else '16:9'
-    row.update(jobs=jobs, refs=refs, prompt=prompt, aspect=aspect, channel='openrouter',
-               options={k:dict(aspect=aspect, retries=0, n=1, **OPTIONS[m]) for k,m in jobs.items()})
+    oa_ch = _resolve_openai_channel(openai_channel)
+    if oa_ch == 'ccodezh' and OPENAI in jobs.values():
+        eff_jobs, eff_opts, job_channels = {}, {}, {}
+        for k, m in jobs.items():
+            if m == OPENAI:
+                eff_jobs[k] = CCODEZH_OPENAI_MODEL
+                job_channels[k] = 'ccodezh'
+                eff_opts[k] = {'size': '1024x1024' if step == 'repair' else '1280x720', 'n': 1}
+            else:
+                eff_jobs[k] = m
+                job_channels[k] = 'openrouter'
+                eff_opts[k] = dict(aspect=aspect, retries=0, n=1, **OPTIONS[m])
+        unique_ch = set(job_channels.values())
+        channel = 'ccodezh' if unique_ch == {'ccodezh'} else 'hybrid'
+        row.update(jobs=eff_jobs, refs=refs, prompt=prompt, aspect=aspect, channel=channel,
+                   job_channels=job_channels, options=eff_opts)
+    else:
+        row.update(jobs=jobs, refs=refs, prompt=prompt, aspect=aspect, channel='openrouter',
+                   options={k:dict(aspect=aspect, retries=0, n=1, **OPTIONS[m]) for k,m in jobs.items()})
     return dict(token=digest(row), **row)
 
 
@@ -413,7 +531,8 @@ def prompt_study(folder, other):
         d=path/LEDGER
         sent=(d/'draft.request.json').exists()
         row=request(d,state,'draft') if sent else preview(path)
-        require(row['prompt']==state['prompt'] and list(row['jobs'].values())==state['models'],
+        norm_models = [OPENAI if m == CCODEZH_OPENAI_MODEL else m for m in row['jobs'].values()]
+        require(row['prompt']==state['prompt'] and norm_models==state['models'],
                 'Draft request diverges from lock')
         controls=dict(shot=list(campaign.campaign(state)[:2]),mode=state['mode'],
                       jobs=row['jobs'],options=row['options'],channel=row['channel'],images={})
@@ -430,30 +549,55 @@ def prompt_study(folder, other):
 
 
 def command(row, name, prompt, dest):
+    ch = (row.get('job_channels') or {}).get(name, row['channel'])
+    refs = row.get('b_refs',row['refs']) if name=='b' else row['refs']
+    if ch == 'ccodezh':
+        opts = row['options'][name]
+        prompt_text = Path(prompt).read_text(encoding='utf-8')
+        cmd = ['node', str(CCODEZH_CLI), 'edit', '--model', row['jobs'][name],
+               '--size', str(opts['size']), '--n', str(opts.get('n', 1)),
+               '--prompt', prompt_text, '--out', str(dest)]
+        for ref in refs:
+            cmd += ['--image', ref['path']]
+        return cmd
     cmd = ['node', str(ROUTER), 'edit', '--model', row['jobs'][name],
            '--prompt-file', str(prompt), '--out', str(dest)]
     for key, value in row['options'][name].items():
         cmd += ['--'+key, str(value)]
-    for ref in row.get('b_refs',row['refs']) if name=='b' else row['refs']:
+    for ref in refs:
         cmd += ['--ref', ref['path']]
+    if os.environ.get('OPENROUTER_NO_PROXY') == '1':
+        cmd.append('--no-proxy')
     return cmd
 
 
-def generate(cmd):
-    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace')
+def generate(cmd, *, env=None):
+    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace', env=env)
     if result.returncode:
         code = re.search(r'\[([A-Z_]{3,})\]', result.stderr)
-        raise ValueError(code.group(1) if code else 'OpenRouter CLI failed, exit '+str(result.returncode))
+        if not code:
+            code = re.search(r'"code"\s*:\s*"([a-zA-Z0-9_]{3,})"', result.stderr)
+        raise ValueError(code.group(1) if code else 'Image CLI failed, exit '+str(result.returncode))
 
 
-def send(d, row, name):
+def send(d, row, name, *, ccodezh_env=None):
     model = row['jobs'][name]
-    receipt = dict(request=digest(row), model=model, options=row['options'][name], channel=row['channel'])
+    job_channel = (row.get('job_channels') or {}).get(name, row['channel'])
+    refs = row.get('b_refs', row['refs']) if name == 'b' else row['refs']
+    req_bytes = _estimate_request_bytes(refs, row['prompt'])
+    t0 = time.monotonic()
+    receipt = dict(request=digest(row), model=model, options=row['options'][name], channel=job_channel,
+                   request_bytes=req_bytes, cost_usd=ESTIMATED_COST_USD.get(model))
     out = d/f'{name}.png'
     raw = d/'patch.png' if name == 'repair' else out
+    err_code = None
     try:
         require(not raw.exists() and not out.exists(), 'Occupied output path')
-        generate(command(row, name, d/f"{row['step']}.txt", raw))
+        cmd = command(row, name, d/f"{row['step']}.txt", raw)
+        if job_channel == 'ccodezh':
+            generate(cmd, env=ccodezh_env)
+        else:
+            generate(cmd)
         receipt['raw'] = image(raw)
         require(receipt['raw']['sha256'] not in {r['sha256'] for r in row['refs']+row.get('b_refs',[])}, 'Input echoed')
         if name == 'repair':
@@ -461,18 +605,30 @@ def send(d, row, name):
                 require(im.width==im.height, 'Expected square patch')
             zoom=d/'patch-zoom.png'
             recipe.run_script('build_tournament_strip.py','zoom-tile','--tile',raw,'--out',zoom)
-            receipt.update(status='inspect',zoom=image(zoom))
+            receipt.update(status='inspect',zoom=image(zoom), latency_ms=int((time.monotonic()-t0)*1000))
             write(d/'repair.pending.json',receipt)
+            campaign.settle(d, row['step'], name, status='OUTPUT', latency_ms=receipt['latency_ms'],
+                            request_bytes=req_bytes, cost_usd=receipt['cost_usd'])
             return receipt
         with Image.open(out) as im:
             receipt['size'] = list(im.size)
-            expected = {(1024,576), (1280,720), (1536,864)} if model == HUNYUAN else ({(1280,720)} if model == GROK else {(1536,864)})
+            expected = (
+                {(1024,576), (1280,720), (1536,864)} if model == HUNYUAN
+                else ({(1280,720)} if model == GROK
+                      else ({(1672,941), (1671,941), (1536,864), (1280,720)} if model == CCODEZH_OPENAI_MODEL
+                            else {(1536,864)}))
+            )
             if name != 'repair':
                 require(im.size in expected, f'Wrong native size {im.size}, expected {sorted(expected)}')
-        receipt.update(status='output', image=image(out))
+        receipt.update(status='output', image=image(out), latency_ms=int((time.monotonic()-t0)*1000))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        receipt.update(status='error', error=str(exc))
+        err_code = diagnostics.classify_error(str(exc))
+        receipt.update(status='error', error=str(exc), error_code=err_code, latency_ms=int((time.monotonic()-t0)*1000))
     write(d/f'{name}.result.json', receipt)
+    campaign.settle(d, row['step'], name,
+                    status='OUTPUT' if receipt['status'] == 'output' else 'ERROR',
+                    error_code=err_code, latency_ms=receipt.get('latency_ms'),
+                    request_bytes=req_bytes, cost_usd=receipt.get('cost_usd'))
     return receipt
 
 
@@ -505,6 +661,7 @@ def finish_builtin(folder, source, step='draft'):
     info = dict(request=digest(row), model='imagegen', channel=row['channel'], options=row['options'][name])
     if source is None:
         write(receipt, dict(info,status='error'))
+        campaign.settle(d, step, name, status='ERROR', error_code='BUILTIN_ERROR', cost_usd=ESTIMATED_COST_USD.get('imagegen'))
         return
     ref = image(source)
     require(ref['sha256'] not in {r['sha256'] for r in row['refs']}, 'Echoed input')
@@ -514,6 +671,7 @@ def finish_builtin(folder, source, step='draft'):
         f.write(Path(source).read_bytes())
     master = image(d/f'{name}.png')
     write(receipt, dict(info,status='output',size=size,raw=ref,image=master))
+    campaign.settle(d, step, name, status='OUTPUT', cost_usd=ESTIMATED_COST_USD.get('imagegen'))
     board = d/'scene' if step=='style' else d
     board.mkdir(exist_ok=True)
     campaign.tournament(board,state,{name:master})
@@ -531,11 +689,16 @@ def scene_state(d,state,row):
     return dict(state,mode='calibration',original=row['base'],spec=dict(state['spec'],**row['scene_edit']))
 
 
-def dispatch(folder, step, token):
-    row, d = preview(folder, step), folder/LEDGER
+def dispatch(folder, step, token, *, openai_channel='', ccodezh_key_file=''):
+    row, d = preview(folder, step, openai_channel=openai_channel), folder/LEDGER
     require(row.pop('token') == token, 'Preview changed')
-    if row['channel'] == 'openrouter':
+    used_channels = set((row.get('job_channels') or {}).values()) if row.get('job_channels') else {row['channel']}
+    if 'openrouter' in used_channels:
         require(ROUTER.is_file() and shutil.which('node'), 'Install openrouter-image-gen and Node')
+    ccodezh_env = None
+    if 'ccodezh' in used_channels:
+        require(CCODEZH_CLI.is_file() and shutil.which('node'), 'Install codexzh-image and Node')
+        ccodezh_env = _ccodezh_subprocess_env(ccodezh_key_file)
     for name in row['jobs']:
         require(not (d/f'{name}.png').exists() and not (d/f'{name}.result.json').exists(),
                 'Occupied output or receipt path')
@@ -545,7 +708,12 @@ def dispatch(folder, step, token):
     if row['channel'] == 'codex_builtin_imagegen':
         return row['options'][next(iter(row['jobs']))]
     with ThreadPoolExecutor(max_workers=len(row['jobs'])) as pool:
-        jobs = {name:pool.submit(send, d, row, name) for name in row['jobs']}
+        jobs = {
+            name: (pool.submit(send, d, row, name, ccodezh_env=ccodezh_env)
+                   if (row.get('job_channels') or {}).get(name, row['channel']) == 'ccodezh'
+                   else pool.submit(send, d, row, name))
+            for name in row['jobs']
+        }
         results = {name:job.result() for name,job in jobs.items()}
     state = checked(folder)
     if step=='draft':
@@ -556,6 +724,17 @@ def dispatch(folder, step, token):
                 receipt['triage'] = triage(d, state, name)
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 receipt['qa_error'] = str(exc)
+    if any(r.get('status') != 'output' or r.get('qa_error') for r in results.values()):
+        pg = prompt_gate.evaluate_spec_and_prompt(state['spec'], state['prompt'], route=state.get('route', ''))
+        diagnostics.write_diagnosis(
+            d,
+            event=state['spec']['event'],
+            slot=state['spec']['slot'],
+            campaign=state['spec']['campaign'],
+            step=step,
+            results=results,
+            prompt_gate=pg,
+        )
     return results
 
 
@@ -594,8 +773,10 @@ def comparison_targets(d,state,name):
     return targets
 
 
-def form_for(audit,metrics):
+def form_for(audit,metrics, *, role):
     form = qa.template(digest(audit), 'local_delta' in audit, metrics)
+    if role == 'producer':
+        form['self_check'] = adv_qa.producer_checklist()
     if audit.get('pose_issues'):
         form['pose_review']=qa.evidence.review_template(audit['pose_issues'])
     if audit.get('incumbent'):
@@ -664,7 +845,7 @@ def compare(folder, name):
         for role in ('producer','critic'):
             form = d/f'{name}.{role}.json'
             if not form.exists():
-                write(form, form_for(audit,metrics))
+                write(form, form_for(audit,metrics,role=role))
     diagnostics = qa.diagnostics(metrics)
     return dict(audit=signature, pose_issues=audit.get('pose_issues',{}),local_delta=audit.get('local_delta'), continuity=audit['continuity'],
                 files=audit['files'], peer=state['peer'], diagnostics=diagnostics,
@@ -730,10 +911,29 @@ def reassess(folder, name, reason):
     write(dest/'request.json', context)
     metrics = read(Path(audit['files'][0]['path']))
     for role in ('producer', 'critic'):
-        form = form_for(audit,metrics)
+        form = form_for(audit,metrics,role=role)
         form.update(reassessment=digest(context), reconsideration='')
         write(dest/f'{name}.{role}.json', form)
     return dict(info, status='AWAITING_TWO_REVIEWS', forms=str(dest))
+
+
+def preview_self_check(folder, name, signature):
+    """Report open questions without turning an author preview into a verification."""
+    revision = folder/'cg-reviews'/name
+    location = revision if (revision/'request.json').is_file() else folder/LEDGER
+    path = location/f'{name}.producer.json'
+    form = read(path) if path.is_file() else {}
+    answers = form.get('self_check') if isinstance(form,dict) and form.get('audit') == signature else None
+    pending, issues = {}, {}
+    for key, question in adv_qa.SELF_QUESTIONS.items():
+        row = answers.get(key) if isinstance(answers,dict) else None
+        if (not isinstance(row,dict) or row.get('question') != question
+                or not isinstance(row.get('evidence'),str) or not row['evidence'].strip()
+                or row.get('status') not in ('PASS','NA','FAIL','UNCERTAIN')):
+            pending[key] = question
+        elif row['status'] in ('FAIL','UNCERTAIN'):
+            issues[key] = row
+    return dict(form=str(path), pending=pending, issues=issues, resolved=not (pending or issues))
 
 
 def author_preview(folder, name):
@@ -746,6 +946,7 @@ def author_preview(folder, name):
     require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
     qa.check_metrics(state, metrics, final=True)
     return dict(status='AUTHOR_PREVIEW_ONLY',pose_issues=audit.get('pose_issues',{}), runtime=audit['files'][3],
+                self_check=preview_self_check(folder, name, digest(audit)),
                 diagnostics=qa.diagnostics(metrics), stopped=(d/'stopped.json').exists(),
                 audit=digest(audit))
 
@@ -769,7 +970,69 @@ def review_location(d, state, name, audit):
     return d, None
 
 
-def verify(folder, name, path):
+def adversarial_qa(folder, name, *, model='', base_url='', api_key_file='', dry_run=False):
+    """Run Layer-2 independent heterogeneous multimodal 6-red-flag QA on an audited candidate."""
+    d, state = folder/LEDGER, checked(folder, historical=True)
+    elected = winner(d, state, review_only=True)
+    require(name in (elected, 'style', 'repair'), 'Run adversarial-qa on the selected/edited candidate only')
+    audit = checked_audit(d, state, name)
+    dest = audit_dir(d, name)
+    cand_960 = Path(audit['files'][3]['path'])
+    metrics = read(Path(audit['files'][0]['path']))
+    chars = state['chars'].split(',')
+    outfits = state['outfits'].split(',')
+    peers = [Path(r['path']) for r in state['previous']]
+    cast_spec = state['spec'].get('cast_b') if (elected == 'b' and state.get('pose_b') and state['spec'].get('cast_b')) else state['spec']['cast']
+    face_boxes = [p['face_box'] for p in cast_spec]
+    extra_lines = []
+    if metrics.get('mechanical_alerts'):
+        extra_lines.append('DWPose/机械告警: ' + '; '.join(metrics['mechanical_alerts']))
+    if metrics.get('pixel_style'):
+        ps = metrics['pixel_style']
+        extra_lines.append(f"像素5项: all_5_in_range={ps.get('all_5_in_range')} outside={ps.get('outside_33cg_range')} values={ps.get('values')}")
+    api_key = ''
+    if api_key_file:
+        fu, fk = adv_qa._load_key_file(Path(api_key_file))
+        base_url = base_url or fu
+        api_key = fk
+    res = adv_qa.run_adversarial_qa(
+        cand_960,
+        chars,
+        peer_paths=peers,
+        outfit_keys=outfits,
+        face_boxes_norm=face_boxes,
+        pack_path=Path(state.get('wardrobe_pack', recipe.PACK)),
+        model=model,
+        base_url=base_url,
+        api_key=api_key,
+        extra_telemetry='\n'.join(extra_lines),
+        out_dir=dest/'qa'/f'adversarial-{name}',
+        dry_run=dry_run,
+    )
+    if not dry_run:
+        receipt = dict(
+            audit=digest(audit),
+            image=audit['image'],
+            runtime=audit['files'][3],
+            **{k: v for k, v in res.items() if k != 'images'},
+        )
+        write(dest/f'{name}.adversarial_qa.json', receipt)
+        if not res.get('ship_allowed'):
+            diagnostics.write_diagnosis(
+                d,
+                event=state['spec']['event'],
+                slot=state['spec']['slot'],
+                campaign=state['spec']['campaign'],
+                step=f'adversarial-qa:{name}',
+                stop_info=dict(
+                    cause='identity' if 'red1_face_hairstyle' in (res.get('hit_flags') or []) else ('rendering' if 'red2_color_drift' in (res.get('hit_flags') or []) else 'other'),
+                    reason=f"Layer-2 异构红灯拦截 ({res.get('verdict')}): {res.get('hit_flags')} — {res.get('summary', '')}",
+                ),
+            )
+    return res
+
+
+def verify(folder, name, path, *, require_adversarial=False):
     d, state = folder/LEDGER, checked(folder,historical=True)
     require(name in (winner(d,state,review_only=True), 'style','repair'), 'Not selected')
     audit = checked_audit(d,state,name)
@@ -778,6 +1041,16 @@ def verify(folder, name, path):
     metrics = read(Path(audit['files'][0]['path']))
     require(metrics['sha256'] == audit['image']['sha256'], 'Metrics mismatch')
     qa.check_metrics(state, metrics, final=True)
+    # Layer-2 heterogeneous Fail-Closed adversarial QA enforcement
+    adv_path = audit_dir(d, name)/f'{name}.adversarial_qa.json'
+    need_adv = require_adversarial or bool(state['spec'].get('require_adversarial_qa'))
+    if adv_path.is_file() or need_adv:
+        require(adv_path.is_file(), f'Missing Layer-2 adversarial QA receipt: run `cg_gate.py {folder} adversarial-qa {name}` first')
+        adv = read(adv_path)
+        require(adv.get('audit') == digest(audit) and adv.get('image') == audit['image'],
+                'Stale Layer-2 adversarial QA receipt')
+        require(adv.get('ship_allowed') is True and adv.get('verdict') == 'PASS',
+                f"Layer-2 adversarial QA blocked verification ({adv.get('verdict')}): flags={adv.get('hit_flags')} — {adv.get('summary', '')}")
     reviewers = []
     pose_answers=[]
     for role in ('producer','critic'):
@@ -790,7 +1063,8 @@ def verify(folder, name, path):
                 'Require two independent reviews of this audit')
         qa.assessment(metrics, form['score'], form['checks'], form['hair_note'],
                       legacy=state['pipeline']=='v2.6', local=state.get('mode')=='calibration' or 'scene_ballot' in audit,
-                      pixel_notes=form.get('pixel_notes'), benchmark_note=form.get('benchmark_note', ''))
+                      pixel_notes=form.get('pixel_notes'), benchmark_note=form.get('benchmark_note', ''),
+                      soft_notes=form.get('soft_notes'))
         if state['pipeline']==VERSION:
             director.no_regression(audit,form)
             if audit.get('incumbent'):
@@ -805,7 +1079,7 @@ def verify(folder, name, path):
     full = request(d,state,'repair')['parent'] if name == 'repair' else name
     model = request(d,state,'draft' if full in DRAFTS else 'style')['jobs'][full]
     result = dict(pipeline=state['pipeline'], candidate=name, image=audit['image'], reviewers=reviewers,
-                  provider={OPENAI:'openai', 'imagegen':'openai', SEED:'seedream', GROK:'grok', HUNYUAN:'hunyuan'}[model])
+                  provider={OPENAI:'openai', CCODEZH_OPENAI_MODEL:'openai', 'imagegen':'openai', SEED:'seedream', GROK:'grok', HUNYUAN:'hunyuan'}[model])
     if state['pipeline'] in (VERSION,recipe.PREVIOUS):
         # Runtime files may themselves be the calibration input. Seal the evidence
         # while they still match, so outcome recording never re-opens that input.
@@ -880,6 +1154,8 @@ def main():
     ops.add_parser('prompt-study').add_argument('other',type=Path)
     ops.add_parser('sync-check')
     ops.add_parser('chapter-check')
+    ai = ops.add_parser('asset-impact')
+    ai.add_argument('target', nargs='?', default='')
     ops.add_parser('promote').add_argument('reason')
     ops.add_parser('ref-check')
     for action in ('ref-search','ref-scout'):
@@ -920,6 +1196,11 @@ def main():
         p.add_argument('step', choices=STEPS)
         if op == 'dispatch':
             p.add_argument('token')
+        p.add_argument('--openai-channel', choices=OPENAI_CHANNELS, default='',
+                       help='Optional OpenAI image channel (default: openrouter, or CG_OPENAI_CHANNEL env)')
+        if op == 'dispatch':
+            p.add_argument('--ccodezh-key-file', default='',
+                           help='Optional Url:/Key: credential file for ccodezh OpenAI channel (never logged)')
     p = ops.add_parser('select')
     p.add_argument('name', choices=DRAFTS)
     p.add_argument('score', type=float)
@@ -930,9 +1211,16 @@ def main():
     p = ops.add_parser('reassess', help='Open a separate offline review of an elected candidate')
     p.add_argument('name', choices=CANDIDATES)
     p.add_argument('reason')
+    p = ops.add_parser('adversarial-qa', help='Run Layer-2 independent heterogeneous multimodal 6-red-flag QA')
+    p.add_argument('name', choices=CANDIDATES)
+    p.add_argument('--model', default='')
+    p.add_argument('--base-url', default='')
+    p.add_argument('--api-key-file', default='')
+    p.add_argument('--dry-run', action='store_true')
     p = ops.add_parser('verify')
     p.add_argument('name')
     p.add_argument('image')
+    p.add_argument('--require-adversarial', action='store_true')
     args = parser.parse_args()
     folder = args.folder.resolve(strict=True)
     if args.op == 'plan':
@@ -941,6 +1229,8 @@ def main():
         result=prompt_study(folder,args.other.resolve(strict=True))
     elif args.op == 'chapter-check':
         result=director.chapter_check()
+    elif args.op == 'asset-impact':
+        result=director.asset_impact(args.target)
     elif args.op == 'sync-check':
         result = director.sync_check()
     elif args.op == 'promote':
@@ -987,6 +1277,14 @@ def main():
         require(args.reason.strip(), 'State why the round stopped')
         result=dict(lock=digest(state),reason=args.reason,cause=args.cause)
         write(folder/LEDGER/'stopped.json',result)
+        diagnostics.write_diagnosis(
+            folder/LEDGER,
+            event=state['spec']['event'],
+            slot=state['spec']['slot'],
+            campaign=state['spec']['campaign'],
+            step='stop',
+            stop_info=result,
+        )
     elif args.op == 'author-preview':
         result=author_preview(folder, args.name)
     elif args.op == 'reassess':
@@ -997,9 +1295,11 @@ def main():
         name,_=campaign.judge(folder/LEDGER,checked(folder))
         result=select(folder,name,args.score,read(folder/LEDGER/'judge.json')['reason'])
     elif args.op == 'preview':
-        result = preview(folder, args.step)
+        result = preview(folder, args.step, openai_channel=args.openai_channel)
     elif args.op == 'dispatch':
-        result = dispatch(folder, args.step, args.token)
+        result = dispatch(folder, args.step, args.token,
+                          openai_channel=args.openai_channel,
+                          ccodezh_key_file=args.ccodezh_key_file)
     elif args.op == 'select':
         result = select(folder, args.name, args.score, args.reason)
     elif read(folder/LEDGER/'lock.json').get('pipeline') == 'v2.6' and args.op=='compare':
@@ -1007,10 +1307,12 @@ def main():
     elif read(folder/LEDGER/'lock.json').get('pipeline') not in (VERSION,recipe.PREVIOUS,'v2.6'):
         result = (legacy.review(folder, int(args.name)) if args.op == 'compare'
                   else legacy.verify(folder, int(args.name), args.image))
+    elif args.op == 'adversarial-qa':
+        result = adversarial_qa(folder, args.name, model=args.model, base_url=args.base_url, api_key_file=args.api_key_file, dry_run=args.dry_run)
     elif args.op == 'compare':
         result = compare(folder, args.name)
     else:
-        result = verify(folder, args.name, args.image)
+        result = verify(folder, args.name, args.image, require_adversarial=getattr(args, 'require_adversarial', False))
     print(json.dumps(result, indent=2, ensure_ascii=False))
     if args.op=='sync-check' and not result['synced']:
         raise SystemExit(1)

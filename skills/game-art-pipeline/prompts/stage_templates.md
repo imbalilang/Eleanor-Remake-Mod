@@ -30,6 +30,6 @@ Eleanor 的 cold-v1 先给独立审阅者 cold/ 目录。每张图先看 960 整
 
 校准或局修按 comparisons 逐个底图检查 identity、expression、anatomy、composition、costume、rendering、performance。每项填 BETTER、SAME、WORSE 或 UNCERTAIN 并给出依据。目标须更好，其他项不得退步，证据不足不得放行。连播按 playback.paths 分别检查，用 playback_note 说明切换和关键差异。
 
-独立填写 identity、expression 和 costume、props、space、light、performance，每项给出可复查的部位或跨镜差异。局部校准还须逐项说明 target 和 protected，查看 edit_mae、protected_mae 和变化范围。全部 PASS 且双方各自总分至少 7.8 才能通过，任一角色失真或表演不自然均可单独否决。实际结构见项目 tools/cg_review.py。
+独立填写 identity、expression 和 costume、props、space、light、performance，每项给出可复查的部位或跨镜差异。表单内嵌 G1–G5 规范与 `soft_notes`（硬伤与软观察严格分层：仅肉眼可举证的显性冲突才判 FAIL/UNCERTAIN；主观构图偏好、合理近景少露边缘背景等非阻断体感一律写入 `soft_notes`，最多 2 条，代码保证绝不阻断 PASS）。局部校准还须逐项说明 target 和 protected，查看 edit_mae、protected_mae 和变化范围。全部 PASS 且双方各自总分至少 7.8 才能通过，任一角色失真或表演不自然均可单独否决。实际结构见项目 tools/cg_review.py。
 
 核对 diagnostics。像素测量缺项停止。每个越界指标写入 pixel_notes，两项及以上另填 benchmark_note，对比母图和同级标尺。发色提示用 hair_note 独立复核场景光源及取样。复评表用 reconsideration 回答原疑点。作者预览用 author-preview，正式交付前通过 verify。

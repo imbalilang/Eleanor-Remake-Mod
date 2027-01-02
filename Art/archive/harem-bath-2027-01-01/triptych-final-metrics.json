@@ -1,0 +1,104 @@
+{
+  "pose_diff_cg02": {
+    "status": "ALERT",
+    "alerts": [
+      "NECK_ZERO: chin sits practically on top of shoulder line (0.00)"
+    ],
+    "uncertain": [],
+    "advisories": [],
+    "deltas": {
+      "head_shift_norm": {
+        "dx": -0.0015,
+        "dy": 0.0002,
+        "mag": 0.0015
+      },
+      "chin_axial_neck_ratio": {
+        "fig1": -0.0066,
+        "cand": 0.0022,
+        "delta": 0.0088
+      },
+      "chin_axial_over_faceh": {
+        "fig1": -0.0191,
+        "cand": 0.0063,
+        "delta": 0.0254
+      },
+      "head_lateral_offset_delta": 0.0107,
+      "shoulder_angle_delta_deg": 0.1,
+      "shoulder_width_ratio": 0.976,
+      "R_upper_arm_deg_delta": 0.3,
+      "R_forearm_deg_delta": 0.6,
+      "R_hand_over_faceh": {
+        "fig1": 0.492,
+        "cand": 0.525
+      }
+    }
+  },
+  "cg02_protected_mae": {
+    "face_mae": 6.4,
+    "upper_bg_mae": 3.72,
+    "hip_leg_mae": 4.94,
+    "bust_edit_mae": 20.83
+  },
+  "hair_dE_matrix": {
+    "CG01_vs_CG02": 3.1,
+    "CG01_vs_CG03": 5.8,
+    "CG02_vs_CG03": 6.8,
+    "Port_vs_CG01": 7.7,
+    "Port_vs_CG02": 5.6,
+    "Port_vs_CG03": 6.8
+  },
+  "skin_dE_matrix": {
+    "CG01_vs_CG02": 1.7,
+    "CG01_vs_CG03": 2.2,
+    "CG02_vs_CG03": 3.4
+  },
+  "pixel_style": [
+    {
+      "measured": {
+        "file": "B:\\Eleanor Story Expand\\Art\\dual-night-bath-triptych-unify-2027-01-01\\cg01_cal_v1_960.png",
+        "original_size": [
+          960,
+          540
+        ],
+        "hf_ratio": 0.0317,
+        "flat_ratio": 0.186,
+        "palette_5bit": 2002,
+        "edge_density": 0.1709,
+        "smooth_fraction": 0.581
+      },
+      "outside_observed_range": []
+    },
+    {
+      "measured": {
+        "file": "B:\\Eleanor Story Expand\\Art\\dual-night-bath-triptych-unify-2027-01-01\\cg02_bust_cal_v1_960.png",
+        "original_size": [
+          960,
+          540
+        ],
+        "hf_ratio": 0.0347,
+        "flat_ratio": 0.165,
+        "palette_5bit": 2376,
+        "edge_density": 0.1566,
+        "smooth_fraction": 0.598
+      },
+      "outside_observed_range": []
+    },
+    {
+      "measured": {
+        "file": "B:\\Eleanor Story Expand\\Art\\dual-night-bath-triptych-unify-2027-01-01\\cg03_cal_v1_960.png",
+        "original_size": [
+          960,
+          540
+        ],
+        "hf_ratio": 0.0248,
+        "flat_ratio": 0.116,
+        "palette_5bit": 2129,
+        "edge_density": 0.1427,
+        "smooth_fraction": 0.529
+      },
+      "outside_observed_range": [
+        "hf_ratio"
+      ]
+    }
+  ]
+}

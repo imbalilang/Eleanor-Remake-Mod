@@ -59,6 +59,10 @@ def prepare(d, state, card):
     context['use'] = ('portrait 是逐人立绘脸，identity 是本镜身份参考，均不锁表情。'
                       'costume 仅核服装，style 仅核画法。peer 仅按所属镜头使用。'
                       '看不到的细节说明遮挡，禁止猜测。')
+    context['rubric_discipline'] = (
+        '【硬伤与软观察严格分层】只有具备肉眼可举证冲突的显性缺陷才判 FAIL/LOCAL/UNCERTAIN；'
+        '合理的近景景别收束、960 下采样轻微柔化、暖光反光高光或纯主观构图偏好一律记入 soft_notes（最多 2 条，不阻断 CLEAR）。'
+    )
     pack = r.read(r.PACK)
     for person in context['cast']:
         anchor=pack['characters'][person]
@@ -90,8 +94,13 @@ def evaluate(d, state, card):
     for name, h in card['cold'].items():
         r.require(r.asset(folder/name)['sha256']==h, 'Changed cold reference: '+name)
     form = r.read(folder/'observations.json')
-    r.require(set(form)=={'reviewer','views'} and director.words(form['reviewer'])
+    r.require({'reviewer','views'} <= set(form) <= {'reviewer','views','soft_notes'}
+              and director.words(form['reviewer'])
               and set(form['views'])==set(card['key']), 'Incomplete cold read')
+    if 'soft_notes' in form:
+        sn = form['soft_notes']
+        r.require(isinstance(sn, list) and len(sn) <= 2 and all(isinstance(x, str) for x in sn),
+                  'soft_notes must be a list of at most 2 non-blocking strings')
     decisions = {}
     for k, row in form['views'].items():
         r.require(set(row)==set(questions(state)), 'Missing cold checks')

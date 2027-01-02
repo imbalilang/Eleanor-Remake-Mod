@@ -1,0 +1,80 @@
+{
+  "event": "harem_bath",
+  "chapter": "dual_night_bath",
+  "title": "莉迪亚邀请（全三镜重排与一致性统一终稿）",
+  "status": "作者确认通过，三镜已全部归档并实装（顺序：进门迎抱 -> 近景侧趴 -> 仰卧高潮）",
+  "approved_at": "2027-01-01T14:33:00+08:00",
+  "pipeline": "game-art-pipeline v3.2 (Main-Agent 1:1 Hostile Prosecutor + L1 Quantitative/DWPose/3x-MAE + Authorized Claude 5.6 v1.2 De-biased QA)",
+  "play_order": [
+    "CG01 (进门迎抱)",
+    "CG02 (近景侧趴)",
+    "CG03 (仰卧高潮)"
+  ],
+  "shots": {
+    "CG01": {
+      "beat": "进门迎抱",
+      "master": "CG01-master.png",
+      "master_size": [
+        1280,
+        720
+      ],
+      "master_sha256": "56a304320bdb714482120e31a5fc507f3d5181d87cda1f7f8614d02669da73ce",
+      "runtime_archive": "CG01-960.png",
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "42c657c62ef4cc8e9fbb2ea0cefbf8d1ea5fba3626ee4ef78c2e2e2057791c6a",
+      "installed": "Textures/Items/er_event_harem_bath_cg.png",
+      "installed_sha256": "42c657c62ef4cc8e9fbb2ea0cefbf8d1ea5fba3626ee4ef78c2e2e2057791c6a",
+      "prompt_file": "CG01-calibrate-prompt.txt",
+      "adversarial_qa": "CG01-adversarial-qa.json",
+      "source_master": "Art/dual-night-bath-triptych-unify-2027-01-01/cg01_cal_v1.png"
+    },
+    "CG02": {
+      "beat": "近景侧趴",
+      "master": "CG02-master.png",
+      "master_size": [
+        1280,
+        720
+      ],
+      "master_sha256": "1300af52aad9d96228f47250f15afb8626957140889cd94fe11a41468b04c63c",
+      "runtime_archive": "CG02-960.png",
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "f925154dfd9001d26ca8481152429c51c03d6eb87f225a478d06b0e568808404",
+      "installed": "Textures/Items/er_event_harem_bath_cg_2.png",
+      "installed_sha256": "f925154dfd9001d26ca8481152429c51c03d6eb87f225a478d06b0e568808404",
+      "prompt_file": "CG02-calibrate-prompt.txt",
+      "adversarial_qa": "CG02-adversarial-qa.json",
+      "source_master": "Art/dual-night-bath-triptych-unify-2027-01-01/cg02_bust_cal_v1.png"
+    },
+    "CG03": {
+      "beat": "仰卧高潮",
+      "master": "CG03-master.png",
+      "master_size": [
+        1280,
+        720
+      ],
+      "master_sha256": "6b1bdbcef543b91767682f383015cbdb64bf52d3b1a442a5f79c43d05dfcd024",
+      "runtime_archive": "CG03-960.png",
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "dfb84796cae26cfa40c62efe19890c00e4c97ecab32a9aba4c1688c8b5f0d96f",
+      "installed": "Textures/Items/er_event_harem_bath_cg_3.png",
+      "installed_sha256": "dfb84796cae26cfa40c62efe19890c00e4c97ecab32a9aba4c1688c8b5f0d96f",
+      "prompt_file": "CG03-calibrate-prompt.txt",
+      "adversarial_qa": "CG03-adversarial-qa.json",
+      "source_master": "Art/dual-night-bath-triptych-unify-2027-01-01/cg03_cal_v1.png"
+    }
+  },
+  "metrics_file": "triptych-final-metrics.json",
+  "backups": {
+    "original_shipped_3cg": "Art/archive/harem-bath-2027-01-01/pre_install_backup/",
+    "pre_calibration_cg03_v32_r2": "Art/archive/harem-bath-2027-01-01/pre_calibration_v32_r2/"
+  }
+}

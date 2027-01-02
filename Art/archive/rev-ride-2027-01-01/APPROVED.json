@@ -1,0 +1,49 @@
+{
+  "event": "rev_ride",
+  "slot": "CG02",
+  "title": "皮衣摩托狂飙 CG02（革命军线第 16 张 CG · 隧道口刹停邀上后座）",
+  "status": "已按作者指令正式实装进游戏：运行图落地 Textures/Items/er_event_revolution_ride_cg_2.png，补齐 rev_ride 切图与四语对白、相册第 16 格（革命军线 16/16，全线 63 格）及运行时回归校验。",
+  "approved_at": "2027-01-01T16:45:00+08:00",
+  "installed_at": "2027-01-01T17:15:00+08:00",
+  "pipeline": "game-art-pipeline v3.2 (R1-A hub:1025339 -> R2 Route B 协调骨骼结构锁 + OpenAI 2.6 Flare 像素赛璐璐统一重绘 + Main-Agent 1:1 Hostile Prosecutor + L1 DWPose/Pixel/Lab + Authorized Claude 5.6 v1.2 0/6 PASS)",
+  "planned_runtime": "Textures/Items/er_event_revolution_ride_cg_2.png",
+  "installed": true,
+  "installed_path": "Textures/Items/er_event_revolution_ride_cg_2.png",
+  "installed_sha256": "b3bbaa25240066f32b9ccd2f72bb6cfc82356ac2bb771a812172a04962cea0a2",
+  "pose_lineage": {
+    "r18hub_file_id": 1025339,
+    "work_uid": "9e796161ae0146a8",
+    "source_sha256": "8499d1a8b872297f612b4adf2876e8f86062ffd32f82591269f9789a4a512aa5",
+    "structure_base": "Art/rev-ride-cg02-v32-r2-2027-01-01/cg-gate/b.png",
+    "structure_base_sha256": "32016ec3445e1bcf3fad158f3420e9c6045060086d84f9b6852345b998e9e2a7"
+  },
+  "shots": {
+    "CG01": {
+      "beat": "隧道疾驰（现役保留）",
+      "peer_reference": "CG01-peer-reference.png",
+      "installed": "Textures/Items/er_event_revolution_ride_cg.png"
+    },
+    "CG02": {
+      "beat": "隧道口刹停邀上后座",
+      "master": "CG02-master-1536x864.png",
+      "master_size": [
+        1536,
+        864
+      ],
+      "master_sha256": "c4f4b1a8d438ccd8693c1c4baf72c408ca19409ef44f3faaf078c0b4a171ab51",
+      "runtime_archive": "CG02-960.png",
+      "runtime_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "b3bbaa25240066f32b9ccd2f72bb6cfc82356ac2bb771a812172a04962cea0a2",
+      "provider": "openai",
+      "model": "openai/gpt-image-2.6-flare",
+      "prompt_file": "CG02-restyle-prompt.txt",
+      "adversarial_qa": "CG02-adversarial-qa.json",
+      "adversarial_qa_verdict": "PASS (claude-sonnet-5-6, 0/6 red flags)",
+      "metrics_file": "CG02-metrics.json",
+      "source_master": "Art/rev-ride-cg02-v32-restyle-2027-01-01/restyle_openai_master.png"
+    }
+  }
+}

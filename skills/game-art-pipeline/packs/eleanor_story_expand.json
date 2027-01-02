@@ -102,7 +102,7 @@
       "display_name": "Lydia 后宫线白兔女郎连体装（《莉迪亚邀请》）",
       "character": "lydia",
       "design_master": "Art/character-assets-2026-11-20/cg/lydia_white_bunny_glasses_test/grok_final_oneshot/approved/lydia_white_bunny_grok_final_master_approved.png",
-      "contract": "Strapless glossy pearlescent-white bunny bodysuit with molded vertical-seamed sweetheart bust cups and matching glossy white full-leg bodysuit, plain smooth white bunny-ear headband (NO front bow, NO pink rose hair clip, NO neck bow tie), wide glossy white wrist cuffs with single round gold button each, and gold-topped round white pearl drop earrings matching Textures/Items/er_event_harem_bath_cg.png and er_event_harem_bath_cg_3.png.",
+      "contract": "Strapless glossy pearlescent-white bunny bodysuit with ultra-low-cut vertical-seamed half-cup balconette bust cups covering only the lower half of her breasts and exposing generous upper cleavage (strictly matching the exact low-cut cup height in Textures/Items/er_event_harem_bath_cg.png and er_event_harem_bath_cg_2.png; NOT tall high-coverage sweetheart corset cups) and matching glossy white full-leg bodysuit, plain smooth white bunny-ear headband (NO front bow, NO pink rose hair clip, NO neck bow tie), wide glossy white wrist cuffs with single round gold button each, and gold-topped round white pearl drop earrings matching Textures/Items/er_event_harem_bath_cg.png and er_event_harem_bath_cg_2.png.",
       "face_variants": {
         "white_bunny": {
           "path": "Art/archive/harem-bath-2026-12-20/CG03-master.png",
@@ -119,6 +119,18 @@
       "character": "eleanor",
       "design_master": "Art/eleanor-revolution-date-outfit-2026-11-18/eleanor_revolution_cyberpunk_date_master_v6.png",
       "contract": "Retain the sleeveless plum leather suit, side stripe, necklace, no earrings and the separate ivory jacket exactly as installed in shot 03."
+    },
+    "eleanor_black_bikini": {
+      "display_name": "Eleanor 后宫线黑色系带比基尼泳衣（《恒温水疗池》）",
+      "character": "eleanor",
+      "design_master": "Textures/Items/er_event_harem_hotel_cg.png",
+      "contract": "Sleek matte-black strappy string bikini swimsuit matching the black bikini fabric sheen in Textures/Items/er_event_harem_hotel_cg.png with slim twin hip straps and delicate thigh strap, paired with Eleanor's canonical linked two-hollow-diamond gold drop earrings ending in small gold teardrop beads on both ears (strictly two vertically linked hollow diamonds per ear, NOT simplified single diamond; plain swimsuit with zero bunny ears, zero neck bow, zero wrist cuffs, zero ruffled garter)."
+    },
+    "lydia_white_bikini": {
+      "display_name": "Lydia 后宫线象牙白荷叶边比基尼泳衣（《恒温水疗池》）",
+      "character": "lydia",
+      "design_master": "Textures/Items/er_event_harem_hotel_cg.png",
+      "contract": "Crisp ivory-white two-piece bikini swimsuit matching the luminous white bikini fabric tone in Textures/Items/er_event_harem_hotel_cg.png with a plain solid layered ruffled bandeau bust top (zero flowers) and matching smooth plain white tie-side bikini bottom with side bows (strictly plain swimsuit, zero bunny ears, zero neck bow, zero wrist cuffs, zero ruffled garter)."
     }
   },
   "world_contract": {
@@ -142,7 +154,8 @@
       "love_wakeup_bedroom": "Textures/Items/er_event_love_wakeup_cg.png",
       "maid_night_encore_bedroom": "Textures/Items/er_event_maid_encore_cg_2.png",
       "shop_mat": "Textures/Items/er_event_revolution_jacket_cg.png",
-      "harem_bath_room": "Textures/Items/er_event_harem_bath_cg.png"
+      "harem_bath_room": "Textures/Items/er_event_harem_bath_cg_2.png",
+      "rev_ride_tunnel": "Textures/Items/er_event_revolution_ride_cg.png"
     }
   },
   "characters": {
@@ -215,8 +228,64 @@
         0.62
       ],
       "earring_ref": "Art/archive/harem-fireworks-2026-12-23/CG01-earring-source.png",
+      "color_anchors": {
+        "hair_canonical_lab": [55.5, 36.5, 35.5],
+        "skin_canonical_lab": [79.0, 17.5, 22.0],
+        "hair_required_any": [
+          "copper-orange",
+          "copper orange",
+          "vivid orange",
+          "bright orange",
+          "ginger-copper",
+          "orange-copper",
+          "copper hair",
+          "orange hair"
+        ],
+        "hair_forbidden": [
+          "dark brown",
+          "chestnut",
+          "chocolate brown",
+          "espresso brown",
+          "strawberry blonde",
+          "platinum blonde",
+          "black hair"
+        ],
+        "hair_forbidden_solo_only": [
+          "ash-taupe",
+          "ash taupe",
+          "ash-brown",
+          "ash brown"
+        ],
+        "skin_forbidden": [
+          "tanned",
+          "bronzed",
+          "olive skin",
+          "golden tan",
+          "sun-kissed",
+          "dark skin",
+          "amber skin"
+        ],
+        "skin_recommended_any": [
+          "fair",
+          "peach",
+          "pale",
+          "porcelain",
+          "ivory",
+          "warm peach",
+          "luminous matte skin"
+        ],
+        "hairstyle_recommended_any": [
+          "side braid",
+          "braid",
+          "sweeping",
+          "diagonal",
+          "wavy",
+          "copper-orange"
+        ]
+      },
       "hair": "Vivid copper-orange (#CC6A47 base, #EEA175 highlight, #83344D shadow) grouped into 4-5 bold chunky cel-shaded ribbon locks with crisp dark-brown contours (NOT fine wispy threads), signature sweeping diagonal V-shaped central lock parting over nose bridge, neat side braid on viewer's right temple ONLY.",
-      "face": "CutePortraits crisp RPG-portrait likeness: youthful soft-round facial proportions matching er_event_love_wakeup_cg.png—compact short midface, softly full rounded cheeks, gently rounded petite chin, minimal tiny nose dot (NO shaded sharp nose bridge), wide horizontally open bright luminous almond cool sage-green eyes with crisp bold dark-brown winged upper lashes (NOT heavy thick black mascara, NOT droopy hooded mature oneesan eyelids, NOT yellow-green moe circles) and gentle brows. STRICTLY NO elongated mature sharp V-face, NO mature seductive smirk, NO wistful shojo-manga stylization."
+      "face": "CutePortraits crisp RPG-portrait likeness: youthful soft-round facial proportions matching er_event_love_wakeup_cg.png—compact short midface, softly full rounded cheeks, gently rounded petite chin, minimal tiny nose dot (NO shaded sharp nose bridge), wide horizontally open bright luminous almond cool sage-green eyes with crisp bold dark-brown winged upper lashes (NOT heavy thick black mascara, NOT droopy hooded mature oneesan eyelids, NOT yellow-green moe circles) and gentle brows. STRICTLY NO elongated mature sharp V-face, NO mature seductive smirk, NO wistful shojo-manga stylization.",
+      "accessories": "Linked two-hollow-diamond gold drop earrings ending in small gold teardrop beads on both ears (strictly two vertically linked hollow diamonds matching eleanor1_transparent_master.png and er_event_harem_rivals_cg.png, NOT simplified single diamond; omit only when the active outfit contract explicitly requires no earrings / bare earlobes)."
     },
     "lydia": {
       "display_name": "Lydia (莉迪亚)",
@@ -229,7 +298,7 @@
         560,
         320
       ],
-      "shipped_cg_benchmark_alt": "Textures/Items/er_event_harem_bath_cg.png",
+      "shipped_cg_benchmark_alt": "Textures/Items/er_event_harem_bath_cg_2.png",
       "shipped_cg_face_crop_alt_960": [
         570,
         45,
@@ -242,8 +311,78 @@
         0.72,
         0.62
       ],
-      "hair": "Cool light ash-taupe brown grouped into 4-5 bold chunky cel-shaded ribbon locks with crisp ink contours (STRICTLY NOT fine wispy spider-thin strands), tall parted crown with clean open forehead peek framed by two broad thick arched front locks.",
-      "face": "CutePortraits crisp RPG-portrait likeness: compact short midface, softly full rounded cheeks, gently rounded soft chin (STRICTLY NO elongated midface, NO sharp narrow V-point chin, NO shaded sharp nose bridge—minimal tiny nose dot only!), large clear luminous bright golden-amber almond eyes with crisp bold dark-brown curved upper lash lines and poised warm teasing gaze (STRICTLY NOT narrowed wistful shojo-manga eyes).",
+      "color_anchors": {
+        "hair_canonical_lab": [65.3, 24.2, 21.6],
+        "skin_canonical_lab": [80.2, 19.4, 20.7],
+        "hair_required_any": [
+          "milk-tea",
+          "light milk-tea",
+          "rosy-beige",
+          "light tea-brown",
+          "warm light tea-brown",
+          "light rosy-taupe",
+          "light beige-brown",
+          "peach-taupe",
+          "ash-taupe",
+          "ash taupe",
+          "pale taupe",
+          "light taupe",
+          "milky taupe"
+        ],
+        "hair_forbidden": [
+          "warm honey",
+          "honey-taupe",
+          "honey taupe",
+          "honey brown",
+          "chestnut",
+          "dark brown",
+          "chocolate brown",
+          "auburn",
+          "caramel",
+          "golden brown",
+          "warm brown",
+          "mahogany",
+          "cold gray",
+          "silver-gray"
+        ],
+        "hair_forbidden_solo_only": [
+          "copper-orange",
+          "copper orange",
+          "orange hair"
+        ],
+        "skin_forbidden": [
+          "tanned",
+          "bronzed",
+          "olive skin",
+          "golden tan",
+          "sun-kissed",
+          "dark skin",
+          "amber skin",
+          "warm amber skin"
+        ],
+        "skin_recommended_any": [
+          "porcelain",
+          "fair",
+          "pale",
+          "cool-peach",
+          "pink-peach",
+          "peachy-porcelain",
+          "ivory"
+        ],
+        "hairstyle_recommended_any": [
+          "center bangs",
+          "brow-bridge bangs",
+          "inward bangs",
+          "narrow forehead",
+          "pointed center lock",
+          "chunky ribbon",
+          "broad ribbon",
+          "thick smooth locks",
+          "center-parted"
+        ]
+      },
+      "hair": "Bright luminous light milk-tea rosy-beige brown (#D48E7A warm cabin / #D29B8A neutral) grouped into bold thick smooth cel-shaded ribbon locks with crisp warm dark-brown ink contours and bright white cel highlight bands (STRICTLY NOT fine frizzy small-wave curls or dull dark gray-brown); center-parted crown with signature inward-curving pointed center bangs hanging down between the eyebrows leaving only a very narrow inverted-V forehead gap (STRICTLY NOT a wide bare open forehead).",
+      "face": "CutePortraits crisp RPG-portrait likeness matching lydia_date_transparent_master.png and er_event_harem_bath_cg_2.png: compact short upper and mid face, softly full rounded youthful cheeks, short softly rounded chin (STRICTLY NO elongated mature midface, NO wide bare forehead, NO sharp narrow V-point chin, NO shaded sharp nose bridge—minimal tiny nose dot only!), large wide luminous bright golden-amber almond eyes with crisp bold thick dark-brown curved upper lash lines and poised warm teasing gaze (STRICTLY NOT narrowed wistful shojo-manga eyes).",
       "accessories": "Single dusty-rose flower with white pearl bead and pink ribbon tucked on viewer's right outer hair side ONLY (never duplicated); gold-topped round white pearl drop earrings."
     }
   },

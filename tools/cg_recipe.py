@@ -80,10 +80,41 @@ def strip(path, tiles):
     return image(path)
 
 
-def contract(spec):
+GARMENT_STATES = ('', 'intact', 'match_ref', 'pulled_down_covered')
+SCENE_MODES = ('', 'replace_bg')
+
+
+def make_dual_identity_tile(face_tile, body_tile):
+    """Compose [HD Face | Armless Torso Body Anchor] at matched height."""
+    th = max(face_tile.height, 360)
+    fw = max(1, round(face_tile.width * (th / max(1, face_tile.height))))
+    bw = max(1, round(body_tile.width * (th / max(1, body_tile.height))))
+    f_res = face_tile.resize((fw, th), Image.Resampling.LANCZOS)
+    b_res = body_tile.resize((bw, th), Image.Resampling.LANCZOS)
+    gap = 8
+    combo = Image.new('RGBA', (fw + gap + bw, th), (238, 238, 238, 255))
+    combo.paste(f_res, (0, 0), f_res)
+    combo.paste(b_res, (fw + gap, 0), b_res)
+    return combo
+
+
+def contract(spec, *, pack=None):
     people = ' and '.join(p['char'].title() for p in spec['cast'])
     subject = 'One adult woman' if len(spec['cast']) == 1 else 'Two adult women'
-    lighting = ' Match the light and material swatch in Image 4.' if spec.get('light_box') else ''
+    scene_mode = str(spec.get('scene_mode') or '').strip()
+    require(scene_mode in SCENE_MODES, f'Unsupported scene_mode {scene_mode!r}')
+    if spec.get('light_box'):
+        lighting = ' Match the light and material swatch in Image 4.'
+    elif scene_mode == 'replace_bg':
+        lighting = ' Replace Image 1 background with the room architecture, furniture layout and lighting of Image 4 while keeping Image 1 poses and framing.'
+        if pack:
+            sc = str(((pack.get('world_contract') or {}).get('scene_contracts') or {}).get(spec.get('scene', ''), '') or '').strip()
+            if sc and len(sc.split()) <= 40:
+                lighting += f' Room anchors: {sc.rstrip(".")}.'
+    else:
+        lighting = ''
+    garment_state = str(spec.get('garment_state') or '').strip()
+    require(garment_state in GARMENT_STATES, f'Unsupported garment_state {garment_state!r}')
     raw=spec['direction']
     if isinstance(raw,dict):
         fields=('composition','performance','wardrobe','setting')
@@ -101,15 +132,36 @@ def contract(spec):
                 and not re.search(r'(?i)image\s*\d',support),'Describe the partial support in English')
         subject = 'Main subject, adult woman'
         direction='Partially visible supporting figure. '+support.strip()+' '+direction
+    if garment_state == 'match_ref':
+        base_body = (
+            'Strictly preserve Image 1 pose, framing, hand paths, leg arrangement, garment drape and camera pitch unchanged. '
+            'Replace only the faces, hair and warm pixel-cel rendering using Image 2, and apply fabric colors and details from Image 3 in matching character order. '
+            'Keep the identity reference limited to facial proportions and hair. '
+            'Use only the accessories specified for this scene.'
+        )
+    else:
+        base_body = (
+            'Follow Image 1 for pose, framing, contact points and camera pitch. Render the complete setting '
+            'at this angle with natural gravity, surface pressure, contact shadows and flowing hair. '
+            'Match the faces, hair and warm pixel-cel rendering in Image 2. '
+            'Use Image 3 for exact clothing and accessories, in matching character order. '
+            'Preserve the visible silhouette, gaze direction, weight and contact surfaces. '
+            'Keep the identity reference limited to facial proportions and hair. '
+            'Use only the accessories specified for this scene.'
+        )
+    if garment_state == 'pulled_down_covered':
+        base_body += ' Keep the garment loosened or slipped off the shoulder while the fabric edge or posture cleanly covers the peaks.'
+    if pack and (spec.get('lock_body_anchor') or garment_state == 'pulled_down_covered'):
+        anchors = []
+        for p in spec['cast']:
+            ba = str((pack.get('characters') or {}).get(p['char'], {}).get('body_anchor') or '').strip()
+            if ba and len(ba.split()) <= 24:
+                anchors.append(f"{p['char'].title()}: {ba.rstrip('.')}.")
+        if anchors:
+            base_body += ' Body proportions: ' + ' '.join(anchors)
     prompt = (
         f'{subject}, {people}. Finished full-bleed 16:9 visual novel event illustration. '
-        'Follow Image 1 for pose, framing, contact points and camera pitch. Render the complete setting '
-        'at this angle with natural gravity, surface pressure, contact shadows and flowing hair. '
-        'Match the faces, hair and warm pixel-cel rendering in Image 2. '
-        'Use Image 3 for exact clothing and accessories, in matching character order. '
-        'Preserve the visible silhouette, gaze direction, weight and contact surfaces. '
-        'Keep the identity reference limited to facial proportions and hair. '
-        'Use only the accessories specified for this scene.'
+        + base_body
         + lighting + ' ' + direction)
     require(80 <= len(prompt.split()) <= 300, f'Draft must contain 80–300 words, got {len(prompt.split())}')
     return prompt
@@ -148,7 +200,8 @@ def prepare_inputs(folder, dest, spec):
             'Review the source poses, outfits and scene before locking')
     require(not set(spec).difference({'event','slot','inspected','cast','pose','scene','light_box','direction',
                                      'chapter_prev','detail_boxes','lower_box','shot_type','alternate','hunyuan','peer','mode','original','pose_b','cast_b','continuity',
-                                     'director','chapter','hub_refs','constraints','profile','tilt_reason','target','edit_boxes','campaign','original_boxes','standalone_reason','framing','support','light_source'}),
+                                     'director','chapter','hub_refs','constraints','profile','tilt_reason','target','edit_boxes','campaign','original_boxes','standalone_reason','framing','support','light_source',
+                                     'garment_state','scene_mode','lock_body_anchor','allow_wide_swatch','allow_aging_words','allow_tight_identity_trim','require_adversarial_qa'}),
             'Unknown or obsolete shot fields')
     mode = spec.get('mode', 'new')
     require(mode in ('new','redesign','calibration'), 'Invalid mode')
@@ -274,7 +327,14 @@ def prepare_inputs(folder, dest, spec):
             box(trim)
             require(trim[2]-trim[0]>=.55 and trim[3]-trim[1]>=.55,'Keep the face identifiable')
             identity=identity.crop(tuple(round(x*n) for x,n in zip(trim,identity.size*2)))
-        faces.append(identity)
+        garment_state = str(spec.get('garment_state') or '').strip()
+        if (spec.get('lock_body_anchor') or garment_state == 'pulled_down_covered') and c.get('body_master'):
+            body_src = ROOT/c['body_master']
+            sources.append(image(body_src))
+            body_tile = crop(body_src, c.get('body_master_crop_norm', [0.28, 0.16, 0.72, 0.56]))
+            faces.append(make_dual_identity_tile(identity, body_tile))
+        else:
+            faces.append(identity)
         require(p['outfit_box'][1] > 0, 'Crop away face and unwanted jewelry from outfit')
         clothing.append(crop(outfit, p['outfit_box']))
         for detail in p.get('accessories',[]):
@@ -300,6 +360,14 @@ def prepare_inputs(folder, dest, spec):
         l,t,r,b = spec['light_box']
         require((r-l)*(b-t) < .5, 'Image 4 must be a face-free light swatch')
         refs.append(strip(dest/'light.png', [crop(scene, spec['light_box'])]))
+    elif spec.get('scene_mode') == 'replace_bg':
+        with Image.open(scene) as raw_loc:
+            loc_im = raw_loc.convert('RGB')
+            if max(loc_im.size) > 1280:
+                loc_im.thumbnail((1280, 1280), Image.Resampling.LANCZOS)
+            loc_out = dest/'location.png'
+            loc_im.save(loc_out)
+        refs.append(image(loc_out))
     if selection and not spec.get('light_box'):
         swatch = selection.get('style_box')
         if swatch:
@@ -325,10 +393,14 @@ def prepare_inputs(folder, dest, spec):
                 face_boxes=';'.join(box(p['face_box']) for p in cast),
                 expr=','.join(p.get('expr','') for p in cast),
                 refs=refs, sources=sources, style=sources[2], peer=sources[3], previous=previous,
-                prompt=contract(spec) if mode!="calibration" else edit_prompt(spec))
+                prompt=contract(spec, pack=pack) if mode!="calibration" else edit_prompt(spec))
 
 
 def preflight(state, refs, prompt):
+    if __package__:
+        from . import cg_prompt_gate as prompt_gate
+    else:
+        import cg_prompt_gate as prompt_gate
     paths = [r['path'] for r in refs]
     for ref in refs:
         require(image(ref['path']) == ref, 'Reference changed')
@@ -336,6 +408,11 @@ def preflight(state, refs, prompt):
     size = sum(4*((Path(p).stat().st_size+2)//3) for p in paths)
     require(size + len(json.dumps(prompt)) + 4096 < read(PACK)['provider_policy']['max_post_bytes'],
             'OpenRouter POST would exceed the 16 MB limit')
+    if prompt == state.get('prompt'):
+        pack_data = read(state.get('wardrobe_pack', PACK))
+        gate = prompt_gate.evaluate_spec_and_prompt(state['spec'], prompt, route=state.get('route', ''), pack=pack_data)
+        if not gate['passed']:
+            raise ValueError(prompt_gate.format_report(gate))
     run_script('preflight_pack.py', 'check', '--pack', state.get('wardrobe_pack',PACK), '--chars', state['chars'],
                '--outfit', state['outfits'], '--scene', state['spec']['scene'], '--check-refs', *paths)
 

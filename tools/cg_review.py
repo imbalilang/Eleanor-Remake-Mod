@@ -21,6 +21,16 @@ LEGACY = 'H0 Q1 Q2 Q3 Q4 Q5 H1 H2 H3 H4 H5 H6b H7'.split()
 
 CHECKS = 'G1 G2 G3 G4 G5 identity expression costume props space light performance'.split()
 
+# Embedded canonical G1-G5 definitions so blind reviewers never mix up gate indices or invent false hard blocks.
+RUBRIC_GUIDE = {
+    'G1': '商业美感、活人抓拍感与场景情绪：对照同级标尺 CG，检查构图、光影氛围、神态张力与承托融景（豁免：大近景/半身裁切出画）。',
+    'G2': '可见解剖、多人体型与 4x 逐指硬伤：查断颈/缩颈、双人比例倒置、腰臀拉长与 4x 完全露出手的缺指/多指/反拇指/断腕（豁免：发丝/衣领/被褥/画框自然遮裁）。',
+    'G3': '空间 3D 透视与物理承重自洽：结合顶栏 BG_HORIZON/BG_VERT 核对建筑直线倾角与重力主轴及封闭空间站世界观（豁免：人物背景同步俯拍/斜拍或纯枕被无建筑直线）。',
+    'G4': '服装真源大类、核心结构件与角色骨相：核对立绘真源版型大类、必有/禁戴饰品与角色骨相辨识（画外或自然遮挡不计错）。',
+    'G5': '960x540 运行态画风统一：对照 PEER_BENCHMARK_960 与 cg_style_master，查暖棕像素/赛璐璐画风是否一致（判 FAIL：糊斑/脏噪点/粗黑锯齿团块/3D油光；豁免：960正常下采样柔化、暖灯柔光与光泽面料高光）。',
+    'hard_vs_soft': '【硬伤/软观察严格分层】只有具备肉眼可举证冲突的显性缺陷才写入 checks 判 FAIL/UNCERTAIN；主观构图偏好、紧景收束少露边缘背景等非阻断体感一律写入 soft_notes（最多 2 条），绝不阻断 PASS。',
+}
+
 
 def board(state, candidate, dest, tag, *, initial=False, final=False, prev=None):
     spec = state['spec']
@@ -144,11 +154,14 @@ def check_final(state,metrics):
                 'Missing hair report')
 
 
-def assessment(metrics, score, checks, hair_note, legacy=False, local=False, *, pixel_notes=None, benchmark_note=''):
+def assessment(metrics, score, checks, hair_note, legacy=False, local=False, *, pixel_notes=None, benchmark_note='', soft_notes=None):
     require(type(score) in (int, float) and (8 if legacy else 7.8) <= score <= 10, "Below final score threshold")
     require(set(checks) == set(LEGACY if legacy else review_keys(local)), 'Incomplete review')
     for key, check in checks.items():
         require(check['status'] == 'PASS' and check['evidence'].strip(), 'Unresolved: '+key)
+    if soft_notes is not None:
+        require(isinstance(soft_notes, list) and len(soft_notes) <= 2 and all(isinstance(x, str) for x in soft_notes),
+                'soft_notes must be a list of at most 2 non-blocking notes')
     hair = metrics.get('hair_color')
     if hair and (hair['verdict'] != 'PASS' or (not legacy and lighting_diagnosis(hair)[0] != 'PASS')):
         require(hair_note.strip(), 'Document hair color under the scene lighting')
@@ -169,4 +182,6 @@ def template(signature, local=False, metrics=None):
     outside = pixel_review(metrics['pixel_style'])['outside'] if metrics else []
     return dict(audit=signature, reviewer='', score=None, hair_note='',
                 pixel_notes={key: '' for key in outside}, benchmark_note='',
+                rubric_guide=RUBRIC_GUIDE,
+                soft_notes=[],
                 checks={k:dict(status='UNCERTAIN', evidence='') for k in review_keys(local)})

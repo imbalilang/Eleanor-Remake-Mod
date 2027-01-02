@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "v3.0.0",
+  "files": {
+    "prompts/stage_templates.md": "e9c8a0e4564e0d0b",
+    "references/review.md": "f2ae3a4483c41637"
+  },
+  "code": {
+    "cg_recipe.generation_surface": "543cf725623e0dd2",
+    "cg_cold.rubric_surface": "e0fb965a2e13633e",
+    "cg_review.rubric_surface": "4db5e9a853d12897"
+  },
+  "updated_at": "2026-12-31T15:44:46+00:00"
+}
