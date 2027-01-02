@@ -343,6 +343,15 @@ namespace EleanorRomance
                 if (blockId == "v2_a4c1_s0") return "v2_a4c1_s0_exchange";
                 if (blockId == "v2_a4c2_s0") return "v2_a4c2_exchange";
             }
+            if (blockId == "v2_a0c2_c2_o2" && WorldContext.HasStreetClout) return "v2_a0c2_c2_o2_clout";
+            if (blockId == "v2_a1c2_s0" && (WorldContext.HasStreetClout || WorldContext.HasBlackMarketRespect))
+                return WorldContext.HasSecStanding ? "v2_a1c2_s0_clout_sec" : "v2_a1c2_s0_clout";
+            if (blockId == "v2_a1c3_s0" && WorldContext.HasSecStanding) return "v2_a1c3_s0_sec";
+            if (blockId == "v2_a1c4_s0" && WorldContext.HasSecStanding) return "v2_a1c4_s0_sec";
+            if (blockId == "v2_wilde_intro_s0" && (WorldContext.IsWildeClose || WorldContext.IsShopEstablished))
+                return "v2_wilde_intro_s0_close";
+            if (blockId == "v2_salon_buzz_s1" && WorldContext.HasUpperPrestige) return "v2_salon_buzz_s1_ul";
+            if (blockId == "v2_salon_buzz_c1_o2" && WorldContext.HasUpperPrestige) return "v2_salon_buzz_c1_o2_ul";
             return blockId;
         }
 
@@ -386,7 +395,7 @@ namespace EleanorRomance
                 Dialogue next;
                 if (!string.IsNullOrEmpty(option.BlockId))
                 {
-                    next = MaidV2Text.Build(option.BlockId);
+                    next = MaidV2Text.Build(ResolveBlockId(option.BlockId));
                     if (!string.IsNullOrEmpty(option.Result))
                         terminals.Add(new ResultTerminal { Node = StoryEngine.Tail(next), Result = option.Result });
                     else if (continuation != null)

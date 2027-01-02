@@ -4,8 +4,16 @@
 《深空当铺：可能是偷的 / Probably Stolen》Eleanor 个人剧情线重制 MOD。
 
 - 游戏版本：1.0.0.15（当前 public/open_beta 构建）；版本号只写入日志，不再按游戏更新停用剧情。0.46D / 1.0.0.13 / 1.0.0.14 继续兼容。
-- MOD版本：1.73
+- MOD版本：1.74
 - 语言：简体中文 / English / 日本語 / 한국어（剧情与 UI 均已翻译）
+
+## 1.74 原版世界观联动对白、下层熟客递信与结局后世界里程碑
+
+- 新增只读的原版世界状态快照（`WorldContext`）：读取声望、店铺设施、天赋、治安记录与支线里程碑等原版状态，归并为叙事标签，在共同线、恋爱线、后宫线、侍从线、革命军线与结局后日常中触发对应版本的对白（新增 37 个对白块，含 1 个下层熟客递信块，另有 8 个结局后日常场景块）；游戏机制本身不受影响。
+- 首次威胁来访前（共同线/侍从线第 14 章或后宫线 dv04）若街面威望足够，会有一位新的「下层熟客」在柜台前递信提醒，属一次性来访（新增说话人：下层熟客 / Lower-Level Regular）。
+- 结局后日常：恋爱线 1 处、侍从线 2 处新增按世界状态切换的日常变体；新增 5 场一次性世界里程碑来访（街坊支柱、上层世家、盘下店铺、种子解放、旧识回响）。
+- F9 调试新增「打印原版世界观联动状态」与「世界观联动·街坊递信」两个按钮；新增 `tools/test_world_linkage.ps1` 离线回归。
+- 四语言文本同步更新（4,813 键），保留 1.73 及更早全部内容。
 
 ## 1.73 后宫线《恒温水疗池》新章、《皮衣摩托狂飙》第二镜与《莉迪亚邀请》三镜重绘
 
@@ -903,7 +911,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 
 ## 本地化状态
 
-- 四语完全对齐：**简体中文 / English / 日本語 / 한국어** 均为 **4,260 键**（覆盖共同线、四条主线、25 场独立 CG 章节、结局后日常、结局页、配置项与全部 UI）。
+- 四语完全对齐：**简体中文 / English / 日本語 / 한국어** 均为 **4,813 键**（覆盖共同线、四条主线、25 场独立 CG 章节、结局后日常、结局页、配置项与全部 UI）。
 - `zh.csv` 与 `en.csv` 由 `tools/build_content.py` 从 `Content/` 与 `tools/ui_text_*.json` 生成；`ja.csv` 由 `tools/ja_translations.json` 覆盖层经 `tools/apply_ja_translations.py` 生成；`ko.csv` 直接维护（含 1.52 社区校对成果）。
 - 其他未覆盖语言按原版机制回退英文。
 
@@ -940,7 +948,7 @@ pwsh -File tools/test_cg_night_flows.ps1 -Managed '<游戏根目录>\Probably St
 | `src/` | C# 源码（74 个 `.cs` 文件，含生成的 `*.g.cs`） |
 | `Content/*.json` | 共同线、四条路线、结局后日常与 UI 文本真源 |
 | `Content/CG章节/E*.md` + `Content/cg_chapters_en.json` | 25 场独立 CG 章节中英文真源（配合根 `CG规划.xlsx` 校验） |
-| `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（4,260 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
+| `Localization/{zh,en,ja,ko}.csv` | 随包发布的四语文本（4,813 键；`zh/en/ja` 由脚本生成，`ko` 直接维护） |
 | `Textures/Items/` | 构建使用的 148 张 PNG（288×212 立绘与表情、64 张 960×540 CG、3 张物品图标） |
 | `PortraitsHD/` | 81 张 1470×1070 高清立绘/表情源图与 `index.csv`（打包时由 `tools/pack_hd_portraits.py` 无损压缩） |
 | `preview.png` | 工坊/模组预览图 |

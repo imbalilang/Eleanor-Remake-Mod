@@ -563,6 +563,55 @@
               "en": "She doesn't look up at you again. She turns and hurries into the alley."
             }
           ]
+        },
+        "v2_a0c2_c2_o2_clout": {
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "你母亲是个好人，我会帮你的。",
+              "en": "Your mother's a good woman. I'll help you."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……真的吗？",
+              "expr": "soft",
+              "en": "...Really?"
+            },
+            {
+              "speaker": "Player",
+              "text": "你多半是被那侦探唬住了。报上我这铺子的名号，再让王尔德打声招呼。",
+              "en": "That detective's trying to shake you down. Drop my shop's name and I'll have Joe Wild put a word in too."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "意思是，他是故意趁火打劫吗？",
+              "expr": "angry",
+              "en": "So he's deliberately cashing in on my desperation?"
+            },
+            {
+              "speaker": "Player",
+              "text": "下层区专挑生面孔宰。知道你归我罩着，拿完原本八百就得老实办事。",
+              "en": "Guys like him fleece fresh faces. Once he knows you're under my counter's roof, he'll do the job for the original eight hundred."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……原来是这样。",
+              "expr": "serious",
+              "en": "...So that's how it is."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "谢谢你。等他把实验室的东西弄出来，我第一时间过来找你。",
+              "expr": "soft",
+              "en": "Thank you. As soon as he gets the lab's contents out, I'll come find you first thing."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "先前你补给我的那截钱，我也一定会还清。",
+              "expr": "neutral",
+              "en": "The money you covered me before—I'll pay that back too, every credit."
+            }
+          ]
         }
       }
     },
@@ -825,6 +874,174 @@
               "en": "Got it."
             }
           ]
+        },
+        "v2_a1c2_s0_clout": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "三百信用点的旧纸钞被按在窗口台面角上。",
+              "en": "A worn stack of three hundred credits is pressed onto the corner of the window sill."
+            },
+            {
+              "speaker": "Thug",
+              "text": "老板，这钱是给你的跑腿费。",
+              "en": "Boss, that's your courier fee."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我知道你护着店里人，也不想在你窗口闹事。",
+              "en": "I know you look after your own, and I'm not here to make a scene at your counter."
+            },
+            {
+              "speaker": "Thug",
+              "text": "所以我特地挑那姑娘不在的时候过来。",
+              "en": "That's why I waited until the girl stepped out."
+            },
+            {
+              "speaker": "Player",
+              "text": "你们想干什么？",
+              "en": "What do you want?"
+            },
+            {
+              "speaker": "Thug",
+              "text": "替我们给她带句话。",
+              "en": "Pass a message along for us."
+            },
+            {
+              "speaker": "Thug",
+              "text": "把旧实验室的数据盘交出来，换她母亲平平安安。",
+              "en": "Tell her to hand over the drive from the old lab, and her mother stays safe."
+            },
+            {
+              "speaker": "Thug",
+              "text": "要是还不肯松口，牢里人随时会出点意外。",
+              "en": "If she keeps stalling, accidents happen inside holding cells all the time."
+            },
+            {
+              "speaker": "Player",
+              "text": "她现在归我店里管。",
+              "en": "She works under my roof now."
+            },
+            {
+              "speaker": "Player",
+              "text": "把钱拿走，这差事我不接。",
+              "en": "Take your money. I'm not running your errand."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "那叠纸钞被推回窗口外沿，对方没有伸手去拿。",
+              "en": "The stack of bills is slid back to the outer edge; he doesn't touch it."
+            },
+            {
+              "speaker": "Thug",
+              "text": "钱就留在这儿当个信物。",
+              "en": "Leave it there as a reminder then."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我们只给她三天时间考虑。",
+              "en": "She gets three days to think it over."
+            },
+            {
+              "speaker": "Thug",
+              "text": "你也别白费力气找人打听。",
+              "en": "And don't waste breath calling in favors."
+            },
+            {
+              "speaker": "Thug",
+              "text": "关她母亲的牢房现在归我们的人值夜班，外人插不进手。",
+              "en": "Her mother's block is on our night shift now—outsiders can't reach in."
+            },
+            {
+              "speaker": "Thug",
+              "text": "话我带到了，三天后我再来听信儿。",
+              "en": "Word's delivered. I'll be back in three days for the answer."
+            }
+          ]
+        },
+        "v2_a1c2_s0_clout_sec": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "三百信用点的旧纸钞被按在窗口台面角上。",
+              "en": "A worn stack of three hundred credits is pressed onto the corner of the window sill."
+            },
+            {
+              "speaker": "Thug",
+              "text": "老板，这钱是给你的跑腿费。",
+              "en": "Boss, that's your courier fee."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我知道你护着店里人，也不想在你窗口闹事。",
+              "en": "I know you look after your own, and I'm not here to make a scene at your counter."
+            },
+            {
+              "speaker": "Thug",
+              "text": "所以我特地挑那姑娘不在的时候过来。",
+              "en": "That's why I waited until the girl stepped out."
+            },
+            {
+              "speaker": "Player",
+              "text": "你们想干什么？",
+              "en": "What do you want?"
+            },
+            {
+              "speaker": "Thug",
+              "text": "替我们给她带句话。",
+              "en": "Pass a message along for us."
+            },
+            {
+              "speaker": "Thug",
+              "text": "把旧实验室的数据盘交出来，换她母亲平平安安。",
+              "en": "Tell her to hand over the drive from the old lab, and her mother stays safe."
+            },
+            {
+              "speaker": "Thug",
+              "text": "要是还不肯松口，牢里人随时会出点意外。",
+              "en": "If she keeps stalling, accidents happen inside holding cells all the time."
+            },
+            {
+              "speaker": "Player",
+              "text": "她现在归我店里管。",
+              "en": "She works under my roof now."
+            },
+            {
+              "speaker": "Player",
+              "text": "把钱拿走，这差事我不接。",
+              "en": "Take your money. I'm not running your errand."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "那叠纸钞被推回窗口外沿，对方没有伸手去拿。",
+              "en": "The stack of bills is slid back to the outer edge; he doesn't touch it."
+            },
+            {
+              "speaker": "Thug",
+              "text": "钱就留在这儿当个信物。",
+              "en": "Leave it there as a reminder then."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我们只给她三天时间考虑。",
+              "en": "She gets three days to think it over."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我知道你在治安部有熟人，可这次递不上话。",
+              "en": "I know you've got friends in Security, but they won't reach this one."
+            },
+            {
+              "speaker": "Thug",
+              "text": "关她母亲的牢房现在归内部专班值夜，前厅那点面子插不进手。",
+              "en": "Her mother's cell is under an internal night shift—front-desk pull doesn't get through that door."
+            },
+            {
+              "speaker": "Thug",
+              "text": "话我带到了，三天后我再来听信儿。",
+              "en": "Word's delivered. I'll be back in three days for the answer."
+            }
+          ]
         }
       }
     },
@@ -1085,6 +1302,117 @@
               "en": "Before we hand it in, check it over for typos."
             }
           ]
+        },
+        "v2_a1c3_s0_sec": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "那沓三百信用点原封不动地压在柜台角上。",
+              "en": "The stack of three hundred credits sits untouched on the corner of the counter."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "柜台角上那沓钱是哪儿来的？",
+              "expr": "serious",
+              "en": "Where did that stack on the corner of the counter come from?"
+            },
+            {
+              "speaker": "Player",
+              "text": "刚才有人过来留话。",
+              "en": "Someone came by with a message."
+            },
+            {
+              "speaker": "Player",
+              "text": "让你交盘换你母亲出来。",
+              "en": "Told you to hand over the drive to get your mother out."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "把那个人留下的原话再念一遍。",
+              "expr": "angry",
+              "en": "Repeat his exact words. Word for word."
+            },
+            {
+              "speaker": "Player",
+              "text": "牢里伙食和台阶靠不住。",
+              "en": "Prison food and the stairs can't be trusted."
+            },
+            {
+              "speaker": "Player",
+              "text": "值夜的人也一样。",
+              "en": "Neither can the night guards."
+            },
+            {
+              "speaker": "Player",
+              "text": "他硬留了这三百跑腿钱，限三天。",
+              "en": "He dumped three hundred credits here as errand money. Three days."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "他们竟然拿三百块买我母亲一条命！",
+              "expr": "hurt",
+              "en": "They seriously think three hundred buys my mother's life?!"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你拿着我的卖身契，没收这三百块，也没逼我交盘？先别插嘴，我想想。",
+              "expr": "serious",
+              "en": "You hold my indenture, didn't take the three hundred, didn't force me to hand over the drive? Don't interrupt. Let me think."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "第一条路是交出数据盘去换人。",
+              "en": "Option one: hand over the data drive to get her back."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "那样我母亲半辈子的研究就全废了。",
+              "expr": "sad",
+              "en": "Then half a lifetime of my mother's research is wasted."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "第二条路是现在就把数据盘公开出去。",
+              "en": "Option two: make the data drive public right now."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "虽然痛快，可我母亲还在牢里关着呢。",
+              "en": "Satisfying, sure. But my mother's still locked up."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "第三条路是把威胁递上去申请转监保护。",
+              "expr": "serious",
+              "en": "Option three: report the threat and apply for a protective transfer."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "数据盘先留着，但得找可靠的人去递话。",
+              "en": "Keep the drive for now, but I need someone reliable to pass word along."
+            },
+            {
+              "speaker": "Player",
+              "text": "我在治安部有信得过的熟人。",
+              "en": "I've got a contact in Security I actually trust."
+            },
+            {
+              "speaker": "Player",
+              "text": "不走前厅，直接把记录递上去。",
+              "en": "Skip the front desk—send the record straight to him."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她盯着柜角那沓钱，没再开口。",
+              "en": "She stares at the stack of money on the corner of the counter and says nothing more."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……这件事我自己定。",
+              "expr": "determined",
+              "en": "...I'll decide this myself."
+            }
+          ]
         }
       }
     },
@@ -1127,6 +1455,112 @@
               "speaker": "Eleanor",
               "text": "原来值夜的那批人，现在再也碰不到她。",
               "en": "The old night-shift crew can't get near her anymore."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "经手的警官还悄悄给我看了一张字条。",
+              "en": "The officer handling it even quietly showed me a note.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "上面就六个字，“我很好，别乱跑”。",
+              "en": "It just had six characters: 'I'm fine. Don't run off.'"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我母亲一着急写字就会歪，别人根本模仿不来。",
+              "en": "My mother's handwriting gets crooked when she's anxious; no one can fake it."
+            },
+            {
+              "speaker": "Player",
+              "text": "复核有消息了吗？",
+              "en": "Any word on the review?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "还没有准话，暂时也不让我进去探视。",
+              "en": "No definite word yet, and they won't let me visit for now.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "不过数据盘我还贴身带着，三天期限早过了，那个打手没敢再来。",
+              "en": "But I still carry the data drive on me. The three-day deadline passed long ago, and that thug hasn't dared come back."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "侦探刚才捎话，说那边已经有人被治安部叫去问话了。",
+              "en": "The detective just sent word: someone over there has been called in by Security for questioning."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……前几天，我其实差一点就把盘交出去了。",
+              "en": "...A few days ago, I almost handed the drive over.",
+              "expr": "neutral"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "那时候但凡你劝我一句算了，我大概真就撑不住了。",
+              "en": "Back then, if you'd told me to give up even once, I probably would've broken."
+            },
+            {
+              "speaker": "Player",
+              "text": "本来就该你自己拿主意。",
+              "en": "It was your call to make."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你替我挡下这趟，不算在赎身账里。……谢了，主人。",
+              "en": "You stepping in for me on this one doesn't count against my redemption ledger. ...Thanks, Master.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "具体怎么算……等我想好了再告诉你。",
+              "en": "How exactly to count it... I'll tell you once I've figured it out."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她一把将窗口台面上的账本拉到面前，翻开最新一页。",
+              "en": "She pulls the ledger from the counter to herself and opens it to the latest page."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "还有，昨天收的那把旧锤子，锤头都松了你怎么连登记都没登记？",
+              "en": "And that old hammer taken in yesterday—the head's loose. Why didn't you even log it?",
+              "expr": "serious"
+            }
+          ]
+        },
+        "v2_a1c4_s0_sec": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺走到窗口外，拉过木凳坐下，长舒了一口气。",
+              "en": "Eleanor walks to the window, pulls over a wooden stool, and sits down with a long sigh."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "治安部把那份记录和三百信用点都封存了。",
+              "en": "The Security Department sealed both that record and the 300 credits.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "母亲昨天下午已经换去有专人看顾的地方了。",
+              "en": "Mother was moved yesterday afternoon to a place with dedicated care."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "原来值夜的那批人，现在再也碰不到她。",
+              "en": "The old night-shift crew can't get near her anymore."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "警官私下说，要不是你在治安部一向有信用，转监单绝批不了这么快。",
+              "en": "The handling officer quietly told me the transfer order would never have cleared that fast without your standing at Security.",
+              "expr": "soft"
             },
             {
               "speaker": "Eleanor",
@@ -2338,6 +2772,60 @@
               "en": "Alright then, I'll be waiting to drink to your success. See you around!"
             }
           ]
+        },
+        "v2_wilde_intro_s0_close": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "卷帘刚拉起，王尔德就笑眯眯地趴在窗口台沿上。",
+              "en": "The shutter had barely rolled up when Wilde leaned over the windowsill, grinning."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "哟，老熟人，如今铺子越做越气派，人也跟着春风满面啊。",
+              "en": "Well, look at my old pal—shop's looking sharper by the week, and you're practically glowing yourself."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "平时闷声发大财的主儿，这两天气色倒是亮堂得很。",
+              "en": "Usually you're busy quietly stacking credits, yet lately you're looking positively cheerful."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "整条巷子都在传，你这冷清窗口前多了位上层来的女老板。",
+              "en": "The whole alley's talking—how your quiet little window has gained a lady manager from the Upper Level."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "天天帮着理货核账不说，到了下班的点都不急着走。",
+              "en": "Every day she helps sort stock and check the books—and she doesn't even rush off when closing time comes."
+            },
+            {
+              "speaker": "Player",
+              "text": "一大早跑来，有屁快放。",
+              "en": "You came at dawn. Spit it out."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "啧，害臊什么，我可是来给你送及时雨的。",
+              "en": "Tsk, no need to be bashful—I'm here to bring you exactly what you need."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "我看你最近老打听埃莉诺小姐安顿和上层的门路，光守着小窗可不够。",
+              "en": "I've noticed you've been asking around lately about Miss Eleanor's settling-in and connections up in the Upper Level. Just minding this little window won't get you far."
+            },
+            {
+              "speaker": "Wilde",
+              "text": "我手头正好给她腾出了几条门路——",
+              "en": "I happen to have cleared a few channels for her through my contacts—"
+            },
+            {
+              "speaker": "Wilde",
+              "text": "从住处安顿、上层通行卡和试唱行头，到上层演艺中心正式出道与年度盛典打点，全能接上！",
+              "en": "A place to live, an Upper Level pass, audition outfits, an official debut at the Upper Level Performance Center, and the annual gala. I can arrange it all!"
+            }
+          ]
         }
       }
     },
@@ -3367,6 +3855,44 @@
               "speaker": "UpperBuyer",
               "text": "不跟你耗了，去晚了演艺中心那边连站票都悬。",
               "en": "No point wasting more time on you — any later and even standing tickets at the Performance Center will be gone."
+            }
+          ]
+        },
+        "v2_salon_buzz_c1_o2_ul": {
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "我认识她。",
+              "en": "I know her."
+            },
+            {
+              "speaker": "UpperBuyer",
+              "text": "早听说上面不少主顾专程下来找你挑货，难怪演艺中心你都搭得上线。",
+              "en": "I've heard plenty of picky Upper Level patrons come down specifically for your eye—no wonder your reach goes all the way to the Performing Arts Center."
+            },
+            {
+              "speaker": "UpperBuyer",
+              "text": "那我可得记着，回头前排座难抢时还得请老板通融一句。",
+              "en": "I'll keep that in mind—next time front-row tables are sold out, I may have to ask for a good word."
+            }
+          ]
+        },
+        "v2_salon_buzz_s1_ul": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "上层客人扶了扶领口，目光落回窗口内侧的陈列架上。",
+              "en": "The Upper Level patron adjusts his collar, his gaze returning to the shelves inside."
+            },
+            {
+              "speaker": "UpperBuyer",
+              "text": "早听说上面不少主顾专程下来找你挑货，今天可别藏私。",
+              "en": "I've heard plenty of picky Upper Level patrons come down specifically for your eye—don't hold out on me today."
+            },
+            {
+              "speaker": "UpperBuyer",
+              "text": "挑两件成色好的老物件给我，晚上去演艺中心看演出正好送人。",
+              "en": "Pick me two fine vintage pieces—they'll make proper gifts at tonight's show."
             }
           ]
         }

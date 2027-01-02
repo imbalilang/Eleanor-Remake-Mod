@@ -3,8 +3,8 @@
   <ID>eleanor_romance</ID>
   <Name>Eleanor Story Expand / 上层区的富家千金爱上在下层区开当铺的我：埃莉诺剧情扩展</Name>
   <Author>EleanorRomance Team</Author>
-  <ModVersion>1.73</ModVersion>
-  <Description>1.73 adds a new harem-route night CG chapter, The Heated Pool (dual_night_pool, day 70), with a new CG (er_event_harem_pool_cg.png); redraws the three-frame Lydia's Invitation (dual_night_bath) set in the order greeting embrace, close side-lying, supine; and turns the revolution-route Leather Jacket Ride (rev_ride) into a two-picture scene with a second CG (er_event_revolution_ride_cg_2.png) swapped mid-dialogue and a longer post-CG scene. The album now has 16 slots on every route (16/16/16/16 = 64 slots), and all four languages are updated (4,260 keys). 1.72 and earlier content remain. 1.73 后宫线新增独立夜间 CG 章节《恒温水疗池》（dual_night_pool，第 70 晚），新增一张 CG；《莉迪亚邀请》三镜重绘并统一画风（进门迎抱 → 近景侧趴 → 仰卧高潮）；革命军线《皮衣摩托狂飙》改为双图演出，新增第二张 CG（隧道口刹停邀上后座）并在 CG 后对白中途切图，CG 后对白扩写。相册四条路线各 16 格（共 64 格），四语言同步，键集 4,260。保留 1.72 及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
+  <ModVersion>1.74</ModVersion>
+  <Description>1.74 adds vanilla world-state reactive dialogue: a read-only world snapshot (faction reputations, shop upgrades, starting perks, security scrutiny and vanilla side-story flags) now selects dialogue variants across the common story, the romance, harem, attendant and revolution routes, and the post-ending dailies, including a one-time Lower-Level Regular tip-off before the first threat visit, new post-ending variant dailies and five one-time world milestone visits. All four languages are updated (4,813 keys). 1.73 and earlier content remain. 1.74 新增原版世界观联动对白：只读读取原版声望、店铺设施、天赋、治安记录与支线里程碑等世界状态，在共同线、恋爱线、后宫线、侍从线、革命军线及结局后日常中触发对应版本的对白；首次威胁来访前新增一次性「下层熟客」递信，并新增结局后日常变体与 5 场一次性世界里程碑来访。四语言同步，键集 4,813。保留 1.73 及更早内容。简体中文 / English / 日语 / 韩语 (ZH / EN / JA / KO)。</Description>
   <!-- Empty on purpose: the mod does not gate on the game version string,
        and a listed version that does not cover the running build is shown as
        a red warning in the mod menu. -->

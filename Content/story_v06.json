@@ -209,6 +209,62 @@
               "text": "记不记得住随你。反正我还会来。"
             }
           ]
+        },
+        {
+          "id": "c01.n001.estab",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "埃莉诺站在交易窗口外，先隔着窗口扫了一遍货架，才走近柜台。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "货架倒是比巷口那些破摊齐整点，可到底还是在下层区。",
+              "expr": "angry"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "对没见过世面的人来说，大概算体面商店了吧。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "喂，那边那个。在回上层区之前，我需要买点吃的。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "有吃的没？挑点新鲜的，种类多样一点。别全拿营养果糊弄我。"
+            },
+            {
+              "speaker": "player",
+              "text": "价签都挂着，自己看。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "价签……行。",
+              "expr": "soft"
+            },
+            {
+              "speaker": "narrator",
+              "text": "她指了指一包零食。店主拿到柜台上，她的指尖停在封口上，没有撕开。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "以前哪用得着我操心这些。母亲被他们关起来了，说她挪用公款。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "她可是经营着全空间站最大的水培农场的人。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "荒谬至极。这个空间站有一半的人能吃上饭，都得归功于她！"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "用不了多久，他们就会意识到自己犯了多么愚蠢的错误。",
+              "expr": "determined"
+            }
+          ]
         }
       ]
     },
@@ -982,6 +1038,84 @@
             {
               "speaker": "narrator",
               "text": "她走出几步停下，回头看了一眼柜台，才继续往前走。"
+            }
+          ]
+        },
+        {
+          "id": "c04.n001.sec",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "一个男人抱着系缎带的礼盒来到窗口前。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "你好啊。你认识埃莉诺，对吧？我是她的……叔叔。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "我们给她准备了一份小小的心意。全是上层区最好的东西。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "可我怎么也找不到她。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "听说她常来你这儿。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "下次她来的时候，你能把这个交给她吗？"
+            },
+            {
+              "speaker": "uncle",
+              "text": "一定要交到她手上。不是你，是她。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "听说老板跟治安部向来走得近，不过这真是私事，别惊动他们。"
+            },
+            {
+              "speaker": "uncle",
+              "text": "要是有人问起，就当没见过我。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "他把盒子往柜台里推了推。"
+            }
+          ]
+        },
+        {
+          "id": "c04.n005.sec",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "巡街的警官来得很快，帽檐上还沾着管道滴下的冷凝水。"
+            },
+            {
+              "speaker": "officer",
+              "text": "又是你报的？你眼毒，从来没让我们白跑过。"
+            },
+            {
+              "speaker": "player",
+              "text": "盒底有农场编号。通告上写着失窃。"
+            },
+            {
+              "speaker": "officer",
+              "text": "放心，东西我先带回去，编号记下了，这回算你立功。"
+            },
+            {
+              "speaker": "officer",
+              "text": "她碰过这盒子没有？碰过，明天叫她来一趟。"
+            },
+            {
+              "speaker": "player",
+              "text": "没碰过。"
+            },
+            {
+              "speaker": "officer",
+              "text": "按程序也要问。"
             }
           ]
         }
@@ -2282,6 +2416,31 @@
               "text": "先不聊啦，我赶着回去把镯子归位，过两天再拉她过来，回见！"
             }
           ]
+        },
+        {
+          "id": "c10.n207.clout",
+          "lines": [
+            {
+              "speaker": "player",
+              "text": "这只手镯我不卖，钱你收回去吧。"
+            },
+            {
+              "speaker": "broker",
+              "text": "既然是你开了口，那我也不多问了。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "掮客将木盒往窗内推回半寸，收起台面上的信用点。"
+            },
+            {
+              "speaker": "broker",
+              "text": "不过你哪天要是改了主意，记得先知会我一声。"
+            },
+            {
+              "speaker": "broker",
+              "text": "一千信用点随时算数，我先走了。"
+            }
+          ]
         }
       ]
     },
@@ -2745,6 +2904,117 @@
               "en": "That girl's got a temper, boss. When you talk her around, you'd better keep your tone soft."
             }
           ]
+        },
+        {
+          "id": "c13.b001.clout",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "一沓三百信用点从窗口塞进来，压在台面上。"
+            },
+            {
+              "speaker": "thug",
+              "text": "我不卖货，替上层帕斯泰尔的人带句话。"
+            },
+            {
+              "speaker": "thug",
+              "text": "这钱是给你的，我拿人钱财替人跑腿，不想得罪你。"
+            },
+            {
+              "speaker": "player",
+              "text": "找谁？"
+            },
+            {
+              "speaker": "thug",
+              "text": "常来你这儿出货的埃莉诺。"
+            },
+            {
+              "speaker": "thug",
+              "text": "让她把从她母亲实验室带走的数据盘交出来。"
+            },
+            {
+              "speaker": "thug",
+              "text": "要是不交，牢里那位怕是熬不过这礼拜。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "那沓信用点被原封不动推回窗外。"
+            },
+            {
+              "speaker": "player",
+              "text": "钱拿走，当铺只做买卖。"
+            },
+            {
+              "speaker": "player",
+              "text": "她来的时候，话我会带到。"
+            }
+          ]
+        },
+        {
+          "id": "c13.b003.clout",
+          "lines": [
+            {
+              "speaker": "thug",
+              "text": "行，懂你的规矩。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "跑腿把钱揣回兜里，手搭在窗沿上没走。"
+            },
+            {
+              "speaker": "thug",
+              "text": "那边只给三天时间。"
+            },
+            {
+              "speaker": "thug",
+              "text": "还有，劝你们别动找治安部的心思。"
+            },
+            {
+              "speaker": "thug",
+              "text": "那地方现在可比你想的热闹多了，去了也是自投罗网。"
+            },
+            {
+              "speaker": "player",
+              "text": "知道了。"
+            },
+            {
+              "speaker": "thug",
+              "text": "话带到了，我先走一步。"
+            }
+          ]
+        },
+        {
+          "id": "c13.b003.sec",
+          "lines": [
+            {
+              "speaker": "thug",
+              "text": "行，懂你的规矩。"
+            },
+            {
+              "speaker": "narrator",
+              "text": "跑腿把钱揣回兜里，手搭在窗沿上没走。"
+            },
+            {
+              "speaker": "thug",
+              "text": "那边只给三天时间。"
+            },
+            {
+              "speaker": "thug",
+              "text": "再多嘴提醒你一句，她母亲的事压在夜班看守手里。"
+            },
+            {
+              "speaker": "thug",
+              "text": "就算你在治安部有熟人，也拦不住底下人暗地里动手脚。"
+            },
+            {
+              "speaker": "player",
+              "text": "知道了。"
+            },
+            {
+              "speaker": "thug",
+              "text": "话带到了，我先走一步。"
+            }
+          ]
         }
       ]
     },
@@ -3115,6 +3385,38 @@
               "speaker": "eleanor",
               "text": "等审判有消息了，我再来告诉你。",
               "en": "When there's word from the trial, I'll come tell you."
+            }
+          ]
+        },
+        {
+          "id": "c14.b005.sec",
+          "lines": [
+            {
+              "speaker": "security_notice",
+              "text": "在押人员索菲娅的保释申请已受理，案件待审，见面另行通知。",
+              "en": "Detainee Sophia's bail application has been accepted; the case is pending trial; visitation will be announced separately."
+            },
+            {
+              "speaker": "news",
+              "text": "下层区公告板：水培农场营养果结籽研究资料已存入公开档。",
+              "en": "Lower Level notice board: research on Nutrifruit seed production at the hydroponic farm has been placed in the public archive."
+            },
+            {
+              "speaker": "eleanor",
+              "text": "我在治安部门口没等太久。",
+              "expr": "neutral"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "警官一见保释单上署着你担保的名，当场就给盖章收了。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "你平时在治安部攒下的信用，这回真帮上忙了。"
+            },
+            {
+              "speaker": "eleanor",
+              "text": "虽然还不让见面，但单子已经入档，公开档那边我也办妥了。"
             }
           ]
         }
@@ -3992,6 +4294,19 @@
               "text": "噗，难怪埃莉诺现在开口闭口都是这句话。"
             }
           ]
+        },
+        {
+          "id": "c21.b002.ul",
+          "lines": [
+            {
+              "speaker": "lydia",
+              "text": "对了，那只镯子我回去找懂行人验过了，你当时开价确实公道。"
+            },
+            {
+              "speaker": "lydia",
+              "text": "现在上面不少人都传开了，说下层区有位眼毒又公道的老板。"
+            }
+          ]
         }
       ]
     },
@@ -4375,6 +4690,65 @@
               "speaker": "eleanor",
               "text": "行了，来看看今天这些能给多少。",
               "expr": "determined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "title": "下层风声",
+      "blocks": [
+        {
+          "id": "world.ll_tipoff",
+          "lines": [
+            {
+              "speaker": "neighbor",
+              "text": "老板，我来挑两件日用杂货和旧零件。"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "趁现在没人，我顺便给你提个醒。"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "昨天巷口来了几个生面孔，一直在打听你这儿。"
+            },
+            {
+              "speaker": "player",
+              "text": "打听当铺？"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "还有常来你窗口的那个上层姑娘。"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "他们本来想花钱找我们这片的人带路。"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "大家平时都承你的情，一听是这儿，没人接这活。"
+            },
+            {
+              "speaker": "player",
+              "text": "看出是什么路数了吗？"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "像是上头花大价钱从外环雇来的，根本不管本地的规矩。"
+            },
+            {
+              "speaker": "neighbor",
+              "text": "这几天你多留心窗外的动静。"
+            },
+            {
+              "speaker": "player",
+              "text": "知道了，这份情我记着。"
+            },
+            {
+              "speaker": "player",
+              "text": "先看看架上合用的，老规矩，给你抹个零头。"
             }
           ]
         }

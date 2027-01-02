@@ -190,13 +190,26 @@ namespace EleanorRomance
             return head;
         }
 
+        private static string ResolveBlockId(string blockId)
+        {
+            if (blockId == "v2_r1c1_s0" && WorldContext.IsRevTrusted) return "v2_r1c1_s0_rev";
+            if (blockId == "v2_r4c1_s0" && WorldContext.IsLowerTightLips) return "v2_r4c1_s0_ll";
+            if (blockId == "v2_r4c2_s0")
+            {
+                if (WorldContext.IsUnderSecScrutiny) return "v2_r4c2_s0_scrutiny";
+                if (WorldContext.HasSecStanding) return "v2_r4c2_s0_sec";
+            }
+            if (blockId == "v2_r4c3_s1" && WorldContext.IsRevTrusted) return "v2_r4c3_s1_rev";
+            return blockId;
+        }
+
         private static Dialogue BuildFlow(RevolutionV2Content.Scene scene, int index, List<ResultTerminal> terminals)
         {
             if (index >= scene.Segments.Length) return null;
             var seg = scene.Segments[index];
             if (seg.Type == "lines")
             {
-                var head = RevolutionV2Text.Build(seg.BlockId);
+                var head = RevolutionV2Text.Build(ResolveBlockId(seg.BlockId));
                 var next = BuildFlow(scene, index + 1, terminals);
                 if (next != null) StoryEngine.Tail(head).SetNextDialogue(next);
                 return head;
@@ -212,7 +225,7 @@ namespace EleanorRomance
             var continuation = BuildFlow(scene, index + 1, terminals);
             var choiceHead = seg.BlockId == null
                 ? StoryEngine.Text(L.Player, L.Get(seg.Choice.PromptKey))
-                : RevolutionV2Text.Build(seg.BlockId);
+                : RevolutionV2Text.Build(ResolveBlockId(seg.BlockId));
             var prompt = StoryEngine.Tail(choiceHead);
             for (int i = 0; i < seg.Choice.Options.Length; i++)
             {

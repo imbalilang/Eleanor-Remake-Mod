@@ -959,6 +959,659 @@
           "expr": "determined"
         }
       ]
+    },
+    {
+      "id": "love_daily_1_ul",
+      "route": "variant",
+      "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+      "title_zh": "上层旧识",
+      "title_en": "An Old Acquaintance Upstairs",
+      "lines": [
+        {
+          "speaker": "Eleanor",
+          "text": "你在上层区也是真有本事。",
+          "expr": "angry",
+          "en": "You've really made a name for yourself in the Upper Level."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我刚从上面办完事下来，半道上撞见个以前认识的人。",
+          "en": "I just came down after running an errand upstairs and ran into someone I used to know."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "一听说我嫁给你，嘴上夸你名声响，话里却酸你精明过头、半点不吃亏。",
+          "en": "The second she heard I married you, she praised your big reputation—then sniped that you're far too shrewd to ever take a loss."
+        },
+        {
+          "speaker": "Player",
+          "text": "开当铺的，名声太软要亏本。",
+          "en": "In a pawnshop, a soft reputation loses money."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "你还挺拿这当本事？",
+          "en": "And you actually sound proud of that?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "害得我站在升降梯口跟她理论了半天！",
+          "en": "I ended up standing by the lift arguing with her for ages!"
+        },
+        {
+          "speaker": "Player",
+          "text": "你跟她理论什么了？",
+          "en": "What did you argue about?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我……我就说她根本没见过你。",
+          "expr": "tsun",
+          "en": "I... I told her she's never even met you."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "外面传的那些，跟你私底下完全是两码事。",
+          "en": "What people say outside is nothing like how you are in private."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她手指扣住金属窗沿，把脸往旁边偏了偏。",
+          "en": "Her fingers grip the metal sill as she turns her face slightly aside."
+        },
+        {
+          "speaker": "Player",
+          "text": "私底下什么样，确实只有你知道。",
+          "en": "How I am in private really is something only you know."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我那是不想让人看扁了我挑人的眼光。",
+          "en": "I just didn't want anyone looking down on my taste."
+        },
+        {
+          "speaker": "Player",
+          "text": "那她现在知道了。",
+          "en": "Then she knows now."
+        },
+        {
+          "speaker": "Player",
+          "text": "你挑了我，就是我的人。",
+          "en": "You picked me, so you're mine."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "……说得倒轻巧。",
+          "expr": "neutral",
+          "en": "...You say that easily enough."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "谁是谁的人还不一定呢，连句好听的都不会讲。",
+          "en": "Who belongs to whom is still up for debate—you can't even manage one sweet word."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她松开窗沿，抬手理了理领口。",
+          "en": "She lets go of the sill and raises a hand to smooth her collar."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "不过这句勉强还能听，以后不准对别人讲。",
+          "expr": "smile",
+          "en": "Still, that line's passable enough. Don't you dare say it to anyone else."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我先回去了，你看着店吧。",
+          "en": "I'm heading back first. Mind the shop."
+        }
+      ]
+    },
+    {
+      "id": "maid_daily_1_ll",
+      "route": "variant",
+      "sprite": "er_portrait_eleanor_maid_female_beauty",
+      "title_zh": "白围裙的报账与讨赏",
+      "title_en": "Ledger Report and Reward",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "埃莉诺系着白围裙，把清点好的货单递进窗口。",
+          "en": "Wearing her white apron, Eleanor slides the checked manifest through the window."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "补给站送来的日用品全点清了。",
+          "en": "All the daily supplies from the depot are counted and checked.",
+          "expr": "serious"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "送货那小子滑头得很，看我系着围裙，当我是好糊弄的生手。",
+          "en": "That delivery kid was slick—saw my apron and figured I was a rookie he could shortchange.",
+          "expr": "smile"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "张嘴就敢把滤芯和清洁剂虚抬两成价。",
+          "en": "Had the nerve to pad the filters and detergent by twenty percent right to my face."
+        },
+        {
+          "speaker": "Player",
+          "text": "你全给压下来了？",
+          "en": "And you talked him all the way back down?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我直接指着底下两箱开胶的封口，让他自己看。",
+          "en": "I pointed straight at the two bottom crates with loose seals and made him look."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "再亮出你这铺子的底单拍他脸上，他一听是你的场子，大气都不敢喘。",
+          "en": "Then I slapped your shop's invoice right in front of him—the moment he realized whose counter this was, he didn't dare make a peep."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "最后老老实实按老底价结的账。",
+          "en": "Settled quietly at the old base rate in the end."
+        },
+        {
+          "speaker": "Player",
+          "text": "现在压价的架势，越来越像这儿的半个老板了。",
+          "en": "The way you haggle now, you're sounding more like a co-owner every day."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "别拿好话哄我，我是不乐意看人把咱们当冤大头。",
+          "en": "Don't try buttering me up. I just hate watching people take us for fools.",
+          "expr": "tsun"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "路过的熟客拐过街角，埃莉诺才把货单往里推了推。",
+          "en": "Only after a passing regular turns the corner does Eleanor nudge the manifest farther inside."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "……主人。",
+          "en": "...Master.",
+          "expr": "soft"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "帮你省下这么多信用点，光嘴上夸一句就想打发我？",
+          "en": "I saved you all those credits, and you think one compliment settles the bill?"
+        },
+        {
+          "speaker": "Player",
+          "text": "想要什么奖赏？",
+          "en": "What reward do you want?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "这笔账先记着。",
+          "en": "Put it on the tab for now."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "等晚上落了卷帘回屋里，我再一样一样跟主人讨。",
+          "en": "Tonight, once the shutter's down and we're inside, I'll collect from Master one item at a time."
+        }
+      ]
+    },
+    {
+      "id": "maid_daily_2_estab",
+      "route": "variant",
+      "sprite": "er_portrait_eleanor_gala_female_beauty",
+      "title_zh": "新曲的私房试听",
+      "title_en": "Private Encore Preview",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "埃莉诺把乐谱袋放到窗台上，松了松领口的丝巾。",
+          "en": "Eleanor sets her sheet-music bag on the sill and loosens the silk scarf at her collar."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "可算清静了。",
+          "en": "Finally some peace and quiet.",
+          "expr": "neutral"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "今天刚排完新曲，休息室里的花堆得连脚都下不去。",
+          "en": "Just finished rehearsing the new single—the dressing room had so many flowers you could barely step inside."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "走廊上还堵着几个自诩体面的家伙，非要请我去顶层喝酒。",
+          "en": "A few self-important types even blocked the hall insisting on buying me drinks up on the top floor."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "听他们奉承两句我就头疼，干脆全推了。",
+          "en": "Two lines of flattery gave me a headache, so I turned every last one of them down."
+        },
+        {
+          "speaker": "Player",
+          "text": "现在都是大牌歌手了，还老往我这下层当铺跑。",
+          "en": "Big headline singer now, and you still keep running down to my Lower Level pawnshop."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "台上的风光是演给外人看的。",
+          "en": "The spotlight onstage is for outsiders.",
+          "expr": "serious"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "下了台，我只认这扇窗。",
+          "en": "Once I step off, this window is the only place I answer to."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她往巷口扫了一眼，街上没什么人影。",
+          "en": "She glances toward the alley mouth; the street is empty."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "……主人。",
+          "en": "...Master.",
+          "expr": "soft"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "这首新歌，我私下改了一版副歌。",
+          "en": "I quietly wrote an alternate chorus for this new song."
+        },
+        {
+          "speaker": "Player",
+          "text": "改了什么？",
+          "en": "What'd you change?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "伴奏乐手都没听过，也绝不可能拿到台上去唱。",
+          "en": "Not even the band has heard it, and it'll never go anywhere near a stage."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "词写得太露骨了，换气的时候声音也收不住。",
+          "en": "The lyrics came out too bold, and I can't keep my voice steady between breaths."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "写的时候满脑子都是你，怎么改都改不掉。",
+          "en": "You were all I had in my head while writing it—no matter how I edited, it wouldn't come out.",
+          "expr": "tsun"
+        },
+        {
+          "speaker": "Player",
+          "text": "现在哼两句听听。",
+          "en": "Hum a couple bars now."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "在这儿唱，你是想让整条街的人都听见吗？",
+          "en": "Sing it here? Trying to let the whole street listen in?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "留着今晚回屋，关了灯我单独唱给你验收。",
+          "en": "Save it for tonight back in the room—lights off, private preview just for your approval.",
+          "expr": "smile"
+        }
+      ]
+    },
+    {
+      "id": "world_ll_pillar",
+      "route": "world",
+      "lines": [
+        {
+          "speaker": "Eleanor",
+          "text": "你这破灯箱到底给这条街灌了什么迷魂汤？",
+          "en": "What kind of spell did that battered signboard of yours put on this street?",
+          "expr": "neutral"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "刚才巷口有个外区生客，嫌你招牌挡路，嘴里不干不净的。",
+          "en": "Some outsider at the alley mouth just complained your sign was blocking the way, running his mouth."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我刚停下脚，还没来得及开口呢。",
+          "en": "I had barely stopped walking—didn't even get a chance to open my mouth."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "隔壁修鞋的老头和配给站那几个就围上去了，三两句把人轰出了巷子。",
+          "en": "The old cobbler next door and the ration-stand crew swarmed right in and ran him straight out of the alley."
+        },
+        {
+          "speaker": "Player",
+          "text": "上个月顺手帮老头焊过一回鞋楦。",
+          "en": "I welded a shoe last for the old man last month."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "行啊，平时闷声不响的，背地里把整条街都收买了？",
+          "en": "Look at you—quiet as stone, yet somehow you've won over the entire street?",
+          "expr": "smile"
+        },
+        {
+          "speaker": "Player",
+          "text": "你刚才停下脚，准备怎么替我出头？",
+          "en": "You stopped walking—how were you planning to stick up for me?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "谁说要替你出头了！",
+          "en": "Who said I was sticking up for you?!",
+          "expr": "tsun"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我就是嫌那家伙嗓门太大，吵得我头疼。",
+          "en": "His voice was just obnoxiously loud and giving me a headache."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她曲起手指敲了两下窗口铁栏。",
+          "en": "She curls her fingers and gives the iron window bar two light raps."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "看在整条街都护着你的份上，今天就不挑你这灯箱的刺了。",
+          "en": "Seeing as the whole street has your back, I'll let your signboard off the hook today.",
+          "expr": "smile"
+        }
+      ]
+    },
+    {
+      "id": "world_ul_household",
+      "route": "world",
+      "lines": [
+        {
+          "speaker": "Eleanor",
+          "text": "我刚从上层茶会下来。",
+          "en": "I just came down from an Upper Level parlor tea.",
+          "expr": "smile"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "你猜今天谁一个劲拉着我套近乎？",
+          "en": "Guess who wouldn't stop trying to cozy up to me today?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "塞西莉亚那位堂姐，以前背后总笑话我跑下层区找个当铺老板。",
+          "en": "Cecilia's cousin—the one who used to mock me behind my back for taking up with a Lower Level pawnbroker."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "今天居然端着茶杯绕着我转了三圈，打听你这儿有没有高级香水。",
+          "en": "Today she practically circled me three times with her teacup, fishing to see if you carry luxury perfume."
+        },
+        {
+          "speaker": "Player",
+          "text": "上周已经有两拨上层女客坐电梯下来问过了。",
+          "en": "Two groups of Upper Level ladies already rode the lift down last week asking."
+        },
+        {
+          "speaker": "Player",
+          "text": "我按规矩报了价，爱买不买。",
+          "en": "I quoted my standard price. Take it or leave it."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "活该，就该这么晾着她们。",
+          "en": "Serves them right—let them sweat a little."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她摘下手套，搭在窗口台面上。",
+          "en": "She slips off her gloves and rests them along the window sill."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "现在倒知道你的货好了，晚了。",
+          "en": "Only now realizing your stock is the real deal—too late."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "也不看看是谁挑中的人，我眼光什么时候差过？",
+          "en": "Honestly, look who picked you first. When has my judgment ever missed?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "不过话说在前头，真收着成色顶好的护肤霜，必须先留给我挑。",
+          "en": "One rule upfront, though: if any top-grade skin cream comes in, I get first pick.",
+          "expr": "neutral"
+        },
+        {
+          "speaker": "Player",
+          "text": "柜台底下给你留着位置。",
+          "en": "There's a spot kept for you under the counter."
+        }
+      ]
+    },
+    {
+      "id": "world_property_paid",
+      "route": "world",
+      "lines": [
+        {
+          "speaker": "Eleanor",
+          "text": "窗框角上那圈残胶，你什么时候铲干净的？",
+          "en": "When did you scrape that ring of old tape residue off the window corner?"
+        },
+        {
+          "speaker": "Player",
+          "text": "早上。",
+          "en": "This morning."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "每个月月底雷打不动的催租条呢？",
+          "en": "And the rent notice that always shows up like clockwork at month's end?"
+        },
+        {
+          "speaker": "Player",
+          "text": "以后不贴了。",
+          "en": "Won't be getting any more of those."
+        },
+        {
+          "speaker": "Player",
+          "text": "这间铺子买下来了，上午刚办完产权过户。",
+          "en": "I bought the shop outright. Title transfer cleared this morning."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "全款买断？把这儿？",
+          "en": "Bought it outright? This whole place?",
+          "expr": "serious"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "行啊你，往后自己给自己当房东了。",
+          "en": "Well, look at you—finally your own landlord.",
+          "expr": "smile"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "省得每到月底，我还得看你算着那房东又涨了多少租。",
+          "en": "Saves me from watching you tally up rent hikes at the end of every month."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她用指腹蹭掉窗沿边的一点灰，手肘顺势支在台面上。",
+          "en": "She wipes a speck of dust off the sill with her thumb and leans her elbows onto the ledge."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "头一回站在这儿，我还嫌窗口窄得连脸都看不全。",
+          "en": "The very first time I stood here, I thought this window was too cramped to even see your face properly."
+        },
+        {
+          "speaker": "Player",
+          "text": "现在不嫌了？",
+          "en": "Changed your mind?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "现在是你的地方了……窄就窄吧，站着踏实。",
+          "en": "It's yours now... cramped or not, it feels steady standing here.",
+          "expr": "soft"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "过户回执调出来，让我也看一眼你的名字。",
+          "en": "Pull up the transfer receipt—let me see your name on it too."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "你把柜台终端转向窗口，屏幕亮着刚签章的产权过户回执。",
+          "en": "You angle the counter terminal toward the window, showing the freshly stamped deed transfer."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "嗯，看着顺眼多了。",
+          "en": "Mmm. Looks much better that way."
+        }
+      ]
+    },
+    {
+      "id": "world_seeds_freed",
+      "route": "world",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "窗台上多了一个敞口塑料盒，里面码着几颗带叶的青皮果子。",
+          "en": "An open plastic tray lands on the sill, holding a few fresh green-skinned fruits with leaves still attached."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "先把账本合上。",
+          "en": "Close the ledger for a minute."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "走廊尽头那家自己留种结出来的头茬，刚剪下来。",
+          "en": "First harvest from the family down the hall using the open-seed method—fresh off the stem."
+        },
+        {
+          "speaker": "Player",
+          "text": "你以前不是发誓再也不吃营养果了？",
+          "en": "Didn't you swear you'd never eat nutrifruit again?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "这能一样吗！",
+          "en": "As if that's the same thing!",
+          "expr": "angry"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "以前配给的都是干硬苦块，嚼起来直发涩。",
+          "en": "The ration blocks used to be rock-hard and bitter, dry as chalk.",
+          "expr": "soft"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "母亲今天路过走廊窗台，盯着那排绿叶子看了好半天。",
+          "en": "Mother passed that row of green leaves on the hallway sills today and stood watching them for ages."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "这几颗是她挑出来让我拿过来的。",
+          "en": "She picked these out herself and told me to bring them over."
+        },
+        {
+          "speaker": "Player",
+          "text": "那时候把资料藏在隔层里，还没想过真能长出来。",
+          "en": "Back when that drive was hidden under the counter, I never pictured anything actually sprouting."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "我那会儿光顾着害怕了，哪顾得上想这个。",
+          "en": "I was too busy being terrified to think that far ahead."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "……手伸出来。",
+          "en": "...Hold out your hand."
+        },
+        {
+          "speaker": "Narrator",
+          "text": "她挑了最大的一颗放进窗内，自己拈起一颗咬了一小口。",
+          "en": "She passes the largest fruit through the window and takes a small bite from another herself."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "有点酸，不过一点都不苦了。",
+          "en": "A little tart, but not bitter at all.",
+          "expr": "smile"
+        }
+      ]
+    },
+    {
+      "id": "world_npc_echo",
+      "route": "world",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "text": "半袋还热着的烘焙坚果放上了窗台。",
+          "en": "Half a bag of still-warm roasted nuts is set down on the counter."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "顺路多买的，分你一半。",
+          "en": "Bought extra on the way over. Half is yours."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "刚才去配给站排队，前头两个外环行商一直在聊这间铺子。",
+          "en": "While I was in line by the ration stand, two outer-ring traders ahead of me kept talking about this shop."
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "说杰克逊博士那批货，整个下层区就数你这儿出得稳。",
+          "en": "Said when it comes to Dr. Jackson's new stock, your counter's the steadiest source in the entire Lower Level."
+        },
+        {
+          "speaker": "Player",
+          "text": "你在队伍里听了半天？",
+          "en": "You stood in line listening to all that?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "他们嗓门太大，我又没长翅膀飞过去。",
+          "en": "They were practically shouting—it's not like I could fly over their heads.",
+          "expr": "tsun"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "不过有一句没说错，这地方确实让你盘活了。",
+          "en": "They got one thing right, though. You really brought this place to life."
+        },
+        {
+          "speaker": "Player",
+          "text": "听人夸我，专门绕两条街买零嘴过来？",
+          "en": "Heard people praising me and walked two extra blocks for snacks?"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "谁专门绕路了！",
+          "en": "Who took a detour?!"
+        },
+        {
+          "speaker": "Eleanor",
+          "text": "那家铺子今天刚好不用排队，快趁热吃你的吧。",
+          "en": "That stall just happened to have no line today. Eat them while they're warm."
+        }
+      ]
     }
   ]
 }

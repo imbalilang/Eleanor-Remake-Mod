@@ -110,6 +110,7 @@ namespace EleanorRomance
                     Notify(L.Get("er_notice_early_start"));
                 }
             }
+            WorldContext.Reset();
             DualShowcaseEffects.OnLoaded();
             ModEntry.Log("New game. scenario=" + scenarioId + ", chapter=" + RomanceState.Chapter
                 + ", next=" + RomanceState.NextVisitDay);
@@ -176,6 +177,7 @@ namespace EleanorRomance
                 if (MaidStory.HasUrgentClient(manager)) return;
                 MaidWorldEvents.TickNews(StoreStation.Instance?.storeEventManager);
                 DualDirector.RecoverPending(manager);
+                if (TryQueuePreThreatTipoff(manager, day)) return;
                 if (DualDirector.TryQueue(manager, day)) return;
                 if (DualState.Active && DualDirector.NextScene(day) == DualClosingDay.Scene) return;
                 if (MaidStory.TryQueue(manager, day)) return;
@@ -343,6 +345,30 @@ namespace EleanorRomance
             // Early Start begins on day 2 instead of day 23: shift the whole
             // chapter schedule by 21 days while keeping the same relative gaps.
             return RomanceState.EarlyStart ? 21 : 0;
+        }
+
+        /// <summary>
+        /// One-time Lower Level regular warning right before the first threat
+        /// visit (Common/Maid Ch.14 or Harem dv04) when the player already holds
+        /// high street clout, foreshadowing why outside muscle was hired.
+        /// </summary>
+        private static bool TryQueuePreThreatTipoff(StoreClientManager manager, int day)
+        {
+            if (manager == null || WorldContext.TipoffDone || !WorldContext.HasStreetClout) return false;
+            bool beforeDualThreat = DualState.Active && DualState.Writable
+                && string.IsNullOrEmpty(DualState.PendingId) && DualState.PendingScene == 0
+                && DualDirector.NextScene(day) == "dv04";
+            bool beforeMainThreat = !DualState.Active && !RomanceState.RomanceLocked
+                && PendingChapterForDay(day) == 14;
+            if (!beforeDualThreat && !beforeMainThreat) return false;
+
+            StoreClient tipoff = EleanorStory.CreatePreThreatTipoffClient();
+            if (tipoff == null) return false;
+            ModHelper.SetClientSource(tipoff, ModConstants.ModId);
+            manager.AddClient(tipoff);
+            RomanceState.LastQueuedDay = day;
+            Log("Queued pre-threat Lower Level tipoff on day " + day + ".");
+            return true;
         }
 
         public static int StoryDay(int day)

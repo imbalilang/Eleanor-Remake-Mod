@@ -25,6 +25,7 @@ SPEAKER_ENUM = {
     "thug": "Thug",
     "officer": "Officer",
     "broker": "Broker",
+    "neighbor": "Neighbor",
     "news": "News",
     "security_notice": "SecurityNotice",
 }

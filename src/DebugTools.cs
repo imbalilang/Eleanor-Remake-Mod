@@ -16,6 +16,8 @@ namespace EleanorRomance
             Add("重置埃莉诺剧情线 / Reset Eleanor story", ResetStory, tall: true);
             Add("测试：准备资源（+10000 信用点，全声望满）", PrepareResources, tall: true);
             Add("测试：打印当前剧情状态", PrintState);
+            Add("测试：打印原版世界观联动状态", PrintWorldContext);
+            Add("测试：世界观联动·街坊递信", TestWorldTipoff);
             Add("测试：重置并跳到第 1 章", ResetAndChapter1, tall: true);
             Add("测试：立刻进入下一章", QueueNextChapter, tall: true);
 
@@ -198,6 +200,22 @@ namespace EleanorRomance
                 + " UncleReported=" + RomanceState.UncleReported
                 + " Arrested=" + RomanceState.Arrested
                 + " Rescued=" + RomanceState.Rescued);
+        }
+
+        private static void PrintWorldContext()
+        {
+            StoryDirector.Notify(WorldContext.Summary());
+        }
+
+        private static void TestWorldTipoff()
+        {
+            StoreClientManager manager = PlayerStore.Instance?.storeClientManager;
+            if (manager == null) return;
+            StoreClient tipoff = EleanorStory.CreatePreThreatTipoffClient();
+            if (tipoff == null) return;
+            ModHelper.SetClientSource(tipoff, ModConstants.ModId);
+            manager.AddNextClient(tipoff);
+            StoryDirector.Notify("已排队：下层熟客街坊递信。");
         }
 
         private static void ResetAndChapter1()

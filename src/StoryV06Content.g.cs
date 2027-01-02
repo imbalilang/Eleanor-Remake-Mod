@@ -14,6 +14,7 @@ namespace EleanorRomance
         Thug,
         Officer,
         Broker,
+        Neighbor,
         News,
         SecurityNotice,
     }
@@ -41,6 +42,7 @@ namespace EleanorRomance
         public const string B_C01_B006 = "c01.b006";
         public const string B_C01_N004 = "c01.n004";
         public const string B_C01_N005 = "c01.n005";
+        public const string B_C01_N001_ESTAB = "c01.n001.estab";
         public const string B_C02_N001 = "c02.n001";
         public const string B_C02_B003 = "c02.b003";
         public const string B_C02_B004 = "c02.b004";
@@ -70,6 +72,8 @@ namespace EleanorRomance
         public const string B_C04_N006 = "c04.n006";
         public const string B_C04_N007 = "c04.n007";
         public const string B_C04_N008 = "c04.n008";
+        public const string B_C04_N001_SEC = "c04.n001.sec";
+        public const string B_C04_N005_SEC = "c04.n005.sec";
         public const string B_C05_N001 = "c05.n001";
         public const string B_C05_N002 = "c05.n002";
         public const string B_C05_N003 = "c05.n003";
@@ -113,6 +117,7 @@ namespace EleanorRomance
         public const string B_C10_N212 = "c10.n212";
         public const string B_C10_N214 = "c10.n214";
         public const string B_C10_N213 = "c10.n213";
+        public const string B_C10_N207_CLOUT = "c10.n207.clout";
         public const string B_C11_B001 = "c11.b001";
         public const string B_C12_B001 = "c12.b001";
         public const string B_C12_B002 = "c12.b002";
@@ -120,6 +125,9 @@ namespace EleanorRomance
         public const string B_C13_B001 = "c13.b001";
         public const string B_C13_B002 = "c13.b002";
         public const string B_C13_B003 = "c13.b003";
+        public const string B_C13_B001_CLOUT = "c13.b001.clout";
+        public const string B_C13_B003_CLOUT = "c13.b003.clout";
+        public const string B_C13_B003_SEC = "c13.b003.sec";
         public const string B_C14_B001 = "c14.b001";
         public const string B_C14_B002 = "c14.b002";
         public const string B_C14_B003 = "c14.b003";
@@ -131,6 +139,7 @@ namespace EleanorRomance
         public const string B_C14_B009 = "c14.b009";
         public const string B_C14_B010 = "c14.b010";
         public const string B_C14_B011 = "c14.b011";
+        public const string B_C14_B005_SEC = "c14.b005.sec";
         public const string B_C17_B001 = "c17.b001";
         public const string B_C17_B002 = "c17.b002";
         public const string B_C17_B003 = "c17.b003";
@@ -153,6 +162,7 @@ namespace EleanorRomance
         public const string B_C21_B004 = "c21.b004";
         public const string B_C21_B005 = "c21.b005";
         public const string B_C21_B006 = "c21.b006";
+        public const string B_C21_B002_UL = "c21.b002.ul";
         public const string B_C22_B001 = "c22.b001";
         public const string B_C22_B002 = "c22.b002";
         public const string B_C22_B003 = "c22.b003";
@@ -171,6 +181,7 @@ namespace EleanorRomance
         public const string B_EP_B003 = "ep.b003";
         public const string B_EP_B004 = "ep.b004";
         public const string B_EP_B005 = "ep.b005";
+        public const string B_WORLD_LL_TIPOFF = "world.ll_tipoff";
 
         private static readonly Dictionary<string, StoryLine[]> Blocks =
             new Dictionary<string, StoryLine[]>
@@ -184,6 +195,7 @@ namespace EleanorRomance
                 { "c01.b006", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_b006_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_b006_02") } },
                 { "c01.n004", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c01_n004_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n004_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n004_03") } },
                 { "c01.n005", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n005_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n005_02") } },
+                { "c01.n001.estab", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c01_n001_estab_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_05"), new StoryLine(StorySpeaker.Player, "er_v06_c01_n001_estab_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_07"), new StoryLine(StorySpeaker.Narrator, "er_v06_c01_n001_estab_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_09"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c01_n001_estab_12") } },
                 { "c02.n001", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c02_n001_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_07"), new StoryLine(StorySpeaker.Narrator, "er_v06_c02_n001_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_09"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_12"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_13"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_n001_14"), new StoryLine(StorySpeaker.Player, "er_v06_c02_n001_15") } },
                 { "c02.b003", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_b003_01") } },
                 { "c02.b004", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_b004_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_b004_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c02_b004_03") } },
@@ -213,6 +225,8 @@ namespace EleanorRomance
                 { "c04.n006", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n006_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_07"), new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n006_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_09"), new StoryLine(StorySpeaker.Player, "er_v06_c04_n006_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_12"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_13"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n006_14") } },
                 { "c04.n007", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c04_n007_01") } },
                 { "c04.n008", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n008_01") } },
+                { "c04.n001.sec", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n001_sec_01"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_02"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_03"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_04"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_05"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_06"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_07"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_08"), new StoryLine(StorySpeaker.Uncle, "er_v06_c04_n001_sec_09"), new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n001_sec_10") } },
+                { "c04.n005.sec", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c04_n005_sec_01"), new StoryLine(StorySpeaker.Officer, "er_v06_c04_n005_sec_02"), new StoryLine(StorySpeaker.Player, "er_v06_c04_n005_sec_03"), new StoryLine(StorySpeaker.Officer, "er_v06_c04_n005_sec_04"), new StoryLine(StorySpeaker.Officer, "er_v06_c04_n005_sec_05"), new StoryLine(StorySpeaker.Player, "er_v06_c04_n005_sec_06"), new StoryLine(StorySpeaker.Officer, "er_v06_c04_n005_sec_07") } },
                 { "c05.n001", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c05_n001_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_07"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n001_09") } },
                 { "c05.n002", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c05_n002_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n002_02"), new StoryLine(StorySpeaker.Narrator, "er_v06_c05_n002_03") } },
                 { "c05.n003", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c05_n003_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c05_n003_02") } },
@@ -256,6 +270,7 @@ namespace EleanorRomance
                 { "c10.n212", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n212_01") } },
                 { "c10.n214", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c10_n214_01") } },
                 { "c10.n213", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_01"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_02"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_03"), new StoryLine(StorySpeaker.Narrator, "er_v06_c10_n213_04"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_05"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_06"), new StoryLine(StorySpeaker.Player, "er_v06_c10_n213_07"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_08"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_09"), new StoryLine(StorySpeaker.Player, "er_v06_c10_n213_10"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_11"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_12"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_13"), new StoryLine(StorySpeaker.Lydia, "er_v06_c10_n213_14") } },
+                { "c10.n207.clout", new[] { new StoryLine(StorySpeaker.Player, "er_v06_c10_n207_clout_01"), new StoryLine(StorySpeaker.Broker, "er_v06_c10_n207_clout_02"), new StoryLine(StorySpeaker.Narrator, "er_v06_c10_n207_clout_03"), new StoryLine(StorySpeaker.Broker, "er_v06_c10_n207_clout_04"), new StoryLine(StorySpeaker.Broker, "er_v06_c10_n207_clout_05") } },
                 { "c11.b001", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_03"), new StoryLine(StorySpeaker.Narrator, "er_v06_c11_b001_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_05"), new StoryLine(StorySpeaker.Player, "er_v06_c11_b001_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_07"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_09"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_12"), new StoryLine(StorySpeaker.Player, "er_v06_c11_b001_13"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_14"), new StoryLine(StorySpeaker.Narrator, "er_v06_c11_b001_15"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_16"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c11_b001_17") } },
                 { "c12.b001", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_01"), new StoryLine(StorySpeaker.Narrator, "er_v06_c12_b001_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_07"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_09"), new StoryLine(StorySpeaker.Player, "er_v06_c12_b001_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_12"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_13"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_14"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_15"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_16"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_17"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_18"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_19"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_20"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b001_21") } },
                 { "c12.b002", new[] { new StoryLine(StorySpeaker.Player, "er_v06_c12_b002_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c12_b002_02") } },
@@ -263,6 +278,9 @@ namespace EleanorRomance
                 { "c13.b001", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b001_01"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_02"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_03"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_04"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_05"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_06"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_07"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_08"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_09"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_10"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_11"), new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b001_12"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_13"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_14"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_15"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_16") } },
                 { "c13.b002", new[] { new StoryLine(StorySpeaker.Player, "er_v06_c13_b002_01"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b002_02"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b002_03") } },
                 { "c13.b003", new[] { new StoryLine(StorySpeaker.Player, "er_v06_c13_b003_01"), new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b003_02"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_03"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_04"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_05"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b003_06"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_07"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_08"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_09"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_10") } },
+                { "c13.b001.clout", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b001_clout_01"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_clout_02"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_clout_03"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_clout_04"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_clout_05"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_clout_06"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b001_clout_07"), new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b001_clout_08"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_clout_09"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b001_clout_10") } },
+                { "c13.b003.clout", new[] { new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_clout_01"), new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b003_clout_02"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_clout_03"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_clout_04"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_clout_05"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b003_clout_06"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_clout_07") } },
+                { "c13.b003.sec", new[] { new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_sec_01"), new StoryLine(StorySpeaker.Narrator, "er_v06_c13_b003_sec_02"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_sec_03"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_sec_04"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_sec_05"), new StoryLine(StorySpeaker.Player, "er_v06_c13_b003_sec_06"), new StoryLine(StorySpeaker.Thug, "er_v06_c13_b003_sec_07") } },
                 { "c14.b001", new[] { new StoryLine(StorySpeaker.Narrator, "er_v06_c14_b001_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_02"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b001_03"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b001_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_05"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b001_06"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b001_07"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b001_08"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_09"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_11"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_12"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_13"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b001_14") } },
                 { "c14.b002", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b002_01"), new StoryLine(StorySpeaker.SecurityNotice, "er_v06_c14_b002_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b002_03") } },
                 { "c14.b003", new[] { new StoryLine(StorySpeaker.Player, "er_v06_c14_b003_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_02"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b003_03"), new StoryLine(StorySpeaker.Player, "er_v06_c14_b003_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_06"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_07"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_08"), new StoryLine(StorySpeaker.Narrator, "er_v06_c14_b003_09"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_10"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b003_11") } },
@@ -274,6 +292,7 @@ namespace EleanorRomance
                 { "c14.b009", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b009_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b009_02") } },
                 { "c14.b010", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b010_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b010_02") } },
                 { "c14.b011", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b011_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b011_02") } },
+                { "c14.b005.sec", new[] { new StoryLine(StorySpeaker.SecurityNotice, "er_v06_c14_b005_sec_01"), new StoryLine(StorySpeaker.News, "er_v06_c14_b005_sec_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b005_sec_03"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b005_sec_04"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b005_sec_05"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c14_b005_sec_06") } },
                 { "c17.b001", new[] { new StoryLine(StorySpeaker.Mother, "er_v06_c17_b001_01"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b001_02"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b001_03"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b001_04") } },
                 { "c17.b002", new[] { new StoryLine(StorySpeaker.Mother, "er_v06_c17_b002_01"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b002_02"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b002_03"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b002_04") } },
                 { "c17.b003", new[] { new StoryLine(StorySpeaker.Mother, "er_v06_c17_b003_01"), new StoryLine(StorySpeaker.Mother, "er_v06_c17_b003_02") } },
@@ -296,6 +315,7 @@ namespace EleanorRomance
                 { "c21.b004", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b004_01"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b004_02"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b004_03"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b004_04") } },
                 { "c21.b005", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b005_01"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b005_02") } },
                 { "c21.b006", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b006_01"), new StoryLine(StorySpeaker.Player, "er_v06_c21_b006_02"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b006_03") } },
+                { "c21.b002.ul", new[] { new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b002_ul_01"), new StoryLine(StorySpeaker.Lydia, "er_v06_c21_b002_ul_02") } },
                 { "c22.b001", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b001_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b001_02") } },
                 { "c22.b002", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b002_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b002_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b002_03") } },
                 { "c22.b003", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b003_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_c22_b003_02") } },
@@ -314,6 +334,7 @@ namespace EleanorRomance
                 { "ep.b003", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b003_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b003_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b003_03") } },
                 { "ep.b004", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b004_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b004_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b004_03") } },
                 { "ep.b005", new[] { new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b005_01"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b005_02"), new StoryLine(StorySpeaker.Eleanor, "er_v06_ep_b005_03") } },
+                { "world.ll_tipoff", new[] { new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_01"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_02"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_03"), new StoryLine(StorySpeaker.Player, "er_v06_world_ll_tipoff_04"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_05"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_06"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_07"), new StoryLine(StorySpeaker.Player, "er_v06_world_ll_tipoff_08"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_09"), new StoryLine(StorySpeaker.Neighbor, "er_v06_world_ll_tipoff_10"), new StoryLine(StorySpeaker.Player, "er_v06_world_ll_tipoff_11"), new StoryLine(StorySpeaker.Player, "er_v06_world_ll_tipoff_12") } },
             };
 
         public static StoryLine[] Get(string id)

@@ -290,6 +290,56 @@
               "en": "Lean on me. I'll walk you home."
             }
           ]
+        },
+        {
+          "id": "la2_s1_common_clout",
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "索菲娅正站在窗前收拾袋子，一名喘着粗气的居民突然冲了过来。",
+              "en": "As Sophia packs her bag by the window, a breathless resident bolts up to the counter."
+            },
+            {
+              "speaker": "Resident",
+              "text": "老板！您这儿还有干净水吗？我家孩子高烧快脱水了！",
+              "en": "Boss! Any clean water left? My kid's burning up and nearly dehydrated!"
+            },
+            {
+              "speaker": "Sophia",
+              "text": "你先拿这壶去救命吧。",
+              "en": "Take this jug first—go save your child."
+            },
+            {
+              "speaker": "Resident",
+              "text": "谢谢！我认得这铺子，等总阀修好我一定加倍还！",
+              "en": "Thank you! I know this shop—once the main valve is fixed I'll pay you back double!"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "那人抓过水壶急着转身，一膀子把索菲娅撞倒在窗台下。",
+              "en": "Grabbing the jug and spinning around in a panic, his shoulder knocks Sophia straight down beneath the sill."
+            },
+            {
+              "speaker": "Player",
+              "text": "站住！",
+              "en": "Hold it!"
+            },
+            {
+              "speaker": "Sophia",
+              "text": "算了，别追了，他也是真急糊涂了。",
+              "en": "Let him go—he's out of his mind with worry."
+            },
+            {
+              "speaker": "Sophia",
+              "text": "就是我这脚踝……怕是得劳烦你扶我回趟家了。",
+              "en": "It's just my ankle... I'm afraid I'll have to trouble you to help me home."
+            },
+            {
+              "speaker": "Player",
+              "text": "扶着我。我送您回家。",
+              "en": "Lean on me. I'll walk you home."
+            }
+          ]
         }
       ],
       "choices": [

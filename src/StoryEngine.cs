@@ -163,6 +163,7 @@ namespace EleanorRomance
                 case StorySpeaker.Uncle: return L.Get("er_name_uncle");
                 case StorySpeaker.Thug: return L.Get("er_name_thug");
                 case StorySpeaker.Broker: return L.Get("er_name_broker");
+                case StorySpeaker.Neighbor: return L.Get("er_name_neighbor");
                 // The native dialogue dispatcher recognizes SEC, not the
                 // localized name. It selects both the officer bubble and the
                 // recorder's officer attribution, independently of the client.

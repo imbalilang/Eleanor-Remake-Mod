@@ -977,6 +977,87 @@
               "en": "Don't mind the noise. Let me pour you two some water."
             }
           ]
+        },
+        {
+          "id": "dr_daily_6_open_ul",
+          "label_zh": "日常六：回来的理由",
+          "label_en": "Daily 6: The Reason to Come Back",
+          "source_line": 2585,
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚趴在窗口台面上，埃莉诺紧挨着她站着。",
+              "en": "Lydia leans over the windowsill with Eleanor standing right at her shoulder."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你昨天没去上层区的茶会，真是可惜了。",
+              "en": "Shame you missed yesterday's tea gathering up in the Upper Level.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "好几家太太都在打听你这块招牌，莉迪亚聊得比聊新裙子还来劲。",
+              "en": "Half the Upper Level ladies were asking about your shop, and Lydia talked about it harder than her new dresses."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "胡说，明明是她们先夸我镯子，顺嘴问起你这铺子什么时候收新货呢。",
+              "en": "Nonsense! They praised my bracelet first and asked when your counter is taking in fresh pieces."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "是吗？那没人问的时候，是谁主动把话题往这儿引了三次？",
+              "en": "Oh? Then when nobody asked, who steered the talk back here three times on her own?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "你还说我呢。",
+              "en": "Look who's talking."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "也不知道是谁，每次出门都说下来办正事，往这窗边一靠就不挪步了。",
+              "en": "Wonder who it is that claims she's coming down on business every time, then leans on this window and never moves."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我那是顺路过来看看有没有新收的好货。",
+              "en": "I stop by on the way to see if any good stock came in.",
+              "expr": "tsun"
+            },
+            {
+              "speaker": "Player",
+              "text": "今天店里清闲，不急着赶你们走。",
+              "en": "Shop's quiet today. Not chasing either of you off."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "窗外的两人对视了一眼，莉迪亚扑哧笑了出来。",
+              "en": "The two outside exchange a look, and Lydia bursts out laughing."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "听见没，人家都看穿咱们了。",
+              "en": "Hear that? He's seen right through us."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "看穿就看穿吧。反正该办的事早上就办完了。",
+              "en": "Let him. Everything that needed doing got finished this morning anyway.",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "今天整个下午都是留给你的，嫌我们吵也别想赶人。",
+              "en": "Our whole afternoon is yours today—even if we're noisy, you're not chasing us off."
+            },
+            {
+              "speaker": "Player",
+              "text": "不嫌吵。去给你们倒杯水。",
+              "en": "Don't mind the noise. Let me pour you two some water."
+            }
+          ]
         }
       ],
       "choices": []
@@ -2064,6 +2145,91 @@
             }
           ],
           "cursor_revision": 2
+        },
+        {
+          "id": "dv04_clout",
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "一个左耳缺角的男人停在窗外，带疤的手背搭上台面。",
+              "en": "A man with a notched left ear stops outside the window, resting a scarred hand on the ledge."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我不卖东西，向你打听个人。",
+              "en": "Not selling anything. Asking about someone."
+            },
+            {
+              "speaker": "Thug",
+              "text": "常来你这儿的那个上层女人，手上戴着个旧手镯。",
+              "en": "That Upper Level woman who keeps coming here—the one wearing an old bracelet."
+            },
+            {
+              "speaker": "Thug",
+              "text": "她和她的同伴今晚几点过来，走哪条通道？",
+              "en": "What time are she and her friend coming by tonight, and which corridor do they take?"
+            },
+            {
+              "speaker": "Player",
+              "text": "这儿只收货，不管客人的去向。",
+              "en": "I only buy stock here. Customers' schedules aren't my business."
+            },
+            {
+              "speaker": "Thug",
+              "text": "这片下层区确实没人肯接动你铺子的活。",
+              "en": "True enough—nobody down here in the Lower Level would take a job against your shop."
+            },
+            {
+              "speaker": "Thug",
+              "text": "所以上面才花了高价，把我们从外区叫过来。",
+              "en": "That's why the people up top paid steep to bring us in from the outer sector."
+            },
+            {
+              "speaker": "Thug",
+              "text": "我不想坏你的买卖，拿到她们的行踪我们就走。",
+              "en": "I don't want to wreck your trade. Give us their route and we walk."
+            },
+            {
+              "speaker": "Player",
+              "text": "我不清楚她们的行踪，知道也不会往外说。",
+              "en": "Don't know where they go—and wouldn't tell you if I did."
+            },
+            {
+              "speaker": "Thug",
+              "text": "上个月在你这儿没买成手镯的那位主顾，出了笔大钱。",
+              "en": "The buyer who missed out on that bracelet here last month put up serious money."
+            },
+            {
+              "speaker": "Thug",
+              "text": "这笔钱我们既然收了，事情就非办不可。",
+              "en": "We took the payout, so the job gets finished."
+            },
+            {
+              "speaker": "Thug",
+              "text": "你要是硬护着她们，回头动起手来，我可顾不上这儿的规矩。",
+              "en": "Keep shielding them and don't expect us to mind local rules once hands start flying."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "他伸手碰了碰窗台角落的原矿石，又原样放好。",
+              "en": "He reaches over to touch the raw ore on the counter corner, then sets it neatly back."
+            },
+            {
+              "speaker": "Thug",
+              "text": "话我带到了，你自己衡量。",
+              "en": "Word's delivered. Weigh it yourself."
+            },
+            {
+              "speaker": "Player",
+              "text": "慢走。",
+              "en": "Watch your step."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "男人转身离开窗口，很快隐入外面的暗巷。",
+              "en": "The man turns from the window and disappears into the dark alley outside."
+            }
+          ]
         }
       ],
       "choices": [
@@ -2284,6 +2450,574 @@
             }
           },
           "cursor_revision": 2
+        },
+        {
+          "id": "dv05_b001_sec",
+          "label_zh": "傍晚",
+          "label_en": "Evening",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "今天配给站居然没排队，我们走过来省了不少工夫。",
+              "en": "No line at the ration station today, of all things. Saved us a lot of time getting here."
+            },
+            {
+              "speaker": "SEC",
+              "text": "先别说那个，你看店主脸色不对劲。",
+              "en": "Forget that. Look, something's off with the shopkeeper.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "怎么了，是店里出什么事了吗？",
+              "en": "What's wrong? Did something happen at the shop?"
+            },
+            {
+              "speaker": "Player",
+              "text": "中午有人来找你。",
+              "en": "Someone came looking for you at noon."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "找我？我在下层区又不认识什么人。",
+              "en": "For me? I barely know anyone in the Lower Level."
+            },
+            {
+              "speaker": "Player",
+              "text": "问你几点来、走哪条路。",
+              "en": "Asked what time you come by, which route you take."
+            },
+            {
+              "speaker": "Player",
+              "text": "专门提了你手腕上的镯子。",
+              "en": "Specifically mentioned the bracelet on your wrist."
+            },
+            {
+              "speaker": "SEC",
+              "text": "是上个月在黑市没买成镯子的那个人？",
+              "en": "The one who didn't get the bracelet at the black market last month?"
+            },
+            {
+              "speaker": "Player",
+              "text": "那人没咽下这口气。",
+              "en": "They haven't let it go."
+            },
+            {
+              "speaker": "Player",
+              "text": "说你家里阔绰，肯花钱赎人。",
+              "en": "Said your family's rich. Willing to pay ransom."
+            },
+            {
+              "speaker": "SEC",
+              "text": "荒谬，那家伙居然盘算着绑人向家里勒索！",
+              "en": "Absurd. That lowlife is plotting to kidnap someone and extort her family!",
+              "expr": "angry"
+            },
+            {
+              "speaker": "SEC",
+              "text": "而且在他们眼里我也算上面下来的，肯定会一块动手。",
+              "en": "And to them, I count as someone from up top too. They'll definitely come for us both."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "（伸手去撸腕上的手镯）既然是冲它来的，把镯子给他们算了。",
+              "en": "(Reaches to slip off the bracelet) If it's what they're after, just give it to them."
+            },
+            {
+              "speaker": "Player",
+              "text": "别摘。",
+              "en": "Keep it on."
+            },
+            {
+              "speaker": "Player",
+              "text": "冲的是人，不是镯子。",
+              "en": "They want the person, not the bracelet."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那我们现在就去治安部报案，总不能干等着。",
+              "en": "Then let's report it to the security bureau right now. We can't just sit and wait."
+            },
+            {
+              "speaker": "SEC",
+              "text": "这会儿天都快黑了，明早报上这家铺子的名字，值班长官会立刻受理。",
+              "en": "It's nearly dark now—use this shop's name tomorrow morning, and the duty officer will take it right away."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "再加上我们家的姓氏，明天一早递进去肯定立马立案！",
+              "en": "Add my family's name too, and filing first thing tomorrow will open a case on the spot!"
+            },
+            {
+              "speaker": "SEC",
+              "text": "两头一块压，巡逻队很快就会派出来。",
+              "en": "With both names pressing them, they'll send patrols out fast."
+            },
+            {
+              "speaker": "SEC",
+              "text": "中午过来的那个人长什么样？",
+              "en": "What did the man from noon look like?"
+            },
+            {
+              "speaker": "Player",
+              "text": "左耳缺一块，手背有疤。",
+              "en": "Missing a piece of his left ear. Scar on the back of his hand."
+            },
+            {
+              "speaker": "Player",
+              "text": "抓了下柜角的矿石又放下了。",
+              "en": "Picked up the ore on the counter corner, then put it back."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "埃莉诺，要不这两天你先别往这边跑了。",
+              "en": "Eleanor, maybe you should stay away from here for a few days."
+            },
+            {
+              "speaker": "SEC",
+              "text": "少来这套，你觉得我是那种会自己躲起来的人吗？",
+              "en": "Spare me. Do you really think I'm the type to go hide?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "我当然知道你不会，那我们就寸步不离一块走。",
+              "en": "Of course you're not. Then we stick together, every step of the way."
+            },
+            {
+              "speaker": "Player",
+              "text": "趁天擦黑前走。",
+              "en": "Leave before dark."
+            },
+            {
+              "speaker": "Player",
+              "text": "绕去配给站人多的路。",
+              "en": "Take the busy road past the ration station."
+            },
+            {
+              "speaker": "SEC",
+              "text": "我们结伴走大路还好，可你一个人留在店里怎么办？",
+              "en": "We'll be fine on the main road together, but what about you, alone in the shop?",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Player",
+              "text": "店里向来我一个人看。",
+              "en": "I've always run the shop alone."
+            },
+            {
+              "speaker": "SEC",
+              "text": "你这人真是嘴硬，夜里把卷帘早点落锁。",
+              "en": "You're so stubborn. Lock the rolling shutter early tonight."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚拉下袖口，严严实实遮住腕上的手镯。",
+              "en": "Lydia pulls down her cuff, completely covering the bracelet on her wrist."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "明天一早我们先去治安部立案，办妥了立刻过来给你信。",
+              "en": "First thing tomorrow we'll file a report with the Security Bureau, then come straight here to tell you."
+            },
+            {
+              "speaker": "SEC",
+              "text": "明早见，有什么动静都不许瞒着我们。",
+              "en": "See you tomorrow. Don't you dare hide anything from us.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Player",
+              "text": "路上当心。",
+              "en": "Be careful out there."
+            }
+          ],
+          "presentation": {
+            "mode": "immediate",
+            "backup1": {
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+              "name": "埃莉诺"
+            }
+          },
+          "cursor_revision": 2
+        },
+        {
+          "id": "dv05_b001_clout",
+          "label_zh": "傍晚",
+          "label_en": "Evening",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "今天配给站居然没排队，我们走过来省了不少工夫。",
+              "en": "No line at the ration station today, of all things. Saved us a lot of time getting here."
+            },
+            {
+              "speaker": "SEC",
+              "text": "先别说那个，你看店主脸色不对劲。",
+              "en": "Forget that. Look, something's off with the shopkeeper.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "怎么了，是店里出什么事了吗？",
+              "en": "What's wrong? Did something happen at the shop?"
+            },
+            {
+              "speaker": "Player",
+              "text": "中午有人来找你。",
+              "en": "Someone came looking for you at noon."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "找我？我在下层区又不认识什么人。",
+              "en": "For me? I barely know anyone in the Lower Level."
+            },
+            {
+              "speaker": "Player",
+              "text": "问你几点来、走哪条路。",
+              "en": "Asked what time you come by, which route you take."
+            },
+            {
+              "speaker": "Player",
+              "text": "专门提了你手腕上的镯子。",
+              "en": "Specifically mentioned the bracelet on your wrist."
+            },
+            {
+              "speaker": "SEC",
+              "text": "是上个月在黑市没买成镯子的那个人？",
+              "en": "The one who didn't get the bracelet at the black market last month?"
+            },
+            {
+              "speaker": "Player",
+              "text": "那人没咽下这口气。",
+              "en": "They haven't let it go."
+            },
+            {
+              "speaker": "Player",
+              "text": "说你家里阔绰，肯花钱赎人。",
+              "en": "Said your family's rich. Willing to pay ransom."
+            },
+            {
+              "speaker": "SEC",
+              "text": "荒谬，那家伙居然盘算着绑人向家里勒索！",
+              "en": "Absurd. That lowlife is plotting to kidnap someone and extort her family!",
+              "expr": "angry"
+            },
+            {
+              "speaker": "SEC",
+              "text": "而且在他们眼里我也算上面下来的，肯定会一块动手。",
+              "en": "And to them, I count as someone from up top too. They'll definitely come for us both."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "（伸手去撸腕上的手镯）既然是冲它来的，把镯子给他们算了。",
+              "en": "(Reaches to slip off the bracelet) If it's what they're after, just give it to them."
+            },
+            {
+              "speaker": "Player",
+              "text": "别摘。",
+              "en": "Keep it on."
+            },
+            {
+              "speaker": "Player",
+              "text": "冲的是人，不是镯子。",
+              "en": "They want the person, not the bracelet."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那我们现在就去治安部报案，总不能干等着。",
+              "en": "Then let's report it to the security bureau right now. We can't just sit and wait."
+            },
+            {
+              "speaker": "SEC",
+              "text": "下层治安部那帮人，没见血根本懒得动笔。",
+              "en": "The Lower Level security bureau won't even lift a pen unless there's blood.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那就报出我家里的姓氏，逼他们把头抬起来管！",
+              "en": "Then I'll give them my family name and make them sit up and deal with it!"
+            },
+            {
+              "speaker": "SEC",
+              "text": "这倒管用，上面大姓压下来他们不敢糊弄。",
+              "en": "That'd work. With a big Upper Level name bearing down, they won't dare brush it off."
+            },
+            {
+              "speaker": "SEC",
+              "text": "中午过来的那个人长什么样？",
+              "en": "What did the man from noon look like?"
+            },
+            {
+              "speaker": "Player",
+              "text": "左耳缺一块，手背有疤。",
+              "en": "Missing a piece of his left ear. Scar on the back of his hand."
+            },
+            {
+              "speaker": "Player",
+              "text": "抓了下柜角的矿石又放下了。",
+              "en": "Picked up the ore on the counter corner, then put it back."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "埃莉诺，要不这两天你先别往这边跑了。",
+              "en": "Eleanor, maybe you should stay away from here for a few days."
+            },
+            {
+              "speaker": "SEC",
+              "text": "少来这套，你觉得我是那种会自己躲起来的人吗？",
+              "en": "Spare me. Do you really think I'm the type to go hide?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "我当然知道你不会，那我们就寸步不离一块走。",
+              "en": "Of course you're not. Then we stick together, every step of the way."
+            },
+            {
+              "speaker": "Player",
+              "text": "趁天擦黑前走。",
+              "en": "Leave before dark."
+            },
+            {
+              "speaker": "Player",
+              "text": "绕去配给站人多的路。",
+              "en": "Take the busy road past the ration station."
+            },
+            {
+              "speaker": "SEC",
+              "text": "我们结伴走大路还好，可你一个人留在店里怎么办？",
+              "en": "We'll be fine on the main road together, but what about you, alone in the shop?",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Player",
+              "text": "街口熟客我待会儿打声招呼，外区生面孔摸不进来太久。",
+              "en": "I'll pass word to the regulars at the corner. Outsiders won't linger around here long."
+            },
+            {
+              "speaker": "SEC",
+              "text": "你这人真是嘴硬，夜里把卷帘早点落锁。",
+              "en": "You're so stubborn. Lock the rolling shutter early tonight."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚拉下袖口，严严实实遮住腕上的手镯。",
+              "en": "Lydia pulls down her cuff, completely covering the bracelet on her wrist."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "明天一早我们先去治安部立案，办妥了立刻过来给你信。",
+              "en": "First thing tomorrow we'll file a report with the Security Bureau, then come straight here to tell you."
+            },
+            {
+              "speaker": "SEC",
+              "text": "明早见，有什么动静都不许瞒着我们。",
+              "en": "See you tomorrow. Don't you dare hide anything from us.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Player",
+              "text": "路上当心。",
+              "en": "Be careful out there."
+            }
+          ],
+          "presentation": {
+            "mode": "immediate",
+            "backup1": {
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+              "name": "埃莉诺"
+            }
+          },
+          "cursor_revision": 2
+        },
+        {
+          "id": "dv05_b001_both",
+          "label_zh": "傍晚",
+          "label_en": "Evening",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "今天配给站居然没排队，我们走过来省了不少工夫。",
+              "en": "No line at the ration station today, of all things. Saved us a lot of time getting here."
+            },
+            {
+              "speaker": "SEC",
+              "text": "先别说那个，你看店主脸色不对劲。",
+              "en": "Forget that. Look, something's off with the shopkeeper.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "怎么了，是店里出什么事了吗？",
+              "en": "What's wrong? Did something happen at the shop?"
+            },
+            {
+              "speaker": "Player",
+              "text": "中午有人来找你。",
+              "en": "Someone came looking for you at noon."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "找我？我在下层区又不认识什么人。",
+              "en": "For me? I barely know anyone in the Lower Level."
+            },
+            {
+              "speaker": "Player",
+              "text": "问你几点来、走哪条路。",
+              "en": "Asked what time you come by, which route you take."
+            },
+            {
+              "speaker": "Player",
+              "text": "专门提了你手腕上的镯子。",
+              "en": "Specifically mentioned the bracelet on your wrist."
+            },
+            {
+              "speaker": "SEC",
+              "text": "是上个月在黑市没买成镯子的那个人？",
+              "en": "The one who didn't get the bracelet at the black market last month?"
+            },
+            {
+              "speaker": "Player",
+              "text": "那人没咽下这口气。",
+              "en": "They haven't let it go."
+            },
+            {
+              "speaker": "Player",
+              "text": "说你家里阔绰，肯花钱赎人。",
+              "en": "Said your family's rich. Willing to pay ransom."
+            },
+            {
+              "speaker": "SEC",
+              "text": "荒谬，那家伙居然盘算着绑人向家里勒索！",
+              "en": "Absurd. That lowlife is plotting to kidnap someone and extort her family!",
+              "expr": "angry"
+            },
+            {
+              "speaker": "SEC",
+              "text": "而且在他们眼里我也算上面下来的，肯定会一块动手。",
+              "en": "And to them, I count as someone from up top too. They'll definitely come for us both."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "（伸手去撸腕上的手镯）既然是冲它来的，把镯子给他们算了。",
+              "en": "(Reaches to slip off the bracelet) If it's what they're after, just give it to them."
+            },
+            {
+              "speaker": "Player",
+              "text": "别摘。",
+              "en": "Keep it on."
+            },
+            {
+              "speaker": "Player",
+              "text": "冲的是人，不是镯子。",
+              "en": "They want the person, not the bracelet."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那我们现在就去治安部报案，总不能干等着。",
+              "en": "Then let's report it to the security bureau right now. We can't just sit and wait."
+            },
+            {
+              "speaker": "SEC",
+              "text": "这会儿天都快黑了，明早报上这家铺子的名字，值班长官会立刻受理。",
+              "en": "It's nearly dark now—use this shop's name tomorrow morning, and the duty officer will take it right away."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "再加上我们家的姓氏，明天一早递进去肯定立马立案！",
+              "en": "Add my family's name too, and filing first thing tomorrow will open a case on the spot!"
+            },
+            {
+              "speaker": "SEC",
+              "text": "两头一块压，巡逻队很快就会派出来。",
+              "en": "With both names pressing them, they'll send patrols out fast."
+            },
+            {
+              "speaker": "SEC",
+              "text": "中午过来的那个人长什么样？",
+              "en": "What did the man from noon look like?"
+            },
+            {
+              "speaker": "Player",
+              "text": "左耳缺一块，手背有疤。",
+              "en": "Missing a piece of his left ear. Scar on the back of his hand."
+            },
+            {
+              "speaker": "Player",
+              "text": "抓了下柜角的矿石又放下了。",
+              "en": "Picked up the ore on the counter corner, then put it back."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "埃莉诺，要不这两天你先别往这边跑了。",
+              "en": "Eleanor, maybe you should stay away from here for a few days."
+            },
+            {
+              "speaker": "SEC",
+              "text": "少来这套，你觉得我是那种会自己躲起来的人吗？",
+              "en": "Spare me. Do you really think I'm the type to go hide?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "我当然知道你不会，那我们就寸步不离一块走。",
+              "en": "Of course you're not. Then we stick together, every step of the way."
+            },
+            {
+              "speaker": "Player",
+              "text": "趁天擦黑前走。",
+              "en": "Leave before dark."
+            },
+            {
+              "speaker": "Player",
+              "text": "绕去配给站人多的路。",
+              "en": "Take the busy road past the ration station."
+            },
+            {
+              "speaker": "SEC",
+              "text": "我们结伴走大路还好，可你一个人留在店里怎么办？",
+              "en": "We'll be fine on the main road together, but what about you, alone in the shop?",
+              "expr": "soft"
+            },
+            {
+              "speaker": "Player",
+              "text": "街口熟客我待会儿打声招呼，外区生面孔摸不进来太久。",
+              "en": "I'll pass word to the regulars at the corner. Outsiders won't linger around here long."
+            },
+            {
+              "speaker": "SEC",
+              "text": "你这人真是嘴硬，夜里把卷帘早点落锁。",
+              "en": "You're so stubborn. Lock the rolling shutter early tonight."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚拉下袖口，严严实实遮住腕上的手镯。",
+              "en": "Lydia pulls down her cuff, completely covering the bracelet on her wrist."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "明天一早我们先去治安部立案，办妥了立刻过来给你信。",
+              "en": "First thing tomorrow we'll file a report with the Security Bureau, then come straight here to tell you."
+            },
+            {
+              "speaker": "SEC",
+              "text": "明早见，有什么动静都不许瞒着我们。",
+              "en": "See you tomorrow. Don't you dare hide anything from us.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Player",
+              "text": "路上当心。",
+              "en": "Be careful out there."
+            }
+          ],
+          "presentation": {
+            "mode": "immediate",
+            "backup1": {
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+              "name": "埃莉诺"
+            }
+          },
+          "cursor_revision": 2
         }
       ],
       "choices": []
@@ -2460,6 +3194,269 @@
             }
           ],
           "cursor_revision": 2
+        },
+        {
+          "id": "dv06_b001_sec",
+          "label_zh": "关门前",
+          "label_en": "Before the Door Shuts",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "报上你店名和我家姓，治安部今天还真立了案，巡逻队正往隔壁街搜呢。",
+              "en": "Using your shop's name and my family's actually worked—Security opened a file and sent patrols down the next street."
+            },
+            {
+              "speaker": "SEC",
+              "text": "偏偏赶在巡逻队转过去的空档……这摞旧衣先塞底层，早点落锁吧。",
+              "en": "Still, patrols can't cover every turn... I've tucked these old clothes below, let's shut early."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "等等，巷口怎么突然拐进来三个人？",
+              "en": "Wait, why did three people just turn into the alley?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "走在中间那个，左耳真的缺了半截！",
+              "en": "The one in the middle—half his left ear really is missing!"
+            },
+            {
+              "speaker": "Player",
+              "text": "去配给站那边。",
+              "en": "Head for the ration station."
+            },
+            {
+              "speaker": "SEC",
+              "text": "不行，配给站那头的路口也被人堵死了！",
+              "en": "No, the crossing by the ration station is blocked too!",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "他们拎着铁棍冲窗口过来了，你快往后退！",
+              "en": "They're coming at the window with iron bars. Get back!"
+            }
+          ],
+          "presentation": {
+            "mode": "immediate",
+            "backup1": {
+              "sprite": "er_portrait_eleanor_casual_no_earrings_female_beauty",
+              "name": "埃莉诺"
+            }
+          }
+        },
+        {
+          "id": "dv06_b003_def_a",
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "贴着窗台站稳。",
+              "en": "Hold steady by the windowsill."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "（隔窗攥住你的袖口）你别硬拦，他们手里有家伙！",
+              "en": "(Grabs your sleeve through the window) Don't try to stop them, they're armed!"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "铁棍重重砸在卷帘边缘，窗前几格玻璃应声碎裂。",
+              "en": "An iron bar slams into the shutter's edge, and several panes in front of the window shatter."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "你们别过来，我今天压根没戴那只镯子！",
+              "en": "Stay back! I'm not even wearing that bracelet today!"
+            },
+            {
+              "speaker": "Player",
+              "text": "货随便拿，人别碰。",
+              "en": "Take the goods. Leave the people."
+            }
+          ]
+        },
+        {
+          "id": "dv06_b003_def_b",
+          "lines": [
+            {
+              "speaker": "SEC",
+              "text": "他抓莉迪亚的领口了！",
+              "en": "He's grabbing Lydia by the collar!"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "我摸到柜角那半瓶香水了，看我不喷死你！",
+              "en": "I've got that half bottle of perfume from the counter—take this!"
+            },
+            {
+              "speaker": "SEC",
+              "text": "还有这把扳手，给我撒手！",
+              "en": "And this wrench—let go of her!",
+              "expr": "angry"
+            },
+            {
+              "speaker": "Player",
+              "text": "往巷口喊人。",
+              "en": "Shout toward the alley mouth."
+            },
+            {
+              "speaker": "SEC",
+              "text": "治安部巡逻队到配给站转角了，在这边！",
+              "en": "Security Bureau patrol's at the ration station corner—over here!"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "那家伙捂着眼睛骂人了，另外两个正架着他往后跑！",
+              "en": "He's clutching his eyes and cursing—the other two are hauling him off!"
+            },
+            {
+              "speaker": "SEC",
+              "text": "跑远了……其实治安部是我瞎编的。",
+              "en": "They're gone... Actually, I made up the Security Bureau part.",
+              "expr": "smile"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "亏你想得出来，吓得我腿都软了……等等，你袖子怎么全是血？",
+              "en": "Only you'd think of that. My legs went weak... Wait, why is your sleeve covered in blood?"
+            },
+            {
+              "speaker": "Player",
+              "text": "皮外伤。",
+              "en": "Just a scratch."
+            },
+            {
+              "speaker": "SEC",
+              "text": "什么皮外伤，血都顺着手腕往下滴了，快坐下！",
+              "en": "A scratch? Blood's dripping down your wrist! Sit down!",
+              "expr": "angry"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "（抖着手抓起柜上的旧衣）我给你缠住，怎么越急越扯不开……",
+              "en": "(Grabs the old clothes on the counter, hands shaking) Let me bind it—why won't this tear when I'm in a hurry..."
+            },
+            {
+              "speaker": "SEC",
+              "text": "别管旧衣了，直接撕那件灰的！",
+              "en": "Forget the old clothes, just rip the gray one!"
+            }
+          ]
+        },
+        {
+          "id": "dv06_b003_gun",
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "窗台内侧咔哒一声轻响，一支防身手枪稳稳拍上了柜面。",
+              "en": "With a sharp metallic click, a sidearm lands squarely on the inner sill."
+            },
+            {
+              "speaker": "Player",
+              "text": "再往前凑半步，我连枪口都不用抬。",
+              "en": "One half-step closer and I won't even need to raise the barrel."
+            }
+          ]
+        },
+        {
+          "id": "dv06_b003_alarm",
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "柜台下的防盗警报猛地拉响，刺耳的蜂鸣瞬间炸满整条巷子。",
+              "en": "The under-counter alarm trips, blasting a piercing siren down the entire alley."
+            },
+            {
+              "speaker": "Player",
+              "text": "整条街都听见了，滚不滚随你们。",
+              "en": "The whole street hears that. Your call if you stick around."
+            }
+          ]
+        },
+        {
+          "id": "dv06_b003_clout_a",
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "贴着窗台站稳。",
+              "en": "Stay pressed against the sill."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "铁棍砸碎几格窗玻璃，领头男人一把揪住莉迪亚的领口往外拽。",
+              "en": "An iron bar shatters several windowpanes as the notched-ear leader grabs Lydia by the collar."
+            },
+            {
+              "speaker": "Player",
+              "text": "台面上的货随便拿，把手从她身上撒开！",
+              "en": "Take whatever's on the counter—get your hands off her!"
+            }
+          ]
+        },
+        {
+          "id": "dv06_b003_clout_b",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "把你的脏手拿开！",
+              "en": "Get your filthy hands off me!"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "莉迪亚抓起柜角半瓶香水朝他脸上猛喷，埃莉诺抄起扳手砸向他手腕。",
+              "en": "Lydia grabs the half-bottle of perfume off the corner and blasts his eyes while Eleanor brings a wrench down on his wrist."
+            },
+            {
+              "speaker": "SEC",
+              "text": "还有这把扳手，给我撒手！",
+              "en": "And take this wrench—let go!"
+            },
+            {
+              "speaker": "Player",
+              "text": "配给站的熟客！巷口有外区人闹事！",
+              "en": "Regulars by the ration stand! Outsiders causing trouble at the alley!"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "巷口外传来杂乱的脚步声和铁器碰撞声，三人见围来街坊骂着扭头逃窜。",
+              "en": "Heavy footsteps and clanking tools surge from the alley mouth; cursing at the approaching regulars, all three outsiders bolt."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "你流血了！",
+              "en": "You're bleeding!"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "刚才硬把我拽回来的时候，你左袖子全被碎玻璃划破了……",
+              "en": "When you yanked me back through the frame, the shattered glass tore right through your left sleeve..."
+            },
+            {
+              "speaker": "Player",
+              "text": "皮外伤，没伤着骨头。",
+              "en": "Just a scratch. Didn't hit bone."
+            },
+            {
+              "speaker": "SEC",
+              "text": "闭嘴，胳膊伸过来！",
+              "en": "Shut up and hold out your arm!"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺扯开台面上的灰色旧衣，和莉迪亚一起隔窗缠紧伤口。",
+              "en": "Eleanor rips strips from the grey shirt on the counter, binding the wound tight through the window with Lydia."
+            },
+            {
+              "speaker": "SEC",
+              "text": "下次再敢拿胳膊硬挡铁棍，你看我怎么收拾你。",
+              "en": "Pull a stunt like blocking an iron bar with your arm again and see what I do to you."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "系紧点……你忍着疼，我去把隔壁街的巡逻队喊过来！",
+              "en": "Tie it tighter... hang in there, I'm fetching the patrol from the next street!"
+            }
+          ]
         }
       ],
       "choices": [
@@ -3104,6 +4101,73 @@
             }
           ],
           "cursor_revision": 2
+        },
+        {
+          "id": "dv09_b001_world",
+          "label_zh": "开价",
+          "label_en": "Name a Price",
+          "lines": [
+            {
+              "speaker": "Lydia",
+              "text": "把胳膊伸出来。",
+              "en": "Hold out your arm."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "看你这纱布松得，跟挂了条破布条似的。",
+              "en": "Look how loose that gauze is—hanging off you like a torn strip of rag."
+            },
+            {
+              "speaker": "Player",
+              "text": "干活蹭松了。今天怎么换了身这么体面的衣服下来？",
+              "en": "Worked itself loose while hauling stock. Why so dressed up coming down today?"
+            },
+            {
+              "speaker": "Lydia",
+              "text": "家里闷死个人，换身新裙子下来透透气不行啊？",
+              "en": "It was suffocating at home. Can't I put on a new dress and come down for air?"
+            },
+            {
+              "speaker": "Narrator",
+              "text": "她隔着窗口低头拆开旧纱布，换上新卷一圈圈绕紧。",
+              "en": "Leaning through the window, she unwraps the old gauze and winds a fresh roll tightly around your arm."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "治安部今天给家里回话了，那三个外区混蛋已被按住，以后绝不敢露面。",
+              "en": "Security got back to my family today—those three outsiders are locked up and won't dare show their faces again."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "还有埃莉诺和伯母的上层住籍，我爸也帮着重新落好了。",
+              "en": "And my father got Eleanor and her mother's Upper Level residency sorted back out too."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "通行卡刚送过去，这下彻底没人敢找她们麻烦了。",
+              "en": "Their transit cards just got delivered. Nobody will dare give them trouble now."
+            },
+            {
+              "speaker": "Player",
+              "text": "替我谢谢你家里人。",
+              "en": "Thank your family for me."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "谢他们干嘛，我是来办我自己的事的。",
+              "en": "Why thank them? I came down on my own business."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "喂，我想把你买下来。",
+              "en": "Hey, I want to buy you."
+            },
+            {
+              "speaker": "Lydia",
+              "text": "整个人买下来那种！你先别笑，我是认真的。",
+              "en": "Like, buy all of you! Don't laugh—I'm serious."
+            }
+          ]
         }
       ],
       "choices": [

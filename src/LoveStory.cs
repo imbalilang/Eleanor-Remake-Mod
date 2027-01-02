@@ -135,7 +135,8 @@ namespace EleanorRomance
             StoryEngine.InterceptDismiss(client, () =>
             {
                 Dialogue reaction = TradeReaction(4, tracker);
-                Dialogue robbery = LoveText.Build("la2_s1_common");
+                Dialogue robbery = LoveText.Build(
+                    WorldContext.LowerRep >= 60 ? "la2_s1_common_clout" : "la2_s1_common");
                 StoryEngine.Tail(reaction).SetNextDialogue(robbery);
                 StoryEngine.OnDialogueFinished(robbery, LoveA2Closing.FinishFromVisit);
                 return reaction;

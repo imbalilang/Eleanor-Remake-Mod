@@ -222,24 +222,58 @@ namespace EleanorRomance
         private static StoreClient CreateDv04()
         {
             StoreClient client = Thug("dual_dv04");
-            Dialogue root = Build(null, "dv04_b001", "dv04_b004");
+            bool clout = WorldContext.HasStreetClout
+                || WorldContext.HasBlackMarketRespect
+                || WorldContext.IsArmedOrAlarmed;
+            Dialogue root = clout
+                ? Build(null, "dv04_clout")
+                : Build(null, "dv04_b001", "dv04_b004");
             Finish(client, root, "dv04");
             return Ready(client, root);
         }
 
-        private static StoreClient CreateDv05() => Single(Lydia("dual_dv05"),
-            "dv05", "Eleanor", "dv05_b001", "dv05_b001");
+        private static StoreClient CreateDv05()
+        {
+            bool sec = WorldContext.HasSecStanding;
+            bool clout = WorldContext.HasStreetClout;
+            string block = (sec && clout) ? "dv05_b001_both"
+                : sec ? "dv05_b001_sec"
+                : clout ? "dv05_b001_clout"
+                : "dv05_b001";
+            return Single(Lydia("dual_dv05"), "dv05", "Eleanor", block, block);
+        }
 
         private static StoreClient CreateDv06()
         {
             StoreClient client = Lydia("dual_dv06");
-            Dialogue root = Build("Eleanor", "dv06_b001", "dv06_b003");
+            string openBlock = WorldContext.HasSecStanding ? "dv06_b001_sec" : "dv06_b001";
+            bool clout = WorldContext.HasStreetClout;
+            bool gun = WorldContext.HasGunDeterrence;
+            bool alarm = !gun && WorldContext.HasActiveAlarm;
+            Dialogue root;
+            if (clout)
+            {
+                root = gun
+                    ? Build("Eleanor", openBlock, "dv06_b003_clout_a", "dv06_b003_gun", "dv06_b003_clout_b")
+                    : alarm
+                        ? Build("Eleanor", openBlock, "dv06_b003_clout_a", "dv06_b003_alarm", "dv06_b003_clout_b")
+                        : Build("Eleanor", openBlock, "dv06_b003_clout_a", "dv06_b003_clout_b");
+            }
+            else if (gun || alarm)
+            {
+                string deter = gun ? "dv06_b003_gun" : "dv06_b003_alarm";
+                root = Build("Eleanor", openBlock, "dv06_b003_def_a", deter, "dv06_b003_def_b");
+            }
+            else
+            {
+                root = Build("Eleanor", openBlock, "dv06_b003");
+            }
             Finish(client, root, "dv06", () =>
             {
                 DualState.Flag("dv06.injured", true);
                 DualState.Flag("dv06.store_damaged", true);
             });
-            return Ready(client, root, "dv06_b001");
+            return Ready(client, root, openBlock);
         }
 
         private static StoreClient CreateDv07() => Single(Eleanor("dual_dv07"),
@@ -281,7 +315,9 @@ namespace EleanorRomance
         private static StoreClient CreateDv09()
         {
             StoreClient client = LydiaDate("dual_dv09");
-            Dialogue root = Build(null, "dv09_b001", "dv09_b004");
+            string open = (WorldContext.HasStreetClout || WorldContext.HasSecStanding || WorldContext.HasUpperPrestige)
+                ? "dv09_b001_world" : "dv09_b001";
+            Dialogue root = Build(null, open, "dv09_b004");
             Finish(client, root, "dv09", () => DualState.Flag("dv09.agreed", true));
             return Ready(client, root);
         }

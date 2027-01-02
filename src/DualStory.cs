@@ -119,6 +119,29 @@ namespace EleanorRomance
 
         private static StoreClient CreateDaily()
         {
+            if (WorldContext.IsUpperHousehold && !WorldContext.MilestoneShown("ul_household"))
+            {
+                StoreClient tea = Eleanor("dual_daily_ul_tea");
+                Dialogue teaRoot = DualText.Build("dr_daily_6_open_ul");
+                if (teaRoot != null)
+                {
+                    DualText.Finish(teaRoot, () =>
+                    {
+                        WorldContext.MarkMilestoneShown("ul_household");
+                        DualState.LastDailyDay = DualState.Today;
+                        DualDirector.CompleteScene("daily");
+                    });
+                    return Ready(tea, teaRoot);
+                }
+            }
+            StoreClient milestone = PostEndingDaily.TryCreateWorldMilestoneClient(
+                "dual", ModConstants.EleanorPlainCasualPortrait, true, () =>
+                {
+                    DualState.LastDailyDay = DualState.Today;
+                    DualDirector.CompleteScene("daily");
+                });
+            if (milestone != null) return milestone;
+
             int rotation = DualState.DailyIndex % 3;
             int index = rotation + 1;
             bool trio = index == 1;

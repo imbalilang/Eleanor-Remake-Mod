@@ -22,6 +22,63 @@ namespace EleanorRomance
                 SetInt("idx." + route, 0);
                 SetInt("last." + route, -1);
             }
+            WorldContext.Reset();
+        }
+
+        private static (string flagId, string sceneId) PickWorldMilestone(string route)
+        {
+            if (WorldContext.IsLowerPillar && !WorldContext.MilestoneShown("ll_pillar"))
+                return ("ll_pillar", "world_ll_pillar");
+            if (route != "rev" && WorldContext.IsUpperHousehold && !WorldContext.MilestoneShown("ul_household"))
+                return ("ul_household", "world_ul_household");
+            if (WorldContext.IsPropertyPaid && !WorldContext.MilestoneShown("property_paid"))
+                return ("property_paid", "world_property_paid");
+            if (route != "rev" && RomanceState.MotherState == 1
+                && WorldContext.HasNutrifruitSeedsFreed && !WorldContext.MilestoneShown("seeds_freed"))
+                return ("seeds_freed", "world_seeds_freed");
+            if (WorldContext.HasJacksonInvestment && !WorldContext.MilestoneShown("npc_jackson"))
+                return ("npc_jackson", "world_npc_echo");
+            return (null, null);
+        }
+
+        /// <summary>
+        /// Build a one-time priority world-milestone window visit if the player
+        /// has unlocked a qualifying vanilla achievement. Shared by all 4 completed routes.
+        /// </summary>
+        public static StoreClient TryCreateWorldMilestoneClient(
+            string route, string sprite, bool useLovePortrait, Action onFinished)
+        {
+            var pick = PickWorldMilestone(route);
+            if (string.IsNullOrEmpty(pick.sceneId)) return null;
+
+            Dialogue root = BuildDialogue(pick.sceneId);
+            if (root == null) return null;
+
+            StoreClient client = EleanorStory.NewEleanorClient(
+                "post_daily_" + pick.sceneId,
+                sprite,
+                StoreClient.ClientIntent.DIALOGUE,
+                useLovePortrait);
+            if (client == null) return null;
+
+            client.mainDialogue = root;
+            client.dismissable = true;
+            StoryEngine.OnDialogueFinished(root, () =>
+            {
+                WorldContext.MarkMilestoneShown(pick.flagId);
+                onFinished?.Invoke();
+                StoryEngine.Dismiss();
+            });
+            client.CompleteClientCreation();
+            return client;
+        }
+
+        private static string ResolveDailySceneId(string sceneId)
+        {
+            if (sceneId == "love_daily_1" && WorldContext.HasUpperPrestige) return "love_daily_1_ul";
+            if (sceneId == "maid_daily_1" && WorldContext.IsLowerTightLips) return "maid_daily_1_ll";
+            if (sceneId == "maid_daily_2" && WorldContext.IsShopEstablished) return "maid_daily_2_estab";
+            return sceneId;
         }
 
         private static string ActiveCompletedRoute(out int baselineDay, out string sprite, out bool useLovePortrait)
@@ -75,10 +132,22 @@ namespace EleanorRomance
             int anchor = lastDay >= 0 ? lastDay : baselineDay;
             if (anchor >= 0 && day < anchor + IntervalDays) return false;
 
+            StoreClient milestone = TryCreateWorldMilestoneClient(route, sprite, useLovePortrait, () =>
+            {
+                SetInt("last." + route, DualState.Today);
+            });
+            if (milestone != null)
+            {
+                ModHelper.SetClientSource(milestone, ModConstants.ModId);
+                manager.AddClient(milestone);
+                StoryDirector.Log("Queued post-ending world milestone (" + route + ") on day " + day + ".");
+                return true;
+            }
+
             int idx = GetInt("idx." + route, 0);
             if (idx < 0) idx = 0;
             int slot = idx % ids.Length;
-            string sceneId = ids[slot];
+            string sceneId = ResolveDailySceneId(ids[slot]);
 
             Dialogue root = BuildDialogue(sceneId);
             if (root == null) return false;

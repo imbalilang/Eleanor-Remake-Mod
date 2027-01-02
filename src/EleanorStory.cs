@@ -137,7 +137,10 @@ namespace EleanorRomance
             StoryEngine.DealTracker tracker = new StoryEngine.DealTracker();
             client.onItemBought = (item, paid) => tracker.Record(item, paid, eleanorIsSeller: false);
 
-            Dialogue root = StoryEngine.Build(StoryV06Content.B_C01_N001);
+            Dialogue root = StoryEngine.Build(
+                WorldContext.IsShopEstablished || WorldContext.UpperRep >= 40
+                    ? StoryV06Content.B_C01_N001_ESTAB
+                    : StoryV06Content.B_C01_N001);
             Dialogue goods = StoryEngine.BuildSelected(StoryV06Content.B_C01_N003, index => index != 3);
             StoryEngine.Tail(root).SetNextDialogue(goods);
             client.mainDialogue = root;
@@ -357,7 +360,10 @@ namespace EleanorRomance
             client.customOnArrestDialogue = BuildArrestDialogue();
             client.OnDismiss = complete;
 
-            Dialogue root = StoryEngine.Build(StoryV06Content.B_C04_N001);
+            Dialogue root = StoryEngine.Build(
+                WorldContext.HasSecTrustEarly
+                    ? StoryV06Content.B_C04_N001_SEC
+                    : StoryV06Content.B_C04_N001);
             StoryEngine.Tail(root).startAction += OfferCrate;
             Dialogue keepBox = StoryEngine.Build(StoryV06Content.B_C04_N003);
             Dialogue register = StoryEngine.Build(StoryV06Content.B_C04_N002);
@@ -412,11 +418,14 @@ namespace EleanorRomance
         {
             // One arrival and one report. Keep the arrest exchange inside the
             // rewritten scene before the officer takes the crate.
-            Dialogue dialogue = StoryEngine.BuildSelected(StoryV06Content.B_C04_N005, index => index <= 2);
+            string officerBlock = WorldContext.HasSecTrustEarly
+                ? StoryV06Content.B_C04_N005_SEC
+                : StoryV06Content.B_C04_N005;
+            Dialogue dialogue = StoryEngine.BuildSelected(officerBlock, index => index <= 2);
             Dialogue arrest = StoryEngine.BuildSkipFirst(StoryV06Content.B_C04_B003);
             StoryEngine.Tail(dialogue).SetNextDialogue(arrest);
             StoryEngine.Tail(arrest).SetNextDialogue(
-                StoryEngine.BuildSelected(StoryV06Content.B_C04_N005, index => index >= 3));
+                StoryEngine.BuildSelected(officerBlock, index => index >= 3));
             StoryEngine.Tail(dialogue).SetEndAction(() =>
             {
                 try { StoreUIManager.Instance.OnArrestDialoguePlayed(); }
@@ -1296,7 +1305,9 @@ namespace EleanorRomance
 
             StoryEngine.InterceptDismiss(client, () => RomanceState.DPreludeState == 3
                 ? StoryEngine.Build(StoryV06Content.B_C10_N208)
-                : StoryEngine.Build(StoryV06Content.B_C10_N207), () =>
+                : StoryEngine.Build(WorldContext.HasBlackMarketRespect || WorldContext.HasStreetClout
+                    ? StoryV06Content.B_C10_N207_CLOUT
+                    : StoryV06Content.B_C10_N207), () =>
             {
                 if (RomanceState.DPreludeState == 3)
                 {
@@ -1429,8 +1440,15 @@ namespace EleanorRomance
         private static StoreClient CreateThreatChapter()
         {
             StoreClient client = NewNpcClient("threat", L.Get("er_name_thug"), "maleBM5", FactionKind.BlackMarket);
-            Dialogue root = StoryEngine.Build(StoryV06Content.B_C13_B001);
-            Dialogue refuse = StoryEngine.Build(StoryV06Content.B_C13_B003);
+            bool clout = WorldContext.HasStreetClout || WorldContext.HasBlackMarketRespect;
+            Dialogue root = StoryEngine.Build(clout
+                ? StoryV06Content.B_C13_B001_CLOUT
+                : StoryV06Content.B_C13_B001);
+            Dialogue refuse = StoryEngine.Build(!clout
+                ? StoryV06Content.B_C13_B003
+                : (WorldContext.HasSecStanding
+                    ? StoryV06Content.B_C13_B003_SEC
+                    : StoryV06Content.B_C13_B003_CLOUT));
             StoryEngine.Tail(root).SetNextDialogue(refuse);
             StoryEngine.OnDialogueFinished(root, () =>
             {
@@ -1438,6 +1456,28 @@ namespace EleanorRomance
                 StoryEngine.Dismiss();
             });
             client.mainDialogue = root;
+            client.CompleteClientCreation();
+            return client;
+        }
+
+        /// <summary>
+        /// One-time pre-threat Lower Level regular warning visit when the player
+        /// already holds strong street clout (LL >= 60 / BM >= 60 / intimidating).
+        /// Uses a real household/material trade so it stays grounded inside the kiosk.
+        /// </summary>
+        public static StoreClient CreatePreThreatTipoffClient()
+        {
+            StoreClient client = NewNpcClient("world_ll_tipoff", L.Get("er_name_neighbor"),
+                "maleLower1", FactionKind.Lower);
+            client.clientIntent = StoreClient.ClientIntent.BUY;
+            client.clientBuyingTagList.Add("HOUSEHOLD_GOOD");
+            client.clientBuyingTagList.Add("MATERIAL");
+            client.SetBudget(120);
+            client.mainDialogue = StoryEngine.Build(StoryV06Content.B_WORLD_LL_TIPOFF);
+            StoryEngine.InterceptDismiss(client, null, () =>
+            {
+                WorldContext.TipoffDone = true;
+            });
             client.CompleteClientCreation();
             return client;
         }
@@ -1469,7 +1509,10 @@ namespace EleanorRomance
 
             Dialogue protectPlan = StoryEngine.BuildSelected(StoryV06Content.B_C14_B003,
                 index => index != 4 || RomanceState.Rescued);
-            Dialogue aftermath = StoryEngine.Build(StoryV06Content.B_C14_B005);
+            Dialogue aftermath = StoryEngine.Build(
+                WorldContext.HasSecStanding
+                    ? StoryV06Content.B_C14_B005_SEC
+                    : StoryV06Content.B_C14_B005);
             StoryEngine.Tail(protectPlan).SetNextDialogue(aftermath);
             Dialogue sitAfter = StoryEngine.Build(StoryV06Content.B_C14_B007);
             StoryEngine.Tail(aftermath).SetNextDialogue(sitAfter);
@@ -1756,7 +1799,10 @@ namespace EleanorRomance
             FinishWhenLeaving(client, 22, 23, () =>
             {
                 Dialogue dialogue = StoryEngine.Build(StoryV06Content.B_C21_B003);
-                if (RomanceState.LydiaFairBracelet) StoryEngine.Append(dialogue, StoryV06Content.B_C21_B002);
+                if (RomanceState.LydiaFairBracelet) StoryEngine.Append(dialogue,
+                    WorldContext.HasUpperPrestige
+                        ? StoryV06Content.B_C21_B002_UL
+                        : StoryV06Content.B_C21_B002);
                 StoryEngine.Append(dialogue, RomanceState.RomanceConfirmed
                     ? StoryV06Content.B_C21_B004
                     : StoryV06Content.B_C21_B005);

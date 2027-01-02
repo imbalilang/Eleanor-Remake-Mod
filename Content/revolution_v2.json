@@ -273,6 +273,97 @@
               "en": "I can ask at other shops. Just don't know how far I'll get today."
             }
           ]
+        },
+        "v2_r1c1_s0_rev": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "埃莉诺提着帆布包站在窗口前，把一张叠好的手写单子拍在柜台上。",
+              "en": "Eleanor stands at the window with a canvas bag and slaps a folded handwritten list onto the counter."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "队里后勤说你这儿一向替他们留好货，让我直接来找你。",
+              "en": "Quartermaster said you've always kept solid stock for the crew, so he sent me straight here.",
+              "expr": "serious"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "你先看看这张单子上的东西。",
+              "expr": "serious",
+              "en": "Take a look at what's on this list first."
+            },
+            {
+              "speaker": "Player",
+              "text": "止血、退烧、消毒，底下是枪。",
+              "en": "Hemostatics, fever meds, disinfectant—and guns at the bottom."
+            },
+            {
+              "speaker": "Player",
+              "text": "你真进那支队伍了？",
+              "en": "You really joined that unit?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "资料贴满全站第二天，治安部就封街搜人。",
+              "en": "The day after the files were plastered all over the station, the Security Department sealed off the streets and searched for people."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "是同查营养果案的队伍带我脱的身。他们缺懂货号和账目的人。",
+              "en": "It was the unit investigating the Nutrifruit case that got me out. They were short on people who knew item numbers and ledgers."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "我留下来清点单子、管补给。母亲这笔账，我得亲手算清。",
+              "expr": "determined",
+              "en": "I stayed on to check the lists and manage supplies. My mother's account—I'll settle it with my own hands."
+            },
+            {
+              "speaker": "Player",
+              "text": "单子上别写上层货号。换下层叫法，省得去别家惹麻烦。",
+              "en": "Don't put Upper Level item numbers on the list. Use Lower Level names—saves you trouble at other shops."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "……行，记下了。",
+              "expr": "neutral",
+              "en": "...All right. Noted."
+            },
+            {
+              "speaker": "Player",
+              "text": "衣服大了一号。",
+              "en": "The clothes are a size too big."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "队里发的，肩线宽出两指。以前裁缝反复量，现在能套上就行。",
+              "expr": "sad",
+              "en": "Issued by the unit. The shoulder seams are two fingers too wide. Before, the tailor measured me over and over—now, as long as I can get it on, it's fine."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "刚才过街口，有人冲地上吐口水。也有人往我兜里塞了半颗营养果。",
+              "expr": "soft",
+              "en": "Just passed the street corner—someone spat on the ground. Someone else slipped half a Nutrifruit into my pocket."
+            },
+            {
+              "speaker": "Player",
+              "text": "今天就要拿药？",
+              "en": "You need the medicine today?"
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "手头钱不够，先不买。先把这包旧工具卖成信用点，别问来路。",
+              "expr": "serious",
+              "en": "I don't have enough on me, so I'm not buying yet. First I'm turning this bag of old tools into credits—don't ask where they came from."
+            },
+            {
+              "speaker": "Eleanor",
+              "text": "过两天凑够了数，我再拿单子过来买药。",
+              "en": "Once I scrape together enough in a couple of days, I'll bring the list back for medicine."
+            }
+          ]
         }
       },
       "trades": [
@@ -1715,6 +1806,125 @@
               "en": "I'll take my goods back. We'll talk another day."
             }
           ]
+        },
+        "v2_r4c1_s0_ll": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "一只沉甸甸的帆布袋搁上窗口台面。",
+              "en": "A heavy canvas bag lands on the window counter."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "老板，出批废料。",
+              "en": "Boss. Selling a batch of scrap."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "折现换点肉罐头，留守的人得补补体力。",
+              "en": "Turning it into cash for some canned meat. The ones staying behind need to get their strength up."
+            },
+            {
+              "speaker": "Player",
+              "text": "外环有信吗？",
+              "en": "Any word from the outer ring?"
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "没那么快，这一趟要断联十天。",
+              "en": "Not that soon. This trip means ten days of radio silence."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "他们才刚进去两天。",
+              "en": "They've only been in for two days."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "不过出发前，埃莉诺把全队的装备和公账对得一清二楚。",
+              "en": "Still, before they set out, Eleanor had the whole unit's gear and accounts squared away down to the last item."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "连一颗备用螺丝都没差，省了我不少事。",
+              "en": "Not a single spare screw off. Saved me plenty of trouble."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "就是有件事挺怪。",
+              "en": "Only one thing was odd."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "清点的时候，她自己包里多出一卷没走公账的止血绷带。",
+              "en": "During the count, an extra roll of hemostatic bandage turned up in her own bag, not on the books."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "我随口问了一句。",
+              "en": "I asked her offhand."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "她冷着脸说是自己备的，不让我多打听。",
+              "en": "She turned cold and said she'd brought it herself, and told me not to pry."
+            },
+            {
+              "speaker": "Narrator",
+              "text": "帆布袋口解开，露出分类捆好的铜线与铁件。",
+              "en": "The canvas bag is opened, revealing sorted bundles of copper wire and iron fittings."
+            },
+            {
+              "speaker": "Player",
+              "text": "铜线成色还行，铁件有点锈。",
+              "en": "Copper wire's decent. Iron's a bit rusty."
+            },
+            {
+              "speaker": "Player",
+              "text": "街尾老马那儿昨天刚进了一批肉罐头。",
+              "en": "Old Ma at the end of the street just got a batch of canned meat in yesterday."
+            },
+            {
+              "speaker": "Player",
+              "text": "过去报我名字，他按进价给你。",
+              "en": "Go tell him my name. He'll give you cost price."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "行，省得我再去黑市挨家问价了。",
+              "en": "Good. Saves me going door to door at the black market."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "那你先看看这袋能折多少。",
+              "en": "Then see what this bag will fetch."
+            },
+            {
+              "speaker": "Player",
+              "text": "把袋子往里推一点，过秤。",
+              "en": "Push the bag in a little. On the scale."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "对了，前天治安部摸进你们这条巷子挨家盘问。",
+              "en": "By the way, Security swept down your alley two days back questioning every door."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "不过整条街居然没一个人多嘴漏风，硬是把我们常来这儿的事瞒死了。",
+              "en": "Yet not a single person on this street breathed a word about us coming here."
+            },
+            {
+              "speaker": "RevQuartermaster",
+              "text": "要不是你平时在这片待人实在，我们这条补给线早断了。",
+              "en": "If you hadn't treated folks around here right, our supply line would've been blown ages ago."
+            },
+            {
+              "speaker": "Player",
+              "text": "大家都在下层区讨生活，过秤算账吧。",
+              "en": "We're all scraping by down here. Put it on the scale and settle up."
+            }
+          ]
         }
       },
       "trades": [
@@ -1964,6 +2174,139 @@
               "en": "I'll take my stuff and ask around elsewhere."
             }
           ]
+        },
+        "v2_r4c2_s0_scrutiny": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "一个一瘸一拐的身影走到窗外，把沉重的帆布包托上窗台。",
+              "en": "A limping figure comes up to the window and heaves a heavy canvas bag onto the sill."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "老板，收货吗？",
+              "en": "Boss, buying?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "我脚崴了，只能先撤下来。",
+              "en": "Sprained my ankle. Had to pull out early."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "顺便把我们缴获的一批左轮、手枪和子弹拿来换点钱。",
+              "en": "Figured I'd bring back the revolvers, pistols, and ammo we captured and turn them into some cash."
+            },
+            {
+              "speaker": "Player",
+              "text": "外环那边怎么样？",
+              "en": "How's it look out in the outer ring?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "不太顺，我们钻旧维修管廊的时候正好赶上断电。",
+              "en": "Not great. A blackout hit just as we were crawling through the old maintenance tunnels."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "好在埃莉诺在后头压着，才把我们全带了出来。",
+              "en": "If Eleanor hadn't held the rear, we'd never have gotten out."
+            },
+            {
+              "speaker": "Player",
+              "text": "她人呢？",
+              "en": "Where is she?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "还在外面盯着，那边通讯一直断着。",
+              "en": "Still out there keeping watch. Comms have been down the whole time."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "按计划，她们过两天会走西口回来。",
+              "en": "If all goes to plan, they'll come back through the West Gate in a couple of days."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "听说治安部最近盯你这儿挺紧，我点完现钱就从后巷撤，不连累你。",
+              "en": "Heard Security's been watching your counter close lately—I'll count my credits and duck out the back alley."
+            },
+            {
+              "speaker": "Player",
+              "text": "东西收进暗格了，照常算账。",
+              "en": "Stock's in the hidden shelf. Settle up as usual."
+            }
+          ]
+        },
+        "v2_r4c2_s0_sec": {
+          "lines": [
+            {
+              "speaker": "Narrator",
+              "text": "一个一瘸一拐的身影走到窗外，把沉重的帆布包托上窗台。",
+              "en": "A limping figure comes up to the window and heaves a heavy canvas bag onto the sill."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "老板，收货吗？",
+              "en": "Boss, buying?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "我脚崴了，只能先撤下来。",
+              "en": "Sprained my ankle. Had to pull out early."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "顺便把我们缴获的一批左轮、手枪和子弹拿来换点钱。",
+              "en": "Figured I'd bring back the revolvers, pistols, and ammo we captured and turn them into some cash."
+            },
+            {
+              "speaker": "Player",
+              "text": "外环那边怎么样？",
+              "en": "How's it look out in the outer ring?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "不太顺，我们钻旧维修管廊的时候正好赶上断电。",
+              "en": "Not great. A blackout hit just as we were crawling through the old maintenance tunnels."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "好在埃莉诺在后头压着，才把我们全带了出来。",
+              "en": "If Eleanor hadn't held the rear, we'd never have gotten out."
+            },
+            {
+              "speaker": "Player",
+              "text": "她人呢？",
+              "en": "Where is she?"
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "还在外面盯着，那边通讯一直断着。",
+              "en": "Still out there keeping watch. Comms have been down the whole time."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "不过你在治安部那边挂着个好招牌，还真管用。",
+              "en": "Your good name with Security really paid off, though."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "我刚才一瘸一拐进来，巡逻队从巷口走过去，头都没往这儿偏一下。",
+              "en": "I limped straight in here while a patrol passed the alley mouth—they didn't even glance over."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "要是换做别家，我这袋家伙还没掏出来就得被按在地上。",
+              "en": "At any other shop, they'd have pinned me down before I could even open this bag."
+            },
+            {
+              "speaker": "RevFighter",
+              "text": "按计划，她们过两天会走西口回来。",
+              "en": "If all goes to plan, they'll come back through the West Gate in a couple of days."
+            }
+          ]
         }
       },
       "trades": [
@@ -2206,6 +2549,35 @@
               "speaker": "RevGuerrilla",
               "text": "正好我还背了一捆刀和铁管回来换钱，你先帮我看看货。",
               "en": "Good timing—I also carried back a bundle of knives and iron pipes to sell. Take a look at my goods first."
+            }
+          ]
+        },
+        "v2_r4c3_s1_rev": {
+          "lines": [
+            {
+              "speaker": "Player",
+              "text": "赶在回据点前直接交到她手上，盯着她自己用。",
+              "en": "Get it into her hands before you're back at the hideout, and see that she uses it herself."
+            },
+            {
+              "speaker": "Player",
+              "text": "能量棒我也给她留着了。",
+              "en": "I've got an energy bar saved for her too."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "我一定给你办妥。",
+              "en": "I'll see it done."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "正好我还背了一捆刀和铁管回来换钱，你先帮我看看货。",
+              "en": "Good timing—I also carried back a bundle of knives and iron pipes to sell. Take a look at my goods first."
+            },
+            {
+              "speaker": "RevGuerrilla",
+              "text": "队里现在都认你这扇窗，往后有好货我们头一个往你这儿送。",
+              "en": "The whole squad swears by this window now—next haul we get, you're our first stop."
             }
           ]
         }
